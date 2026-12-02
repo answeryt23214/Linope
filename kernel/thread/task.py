@@ -57,6 +57,18 @@ class Task:
             self.registers.update(items)
         publish_step(self)
 
+    def land(self, result: Any, program_counter: str, **items: Any) -> None:
+        """Store this step's final result, then name the next step.
+
+        ``result`` is what the next step reads. The counter is the only
+        place that says what that step is. A missing ``error`` clears the
+        previous one.
+        """
+
+        notes = {"result": result, "error": str(items.pop("error", "") or "")}
+        notes.update(items)
+        self.move(program_counter, notes)
+
 
 class ThreadTable:
     """The tasks in one process's thread group.

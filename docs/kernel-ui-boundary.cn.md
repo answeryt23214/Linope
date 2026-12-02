@@ -3,8 +3,7 @@
 内核负责进程生命周期、资源租约、模型调度、命令执行和结构化事实，
 不负责终端文本、ANSI 布局、输入锁定或 transcript 渲染。模型调度由
 `model_scheduler` 的模型状态负责，不再通过 `settings.slot` 识别模型进程。
-上下文上限来自当前模型卡片；滑动窗口的裁切下标通过
-`python -m capability.queries tail-cut` 询问，不导入能力模块。
+上下文上限来自当前模型卡片。内核报出这一页还剩多少，不在内核里裁切。
 
 `kernel.command.events.KernelEvent` 是宿主协议。事件带版本，并在需要时携带 `request_id`、`turn_id`、`pid` 和 `seq`。命令值和失败都使用结构化数据。命令入口负责把事实序列化为 JSONL，内核服务只依赖 `EventSink`。
 

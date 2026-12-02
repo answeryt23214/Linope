@@ -1,6 +1,6 @@
 {
   "name": "agent_loop",
-  "command": ["python", "-m", "capability.agent_loop.linope"],
+  "command": ["python", "-m", "capability.program", "capability/agent_loop/seat_plugin.py"],
   "resources": [
     {
       "kind": "memory",
@@ -18,7 +18,8 @@
       "tools.grep",
       "tools.pwsh",
       "tools.ddgs",
-      "tools.mcp_tool_manager"
+      "tools.mcp_tool_manager",
+      "agent_loop.kernel_scheduler"
     ]
   },
   "changes": ["model"],

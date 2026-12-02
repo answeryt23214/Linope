@@ -5,8 +5,8 @@ execution, and structured facts. It does not own terminal text, ANSI layout,
 input locking, or transcript rendering. A process occupies the model scheduler
 slot only when its declaration sets `settings.slot` to `model`. A context limit
 is the integer in `settings.context_limit`; the kernel does not load a model
-catalog to discover either fact. A sliding-window cut is asked from
-`python -m capability.queries tail-cut`, not by importing a capability module.
+catalog to discover either fact. The kernel reports the room left on a page.
+It does not cut that page.
 
 `kernel.command.events.KernelEvent` is the host protocol. Events are versioned
 and carry `request_id`, `turn_id`, `pid`, and `seq` where applicable. Command

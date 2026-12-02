@@ -4,9 +4,7 @@ English | [中文](README.cn.md)
 
 [Pi](https://github.com/earendil-works/pi) is used here to verify the flexibility and generality of the Linope kernel, and to verify that the kernel engineering paradigm is feasible.
 
-Pi is an existing agent loop. It keeps the tool loop, the extensions, and the transcript. Asking the model, starting a peer process, and reading the result are kernel command lines written by [`main.mjs`](main.mjs). The kernel starts this process, binds its resource record, and runs the command it is given.
-
-The same processes, resources, and commands still turn with Pi in place. An outside loop can be attached, which shows that this kernel engineering paradigm can hold different implementations.
+Pi is an existing agent loop. It keeps the tool loop, the extensions, and the transcript. Asking the model still writes `model use` and `model run`. The scheduler no longer runs the commands this process hands back. `load message` does not deliver the sentence into this process.
 
 | File | Role |
 |---|---|

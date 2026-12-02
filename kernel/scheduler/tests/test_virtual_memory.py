@@ -18,8 +18,6 @@ from kernel.process.reconcile import ProcessReconciler
 from kernel.process.resource_record import ProcessResourceBook, RecordStatus
 from kernel.resource.lease import ResourceLeaseManager
 from kernel.resource.memory.backends import LocalStore, configured_backend, open_store, write_backend_config
-from kernel.resource.memory.fit import fit_named_read, register_fitter, sliding_window_fit
-from kernel.resource.memory.records import MemoryRow
 from kernel.resource.memory.runtime import MemoryRuntime
 from kernel.resource.pool import ResourcePool
 from kernel.scheduler.access import remember
@@ -27,24 +25,6 @@ from kernel.scheduler.access import remember
 
 def _definition() -> CapabilityDefinition:
     return CapabilityDefinition(instance_id="sample.capability", module_paths=())
-
-
-def test_a_read_stops_when_the_budget_is_spent() -> None:
-    rows = [
-        MemoryRow("message/0", "message", "user", "x" * 40, "t", 1, tokens=10),
-        MemoryRow("message/1", "message", "user", "y" * 40, "t", 2, tokens=10),
-        MemoryRow("message/2", "message", "user", "z" * 40, "t", 3, tokens=10),
-    ]
-    kept, left = fit_named_read(rows, 15)
-    assert [row.real for row in kept] == ["message/0"]
-    assert [row.real for row in left] == ["message/1", "message/2"]
-    register_fitter(sliding_window_fit)
-    try:
-        advised, _rest = fit_named_read(rows, 15)
-    finally:
-        register_fitter(None)
-    assert advised[0].real == "summary"
-    assert "message/0" in advised[0].content
 
 
 def test_local_keeps_rows_and_drops_pages_after_a_new_runtime(tmp_path: Path) -> None:

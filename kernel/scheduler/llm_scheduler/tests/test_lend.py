@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import threading
 import time
+from pathlib import Path
 from queue import Empty, Queue
 from types import SimpleNamespace
 
@@ -76,18 +77,16 @@ def _seat(pid: int, name: str, *, slot: str = "") -> _Script:
     return _Script(pid, name, [], slot=slot)
 
 
+def _body_text(body: object) -> str:
+    if isinstance(body, str):
+        return body
+    return json.dumps(body, ensure_ascii=False)
+
+
 def test_one_process_asks_then_reads_then_asks_again() -> None:
     order: list[str] = []
-    agent = _Script(
-        41,
-        "agent_loop",
-        [
-            {"event": "command", "line": "model run -- first"},
-            {"event": "command", "line": "load tool 20 -- notes"},
-            {"event": "command", "line": "model run -- second"},
-            {"event": "result", "result": "file-answer"},
-        ],
-    )
+    agent = _Script(41, "agent_loop", [])
+    agent.activation.settings["tools"] = ["tools.read"]
     sink = CollectingEventSink()
     clerk = KernelRuntime(sink)
     clerk._items.extend(
@@ -96,21 +95,54 @@ def test_one_process_asks_then_reads_then_asks_again() -> None:
             ("tools.read", _seat(20, "tools.read")),
         ]
     )
+    calls = {"n": 0}
 
-    def run_command(line: str) -> str:
+    def model_run(body: object, **_kwargs: object) -> str:
+        calls["n"] += 1
+        order.append(_body_text(body))
+        if calls["n"] == 1:
+            return "process start tools.read"
+        return "file-answer"
+
+    def run_command(line: str) -> dict[str, object] | str:
         order.append(line)
+        if line.startswith("process start "):
+            return {"pid": 20, "capability": "tools.read"}
         return "ok"
 
-    clerk.drive.model.run = lambda body, **_kwargs: (order.append(f"model run -- {body}") or "ok")
+    clerk.drive.model.run = model_run
     clerk.drive.run_command = run_command
     assert clerk.serve(lines=["load message 41 -- hello", "exit"]) == 0
-    assert [line for line in order if "first" in line or "second" in line or "load tool" in line] == [
-        "model run -- first",
-        "load tool 20 -- notes",
-        "model run -- second",
-    ]
+    assert calls["n"] == 2
+    assert any(line == "process start tools.read" for line in order)
+    assert agent.threads.first.program_counter == "done"
+    assert agent.threads.first.registers["result"] == "file-answer"
     assert any(
         event.kind == "turn.completed" and event.data.get("result") == "file-answer"
+        for event in sink.events
+    )
+
+
+def test_a_command_off_the_page_asks_again() -> None:
+    agent = _Script(41, "agent_loop", [])
+    sink = CollectingEventSink()
+    clerk = KernelRuntime(sink)
+    clerk._items.append(("agent_loop", agent))
+    calls = {"n": 0}
+
+    def model_run(body: object, **_kwargs: object) -> str:
+        del body
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return "process start tools.missing\nprocess start tools.other"
+        return "just-text"
+
+    clerk.drive.model.run = model_run
+    assert clerk.serve(lines=["load message 41 -- hello", "exit"]) == 0
+    assert calls["n"] == 2
+    assert agent.threads.first.registers["result"] == "just-text"
+    assert any(
+        event.kind == "turn.completed" and event.data.get("result") == "just-text"
         for event in sink.events
     )
 
@@ -118,24 +150,9 @@ def test_one_process_asks_then_reads_then_asks_again() -> None:
 def test_a_file_read_lends_the_model_to_the_other_process() -> None:
     order: list[str] = []
     guard = threading.Lock()
-    reader = _Script(
-        41,
-        "agent_loop",
-        [
-            {"event": "command", "line": "model run -- first"},
-            {"event": "command", "line": "load tool 20 -- notes"},
-            {"event": "command", "line": "model run -- second"},
-            {"event": "result", "result": "file-answer"},
-        ],
-    )
-    other = _Script(
-        42,
-        "agent_loop",
-        [
-            {"event": "command", "line": "model run -- bee"},
-            {"event": "result", "result": "bee-answer"},
-        ],
-    )
+    reader = _Script(41, "agent_loop", [])
+    reader.activation.settings["tools"] = ["tools.read"]
+    other = _Script(42, "agent_loop", [])
     sink = CollectingEventSink()
     clerk = KernelRuntime(sink)
     clerk._items.extend(
@@ -146,23 +163,38 @@ def test_a_file_read_lends_the_model_to_the_other_process() -> None:
         ]
     )
 
-    def run_command(line: str) -> str:
+    def run_command(line: str) -> dict[str, object] | str:
         with guard:
             order.append(line)
-        if "load tool" in line:
+        if line.startswith("process start "):
             deadline = time.monotonic() + 3
             while time.monotonic() < deadline:
                 with guard:
-                    if any("bee" in item for item in order):
+                    if any(item == "model:sum" for item in order):
                         break
                 time.sleep(0.01)
             time.sleep(0.15)
             with guard:
                 order.append("tool-end")
-            return "file"
+            return {"pid": 20, "capability": "tools.read"}
         return "ok"
 
-    clerk.drive.model.run = lambda body, **_kwargs: (order.append(f"model run -- {body}") or "ok")
+    def model_run(body: object, **_kwargs: object) -> str:
+        text = _body_text(body)
+        with guard:
+            if "read the notes" in text:
+                order.append("model:notes")
+                which = order.count("model:notes")
+            else:
+                order.append("model:sum")
+                which = 0
+        if "read the notes" in text and which == 1:
+            return "process start tools.read"
+        if "read the notes" in text:
+            return "file-answer"
+        return "bee-answer"
+
+    clerk.drive.model.run = model_run
     clerk.drive.run_command = run_command
     assert (
         clerk.serve(
@@ -176,11 +208,11 @@ def test_a_file_read_lends_the_model_to_the_other_process() -> None:
     )
     with guard:
         found = list(order)
-    first = next(index for index, line in enumerate(found) if "first" in line)
-    tool = next(index for index, line in enumerate(found) if "load tool" in line)
-    bee = next(index for index, line in enumerate(found) if "bee" in line)
+    first = found.index("model:notes")
+    tool = next(index for index, line in enumerate(found) if line.startswith("process start "))
+    bee = found.index("model:sum")
     ended = found.index("tool-end")
-    second = next(index for index, line in enumerate(found) if "second" in line)
+    second = found.index("model:notes", first + 1)
     assert first < tool < bee < ended < second
     results = [
         event.data.get("result")
@@ -233,23 +265,17 @@ def test_a_second_message_to_a_threaded_process_is_a_new_task() -> None:
     started = threading.Event()
     release = threading.Event()
     agent = _Multi(76, "agent_loop")
-    agent.scripts["76"] = [
-        {"event": "command", "line": "model run -- first"},
-        {"event": "result", "result": "first-done"},
-    ]
-    agent.scripts["76.t1"] = [
-        {"event": "command", "line": "model run -- second"},
-        {"event": "result", "result": "second-done"},
-    ]
     sink = CollectingEventSink()
     clerk = KernelRuntime(sink)
     clerk._items.append(("agent_loop", agent))
 
     def model_run(body: object, **_kwargs: object) -> str:
-        if str(body) == "first":
+        text = _body_text(body)
+        if "one" in text and "two" not in text:
             started.set()
             assert release.wait(3)
-        return "ok"
+            return "first-done"
+        return "second-done"
 
     clerk.drive.model.run = model_run
     worker = threading.Thread(
@@ -305,16 +331,7 @@ def test_a_tool_wait_lends_the_model_to_the_same_process() -> None:
     order: list[str] = []
     guard = threading.Lock()
     agent = _Multi(77, "agent_loop")
-    agent.scripts["77"] = [
-        {"event": "command", "line": "model run -- first"},
-        {"event": "command", "line": "load tool 20 -- notes"},
-        {"event": "command", "line": "model run -- second"},
-        {"event": "result", "result": "file-answer"},
-    ]
-    agent.scripts["77.t1"] = [
-        {"event": "command", "line": "model run -- bee"},
-        {"event": "result", "result": "bee-answer"},
-    ]
+    agent.activation.settings["tools"] = ["tools.read"]
     sink = CollectingEventSink()
     clerk = KernelRuntime(sink)
     clerk._items.extend(
@@ -324,23 +341,38 @@ def test_a_tool_wait_lends_the_model_to_the_same_process() -> None:
         ]
     )
 
-    def run_command(line: str) -> str:
+    def run_command(line: str) -> dict[str, object] | str:
         with guard:
             order.append(line)
-        if "load tool" in line:
+        if line.startswith("process start "):
             deadline = time.monotonic() + 3
             while time.monotonic() < deadline:
                 with guard:
-                    if any("bee" in item for item in order):
+                    if any(item == "model:sum" for item in order):
                         break
                 time.sleep(0.01)
             time.sleep(0.15)
             with guard:
                 order.append("tool-end")
-            return "file"
+            return {"pid": 20, "capability": "tools.read"}
         return "ok"
 
-    clerk.drive.model.run = lambda body, **_kwargs: (order.append(f"model run -- {body}") or "ok")
+    def model_run(body: object, **_kwargs: object) -> str:
+        text = _body_text(body)
+        with guard:
+            if "read the notes" in text:
+                order.append("model:notes")
+                which = order.count("model:notes")
+            else:
+                order.append("model:sum")
+                which = 0
+        if "read the notes" in text and which == 1:
+            return "process start tools.read"
+        if "read the notes" in text:
+            return "file-answer"
+        return "bee-answer"
+
+    clerk.drive.model.run = model_run
     clerk.drive.run_command = run_command
     assert (
         clerk.serve(
@@ -354,11 +386,11 @@ def test_a_tool_wait_lends_the_model_to_the_same_process() -> None:
     )
     with guard:
         found = list(order)
-    first = next(index for index, line in enumerate(found) if "first" in line)
-    tool = next(index for index, line in enumerate(found) if "load tool" in line)
-    bee = next(index for index, line in enumerate(found) if "bee" in line)
+    first = found.index("model:notes")
+    tool = next(index for index, line in enumerate(found) if str(line).startswith("process start "))
+    bee = found.index("model:sum")
     ended = found.index("tool-end")
-    second = next(index for index, line in enumerate(found) if "model run -- second" in line)
+    second = found.index("model:notes", first + 1)
     assert first < tool < bee < ended < second
     results = [
         event.data.get("result")
@@ -387,7 +419,7 @@ def test_a_second_message_to_a_busy_process_is_refused() -> None:
         del body
         started.set()
         assert release.wait(3)
-        return "ok"
+        return "first-done"
 
     clerk.drive.model.run = model_run
     worker = threading.Thread(
@@ -476,7 +508,8 @@ def test_two_cores_run_together_and_waiting_task_takes_first_free_core() -> None
     )
 
     def run_on(core: int, body: object, **_kwargs: object) -> str:
-        text = str(body)
+        raw = _body_text(body)
+        text = next((name for name in ("third", "second", "first") if name in raw), raw)
         with guard:
             calls.append((core, text))
         if text == "third":
@@ -518,126 +551,51 @@ def test_two_cores_run_together_and_waiting_task_takes_first_free_core() -> None
     assert (0, "third") in calls
 
 
-def test_two_tool_threads_keep_their_own_registers() -> None:
-    agent = _Script(
-        41,
-        "agent_loop",
-        [
-            {"event": "command", "line": "model run -- open"},
-            _fork_both(),
-            {"event": "command", "line": "model run -- weather-seen"},
-            {"event": "await", "thread": "41", "pc": "wait_signal"},
-            {"event": "command", "line": "model run -- file-seen"},
-            {"event": "result", "result": "both-done"},
-        ],
-    )
+def test_two_tool_threads_keep_their_own_registers(monkeypatch) -> None:
+    written: list[tuple[str, str]] = []
+
+    def remember(process: object, kind: str, content: str, state: str = "") -> None:
+        del process, state
+        written.append((kind, content))
+
+    monkeypatch.setattr("kernel.command.process.listen._remember", remember)
+    agent = _Script(41, "agent_loop", [])
+    agent.activation.settings["tools"] = ["tools.read", "tools.grep"]
     sink = CollectingEventSink()
     clerk = KernelRuntime(sink)
-    clerk._items.extend(
-        [
-            ("agent_loop", agent),
-            ("tools.read", _seat(20, "tools.read")),
-            ("tools.weather", _seat(21, "tools.weather")),
-        ]
-    )
+    clerk._items.append(("agent_loop", agent))
+    calls = {"n": 0}
+
+    def model_run(body: object, **_kwargs: object) -> str:
+        del body
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return "process start tools.read\nprocess start tools.grep"
+        return "both-done"
 
     def run_command(line: str) -> str:
-        if "notes" in line:
+        if line.startswith("process start tools.read"):
+            time.sleep(0.15)
             return "note"
-        if "today" in line:
+        if line.startswith("process start tools.grep"):
             return "sunny"
         return "ok"
 
-    clerk.drive.model.run = lambda body, **_kwargs: "ok"
+    clerk.drive.model.run = model_run
     clerk.drive.run_command = run_command
     assert clerk.serve(lines=["load message 41 -- read and weather", "exit"]) == 0
     reading = agent.threads.get("41.2")
-    weather = agent.threads.get("41.3")
+    grepping = agent.threads.get("41.3")
+    assert reading is not None and grepping is not None
     assert reading.registers["result"] == "note"
-    assert reading.registers["path"] == "note.txt"
-    assert weather.registers["result"] == "sunny"
-    assert weather.registers["tool"] == "weather"
+    assert reading.registers["command"] == "process start tools.read"
+    assert grepping.registers["result"] == "sunny"
+    assert grepping.registers["command"] == "process start tools.grep"
+    assert [item for item in written if item[0] == "tool"] == [("tool", "sunny"), ("tool", "note")]
     assert any(
         event.kind == "turn.completed" and event.data.get("result") == "both-done"
         for event in sink.events
     )
-
-
-def test_the_earlier_helper_is_signalled_alone() -> None:
-    said: list[str] = []
-    agent = _Script(41, "agent_loop", [])
-    agent.reply_command = lambda result="", error="", thread="": said.append(result)
-    drive = KernelRuntime(CollectingEventSink()).drive
-    turn_key = "41"
-    from kernel.scheduler.model_scheduler.drive import Turn
-
-    turn = Turn(
-        key=turn_key,
-        process=agent,
-        message={},
-        kind="message",
-        body="",
-        keep=True,
-        line="load message 41 -- hello",
-    )
-    turn.phase = "wait"
-    turn.accepting_signal = True
-    turn.helpers = ["41.2", "41.3"]
-    drive.turns[turn_key] = turn
-    drive.book.begin_wait(turn_key)
-    drive._parents["41.2"] = turn_key
-    drive._parents["41.3"] = turn_key
-    drive.mailbox.put(("41.2", "io", "sunny", ""))
-    drive.mailbox.put(("41.3", "io", "note", ""))
-    drive._collect()
-    assert json.loads(said[0]) == [{"thread": "41.2", "result": "sunny", "error": ""}]
-    assert [item["thread"] for item in turn.pending_signals] == ["41.3"]
-
-    turn.phase = "using"
-    turn.accepting_signal = False
-    turn.helpers.append("41.4")
-    drive._parents["41.4"] = turn_key
-    drive.mailbox.put(("41.4", "io", "later", ""))
-    drive._collect()
-    assert len(said) == 1
-    assert [item["thread"] for item in turn.pending_signals] == ["41.3", "41.4"]
-
-    drive._on_reply(turn, {"event": "await"})
-    assert json.loads(said[1]) == [{"thread": "41.3", "result": "note", "error": ""}]
-    assert [item["thread"] for item in turn.pending_signals] == ["41.4"]
-
-
-def test_a_finished_helper_signal_carries_its_call_id() -> None:
-    said: list[str] = []
-    agent = _Script(41, "agent_loop", [])
-    agent.reply_command = lambda result="", error="", thread="": said.append(result)
-    drive = KernelRuntime(CollectingEventSink()).drive
-    from kernel.scheduler.model_scheduler.drive import Turn
-
-    turn = Turn(
-        key="41",
-        process=agent,
-        message={},
-        kind="message",
-        body="",
-        keep=True,
-        line="load message 41 -- hello",
-    )
-    turn.phase = "listen"
-    drive.turns[turn.key] = turn
-    drive._on_fork(turn, {
-        "event": "fork",
-        "thread": "41",
-        "threads": [{
-            "id": "",
-            "line": "",
-            "registers": {"tool": "read", "call_id": "call-1", "result": "note", "error": ""},
-        }],
-    })
-    signal = json.loads(said[0])[0]
-    assert signal["call_id"] == "call-1"
-    assert signal["result"] == "note"
-    assert str(signal["thread"]).startswith("41.")
 
 
 def test_a_finished_turn_writes_rows_before_the_answer(monkeypatch) -> None:
@@ -666,131 +624,98 @@ def test_a_finished_turn_writes_rows_before_the_answer(monkeypatch) -> None:
     assert written == [("tool", "note"), ("model", "answer")]
 
 
-def test_a_model_line_returns_queued_signals_before_the_model_starts() -> None:
-    said: list[object] = []
-    agent = _Script(41, "agent_loop", [])
-    agent.reply_command = lambda result="", error="", thread="": said.append(result)
-    drive = KernelRuntime(CollectingEventSink()).drive
-    from kernel.scheduler.model_scheduler.drive import Turn
+def _user_page(body: object) -> tuple[list[dict[str, str]], dict]:
+    payload = json.loads(body) if isinstance(body, str) else body
+    assert isinstance(payload, dict)
+    messages = payload["messages"]
+    page = json.loads(next(item["content"] for item in messages if item["role"] == "user"))
+    return messages, page
 
-    turn = Turn(
-        key="41",
-        process=agent,
-        message={},
-        kind="message",
-        body="",
-        keep=True,
-        line="load message 41 -- hello",
+
+def _memory_process(tmp_path: Path, pid: int):
+    from kernel.process.declaration import ProcessDeclaration, ResourceClaim
+    from kernel.process.ledger import ProcessLedger
+    from kernel.process.process_creat.instances import CapabilityDefinition
+    from kernel.process.reconcile import ProcessReconciler
+    from kernel.process.resource_record import ProcessResourceBook
+    from kernel.resource.lease import ResourceLeaseManager
+    from kernel.resource.pool import ResourcePool
+
+    pool = ResourcePool(ResourceLeaseManager())
+    book = ProcessResourceBook(ProcessLedger(tmp_path / "ledger.json"))
+    process = ProcessReconciler(pool, book).start(
+        ProcessDeclaration(
+            capability="agent_loop",
+            resources=(ResourceClaim(kind="memory", identity={"scope": "chat"}),),
+            settings={"tools": ["tools.read"]},
+        ),
+        definition=CapabilityDefinition(instance_id="agent_loop", module_paths=()),
+        pid=pid,
     )
-    turn.phase = "listen"
-    turn.pending_signals = [{"thread": "41.2", "result": "sunny", "error": ""}]
-    drive.turns[turn.key] = turn
-    started: list[str] = []
-    drive._start_model = lambda current: started.append(current.pending)
-    drive._on_command(turn, 'model run -- {"messages": []}')
-    assert started == []
-    assert turn.pending_signals == []
-    assert turn.phase == "listen"
-    assert said == [{
-        "type": "signals",
-        "items": [{"thread": "41.2", "result": "sunny", "error": ""}],
-    }]
-    drive._on_command(turn, "model run -- next")
-    assert started == ["model run -- next"]
+    return pool, process
 
 
-def test_a_helper_that_finishes_during_the_model_call_waits() -> None:
-    payloads: list[str] = []
-    agent = _Script(
-        41,
-        "agent_loop",
-        [
-            {"event": "command", "line": "model run -- open"},
-            _fork_both(),
-            {"event": "command", "line": "model run -- weather-seen"},
-            {"event": "await", "thread": "41", "pc": "wait_signal"},
-            {"event": "command", "line": "model run -- file-seen"},
-            {"event": "result", "result": "both-done"},
-        ],
-    )
-    base = agent.reply_command
+def test_a_page_shows_only_the_named_rows(tmp_path: Path) -> None:
+    from kernel.scheduler.access import keep_memory_system, memory_system, remember
 
-    def spy(result: str = "", error: str = "", thread: str = "") -> None:
-        payloads.append(result)
-        base(result, error, thread)
-
-    agent.reply_command = spy
+    pool, process = _memory_process(tmp_path, 91)
+    grants = process.activation.grants
+    keep_memory_system(pool, grants, "你是助手", name="role")
+    remember(pool, grants, "user", "上海今天下雨", "asked")
+    remember(pool, grants, "model", "上海有雨", "answered")
     sink = CollectingEventSink()
     clerk = KernelRuntime(sink)
-    clerk._items.extend(
-        [
-            ("agent_loop", agent),
-            ("tools.read", _seat(20, "tools.read")),
-            ("tools.weather", _seat(21, "tools.weather")),
-        ]
-    )
-    model_started = threading.Event()
-    file_queued = threading.Event()
-    mailbox = clerk.drive.mailbox
-    original_put = mailbox.put
+    clerk._items.append(("agent_loop", process))
+    seen: list[object] = []
 
-    def put(item: object, *args: object, **kwargs: object) -> None:
-        original_put(item, *args, **kwargs)
-        if isinstance(item, tuple) and item and item[0] == "41.2":
-            file_queued.set()
-
-    mailbox.put = put
+    def model_run(body: object, **_kwargs: object) -> str:
+        seen.append(body)
+        if len(seen) == 1:
+            return "process start tools.read"
+        return "查完了"
 
     def run_command(line: str) -> str:
-        if "notes" in line:
-            assert model_started.wait(3)
-            return "note"
-        if "today" in line:
-            return "sunny"
-        if "weather-seen" in line:
-            model_started.set()
-            assert file_queued.wait(3)
-            return "ok"
-        return "ok"
-
-    def model_run(body: str, **_kwargs: object) -> str:
-        if body == "weather-seen":
-            model_started.set()
-            assert file_queued.wait(3)
-        return "ok"
+        assert line == "process start tools.read"
+        return "北京晴"
 
     clerk.drive.model.run = model_run
     clerk.drive.run_command = run_command
-    assert clerk.serve(lines=["load message 41 -- read and weather", "exit"]) == 0
-    signals = [
-        json.loads(item)
-        for item in payloads
-        if isinstance(item, str) and item.startswith("[")
+    assert clerk.serve(lines=["load message 91 -- 查北京天气", "exit"]) == 0
+    first_messages, first_page = _user_page(seen[0])
+    second_messages, second_page = _user_page(seen[1])
+    assert first_messages[0] == {"role": "system", "content": memory_system(pool, grants)}
+    assert [row["content"] for row in first_page["rows"]] == ["查北京天气"]
+    assert all(row.get("kind") != "system" for row in first_page["rows"])
+    assert isinstance(first_page["available"], int)
+    assert [row["content"] for row in second_page["rows"]] == ["查北京天气", "北京晴"]
+    assert "上海今天下雨" not in json.dumps(second_page["rows"], ensure_ascii=False)
+    assert second_messages[0]["content"] == "你是助手"
+
+
+def test_a_named_address_is_on_the_first_page(tmp_path: Path) -> None:
+    from kernel.scheduler.access import remember
+
+    pool, process = _memory_process(tmp_path, 92)
+    grants = process.activation.grants
+    remember(pool, grants, "user", "上海今天下雨", "asked")
+    remember(pool, grants, "model", "上海有雨", "answered")
+    sink = CollectingEventSink()
+    clerk = KernelRuntime(sink)
+    clerk._items.append(("agent_loop", process))
+    seen: list[object] = []
+
+    def model_run(body: object, **_kwargs: object) -> str:
+        seen.append(body)
+        return "对照完了"
+
+    clerk.drive.model.run = model_run
+    assert clerk.serve(lines=["load message 92 message/0-1 -- 对照一下北京", "exit"]) == 0
+    _messages, page = _user_page(seen[0])
+    assert [row["content"] for row in page["rows"]] == [
+        "上海今天下雨",
+        "上海有雨",
+        "对照一下北京",
     ]
-    assert signals[0] == [{"thread": "41.3", "result": "sunny", "error": ""}]
-    first_signal = next(index for index, item in enumerate(payloads) if isinstance(item, str) and item.startswith("["))
-    assert payloads[first_signal + 1] == "ok"
-    assert file_queued.is_set()
-    assert json.loads(payloads[first_signal + 2]) == [{"thread": "41.2", "result": "note", "error": ""}]
+    assert isinstance(page["available"], int)
 
 
-def _fork_both() -> dict[str, object]:
-    return {
-        "event": "fork",
-        "thread": "41",
-        "pc": "wait_helpers",
-        "threads": [
-            {
-                "id": "41.2",
-                "pc": "wait_tool",
-                "line": "load tool 20 -- notes",
-                "registers": {"tool": "read", "path": "note.txt"},
-            },
-            {
-                "id": "41.3",
-                "pc": "wait_tool",
-                "line": "load tool 21 -- today",
-                "registers": {"tool": "weather"},
-            },
-        ],
-    }

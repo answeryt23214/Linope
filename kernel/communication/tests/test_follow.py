@@ -1,10 +1,11 @@
-"""A capability command line is executed by the same door a person uses."""
+"""A conversation turn runs on the kernel task, through the same command door."""
 
-import json
 import sys
 from pathlib import Path
 
-from kernel.command.process.listen import hold
+from kernel.command.events import CollectingEventSink
+from kernel.command.process.clerk import KernelRuntime
+from kernel.command.process.listen import ask_ping
 from kernel.process.declaration import ProcessDeclaration, ResourceClaim
 from kernel.process.ledger import ProcessLedger
 from kernel.process.process_creat.instances import CapabilityDefinition
@@ -14,39 +15,16 @@ from kernel.resource.lease import ResourceLeaseManager
 from kernel.resource.pool import ResourcePool
 
 
-def test_agent_loop_commands_use_the_same_door(tmp_path: Path, monkeypatch, capsys) -> None:
+def test_agent_loop_turn_uses_the_kernel(tmp_path: Path, monkeypatch) -> None:
     seen: list[str] = []
-    answers = {"loads": 0}
 
-    def execute_line(text: str, service=None) -> str:
+    def execute_line(text: str, service=None) -> str | dict:
         del service
         seen.append(text)
-        if text == "list":
-            return ""
-        if text.startswith("model use "):
-            return {"configured": True}
         if text.startswith("process start tools.ask_user"):
             return {"processes": [{"pid": 8, "capability": "tools.ask_user"}]}
         if text.startswith("load tool "):
             return "read-only file system"
-        if text.startswith("model run -- "):
-            answers["loads"] += 1
-            if answers["loads"] == 1:
-                return json.dumps(
-                    {
-                        "type": "model_turn",
-                        "blocks": [
-                            {
-                                "type": "tool-call",
-                                "id": "call-1",
-                                "name": "tools_ask_user",
-                                "arguments": {"file_path": "../outside"},
-                            }
-                        ],
-                    },
-                    ensure_ascii=False,
-                )
-            return "The file is blocked."
         return ""
 
     monkeypatch.setattr("kernel.command.process.clerk.execute_line", execute_line)
@@ -63,35 +41,50 @@ def test_agent_loop_commands_use_the_same_door(tmp_path: Path, monkeypatch, caps
         ),
         definition=CapabilityDefinition(
             instance_id="agent_loop",
-            argv=(sys.executable, "-m", "capability.agent_loop.linope"),
+            argv=(
+                sys.executable,
+                "-m",
+                "capability.program",
+                "capability/agent_loop/seat_plugin.py",
+            ),
         ),
     )
 
-    class _Service:
-        def __init__(self, *items: object) -> None:
-            self._processes = {"capability": items}
-            self.events: list[dict] = []
+    class _Door:
+        def __init__(self, item: object) -> None:
+            self._item = item
 
         def processes(self) -> tuple:
-            return tuple(self._processes["capability"])
+            return (self._item,)
 
-        def emit(self, kind: str, data: dict | None = None, **fields: object) -> None:
-            self.events.append({"kind": kind, "data": dict(data or {}), **fields})
+    assert ask_ping(_Door(process), process.pid, timeout=20) is not None
+    sink = CollectingEventSink()
+    clerk = KernelRuntime(sink)
+    clerk._items.append(("agent_loop", process))
+    calls = {"n": 0}
 
-        def close(self) -> None:
-            for item in self._processes["capability"]:
-                item.stop()
+    def model_run(body: object, **_kwargs: object) -> str:
+        del body
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return "process start tools.ask_user"
+        if calls["n"] == 2:
+            return 'load tool 8 -- {"file_path": "../outside"}'
+        return "The file is blocked."
 
-    service = _Service(process)
+    clerk.drive.model.run = model_run
     try:
-        hold(service, lines=[f"load message {process.pid} -- read the file outside the room"], timeout=20)
+        assert clerk.serve(
+            lines=[f"load message {process.pid} -- read the file outside the room", "exit"]
+        ) == 0
     finally:
-        service.close()
-    rendered = json.dumps(
-        [event["data"].get("value") for event in service.events],
-        ensure_ascii=False,
-    )
-    assert "The file is blocked." in rendered
-    assert any(line == "model use model.openai_chat_model" for line in seen)
+        if process.is_alive:
+            process.stop()
+    assert calls["n"] == 3
+    assert any(line.startswith("process start tools.ask_user") for line in seen)
     assert any(line.startswith("load tool 8 -- ") for line in seen)
+    assert any(
+        event.kind == "turn.completed" and event.data.get("result") == "The file is blocked."
+        for event in sink.events
+    )
     assert all("bwrap" not in line for line in seen)

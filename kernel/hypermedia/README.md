@@ -73,7 +73,7 @@ Turns one file on disk into a page with a single `self` link. An empty handle ca
 
 `memory_page.py`
 
-Turns memory rows into a page. Rows of the current question carry their words. Earlier rows carry an address, a kind, and a time. This page does not grant entry to those addresses. The pointer space remains [`kernel/scheduler`](../scheduler/README.md).
+Turns memory rows into a page. The page contains only the rows named for this request. Earlier rows are not on it. This page does not grant entry to those addresses. The pointer space remains [`kernel/scheduler`](../scheduler/README.md).
 
 `process_page.py`
 

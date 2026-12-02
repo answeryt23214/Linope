@@ -31,6 +31,15 @@ def test_a_row_keeps_the_original_text() -> None:
     assert row.tokens > 0
 
 
+def test_prompt_budget_raises_when_the_page_exceeds_the_limit() -> None:
+    from kernel.resource.memory.footprint import ContextCapacity
+    from kernel.scheduler.access import prompt_budget
+
+    page = {"rows": [{"content": "x" * 2000}]}
+    with pytest.raises(ContextCapacity, match="context_capacity"):
+        prompt_budget(None, (), page, context_limit=100)
+
+
 def test_the_prompt_budget_uses_the_model_limit() -> None:
     small = footprint(context_limit=100, system="x" * 40, message="y" * 40)
     assert small.available < 100

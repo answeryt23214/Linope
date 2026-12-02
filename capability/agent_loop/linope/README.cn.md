@@ -1,30 +1,18 @@
-# linope/ — 代理循环
+# linope/ — 对话进程
 
 [English](README.md) | 中文
 
-一条用户消息是一轮。这一轮里，循环问模型；模型要工具，就执行那个工具再问一次。回复里没有工具调用，并且没有还在跑的工具，这一轮结束。
+这个进程保住一份记忆和一份工具名单。一轮对话不在这里转。以前那个自己转圈的循环已经不在。
 
-循环不调用提供商，不读文件，也不跑 shell。它也不导入内核的调度器。复用方式是命令行：写出一行，读回执。内核启动对等进程，执行这一行，再把文字送回来。多个工具由内核一起跑，循环不自己依次执行。
+用户的一句落到这个进程的 task 上。程序计数器决定下一步是问模型还是跑工具。刚做完的那一步，最终结果写在寄存器 `result` 里。没有命令，这一轮结束，结果写成 `model`。页上的一行命令把计数器改成 `wait_tool`，跑完写成 `tool`，计数器回到 `ask_model`。
 
-| 步骤 | 命令行 |
-|---|---|
-| 安装模型卡片 | `model use <模型卡片>` |
-| 问模型 | `model run -- <消息和工具>` |
-| 工具还没起来 | `process start <工具>` |
-| 执行工具 | `load tool <进程号> -- <JSON>` |
-
-工具的 `process start` 和 `load tool` 用的是 `CommandOffer` 的指针。模型卡片由 `model use` 安装，不是进程。模型看到的是聊天接口接受的函数名。能力名里的点换成下划线，所以 `tools.read` 以 `tools_read` 传出去。循环仍按能力名启动工具进程。参数来自能力表里已经写好的 schema。配置里点了名、表里却没有 schema 的工具，会在这个进程启动时失败。`tools.mcp_tool_manager` 表示启用 MCPHub。进程写出 `ready` 之后向 MCPHub 要正在提供的工具，并在 `prepare` 之前装进工具表。循环随后像启动别的工具一样启动这个能力，调用体是远程工具名加上参数。MCPHub 没开时，跳过这份名单，这一轮继续，只是没有这些工具，并把失败原因显示给用户。
-
-多个工具一起跑。内核给每个工具分配线程号，调用 id 记在寄存器里。内核每完成一份，就写回这一份信号。循环按这份信号写下一行 `model run`，不等其余的份。其余已经完成的份排在内核里，这一轮下次问模型时先交回来。命令出错时，错误文本当作这份结果。
-
-进行中的一轮自己持有消息。一轮结束时，工具调用和工具结果交给内核，写进这个进程的记忆，排在最终回答前面。下一轮开头用 `show` 读回已经结束的行。末尾还没有模型或工具跟上的用户行不算历史。模型没有 pid，也没有自己的 memory。
-
-同一个进程可以同时有多轮。每一轮有自己的消息、阶段和程序计数器。进程共享工具进程和模型是否就绪。`ready` 行带 `threads: true`。
+调度在 [`kernel/scheduler/llm_scheduler`](../../../kernel/scheduler/llm_scheduler/README.cn.md)。这一页的命令在 [`kernel/communication/page.py`](../../../kernel/communication/page.py)。配置里点了名、表里却没有 schema 的工具，不进这一页。
 
 | 文件 | 职责 |
 |---|---|
-| [`__main__.py`](__main__.py) | 一个能力进程。它守着 stdin，并按 thread 把命令结果送回对应的一轮 |
-| [`loop.py`](loop.py) | 这一轮。它决定下一行是问模型还是执行工具 |
-| [`../linope.json`](../linope.json) | 启动声明。命令是 `python -m capability.agent_loop.linope` |
+| [`../seat_plugin.py`](../seat_plugin.py) | 对话进程入口。它接受 `load`，不决定下一步 |
+| [`../kernel_scheduler_plugin.py`](../kernel_scheduler_plugin.py) | 工具进程。`process start agent_loop.kernel_scheduler` 拉起它。`load tool` 把地址交给它，它返回收短后的选择器和提示。它不在进程里调用 `show` |
+| [`kernel_scheduler.py`](kernel_scheduler.py) | 把选择器收成最多 6 行。超出时给出提示 |
+| [`../linope.json`](../linope.json) | 启动声明。命令是 `python -m capability.program capability/agent_loop/seat_plugin.py` |
 
 进程、资源和命令在 [`kernel/`](../../../kernel/README.cn.md)。
