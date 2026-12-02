@@ -73,7 +73,7 @@
 
 `memory_page.py`
 
-把记忆行收成一页。当前这一问的行带着原文，更早的行只留地址、种类和时间。这一页不授权进入那些地址。指针空间仍在 [`kernel/scheduler`](../scheduler/README.cn.md)。
+把记忆行收成一页。这一页只有这次点名的行，更早的行不在页上。这一页不授权进入那些地址。指针空间仍在 [`kernel/scheduler`](../scheduler/README.cn.md)。
 
 `process_page.py`
 

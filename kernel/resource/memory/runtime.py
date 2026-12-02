@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 from typing import Any
 
 from kernel.resource.memory.backends import MemoryStore, open_store
-from kernel.resource.memory.fit import fit_named_read
 from kernel.resource.memory.records import STATES, MemoryRow, PageTableEntry, class_of
 from kernel.scheduler.memory_space import CLASSES
 
@@ -134,45 +133,6 @@ class MemoryRuntime:
                     found.append((f"{memory_name}/{class_name}/{index}", row, other_scope))
             found.sort(key=lambda item: (item[1].time, item[1].seq, item[2]))
             return [row.view(address, name) for address, row, name in found]
-
-    def read_budget(
-        self,
-        rows: list[dict[str, Any]],
-        budget: int,
-    ) -> tuple[list[dict[str, Any]], str]:
-        """Keep only the named rows that fit. The rest stay stored."""
-
-        stored = [
-            MemoryRow(
-                real=str(item.get("real") or ""),
-                class_name="",
-                kind=str(item.get("kind") or ""),
-                content=str(item.get("content") or ""),
-                time=str(item.get("time") or ""),
-                seq=int(item.get("seq") or 0),
-                state=str(item.get("state") or ""),
-                tokens=0,
-            )
-            for item in rows
-        ]
-        kept, left = fit_named_read(stored, budget)
-        views = []
-        for row in kept:
-            source = next((item for item in rows if item.get("real") == row.real), None)
-            if source is None:
-                views.append({"kind": row.kind, "content": row.content, "address": row.real, "real": row.real})
-                continue
-            copied = dict(source)
-            copied["content"] = row.content
-            views.append(copied)
-        nxt = ""
-        if left:
-            nxt = " ".join(
-                str(item.get("address") or "")
-                for item in rows
-                if str(item.get("real") or "") in {row.real for row in left}
-            )
-        return views, nxt.strip()
 
     def release_resource(self, resource_id: str) -> None:
         """Drop the runtime cache and page tables. Stored rows remain."""

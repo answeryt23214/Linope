@@ -248,18 +248,21 @@ def _load(
             getattr(process.activation, "grants", ()) or (),
             selector,
         )
+    address = ""
     if kind == "message" and isinstance(body, str):
         if not threaded:
             from kernel.thread.task import note_arrival
 
             note_arrival(process, body)
-        _remember(process, "user", body)
+        address = _remember(process, "user", body, "asked") or ""
     _maybe_relieve(process)
     message = {
         "operation": "load",
         "kind": kind,
         "body": body,
         "pid": _pid_of(process),
+        "address": address,
+        "selector": selector,
     }
     if _can_schedule(service):
         service.admit_load(process, message, kind, body, keep, source or f"load {kind} {_pid_of(process)}")
@@ -412,9 +415,9 @@ def _keep_output(process: Any, kind: str, body: Any, result: Any) -> None:
         _remember(process, "tool", _output_text(result))
 
 
-def _remember(process: Any, kind: str, content: str) -> None:
+def _remember(process: Any, kind: str, content: str, state: str = "") -> str | None:
     grants = getattr(process.activation, "grants", ()) or ()
-    remember(getattr(process, "_pool", None), grants, kind, content)
+    return remember(getattr(process, "_pool", None), grants, kind, content, state)
 
 
 def _output_text(result: Any) -> str:

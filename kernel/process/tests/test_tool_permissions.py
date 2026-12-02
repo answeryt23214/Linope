@@ -39,8 +39,9 @@ def test_the_agent_loop_does_not_choose_a_sandbox_mode() -> None:
     texts = [
         (root / "capability" / "agent_loop" / "pi" / "main.mjs").read_text(encoding="utf-8"),
         (root / "capability" / "agent_loop" / "pi" / "loop.mjs").read_text(encoding="utf-8"),
-        (root / "capability" / "agent_loop" / "linope" / "__main__.py").read_text(encoding="utf-8"),
-        (root / "capability" / "agent_loop" / "linope" / "loop.py").read_text(encoding="utf-8"),
+        (root / "capability" / "agent_loop" / "seat_plugin.py").read_text(encoding="utf-8"),
+        (root / "kernel" / "scheduler" / "llm_scheduler" / "drive.py").read_text(encoding="utf-8"),
+        (root / "kernel" / "communication" / "page.py").read_text(encoding="utf-8"),
     ]
     for text in texts:
         assert "workspace-write" not in text

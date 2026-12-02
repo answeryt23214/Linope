@@ -86,7 +86,12 @@ def test_a_start_line_runs_the_table_command(tmp_path: Path, monkeypatch, capsys
 def test_agent_loop_is_the_linope_command() -> None:
     table = build_table(repo_root() / "capability")
     row = table["agent_loop"]
-    assert row["argv"] == ["python", "-m", "capability.agent_loop.linope"]
+    assert row["argv"] == [
+        "python",
+        "-m",
+        "capability.program",
+        "capability/agent_loop/seat_plugin.py",
+    ]
     assert row["resources"][0]["kind"] == "memory"
     assert row["resources"][0]["identity"]["scope"] == "chat"
     assert row["settings"]["model"] == "model.openai_chat_model"
@@ -94,6 +99,17 @@ def test_agent_loop_is_the_linope_command() -> None:
     assert pi["argv"] == ["node", "capability/agent_loop/pi/main.mjs"]
     assert pi["resources"][0]["kind"] == "memory"
     assert pi["settings"]["model"] == "model.openai_chat_model"
+    scheduler = table["agent_loop.kernel_scheduler"]
+    assert scheduler["argv"] == [
+        "python",
+        "-m",
+        "capability.program",
+        "capability/agent_loop/kernel_scheduler_plugin.py",
+    ]
+    assert scheduler["entrypoint"] == "load"
+    assert scheduler["resources"][0]["kind"] == "tool"
+    assert scheduler["schemas"]
+    assert "agent_loop.kernel_scheduler" in row["settings"]["tools"]
 
 
 def test_file_tools_defer_scope_to_the_runtime_sandbox() -> None:

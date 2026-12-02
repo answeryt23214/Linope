@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import contextvars
 import json
-import shlex
 import threading
 from dataclasses import dataclass, field
 from queue import Empty, Queue
@@ -34,8 +33,14 @@ class Turn:
     task: Any = None
     core: int | None = None
     helpers: list[str] = field(default_factory=list)
-    pending_signals: list[dict[str, str]] = field(default_factory=list)
-    accepting_signal: bool = False
+    react: bool = False
+    halt: str | None = None
+    tool_pids: dict[str, int] = field(default_factory=dict)
+    offers: tuple[Any, ...] = ()
+    page_seq: int = 0
+    question_address: str = ""
+    selector: str = ""
+    written: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -83,7 +88,7 @@ class Drive:
         from kernel.command.process.listen import _maybe_relieve, _note, _pid_of, _remember
 
         _maybe_relieve(receiver)
-        _remember(receiver, "user", task)
+        address = _remember(receiver, "user", task) or ""
         sender_id = str(_pid_of(sender))
         receiver_id = str(_pid_of(receiver))
         _note(sender, "with", receiver_id, "task")
@@ -95,6 +100,7 @@ class Drive:
                 "kind": "message",
                 "body": task,
                 "pid": _pid_of(receiver),
+                "address": address,
             },
             kind="message",
             body=task,
@@ -105,7 +111,6 @@ class Drive:
 
     def step(self) -> None:
         self._collect()
-        self._poll()
         self._grant()
         self._sync_announce()
 
@@ -145,16 +150,25 @@ class Drive:
             request_id=_request_id(self.runtime),
             sender=sender,
             task=task,
+            question_address=str(message.get("address") or ""),
+            selector=str(message.get("selector") or ""),
         )
         self._emit("turn.started", {"kind": kind, "line": line}, turn=turn)
         self._mark(turn)
         self.turns[turn.key] = turn
+        if not _react_process(process):
+            self._finish(turn, error="The scheduler does not run commands this process hands back")
+            return
+        turn.react = True
+        turn.keep = False
         try:
-            process.begin_exchange(message)
+            self._ensure_model(turn)
         except Exception as exc:
             self._finish(turn, error=str(exc) or type(exc).__name__)
             return
-        turn.phase = "listen"
+        turn.phase = "want"
+        if self.book.state(turn.key) != "ready":
+            self.book.admit(turn.key)
 
     def _mark(self, turn: Turn) -> None:
         others = [item for item in self.turns.values() if item is not turn]
@@ -176,218 +190,14 @@ class Drive:
                 parent = None if parent_key is None else self.turns.get(parent_key)
                 if parent is None:
                     continue
-                self._land_helper(parent, key, "" if payload is None else str(payload), error)
+                self._after_sibling(parent, key, payload, error)
                 continue
             turn.worker = None
-            if kind == "direct":
-                self._finish_reply(turn, payload, error)
-                continue
-            self._say(turn, payload, error)
             if kind == "model":
-                turn.phase = "after"
+                self._after_model(turn, payload, error)
                 continue
-            if self.book.known(turn.key):
-                self.book.finish_wait(turn.key)
-            turn.core = None
-            turn.phase = "listen"
-
-    def _poll(self) -> None:
-        polled: set[int] = set()
-        for turn in list(self.turns.values()):
-            if turn.phase not in {"listen", "after"} or turn.worker is not None:
-                continue
-            marker = id(turn.process)
-            if marker in polled:
-                continue
-            polled.add(marker)
-            try:
-                reply = turn.process.next_line(0)
-            except Exception as exc:
-                self._finish(turn, error=str(exc) or type(exc).__name__)
-                continue
-            if reply is None:
-                continue
-            owner = self._turn_for_line(turn.process, reply)
-            if owner is None or owner.phase not in {"listen", "after"} or owner.worker is not None:
-                continue
-            self._on_reply(owner, reply)
-
-    def _turn_for_line(self, process: Any, reply: dict[str, Any]) -> Turn | None:
-        """The turn a process line belongs to. One listener needs no thread id."""
-
-        thread = str(reply.get("thread") or "")
-        if thread:
-            found = self.turns.get(thread)
-            if found is not None and found.process is process:
-                return found
-            parent_key = self._parents.get(thread)
-            parent = None if parent_key is None else self.turns.get(parent_key)
-            if parent is not None and parent.process is process:
-                return parent
-            return None
-        listening = [
-            item
-            for item in self.turns.values()
-            if item.process is process
-            and item.phase in {"listen", "after"}
-            and item.worker is None
-        ]
-        if len(listening) == 1:
-            return listening[0]
-        return None
-
-    def _on_reply(self, turn: Turn, reply: dict[str, Any]) -> None:
-        event = reply.get("event")
-        if event == "command":
-            self._note_step(turn, reply)
-            self._on_command(turn, str(reply.get("line") or ""))
-            return
-        if event == "fork":
-            self._on_fork(turn, reply)
-            return
-        if event == "await":
-            self._await_signal(turn)
-            return
-        self._finish_reply(turn, reply, "")
-
-    def _note_step(self, turn: Turn, reply: dict[str, Any]) -> None:
-        task = self._task_for(turn, str(reply.get("thread") or ""))
-        program_counter = str(reply.get("pc") or "")
-        registers = reply.get("registers") if isinstance(reply.get("registers"), dict) else None
-        if program_counter:
-            task.move(program_counter, registers)
-            return
-        if registers:
-            from kernel.thread.task import publish_step
-
-            task.registers.update(registers)
-            publish_step(task)
-
-    def _task_for(self, turn: Turn, task_id: str) -> Any:
-        from kernel.thread.task import ensure_threads
-
-        if turn.task is not None and (not task_id or task_id == turn.task.id):
-            return turn.task
-        table = ensure_threads(turn.process)
-        found = table.get(task_id) if task_id else None
-        if found is None:
-            found = turn.task if turn.task is not None else table.first
-        turn.task = found
-        return found
-
-    def _on_fork(self, turn: Turn, reply: dict[str, Any]) -> None:
-        from kernel.thread.task import ensure_threads
-
-        self._note_step(turn, reply)
-        task = turn.task
-        if task is not None and not reply.get("pc"):
-            task.move("wait_helpers")
-        self.book.begin_wait(turn.key)
-        turn.core = None
-        turn.phase = "wait"
-        turn.accepting_signal = True
-        table = ensure_threads(turn.process)
-        ready: list[tuple[str, str, str]] = []
-        for item in reply.get("threads") or []:
-            if not isinstance(item, dict):
-                continue
-            registers = dict(item.get("registers") or {})
-            child = table.open(
-                task_id=str(item.get("id") or ""),
-                registers=registers,
-                program_counter=str(item.get("pc") or "wait_tool"),
-            )
-            if child.program_counter != "wait_tool":
-                child.move("wait_tool")
-            line = str(item.get("line") or registers.get("command") or "")
-            turn.helpers.append(child.id)
-            self._parents[child.id] = turn.key
-            if line:
-                self._start_key(child.id, "io", line)
-            else:
-                ready.append((
-                    child.id,
-                    str(registers.get("result") or ""),
-                    str(registers.get("error") or ""),
-                ))
-        for task_id, result, error in ready:
-            self._land_helper(turn, task_id, result, error)
-        if turn.accepting_signal and turn.pending_signals:
-            self._deliver_signal(turn)
-            return
-        if turn.accepting_signal and not turn.helpers:
-            self._close_signal(turn, "[]")
-
-    def _land_helper(self, turn: Turn, task_id: str, result: str, error: str) -> None:
-        from kernel.thread.task import ensure_threads
-
-        task = ensure_threads(turn.process).get(task_id)
-        if task is not None:
-            task.registers["result"] = result
-            task.registers["error"] = error
-            task.move("done")
-        self._parents.pop(task_id, None)
-        turn.helpers = [item for item in turn.helpers if item != task_id]
-        signal = {"thread": task_id, "result": result, "error": error}
-        call_id = "" if task is None else str(task.registers.get("call_id") or "")
-        if call_id:
-            signal["call_id"] = call_id
-        turn.pending_signals.append(signal)
-        self._deliver_signal(turn)
-
-    def _await_signal(self, turn: Turn) -> None:
-        """The loop is ready for the next completion. One signal, the earliest."""
-
-        turn.accepting_signal = True
-        turn.phase = "wait"
-        self.book.begin_wait(turn.key)
-        turn.core = None
-        if turn.pending_signals:
-            self._deliver_signal(turn)
-            return
-        if not turn.helpers:
-            self._close_signal(turn, "[]")
-
-    def _deliver_signal(self, turn: Turn) -> None:
-        """Hand the loop the earliest finished helper, and leave the rest queued."""
-
-        if not turn.accepting_signal or turn.phase != "wait" or not turn.pending_signals:
-            return
-        item = turn.pending_signals.pop(0)
-        self._close_signal(turn, json.dumps([item], ensure_ascii=False))
-
-    def _close_signal(self, turn: Turn, payload: str) -> None:
-        turn.accepting_signal = False
-        turn.phase = "listen"
-        if self.book.known(turn.key):
-            self.book.finish_wait(turn.key)
-        turn.core = None
-        self._say(turn, payload, "")
-
-    def _on_command(self, turn: Turn, line: str) -> None:
-        turn.accepting_signal = False
-        if is_model_line(self.runtime, line):
-            if turn.pending_signals:
-                items = list(turn.pending_signals)
-                turn.pending_signals = []
-                self._say(turn, {"type": "signals", "items": items}, "")
-                return
-            turn.pending = line
-            if turn.task is not None:
-                turn.task.move("ask_model", command=line)
-            if turn.phase == "after":
-                turn.phase = "using"
-                if turn.task is not None:
-                    turn.task.move("using_model", command=line)
-                self._note_model(turn)
-                self._start_model(turn)
-                return
-            if self.book.state(turn.key) != "ready":
-                self.book.admit(turn.key)
-            turn.phase = "want"
-            self._grant()
-            return
-        self._begin_io(turn, line)
+            if kind == "io":
+                self._after_tool(turn, payload, error)
 
     def _begin_io(self, turn: Turn, line: str) -> None:
         from kernel.command.process.listen import _note
@@ -426,6 +236,11 @@ class Drive:
             if turn.task is not None:
                 turn.task.move("using_model")
             self._note_model(turn)
+            try:
+                self._arm_page(turn)
+            except Exception as exc:
+                self._finish(turn, error=str(exc) or type(exc).__name__)
+                continue
             self._start_model(turn)
 
     def _note_model(self, turn: Turn) -> None:
@@ -497,24 +312,6 @@ class Drive:
 
         return execute_line(line, self.runtime)
 
-    def _say(self, turn: Turn, result: Any, error: str) -> None:
-        reply = getattr(turn.process, "reply_command", None)
-        if reply is None:
-            return
-        reply(result, error, turn.key)
-
-    def _finish_reply(self, turn: Turn, reply: Any, error: str) -> None:
-        if error:
-            self._finish(turn, error=error)
-            return
-        if not isinstance(reply, dict):
-            self._finish(turn, error="This process is gone")
-            return
-        event = reply.get("event")
-        if event in {"closed", "error"}:
-            self._finish(turn, error=str(reply.get("error") or "This process is gone"))
-            return
-        self._finish(turn, result=reply.get("result"), rows=reply.get("rows"))
 
     def _finish(self, turn: Turn, result: Any = None, error: str = "", rows: Any = None) -> None:
         from kernel.command.process.listen import (
@@ -535,12 +332,6 @@ class Drive:
             for item in self.turns.values()
             if item is not turn and item.process is turn.process
         ]
-        end = getattr(turn.process, "end_exchange", None)
-        if end is not None:
-            try:
-                end()
-            except Exception:
-                pass
         self.book.finish(turn.key)
         turn.core = None
         if not others and getattr(turn.process, "is_alive", False):
@@ -571,6 +362,199 @@ class Drive:
         closer = getattr(self.runtime, "close_once", None)
         if closer is not None and turn.line:
             closer(turn.line)
+
+    def _ensure_model(self, turn: Turn) -> None:
+        settings = getattr(getattr(turn.process, "activation", None), "settings", None) or {}
+        name = str(settings.get("model") or "").strip()
+        if not name:
+            return
+        info = self.cores.info()
+        if info.get("configured") and str(info.get("capability") or "") == name:
+            return
+        self.cores.use(
+            name,
+            (),
+            env_file=str(getattr(self.runtime, "_env_file", "") or ""),
+        )
+
+    def _arm_page(self, turn: Turn) -> None:
+        from kernel.communication.page import catalog_offers, load_program_table, model_page
+        from kernel.hypermedia.memory_page import page_document
+        from kernel.resource.memory.footprint import context_limit_for, footprint
+        from kernel.scheduler.access import address_scope, memory_system, page_messages, prompt_budget
+
+        turn.page_seq += 1
+        settings = getattr(getattr(turn.process, "activation", None), "settings", None) or {}
+        names = settings.get("tools") or []
+        if not isinstance(names, list):
+            names = []
+        offers = catalog_offers(
+            [str(item) for item in names],
+            load_program_table(),
+            turn.tool_pids,
+        )
+        turn.offers = offers
+        grants = getattr(getattr(turn.process, "activation", None), "grants", ()) or ()
+        pool = getattr(turn.process, "_pool", None)
+        rows = _page_rows(turn, pool, grants)
+        scope = address_scope(grants) if grants else ""
+        state = str(rows[-1].get("state") or "asked") if rows else "asked"
+        document = page_document(model_page(
+            rows,
+            scope=scope,
+            seq=turn.page_seq,
+            commands=tuple(offers),
+            state=state,
+        ))
+        card = getattr(self.cores.model, "card", None)
+        raw_limit = int(getattr(card, "context_limit", 0) or 0)
+        limit = context_limit_for(raw_limit)
+        system = memory_system(pool, grants) if pool is not None else ""
+        size = footprint(
+            context_limit=limit,
+            system=system,
+            action=json.dumps(document, ensure_ascii=False),
+        )
+        document["available"] = size.available
+        prompt_budget(pool, grants, document, raw_limit)
+        messages = page_messages(pool, grants, document)
+        body = json.dumps({"messages": messages}, ensure_ascii=False)
+        turn.pending = f"model run -- {body}"
+
+    def _after_model(self, turn: Turn, result: Any, error: str) -> None:
+        from kernel.communication.page import read_model_reply
+
+        if error:
+            self._stop_react(turn, error, failed=True)
+            return
+        reason, text = _reply_text(result)
+        if reason in {"aborted", "error"}:
+            self._stop_react(turn, text or reason, failed=True)
+            return
+        action, payload = read_model_reply(text, tuple(turn.offers))
+        if action == "answer":
+            self._stop_react(turn, "" if payload is None else str(payload), failed=False)
+            return
+        if action == "reject":
+            note = json.dumps(payload, ensure_ascii=False)
+            self._remember_step(turn, "model", note, "rejected")
+            if turn.task is not None:
+                turn.task.land(note, "ask_model", command="")
+            self._arm_page(turn)
+            turn.phase = "using"
+            if turn.task is not None:
+                turn.task.move("using_model")
+            self._start_model(turn)
+            return
+        commands = [str(item) for item in payload] if isinstance(payload, list) else [str(payload)]
+        if len(commands) == 1:
+            line = commands[0]
+            if turn.task is not None:
+                turn.task.land(text, "wait_tool", command=line)
+            self._begin_io(turn, line)
+            return
+        self._start_siblings(turn, commands)
+
+    def _start_siblings(self, turn: Turn, commands: list[str]) -> None:
+        """One thread per command. The core stays free until the last one writes."""
+
+        from kernel.command.process.listen import _note
+        from kernel.thread.task import ensure_threads
+
+        table = ensure_threads(turn.process)
+        self.book.begin_wait(turn.key)
+        turn.core = None
+        turn.phase = "wait"
+        if turn.task is not None:
+            turn.task.move("wait_helpers")
+        for line in commands:
+            child = table.open(registers={"command": line}, program_counter="wait_tool")
+            turn.helpers.append(child.id)
+            self._parents[child.id] = turn.key
+            counterpart, way = _wait_target(line)
+            _note(turn.process, "with", counterpart, way)
+            self._start_key(child.id, "io", line)
+
+    def _after_sibling(self, turn: Turn, task_id: str, result: Any, error: str) -> None:
+        """Write one finished tool as soon as it ends. Ask again after the last."""
+
+        from kernel.thread.task import ensure_threads
+
+        text = error or _step_text(result)
+        child = ensure_threads(turn.process).get(task_id)
+        if child is not None:
+            if error:
+                child.land(text, "done", error=text)
+            else:
+                child.land(text, "done")
+        if not error:
+            self._capture_pids(turn, result)
+        self._remember_step(turn, "tool", text, "resulted")
+        ended = None if error else _explicit_end(result)
+        if ended is not None:
+            turn.halt = ended
+        self._parents.pop(task_id, None)
+        turn.helpers = [item for item in turn.helpers if item != task_id]
+        if turn.helpers:
+            return
+        if turn.halt is not None:
+            self._stop_react(turn, turn.halt, failed=False)
+            return
+        if self.book.known(turn.key):
+            self.book.finish_wait(turn.key)
+        turn.core = None
+        if turn.task is not None:
+            turn.task.land(text, "ask_model", command="")
+        turn.phase = "want"
+        if self.book.state(turn.key) != "ready":
+            self.book.admit(turn.key)
+
+    def _after_tool(self, turn: Turn, result: Any, error: str) -> None:
+        if error:
+            self._stop_react(turn, error, failed=True)
+            return
+        self._capture_pids(turn, result)
+        text = _step_text(result)
+        ended = _explicit_end(result)
+        self._remember_step(turn, "tool", text, "resulted")
+        if ended is not None:
+            self._stop_react(turn, ended, failed=False)
+            return
+        if self.book.known(turn.key):
+            self.book.finish_wait(turn.key)
+        turn.core = None
+        if turn.task is not None:
+            turn.task.land(text, "ask_model", command="")
+        turn.phase = "want"
+        if self.book.state(turn.key) != "ready":
+            self.book.admit(turn.key)
+
+    def _stop_react(self, turn: Turn, text: str, *, failed: bool) -> None:
+        if turn.task is not None:
+            if failed:
+                turn.task.land(text, "done", error=text)
+            else:
+                turn.task.land(text, "done")
+        if not failed:
+            self._remember_step(turn, "model", text, "answered")
+        if failed:
+            self._finish(turn, error=text)
+            return
+        self._finish(turn, result=text)
+
+    def _remember_step(self, turn: Turn, kind: str, content: str, state: str) -> None:
+        from kernel.command.process.listen import _remember
+
+        address = _remember(turn.process, kind, content, state) or ""
+        if address:
+            turn.written.append(address)
+
+    def _capture_pids(self, turn: Turn, result: Any) -> None:
+        for row in _process_rows(result):
+            pid = row.get("pid")
+            name = str(row.get("capability") or "")
+            if isinstance(pid, int) and not isinstance(pid, bool) and pid > 0 and name:
+                turn.tool_pids[name] = pid
 
     def _sync_announce(self) -> None:
         busy_cores = tuple(sorted(self.book.using_cores()))
@@ -603,6 +587,44 @@ class Drive:
         )
 
 
+def _page_rows(turn: Turn, pool: Any, grants: Any) -> list[dict[str, Any]]:
+    """The rows this turn already named. Older memory stays where it was stored."""
+
+    from kernel.scheduler.access import memory_contents
+
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    def add(item: dict[str, Any]) -> None:
+        if item.get("real") == "system" or item.get("kind") == "system":
+            return
+        key = str(item.get("address") or item.get("real") or "")
+        if key and key in seen:
+            return
+        if key:
+            seen.add(key)
+        rows.append(item)
+
+    def read(selector: str) -> None:
+        if not selector or pool is None:
+            return
+        found = memory_contents(pool, grants, selector)
+        for item in (found or {}).get("items") or []:
+            if isinstance(item, dict):
+                add(item)
+
+    read(turn.selector)
+    if turn.question_address:
+        read(turn.question_address)
+    else:
+        question = turn.body if isinstance(turn.body, str) else _output_text(turn.body)
+        if question:
+            add({"kind": "user", "content": question, "state": "asked"})
+    for address in turn.written:
+        read(address)
+    return rows
+
+
 def _request_id(runtime: Any) -> str:
     reader = getattr(runtime, "current_request_id", None)
     if not callable(reader):
@@ -610,22 +632,100 @@ def _request_id(runtime: Any) -> str:
     return str(reader() or "")
 
 
+def _react_process(process: Any) -> bool:
+    """The conversation process. Its task counter is the turn."""
+
+    activation = getattr(process, "activation", None)
+    definition = getattr(activation, "definition", None)
+    return str(getattr(definition, "instance_id", "") or "") == "agent_loop"
+
+
+def _reply_text(result: Any) -> tuple[str, str]:
+    from capability.model.model_runtime.blocks import turn_from_payload
+
+    if isinstance(result, dict):
+        turn = turn_from_payload(result)
+        if turn is not None:
+            return turn.finish_reason or "", turn.text()
+        if result.get("pointer"):
+            return "", json.dumps(result, ensure_ascii=False)
+    if isinstance(result, str):
+        stripped = result.strip()
+        if stripped.startswith("{"):
+            try:
+                payload = json.loads(stripped)
+            except json.JSONDecodeError:
+                payload = None
+            if isinstance(payload, dict):
+                turn = turn_from_payload(payload)
+                if turn is not None:
+                    return turn.finish_reason or "", turn.text()
+        return "", result
+    if result is None:
+        return "", ""
+    return "", _output_text(result)
+
+
+def _explicit_end(content: Any) -> str | None:
+    raw = content
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw) if raw.strip() else None
+        except json.JSONDecodeError:
+            return None
+    if not isinstance(raw, dict) or raw.get("end") is not True:
+        return None
+    text = raw.get("text")
+    return "" if text is None else str(text)
+
+
+def _process_rows(result: Any) -> list[dict[str, Any]]:
+    if isinstance(result, dict):
+        if "pid" in result:
+            return [result]
+        rows = result.get("processes")
+        if isinstance(rows, list):
+            return [item for item in rows if isinstance(item, dict)]
+        return []
+    processes = getattr(result, "processes", None)
+    if not callable(processes):
+        return []
+    found: list[dict[str, Any]] = []
+    for item in processes():
+        pid = getattr(item, "pid", None)
+        activation = getattr(item, "activation", None)
+        definition = getattr(activation, "definition", None)
+        name = str(
+            getattr(definition, "instance_id", "")
+            or getattr(item, "capability", "")
+            or ""
+        )
+        if isinstance(pid, int) and not isinstance(pid, bool) and pid > 0 and name:
+            found.append({"pid": pid, "capability": name})
+    return found
+
+
+def _step_text(result: Any) -> str:
+    rows = _process_rows(result)
+    if rows:
+        return json.dumps({"processes": rows}, ensure_ascii=False)
+    return _output_text(result)
+
+
+def _output_text(result: Any) -> str:
+    if isinstance(result, str):
+        return result
+    try:
+        return json.dumps(result, ensure_ascii=False)
+    except TypeError:
+        return str(result)
+
+
 def is_model_process(process: Any) -> bool:
     """Compatibility predicate; models are no longer capability processes."""
 
     del process
     return False
-
-
-def is_model_line(runtime: Any, line: str) -> bool:
-    del runtime
-    head, separator, _body = str(line).partition(" -- ")
-    if not separator:
-        return False
-    try:
-        return shlex.split(head) == ["model", "run"]
-    except ValueError:
-        return False
 
 
 def _model_body(line: str) -> Any:

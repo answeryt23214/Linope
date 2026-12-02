@@ -5,8 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from kernel.resource.memory.fit import ContextCapacity
-from kernel.resource.memory.footprint import context_limit_for, footprint
+from kernel.resource.memory.footprint import ContextCapacity, context_limit_for, footprint
 from kernel.resource.memory.records import STATES, class_of
 from kernel.resource.memory.runtime import MemoryRuntime
 from kernel.scheduler.memory_space import (

@@ -6,6 +6,10 @@ from kernel.resource.memory.records import PromptFootprint
 from kernel.resource.memory.token_meter import estimate_tokens
 
 
+class ContextCapacity(RuntimeError):
+    """The request that must be sent does not fit the model context."""
+
+
 def reserves(limit: int) -> tuple[int, int]:
     """Output reserve and safety margin derived from the model context limit."""
 

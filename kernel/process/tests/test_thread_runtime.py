@@ -7,6 +7,18 @@ from kernel.process.resource_record import ProcessResourceBook
 from kernel.thread.task import close_process_threads, note_arrival, open_process_threads
 
 
+def test_land_stores_this_step_and_names_the_next() -> None:
+    close_process_threads(41)
+    task = open_process_threads(41).first
+    task.move("using_model", question="hello", command="model run -- hello")
+    task.land("file-answer", "ask_model", command="")
+    assert task.registers["result"] == "file-answer"
+    assert task.registers["error"] == ""
+    assert task.registers["question"] == "hello"
+    assert task.registers["command"] == ""
+    assert task.program_counter == "ask_model"
+
+
 def test_two_threads_keep_separate_program_counters() -> None:
     close_process_threads(41)
     table = open_process_threads(41)
