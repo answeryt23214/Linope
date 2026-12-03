@@ -214,7 +214,7 @@ def test_service_load_hands_the_entry_the_same_load_message_line(
     window = _Window(_Process(21, "tools.ddgs"), _Process(22, "tools.read"))
     code, handed = _speak(monkeypatch, window, "service load 1 -- today -- city weather")
     assert code == 0
-    assert handed == ["load message 21 -- today -- city weather"]
+    assert handed == ["load tool 21 with model -- today -- city weather"]
     assert window.closed == handed
 
 
@@ -249,7 +249,7 @@ def test_arrived_words_go_to_the_entry_as_load_message(tmp_path: Path, monkeypat
 
     monkeypatch.setattr("kernel.command.process.listen._one_line", one_line)
     line = accept(window, 1, "today -- city weather")
-    assert line == "load message 21 -- today -- city weather"
+    assert line == "load tool 21 with model -- today -- city weather"
     assert handed == [line]
     assert "channel" not in accept.__code__.co_varnames
 

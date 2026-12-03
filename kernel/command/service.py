@@ -58,7 +58,7 @@ def entry_of(group: ServiceGroup, processes: Any) -> int:
 
 
 def accept(runtime: Any, service_id: int, body: str, *, root: Path | None = None) -> str:
-    """Hand words that already arrived to this service's one model, as ``load message``.
+    """Hand words that already arrived to this service's one process, as ``load tool ... with model``.
 
     The channel that carried the words stays with the caller. This records them
     in the entry process's own memory through the usual load path.
@@ -77,13 +77,13 @@ def accept(runtime: Any, service_id: int, body: str, *, root: Path | None = None
     group = ServiceBook(_folder(root) / "services.json").get(number)
     if group is None:
         raise ValueError(f"No such service: {number}")
-    line = f"load message {entry_of(group, _processes(runtime))} -- {body}"
+    line = f"load tool {entry_of(group, _processes(runtime))} with model -- {body}"
     _one_line(runtime, line, PING_TIMEOUT, emit_done=False)
     return line
 
 
 def service_line(runtime: Any, text: str, *, root: Path | None = None) -> str:
-    """Turn ``service load <service id> -- <body>`` into the ``load message`` line of its entry."""
+    """Turn ``service load <service id> -- <body>`` into the ``load tool ... with model`` line of its entry."""
     from kernel.command.process.listen import _processes
     from kernel.services.collection import ServiceBook
 
@@ -100,7 +100,7 @@ def service_line(runtime: Any, text: str, *, root: Path | None = None) -> str:
     group = ServiceBook(_folder(root) / "services.json").get(int(words[2]))
     if group is None:
         raise ValueError(f"No such service: {words[2]}")
-    return f"load message {entry_of(group, _processes(runtime))} -- {body}"
+    return f"load tool {entry_of(group, _processes(runtime))} with model -- {body}"
 
 
 def _folder(root: Path | None) -> Path:

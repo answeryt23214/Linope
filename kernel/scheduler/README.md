@@ -3,7 +3,7 @@
 English | [中文](README.cn.md)
 
 One scheduler for resource routing. Model cards and model execution live in
-[`model_scheduler`](model_scheduler/README.md). The raw memory dict is
+[`model_core`](model_core/README.md). The raw memory dict is
 [`kernel/resource/memory`](../resource/memory/README.md). Which peer is chosen
 is [`kernel/load_balancing`](../load_balancing/README.md).
 
@@ -56,8 +56,8 @@ A read that names a scope, such as `chat/message/0`, does not use the private li
 
 External capabilities use `model use` and `model run` for the model, and
 `process start` plus `load tool` for tools. This directory does not know about
-sessions or Agents. `model_scheduler` schedules the model by task, releasing
-it when a task reads a file or waits for anything else.
+sessions or Agents. Model cores live in `model_core`. A turn in `turn`
+asks once and then gives the core back.
 
 `route` refuses a missing channel and a process limit below 1. It does not take a lease. A new process, when one is required, is started by the opener the caller supplies. That opener is the existing reconciler.
 

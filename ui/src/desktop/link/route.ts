@@ -10,6 +10,6 @@ export function routeDraft(toolAppId: string | null, loops: Record<string, strin
   return { kind: "choose" };
 }
 
-export function loopAppId(loops: Record<string, string>, capability = "agent_loop"): string {
+export function loopAppId(loops: Record<string, string>, capability = "context_scheduler"): string {
   return Object.entries(loops).find(([, name]) => name === capability)?.[0] ?? "";
 }

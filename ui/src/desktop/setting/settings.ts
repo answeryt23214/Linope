@@ -324,7 +324,7 @@ function mergeDraft(id: CardId, value: unknown): CardDraft {
   };
 }
 
-const promptLoopIds = ["loop:linope", "loop:pi"] as const;
+const promptLoopIds = ["loop:context_scheduler", "loop:pi"] as const;
 
 function promptOverrides(value: unknown): Record<string, string> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
@@ -386,7 +386,25 @@ function load(): SettingsState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaults();
-    return parse(JSON.parse(raw));
+    const parsed: unknown = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const row = parsed as { promptOverrides?: Record<string, unknown> };
+      const overrides = row.promptOverrides;
+      if (
+        overrides &&
+        typeof overrides["loop:linope"] === "string" &&
+        !("loop:context_scheduler" in overrides)
+      ) {
+        overrides["loop:context_scheduler"] = overrides["loop:linope"];
+        delete overrides["loop:linope"];
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        } catch {
+          // 配额满了时，这次改写仍留在读出来的对象里。
+        }
+      }
+    }
+    return parse(parsed);
   } catch {
     return defaults();
   }

@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-这棵树是业务侧。内核启动 capability 进程并绑定它的资源记录。插件文件拥有卡片、工具参数和提示词文本。工具由操作系统进程加载；模型卡片由内核的 model_scheduler 使用，模型不是进程。
+这棵树是业务侧。内核启动 capability 进程并绑定它的资源记录。插件文件拥有卡片、工具参数和提示词文本。工具由操作系统进程加载；模型卡片由内核的 model_core 使用，模型不是进程。
 
 增加一个能力，就是增加一个本目录扫描能看见的文件。内核没有一份要去改的登记表。
 
@@ -34,7 +34,7 @@
 
 ## 可启动的插件要提供什么
 
-工具和其他进程 capability 由 [`kernel/process`](../kernel/process/README.cn.md) 的 `profile.py` 解析 `ProcessDeclaration`。模型插件的 `capability_profile` 返回 model_scheduler 使用的卡片配置，不创建进程声明。
+工具和其他进程 capability 由 [`kernel/process`](../kernel/process/README.cn.md) 的 `profile.py` 解析 `ProcessDeclaration`。模型插件的 `capability_profile` 返回 model_core 使用的卡片配置，不创建进程声明。
 
 之后的请求调用 `load(kind, body, call_params=None)`。`kind` 是资源种类，例如 `tool`。`body` 是这次调用。`call_params` 是租约带进来的参数。异步插件再写一个参数相同的 `async def load_async(...)`。希望模型能看见的工具再提供 `tool_schemas()`。
 

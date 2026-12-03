@@ -60,12 +60,16 @@ def _compile_process_send(action: str, payload: Mapping[str, Any]) -> CompiledAc
         raise ProtocolError("invalid_payload", "pid is required")
     text = required_text(payload, "text")
     addresses = string_list(payload, "addresses")
+    words = ["load", "tool", str(pid)]
+    if addresses and addresses[0] in {"forever", "fe", "for"}:
+        words.extend(addresses)
+    else:
+        words.extend(["with", "model", *addresses])
+    head = _command(tuple(words))
     return CompiledAction(
         action=action,
-        commands=(
-            _command(("load", "message", str(pid), *addresses, "--", text)),
-        ),
-        completion="turn",
+        commands=(f"{head} -- {text}",),
+        completion="command",
     )
 
 
@@ -181,7 +185,7 @@ def _compile_raw_command(action: str, payload: Mapping[str, Any]) -> CompiledAct
     if not words:
         raise ProtocolError("invalid_payload", "command must not be empty")
     completion = "session" if words[0] in {"exit", "quit"} else "command"
-    if words[:2] in (("model", "run"), ("load", "message")):
+    if words[:2] == ("model", "run"):
         completion = "turn"
     return CompiledAction(action=action, commands=(command,), completion=completion)
 

@@ -25,16 +25,16 @@ function event(kind: string, data: Record<string, unknown>, extra: Partial<Kerne
   };
 }
 
-const loops = { "loop:linope": "agent_loop", "tool:read": "" };
+const loops = { "loop:context_scheduler": "context_scheduler", "tool:read": "" };
 
-const closed = routeDraft(null, { "loop:linope": "agent_loop" });
+const closed = routeDraft(null, { "loop:context_scheduler": "context_scheduler" });
 if (closed.kind !== "choose") throw new Error("a closed tool must ask where the sentence goes");
 
-const selected = routeDraft("loop:linope", { "loop:linope": "agent_loop" });
-if (selected.kind !== "loop" || selected.capability !== "agent_loop") {
+const selected = routeDraft("loop:context_scheduler", { "loop:context_scheduler": "context_scheduler" });
+if (selected.kind !== "loop" || selected.capability !== "context_scheduler") {
   throw new Error("an open linope window must stay on that loop");
 }
-if (loopAppId(loops) !== "loop:linope") throw new Error("linope app id was not found");
+if (loopAppId(loops) !== "loop:context_scheduler") throw new Error("linope app id was not found");
 
 let state = appendUserTurn(initialUiState(), "普通对话");
 state = reduceKernelEvent(state, event("model.delta", { text: "聊天回复" }));
@@ -43,10 +43,10 @@ if (state.turns.map((item) => item.text).join("") !== "普通对话聊天回复"
 }
 if (Object.keys(state.hosted).length !== 0) throw new Error("chat text leaked into a loop");
 
-state = appendLoopUser(state, { capability: "agent_loop", text: "搜索天气" });
+state = appendLoopUser(state, { capability: "context_scheduler", text: "搜索天气" });
 state = reduceKernelEvent(
   state,
-  event("process.started", { capability: "agent_loop" }, { pid: 20 }),
+  event("process.started", { capability: "context_scheduler" }, { pid: 20 }),
 );
 state = reduceKernelEvent(
   state,
@@ -71,7 +71,7 @@ state = reduceKernelEvent(
   }, { pid: 20 }),
 );
 
-const messages = hostedMessages(state, "agent_loop", "20").map((item) => item.text);
+const messages = hostedMessages(state, "context_scheduler", "20").map((item) => item.text);
 if (messages.join("") !== "搜索天气晴") throw new Error(`loop text went to the wrong place: ${messages.join("|")}`);
 if (state.turns.some((item) => item.text.includes("搜索天气") || item.text.includes("晴"))) {
   throw new Error("loop text leaked into the conversation");
@@ -90,7 +90,7 @@ let parallel = openConversation(
   initialUiState(),
   {
     awaiting: true,
-    capability: "agent_loop",
+    capability: "context_scheduler",
     createRequestId: "create-1",
     id: "c1",
     pid: "",
@@ -100,25 +100,25 @@ let parallel = openConversation(
 );
 parallel = reduceKernelEvent(
   parallel,
-  event("process.started", { capability: "agent_loop" }, { pid: 20, request_id: "create-1" }),
+  event("process.started", { capability: "context_scheduler" }, { pid: 20, request_id: "create-1" }),
 );
 parallel = openConversation(parallel, {
   awaiting: false,
-  capability: "agent_loop",
+  capability: "context_scheduler",
   createRequestId: "create-2",
   id: "c2",
   pid: "",
   queue: [],
 });
-parallel = appendLoopUser(parallel, { capability: "agent_loop", conversationId: "c2", text: "乙" });
+parallel = appendLoopUser(parallel, { capability: "context_scheduler", conversationId: "c2", text: "乙" });
 parallel = reduceKernelEvent(
   parallel,
-  event("process.started", { capability: "agent_loop" }, { pid: 21, request_id: "create-2" }),
+  event("process.started", { capability: "context_scheduler" }, { pid: 21, request_id: "create-2" }),
 );
 parallel = reduceKernelEvent(parallel, event("model.delta", { text: "二" }, { pid: 21 }));
 parallel = reduceKernelEvent(parallel, event("model.delta", { text: "一" }, { pid: 20 }));
-const firstConversation = hostedMessages(parallel, "agent_loop", "20").map((item) => item.text).join("");
-const secondConversation = hostedMessages(parallel, "agent_loop", "21").map((item) => item.text).join("");
+const firstConversation = hostedMessages(parallel, "context_scheduler", "20").map((item) => item.text).join("");
+const secondConversation = hostedMessages(parallel, "context_scheduler", "21").map((item) => item.text).join("");
 if (firstConversation !== "甲一") throw new Error(`first conversation mixed: ${firstConversation}`);
 if (secondConversation !== "乙二") throw new Error(`second conversation mixed: ${secondConversation}`);
 const firstWindow = parallel.conversations.find((item) => item.id === "c1");
@@ -177,7 +177,7 @@ let mixed = openConversation(
   initialUiState(),
   {
     awaiting: true,
-    capability: "agent_loop",
+    capability: "context_scheduler",
     createRequestId: "create-1",
     id: "c1",
     pid: "",
@@ -187,7 +187,7 @@ let mixed = openConversation(
 );
 mixed = reduceKernelEvent(
   mixed,
-  event("process.started", { capability: "agent_loop" }, { pid: 20, request_id: "create-1" }),
+  event("process.started", { capability: "context_scheduler" }, { pid: 20, request_id: "create-1" }),
 );
 mixed = bindRequest(mixed, "req-a", "c1");
 mixed = dequeueConversation(mixed, "c1");
@@ -199,7 +199,7 @@ mixed = reduceKernelEvent(
   mixed,
   event("model.reasoning.delta", { text: "想一" }, { pid: 20, request_id: "req-a", turn_id: "turn-a" }),
 );
-mixed = appendLoopUser(mixed, { capability: "agent_loop", conversationId: "c1", pid: "20", text: "乙" });
+mixed = appendLoopUser(mixed, { capability: "context_scheduler", conversationId: "c1", pid: "20", text: "乙" });
 mixed = bindRequest(mixed, "req-b", "c1");
 mixed = reduceKernelEvent(
   mixed,
@@ -214,7 +214,7 @@ mixed = reduceKernelEvent(
   event("model.delta", { text: "答乙" }, { pid: 20, request_id: "req-b", turn_id: "turn-b" }),
 );
 
-const midway = hostedMessages(mixed, "agent_loop", "20");
+const midway = hostedMessages(mixed, "context_scheduler", "20");
 if (midway.map((item) => item.text).join("|") !== "甲||乙|答乙") {
   throw new Error(`interleaved text moved: ${midway.map((item) => item.text).join("|")}`);
 }
@@ -238,7 +238,7 @@ mixed = reduceKernelEvent(
   event("turn.completed", { result: "答乙" }, { pid: 20, request_id: "req-b", turn_id: "turn-b" }),
 );
 
-const finished = hostedMessages(mixed, "agent_loop", "20");
+const finished = hostedMessages(mixed, "context_scheduler", "20");
 if (finished.map((item) => item.text).join("|") !== "甲|答甲|乙|答乙") {
   throw new Error(`finished text moved: ${finished.map((item) => item.text).join("|")}`);
 }
@@ -274,13 +274,13 @@ capability = reduceKernelEvent(
 if (capability.turns.length !== 0) throw new Error("a capability call was written into the chat");
 
 const receipt = '{"state":"continue","pointer":"answer","body":"你好！有什么我可以帮你的吗？"}';
-let shown = appendLoopUser(initialUiState(), { capability: "agent_loop", text: "你好" });
-shown = reduceKernelEvent(shown, event("process.started", { capability: "agent_loop" }, { pid: 30 }));
+let shown = appendLoopUser(initialUiState(), { capability: "context_scheduler", text: "你好" });
+shown = reduceKernelEvent(shown, event("process.started", { capability: "context_scheduler" }, { pid: 30 }));
 shown = reduceKernelEvent(
   shown,
   event("turn.completed", { result: receipt }, { pid: 30, turn_id: "turn-answer" }),
 );
-const bubble = hostedMessages(shown, "agent_loop", "30").map((item) => item.text);
+const bubble = hostedMessages(shown, "context_scheduler", "30").map((item) => item.text);
 if (bubble.join("|") !== "你好|你好！有什么我可以帮你的吗？") {
   throw new Error(`the answer receipt stayed wrapped: ${bubble.join("|")}`);
 }
@@ -300,7 +300,7 @@ hubDown = reduceKernelEvent(
 );
 if (hubDown.status !== hubStatus) throw new Error("a hub notice ended the conversation");
 if (!hubDown.activeTurns.has("turn-hub")) throw new Error("a hub notice dropped the open turn");
-const hubLines = hostedMessages(hubDown, "agent_loop", "30");
+const hubLines = hostedMessages(hubDown, "context_scheduler", "30");
 if (hubLines.length !== 1 || hubLines[0]?.role !== "error" || hubLines[0]?.text !== "MCPHub is not running") {
   throw new Error(`the hub failure was not shown: ${hubLines.map((item) => item.text).join("|")}`);
 }
@@ -308,7 +308,7 @@ hubDown = reduceKernelEvent(
   hubDown,
   event("turn.completed", { result: "你好，我们聊吧。" }, { pid: 30, turn_id: "turn-hub" }),
 );
-const afterHub = hostedMessages(hubDown, "agent_loop", "30").map((item) => `${item.role}:${item.text}`);
+const afterHub = hostedMessages(hubDown, "context_scheduler", "30").map((item) => `${item.role}:${item.text}`);
 if (afterHub.join("|") !== "error:MCPHub is not running|assistant:你好，我们聊吧。") {
   throw new Error(`the turn stopped after the hub failure: ${afterHub.join("|")}`);
 }

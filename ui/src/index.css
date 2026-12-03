@@ -7,8 +7,8 @@
 @source "../../capability/tools/external_tools/mcp";
 @source "../../capability/sandbox";
 @source "../../capability/context/context_compression";
-@source "../../capability/agent_loop/linope";
-@source "../../capability/agent_loop/pi/desktop.tsx";
+@source "../../capability/context_scheduler";
+@source "../../capability/context_scheduler/pi/desktop.tsx";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

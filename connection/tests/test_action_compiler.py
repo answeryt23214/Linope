@@ -39,12 +39,22 @@ def test_process_send_keeps_process_target_explicit() -> None:
 
     assert shlex.split(compiled.commands[0]) == [
         "load",
-        "message",
+        "tool",
         "7",
+        "with",
+        "model",
         "chat/message/0",
         "--",
         "读取文件",
     ]
+    assert compiled.completion == "command"
+    raw = compile_action(
+        request(
+            "process.send",
+            {"pid": 7, "addresses": ["forever"], "text": r"C:\Users\a\my note.md"},
+        )
+    )
+    assert raw.commands[0] == "load tool 7 forever -- C:\\Users\\a\\my note.md"
 
 
 def test_process_create_uses_loaded_environment_defaults() -> None:

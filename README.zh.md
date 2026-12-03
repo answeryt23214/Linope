@@ -44,16 +44,21 @@ linope desktop
 ```text
 create capability/.env -- OPENAI_API_KEY=你的API密钥
 load env capability/.env
-process start agent_loop
+process start context_scheduler
 ```
 
-你需要记下 agent_loop 进程号（如果忘记，可以用 list 命令来查看）。
+你需要记下 context_scheduler 进程号（如果忘记，可以用 list 命令来查看）。
 
 运行时会自动提供模型所需的核心协议。
 
 ```text
-load message <agent_loop进程号> -- 你的消息
+load tool <进程号> forever -- capability/prompt/prompt_card/context_scheduler/identity.md
+load tool <进程号> forever -- example/linope.md
+load tool <进程号> forever -- capability/prompt/prompt_card/context_scheduler/system_02_tools.md
+load tool <进程号> with model -- 你的消息
 ```
+
+`forever` 把文件留在 system 记忆里。没写期限的是一句提问。`for 2h` 把文件保留两小时。
 
 各目录的说明：
 

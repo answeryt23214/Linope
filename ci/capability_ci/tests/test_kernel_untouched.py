@@ -15,17 +15,17 @@ def _check():
 
 def test_a_capability_script_and_the_kernel_fail_together() -> None:
     report = _check().violation([
-        "capability/agent_loop/linope/kernel_scheduler.py",
-        "kernel/scheduler/llm_scheduler/drive.py",
+        "capability/context_scheduler/kernel_scheduler.py",
+        "kernel/scheduler/turn/drive.py",
     ])
-    assert "capability/agent_loop/linope/kernel_scheduler.py" in report
-    assert "kernel/scheduler/llm_scheduler/drive.py" in report
+    assert "capability/context_scheduler/kernel_scheduler.py" in report
+    assert "kernel/scheduler/turn/drive.py" in report
 
 
 def test_kernel_only_or_capability_notes_pass() -> None:
     check = _check()
-    assert check.violation(["kernel/scheduler/llm_scheduler/drive.py"]) == ""
+    assert check.violation(["kernel/scheduler/turn/drive.py"]) == ""
     assert check.violation([
-        "capability/agent_loop/linope/README.md",
-        "kernel/scheduler/llm_scheduler/README.md",
+        "capability/context_scheduler/README.md",
+        "kernel/scheduler/turn/README.md",
     ]) == ""

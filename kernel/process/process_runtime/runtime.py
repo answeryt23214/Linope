@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import threading
 from contextvars import ContextVar
@@ -126,6 +127,7 @@ def serve_stdio(
         _write_line(outgoing, {"event": "error", "error": str(exc)})
         return
     pid = int(activation.get("pid") or 0)
+    os.environ["LINOPE_PID"] = str(pid)
     _write_line(outgoing, {"event": "ready", "pid": pid})
     try:
         _serve_steps(incoming, outgoing, adapter, activation, pid)

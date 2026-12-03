@@ -477,6 +477,18 @@ export function reduceKernelEvent(state: UiState, event: KernelEvent): UiState {
     case "agent.error":
       appendErrorTo(routeText(next, event), textOf(event.data.text));
       return next;
+    case "memory.expired": {
+      const files = Array.isArray(event.data.files) ? event.data.files : [];
+      const lines = files.flatMap((item) => {
+        if (!item || typeof item !== "object") return [];
+        const row = item as { name?: unknown; until?: unknown };
+        const name = textOf(row.name);
+        if (!name) return [];
+        return [`${name} 已到期，到期时间 ${textOf(row.until)}`];
+      });
+      if (lines.length > 0) appendSystemTo(routeText(next, event), lines.join("\n"));
+      return next;
+    }
     case "capability.notice":
       if (event.data.kind === "agent.progress") {
         appendSystemTo(routeText(next, event), textOf(event.data.text));

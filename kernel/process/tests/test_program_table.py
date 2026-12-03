@@ -83,33 +83,34 @@ def test_a_start_line_runs_the_table_command(tmp_path: Path, monkeypatch, capsys
         clerk.close()
 
 
-def test_agent_loop_is_the_linope_command() -> None:
+def test_context_scheduler_is_the_linope_command() -> None:
     table = build_table(repo_root() / "capability")
-    row = table["agent_loop"]
+    row = table["context_scheduler"]
     assert row["argv"] == [
         "python",
         "-m",
         "capability.program",
-        "capability/agent_loop/seat_plugin.py",
+        "capability/context_scheduler/seat_plugin.py",
     ]
     assert row["resources"][0]["kind"] == "memory"
     assert row["resources"][0]["identity"]["scope"] == "chat"
-    assert row["settings"]["model"] == "model.openai_chat_model"
-    pi = table["agent_loop_pi"]
-    assert pi["argv"] == ["node", "capability/agent_loop/pi/main.mjs"]
+    assert "model" not in row["settings"]
+    assert "tools" not in row["settings"]
+    pi = table["context_scheduler_pi"]
+    assert pi["argv"] == ["node", "capability/context_scheduler/pi/main.mjs"]
     assert pi["resources"][0]["kind"] == "memory"
-    assert pi["settings"]["model"] == "model.openai_chat_model"
-    scheduler = table["agent_loop.kernel_scheduler"]
+    assert "model" not in pi["settings"]
+    scheduler = table["context_scheduler.kernel_scheduler"]
     assert scheduler["argv"] == [
         "python",
         "-m",
         "capability.program",
-        "capability/agent_loop/kernel_scheduler_plugin.py",
+        "capability/context_scheduler/kernel_scheduler_plugin.py",
     ]
     assert scheduler["entrypoint"] == "load"
     assert scheduler["resources"][0]["kind"] == "tool"
     assert scheduler["schemas"]
-    assert "agent_loop.kernel_scheduler" in row["settings"]["tools"]
+    assert "prompts" not in row["settings"]
 
 
 def test_file_tools_defer_scope_to_the_runtime_sandbox() -> None:

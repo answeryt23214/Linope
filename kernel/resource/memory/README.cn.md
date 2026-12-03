@@ -14,6 +14,8 @@
 
 `scope` 是这份记忆的身份，例如 `chat`。正文和序号在 `MemoryStore`。默认后端是进程内的 `memory`。用户可以用 `linope memory backend` 改成 `local`，并自己给出文件夹。页表只在本次运行内保存，存储再次打开时清空。
 
+system 的每一段可以带 `until`。空字符串是永久。否则是到期的 UTC 时间。读取 system 时，到期的段被拿掉并重拼；`local` 后端把剩下的段写回 `state.json`，所以重启后期限还在。
+
 `items` 放行。键就是真名：`message/0`、`task/0`、`artifact/0`，或 `system`。`next` 是 `message`、`task`、`artifact` 各自的下一个编号。`seq` 是整本字典的一个计数器，后写下的行 `seq` 更大。
 
 写下一条用户发言、再写入一个提示文件之后，字典是这样：

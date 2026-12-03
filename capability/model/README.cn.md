@@ -3,7 +3,7 @@
 [English](README.md) | 中文
 
 本家族提供模型卡片和一次提供者 SDK 调用。卡片由
-[`kernel/scheduler/model_scheduler`](../../kernel/scheduler/model_scheduler/README.cn.md)
+[`kernel/scheduler/model_core`](../../kernel/scheduler/model_core/README.cn.md)
 作为类 CPU 计算资源执行，不创建模型进程。
 内核可以把同一张已安装卡片复制到开发者配置的多个模型核上；
 本目录只负责卡片解析和单次提供者调用，不负责核的分配。

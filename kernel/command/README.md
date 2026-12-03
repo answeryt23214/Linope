@@ -31,7 +31,7 @@ Remembers this env file. The next `process start` in the same window uses it whe
 `process start <capability>`
 
 Starts a non-model capability process by name, such as `process start
-agent_loop` or `process start tools.read`. Model cards use `model use` and
+context_scheduler` or `process start tools.read`. Model cards use `model use` and
 `model run` instead. One operating-system pid has one resource record.
 
 `--count 2` starts two copies. The copies are peers. `--share memory` is what makes this start share memory. Without it, each copy has its own. `--with memory=chat` claims one extra kind the profile did not already claim. `--once` closes after one `load` has been handed over. `--ping` asks after open, and fails when nobody answers.

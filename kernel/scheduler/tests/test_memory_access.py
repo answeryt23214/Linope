@@ -1,5 +1,7 @@
 """Memory data stays in the store. Admission stays in the scheduler."""
 
+from pathlib import Path
+
 import pytest
 
 from kernel.resource.lease import ResourceLeaseManager
@@ -7,6 +9,54 @@ from kernel.resource.memory.footprint import footprint
 from kernel.resource.memory.runtime import MemoryRuntime
 from kernel.resource.memory.state import open_state
 from kernel.scheduler.access import remember
+
+
+def test_an_expired_section_drops_on_read_and_survives_reopen(tmp_path: Path, monkeypatch) -> None:
+    from datetime import datetime, timezone
+
+    from kernel.resource.memory import backends
+    from kernel.resource.memory.backends import LocalStore
+
+    monkeypatch.setattr(
+        backends,
+        "_utc_now",
+        lambda: datetime(2026, 1, 1, tzinfo=timezone.utc),
+    )
+    store = LocalStore(tmp_path)
+    store.write_system(
+        "mem",
+        scope="chat",
+        name="stay.md",
+        text="stay",
+        place=None,
+        replace=False,
+        when="2026-01-01T00:00:00+00:00",
+        until="",
+    )
+    store.write_system(
+        "mem",
+        scope="chat",
+        name="gone.md",
+        text="gone",
+        place=None,
+        replace=False,
+        when="2026-01-01T00:00:00+00:00",
+        until="2026-01-02T00:00:00+00:00",
+    )
+    reopened = LocalStore(tmp_path)
+    assert reopened.system_text("mem") == "stay\n\ngone"
+    monkeypatch.setattr(
+        backends,
+        "_utc_now",
+        lambda: datetime(2026, 1, 3, tzinfo=timezone.utc),
+    )
+    assert reopened.system_text("mem") == "stay"
+    assert reopened.take_expired("mem") == [
+        {"name": "gone.md", "until": "2026-01-02T00:00:00+00:00"}
+    ]
+    assert reopened.take_expired("mem") == []
+    third = LocalStore(tmp_path)
+    assert third.system_text("mem") == "stay"
 
 
 def test_a_new_memory_is_a_scope_handle() -> None:

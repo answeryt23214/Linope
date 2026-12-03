@@ -34,16 +34,21 @@ Inside the window, create the secrets file, load it, then start the process. Wri
 ```text
 create capability/.env -- OPENAI_API_KEY=your-api-key
 load env capability/.env
-process start agent_loop
+process start context_scheduler
 ```
 
-Note the agent_loop process id. If you forget it, use the `list` command.
+Note the context_scheduler process id. If you forget it, use the `list` command.
 
 The runtime supplies the core model protocol automatically.
 
 ```text
-load message <agent-loop-process-id> -- your message
+load tool <process id> forever -- capability/prompt/prompt_card/context_scheduler/identity.md
+load tool <process id> forever -- example/linope.md
+load tool <process id> forever -- capability/prompt/prompt_card/context_scheduler/system_02_tools.md
+load tool <process id> with model -- your message
 ```
+
+`forever` keeps each file in system memory. A message with no term is a question. `for 2h` keeps a file for two hours.
 
 Directory notes:
 

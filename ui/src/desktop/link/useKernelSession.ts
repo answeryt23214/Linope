@@ -13,7 +13,7 @@ import {
   type UiConversation,
   type UiState,
 } from "./state";
-import { loopIdForCapability } from "@/desktop/setting/loaded-loops";
+import { promptForProcess } from "@/desktop/setting/loaded-loops";
 import { getState as settingsState, useSettings } from "@/desktop/setting/settings";
 import { parseKernelEvent, type KernelEvent } from "./protocol";
 
@@ -39,11 +39,7 @@ export function forgetFixedPrompts(capability: string) {
 }
 
 function fixedOverride(capability: string): string | undefined {
-  const loopId = loopIdForCapability(capability);
-  if (!loopId) return undefined;
-  const overrides = settingsState().promptOverrides;
-  if (!(loopId in overrides)) return undefined;
-  return overrides[loopId];
+  return promptForProcess(capability, settingsState().promptOverrides);
 }
 
 function queueFingerprint(queue: string[]): string {
@@ -214,7 +210,11 @@ export function useKernelSession() {
       const capability = process.capability;
       void api.prompts.stage({ capability, text: override }).then(
         (staged) => {
-          const requestId = api.process.send({ pid, text: `${staged.path} !` });
+          const requestId = api.process.send({
+            pid,
+            text: `${staged.path} !`,
+            addresses: ["forever"],
+          });
           fixedPrompt.set(String(pid), {
             capability,
             text: override,

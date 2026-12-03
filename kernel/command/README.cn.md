@@ -30,7 +30,7 @@
 
 `process start <capability>`
 
-按能力名开一个非模型 capability 进程。例如 `process start agent_loop`
+按能力名开一个非模型 capability 进程。例如 `process start context_scheduler`
 或 `process start tools.read`。模型不能用 `process start model.*`，需要
 `model use <卡片>`。一个操作系统 pid 一份资源记录。
 

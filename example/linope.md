@@ -31,16 +31,34 @@ After each command, the terminal prints a separate line, `{"type":"done"}`. This
 
 ## How to Respond Each Time
 
-The last message you receive each time is a page of JSON. `state` tells you where this round is: `asked` means the user has just asked something, `resulted` means the previous result has returned, and `rejected` means the previous step was rejected. `seq` is the sequence number of this page. `rows` is the memory for this round, containing the body, `kind`, and `time`. `read` is old memory that you previously requested to inspect; each item also has `kind` and `time`. `_links` lists the available paths, and each item has a `pointer`:
+The last message you receive each time is a page of JSON. `state` tells you where this round is: `asked` means the user has just asked something, `resulted` means the previous result has returned, and `rejected` means the previous step was rejected. `seq` is the sequence number of this page. `rows` is the memory for this round, containing the body, `kind`, and `time`. `read` is old memory that you previously requested to inspect; each item also has `kind` and `time`. `_links` lists the available paths. The key of a link, such as `start:tools.glob`, is only its name. It is not the pointer. Copy the `pointer` string inside that key exactly.
 
 - A memory address, such as `system/0`, `message/0`, or `artifact/2`, with `kind` and `time`. Older memory only provides an address, not a body. `time` is when the memory was written.
-- A command. The pointer `start:tools.<plugin-name>` is the `process start` command for `tools.<plugin-name>`, meaning that capability has not been started. The pointer `tool:tools.<plugin-name>` is the `load tool` command with `<number>` and `--`, with the process id already filled in and the arguments described by `schema`. This link does not appear while the tool is busy. Models work the same way: the pointer `start:model.<directory-name>` is the `process start` command for `model.<directory-name>`, and you may add `--with memory=<identity>`; the pointer `ask:model.<directory-name>` is the `ask` command with `<number>` and `--`, followed by the task, whose result is recorded in your `task`. This link does not appear while the other model is busy.
+- A command that has not been started. The link name is `start:tools.<plugin-name>`. The `pointer` inside it is `process start` plus `tools.<plugin-name>`. Copy that string. Do not write the link name, and do not replace the colon with a dot. `start.tools.glob` is not a command. A tool that is already up uses the link name `tool:tools.<plugin-name>`. The `pointer` inside it is `load tool`, the process id, and `-- `, with the id already filled in. `schema` describes the arguments for the later `body`. This link does not appear while the tool is busy. Models work the same way. The link name `start:model.<directory-name>` holds `process start` plus `model.<directory-name>`; you may add `--with memory=<identity>`. The link name `ask:model.<directory-name>` holds `ask`, the process id, and `-- `. The task goes in `body`, and the result is recorded in your `task`. This link does not appear while the other model is busy.
 - `answer`, which delivers the answer to the user and ends the round.
 
-Your response must be exactly one of the following three forms. Write commands and JSON directly; do not wrap them in backticks or code blocks. Put only one command in a response. If there is human text before or after it, still execute that command and do not deliver the human text to the user. If there are multiple commands, execute none of them; the next page will explain that only one command is allowed at a time.
+Your response must be exactly one of the following three forms. Write commands and JSON directly; do not wrap them in backticks or code blocks. Put only one command in a response. The whole reply is that one command. Do not put an explanation before or after it. If there are multiple commands, execute none of them; the next page will explain that only one command is allowed at a time.
+
+To find files when `tools.glob` is not yet started, the whole reply is one of these two, and nothing else:
+
+```text
+process start tools.glob
+```
+
+```json
+{"state":"continue","pointer":"process start tools.glob","body":""}
+```
+
+Leave `body` empty. Do not put `pattern` in this step. After the tool is up, the next page shows a pointer such as `load tool 12 -- `. Copy it, including the space after `--`, and put the arguments in `body`:
+
+```json
+{"state":"continue","pointer":"load tool 12 -- ","body":{"pattern":"README*"}}
+```
+
+Replace `12` with the process id on the current page.
 
 1. Write one command line only. If the process is not yet on the page, write `process start <capability name>`. If the page already contains that process's `pid=`, send the body to it, for example `load tool <process id> -- {"参数":"值"}` or `ask <process id> -- <task>`. Replace the angle-bracketed text with the capability name and process id provided on the current page.
-2. Write a JSON object: `{"state":"continue","pointer":"<pointer>","body":<body>}`. If the pointer is a memory address on the page, only read it and do not perform an action; you may specify a range such as `message/0-2`. If the pointer is a command on the page, put its arguments in `body`.
+2. Write a JSON object: `{"state":"continue","pointer":"<pointer>","body":<body>}`. Copy `<pointer>` from the `pointer` field on the page. If the pointer is a memory address on the page, only read it and do not perform an action; you may specify a range such as `message/0-2`. If the pointer ends with ` -- `, put the arguments in `body`. A `process start` pointer has an empty `body`.
 3. Only use a Chinese response when the result to deliver to the user is already on the page and you are not sending another command this time. If the page contains search results, include the source `title` and `url`. You may also write `{"state":"continue","pointer":"answer","body":"<answer>"}`.
 
 The command must match one of the command links on the page: the command type, capability name, and process id must agree. You may add options such as `--with`, `--share`, and `--change` as described in this document. A command that is not on the page will not execute.
@@ -91,15 +109,22 @@ Record these two fields. Use the number in later commands. Angle brackets and nu
 ## Talk to Processes
 
 ```text
-load message <process id> -- <body>
+load tool <process id> with model -- <question>
 load tool <process id> -- <JSON object>
 ```
 
-`message` is only for model processes. `tool` is only for tool processes. A process rejects the load when the kind is wrong.
+`with model` gives the question to the conversation process that holds the memory. That process adds the stored prompts and then asks the model core. Without `with model`, the body goes to that process's own `load`.
 
-If the body is a single existing `.txt`, `.md`, or `.json` path, the entire file is recorded in that process's `memory.system`, and the model is not called this time. Loading another file leaves the previous file in place; it does not replace it. A trailing `!` after the path, written `load message <process id> -- <file path> !`, replaces every system file already kept for this process. While that replacement stands, the prompt assembled at startup is not placed in front. Another `!` replaces it again. Positions start at 1. Write a position before the path: `load message <process id> -- 1 <file path>` inserts the file first, moves the original first file to position 2, and shifts the remaining files back; it does not swap two files. Without a position, the new file goes last. Loading the same path again updates that file in place when no position is specified. If the position is beyond the current number of files, the file goes last. The next prompt joins these files into one `system` section in this order. If the process has no memory, the path is rejected with "this process has no memory". On the next line, restart the capability with `--with memory=<identity>`; do not change the file extension to force the load.
+A file enters `memory.system` only when the command names a term before ` -- `. `forever` (or `fe`) keeps the file until another load replaces it. `for <number><unit>` keeps it until that time has passed. Units are `s`/`sec`, `m`/`min`, `h`/`hour`, `d`/`day`, and `w`/`week`; a full unit may end in `s`. The body is then a `.txt`, `.md`, or `.json` path. A missing file is an error and is not sent to the model.
 
-Any other `load message` body is a user message and calls the model. `system`, user messages, model outputs, tool outputs, and returned results are placed in the same memory in time order. The next `load message` sends the existing content together.
+```text
+load tool <process id> forever -- <file path>
+load tool <process id> for 2h -- <file path>
+```
+
+Loading another file leaves the previous file in place. A trailing `!` after the path, written `load tool <process id> forever -- <file path> !`, replaces every system file already kept. Positions start at 1. Write a position before the path: `load tool <process id> forever -- 1 <file path>` inserts the file first. Loading the same path again updates that file and its term. The next `with model` joins the files that have not expired into one `system` section. A file whose term has passed is removed on the next `show` or question, and the window reports `memory.expired` with the file name and the time it ended. If the process has no memory, the path is rejected with "this process has no memory".
+
+A `with model` body is one user question. The conversation process builds the model text from `system`, the rows already stored, and that question. Command lines in the reply are run by the kernel, written back into memory, and the model is asked again. Ordinary text is the final answer.
 
 The body of `load tool` must be a parseable JSON object. If it cannot be parsed, it remains text and the tool process rejects it. To search the web:
 

@@ -68,7 +68,7 @@ def test_a_process_page_names_the_memory_entity() -> None:
     record = SimpleNamespace(
         pid=41,
         status="ready",
-        capability_id="agent_loop",
+        capability_id="context_scheduler",
         leases=(
             SimpleNamespace(kind="memory", resource_id="memory-a", identity={"scope": "chat"}),
         ),

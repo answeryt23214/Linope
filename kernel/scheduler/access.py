@@ -71,6 +71,15 @@ def memory_system(pool: Any, grants: Any) -> str:
     return _runtime(pool).system_text(resource_id)
 
 
+def take_expired_sections(pool: Any, grants: Any) -> list[dict[str, str]]:
+    """Sections removed on the latest read of this memory. One read takes them once."""
+
+    entity = _entity(pool, grants)
+    if entity is None or pool is None:
+        return []
+    return _runtime(pool).take_expired(entity.resource_id)
+
+
 def keep_memory_system(
     pool: Any,
     grants: Any,
@@ -79,6 +88,7 @@ def keep_memory_system(
     name: str,
     place: int | None = None,
     replace: bool = False,
+    until: str = "",
 ) -> None:
     """Keep one prompt file after the scheduler accepts the system class."""
 
@@ -97,6 +107,7 @@ def keep_memory_system(
         text=text,
         place=place,
         replace=replace,
+        until=until,
     )
 
 

@@ -3,7 +3,7 @@
 [English](README.md) | 中文
 
 一个调度器，负责资源路由。模型卡片和模型调用在
-[`model_scheduler`](model_scheduler/README.cn.md)。原始记忆字典在
+[`model_core`](model_core/README.cn.md)。原始记忆字典在
 [`kernel/resource/memory`](../resource/memory/README.cn.md)。选择哪一个
 对等进程在 [`kernel/load_balancing`](../load_balancing/README.cn.md)。
 
@@ -56,8 +56,7 @@ A 的 `message/1` 和 B 的 `message/0` 是同一行。某个类不在一个进�
 
 外部 capability 通过 `model use`、`model run` 使用模型，通过
 `process start` 和 `load tool` 使用工具。本目录不认识会话或 Agent；
-`model_scheduler` 只按 task 调度模型。进程去读文件或做别的等待时，
-模型名额会放开。
+模型核在 `model_core`。一轮提问在 `turn`，问一次就把核还回来。
 
 `route` 拒绝缺失的通道，以及低于 1 的进程上限。它不取得租约。需要新进程时，由调用方提供的打开器启动。那个打开器是现有的协调器。
 
