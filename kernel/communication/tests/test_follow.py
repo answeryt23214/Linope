@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 
-from kernel.command.events import CollectingEventSink
+from kernel.command.events import CollectingEventSink, bind_event_sink, reset_event_sink
 from kernel.command.process.clerk import KernelRuntime
 from kernel.command.process.listen import ask_ping
 from kernel.process.declaration import ProcessDeclaration, ResourceClaim
@@ -15,16 +15,15 @@ from kernel.resource.lease import ResourceLeaseManager
 from kernel.resource.pool import ResourcePool
 
 
-def test_agent_loop_turn_uses_the_kernel(tmp_path: Path, monkeypatch) -> None:
+def test_context_scheduler_turn_uses_the_kernel(tmp_path: Path, monkeypatch) -> None:
+    from kernel.command.process.clerk import execute_line as real_execute
+
     seen: list[str] = []
 
     def execute_line(text: str, service=None) -> str | dict:
-        del service
         seen.append(text)
-        if text.startswith("process start tools.ask_user"):
-            return {"processes": [{"pid": 8, "capability": "tools.ask_user"}]}
-        if text.startswith("load tool "):
-            return "read-only file system"
+        if text.startswith("model run") or text.startswith("show "):
+            return real_execute(text, service)
         return ""
 
     monkeypatch.setattr("kernel.command.process.clerk.execute_line", execute_line)
@@ -32,7 +31,7 @@ def test_agent_loop_turn_uses_the_kernel(tmp_path: Path, monkeypatch) -> None:
     book = ProcessResourceBook(ProcessLedger(tmp_path / "ledger.json"))
     process = ProcessReconciler(pool, book).start(
         ProcessDeclaration(
-            capability="agent_loop",
+            capability="context_scheduler",
             resources=(ResourceClaim(kind="memory", identity={"scope": "chat"}),),
             settings={
                 "model": "model.openai_chat_model",
@@ -40,12 +39,12 @@ def test_agent_loop_turn_uses_the_kernel(tmp_path: Path, monkeypatch) -> None:
             },
         ),
         definition=CapabilityDefinition(
-            instance_id="agent_loop",
+            instance_id="context_scheduler",
             argv=(
                 sys.executable,
                 "-m",
                 "capability.program",
-                "capability/agent_loop/seat_plugin.py",
+                "capability/context_scheduler/seat_plugin.py",
             ),
         ),
     )
@@ -60,31 +59,30 @@ def test_agent_loop_turn_uses_the_kernel(tmp_path: Path, monkeypatch) -> None:
     assert ask_ping(_Door(process), process.pid, timeout=20) is not None
     sink = CollectingEventSink()
     clerk = KernelRuntime(sink)
-    clerk._items.append(("agent_loop", process))
+    clerk._items.append(("context_scheduler", process))
     calls = {"n": 0}
 
     def model_run(body: object, **_kwargs: object) -> str:
         del body
         calls["n"] += 1
-        if calls["n"] == 1:
-            return "process start tools.ask_user"
-        if calls["n"] == 2:
-            return 'load tool 8 -- {"file_path": "../outside"}'
         return "The file is blocked."
 
     clerk.drive.model.run = model_run
+    token = bind_event_sink(sink)
     try:
         assert clerk.serve(
-            lines=[f"load message {process.pid} -- read the file outside the room", "exit"]
+            lines=[f"load tool {process.pid} with model -- read the file outside the room", "exit"]
         ) == 0
     finally:
+        reset_event_sink(token)
         if process.is_alive:
             process.stop()
-    assert calls["n"] == 3
-    assert any(line.startswith("process start tools.ask_user") for line in seen)
-    assert any(line.startswith("load tool 8 -- ") for line in seen)
-    assert any(
-        event.kind == "turn.completed" and event.data.get("result") == "The file is blocked."
+    assert calls["n"] == 1
+    completed = [
+        event.data.get("value")
         for event in sink.events
-    )
+        if event.kind == "command.completed" and "with model" in str(event.data.get("command") or "")
+    ]
+    assert completed == ["The file is blocked."]
+    assert not any(line.startswith("process start ") for line in seen)
     assert all("bwrap" not in line for line in seen)

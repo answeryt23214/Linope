@@ -75,6 +75,7 @@ class MemoryRuntime:
         text: str,
         place: int | None = None,
         replace: bool = False,
+        until: str = "",
     ) -> None:
         with self._locks.get(resource_id):
             row = self.store.write_system(
@@ -85,13 +86,22 @@ class MemoryRuntime:
                 place=place,
                 replace=replace,
                 when=_now(),
+                until=until,
             )
             self._cache_put(resource_id, row, pinned=True)
             self._map(resource_id, scope, "system", row.real, holders, writer_pid)
 
     def system_text(self, resource_id: str) -> str:
         with self._locks.get(resource_id):
-            return self.store.system_text(resource_id)
+            text = self.store.system_text(resource_id)
+            row = self.store.row(resource_id, "system")
+            if row is not None:
+                self._cache_put(resource_id, row, pinned=True)
+            return text
+
+    def take_expired(self, resource_id: str) -> list[dict[str, str]]:
+        with self._locks.get(resource_id):
+            return self.store.take_expired(resource_id)
 
     def latest_seq(self, resource_id: str) -> int:
         with self._locks.get(resource_id):
@@ -110,6 +120,7 @@ class MemoryRuntime:
         """Rows this process can see. ``foreign`` maps a scope to resource id and scope."""
 
         with self._locks.get(resource_id):
+            self.system_text(resource_id)
             found: list[tuple[str, MemoryRow, str]] = []
             for memory_name, class_name, start, end in selector:
                 if memory_name is None:

@@ -44,7 +44,7 @@ def test_two_threads_keep_separate_program_counters() -> None:
 
 def test_the_resource_ledger_does_not_store_a_program_counter() -> None:
     book = ProcessResourceBook()
-    book.open(41, "agent_loop")
+    book.open(41, "context_scheduler")
     book.attach(41, claims=[], leases=[], room={})
     table = open_process_threads(41)
     table.first.move("ask_model", question="读一下 note.txt，再查一下今天的天气。")

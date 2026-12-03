@@ -15,7 +15,7 @@ def _events(raw: str) -> list[dict]:
 
 
 def test_a_task_step_is_sent_before_the_command_returns(monkeypatch) -> None:
-    incoming = StringIO(json.dumps({"command": "load message 41 -- 搜索天气"}) + "\n")
+    incoming = StringIO(json.dumps({"command": "load tool 41 -- 搜索天气"}) + "\n")
     outgoing = StringIO()
     monkeypatch.setattr(server.sys, "stdin", incoming)
     monkeypatch.setattr(server.sys, "stdout", outgoing)
@@ -44,7 +44,7 @@ def test_a_task_step_is_sent_before_the_command_returns(monkeypatch) -> None:
 
 
 def test_ipc_forwards_each_task_without_mixing_registers(monkeypatch) -> None:
-    incoming = StringIO(json.dumps({"command": "load message 41 -- 搜索天气"}) + "\n")
+    incoming = StringIO(json.dumps({"command": "load tool 41 -- 搜索天气"}) + "\n")
     outgoing = StringIO()
     monkeypatch.setattr(server.sys, "stdin", incoming)
     monkeypatch.setattr(server.sys, "stdout", outgoing)
@@ -110,8 +110,8 @@ def test_the_next_command_is_read_while_a_turn_is_open(monkeypatch) -> None:
         return raw == "exit"
 
     monkeypatch.setattr(server.KernelRuntime, "command", command)
-    monkeypatch.setattr("kernel.scheduler.llm_scheduler.drive.Drive.step", lambda self: None)
-    monkeypatch.setattr("kernel.scheduler.llm_scheduler.drive.Drive.busy", lambda self: busy["on"])
+    monkeypatch.setattr("kernel.scheduler.turn.drive.Drive.step", lambda self: None)
+    monkeypatch.setattr("kernel.scheduler.turn.drive.Drive.busy", lambda self: busy["on"])
     worker = threading.Thread(target=server.main, daemon=True)
     worker.start()
     worker.join(3)

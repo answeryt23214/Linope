@@ -111,7 +111,7 @@ class KernelRuntime:
     @property
     def drive(self) -> Any:
         if self._drive is None:
-            from kernel.scheduler.model_scheduler.drive import Drive
+            from kernel.scheduler.turn.drive import Drive
 
             self._drive = Drive(self)
         return self._drive
@@ -131,10 +131,10 @@ class KernelRuntime:
         self.drive.admit_load(process, message, kind, body, keep, line)
 
     def admit_ask(self, sender: Any, receiver: Any, task: str, line: str) -> None:
-        """Keep this task on the model line instead of waiting here."""
+        """Keep a model task on the model line. A receiver with no model is not opened."""
 
-        self.deferred = True
-        self.drive.admit_ask(sender, receiver, task, line)
+        if self.drive.admit_ask(sender, receiver, task, line):
+            self.deferred = True
 
     def close(self) -> None:
         if self._closed:

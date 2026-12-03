@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from kernel.command.model import run
-from kernel.scheduler.model_scheduler.cores import Cores
+from kernel.scheduler.model_core.cores import Cores
 
 
 def test_model_cores_command_resizes_an_idle_runtime() -> None:

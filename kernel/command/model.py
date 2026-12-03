@@ -24,7 +24,7 @@ def run(
 ) -> Any:
     if not argv:
         raise UsageError(USAGE)
-    from kernel.scheduler.model_scheduler.cores import get_cores
+    from kernel.scheduler.model_core.cores import get_cores
 
     resource = get_cores() if runtime is None else runtime.drive.cores
     if argv[0] == "cores":

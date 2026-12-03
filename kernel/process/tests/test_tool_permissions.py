@@ -34,13 +34,13 @@ def test_an_approved_mode_is_the_mode_that_was_named() -> None:
     assert _policy().resolve({"mode": "workspace-write"})["mode"] == "workspace-write"
 
 
-def test_the_agent_loop_does_not_choose_a_sandbox_mode() -> None:
+def test_the_context_scheduler_does_not_choose_a_sandbox_mode() -> None:
     root = Path(__file__).resolve().parents[3]
     texts = [
-        (root / "capability" / "agent_loop" / "pi" / "main.mjs").read_text(encoding="utf-8"),
-        (root / "capability" / "agent_loop" / "pi" / "loop.mjs").read_text(encoding="utf-8"),
-        (root / "capability" / "agent_loop" / "seat_plugin.py").read_text(encoding="utf-8"),
-        (root / "kernel" / "scheduler" / "llm_scheduler" / "drive.py").read_text(encoding="utf-8"),
+        (root / "capability" / "context_scheduler" / "pi" / "main.mjs").read_text(encoding="utf-8"),
+        (root / "capability" / "context_scheduler" / "pi" / "loop.mjs").read_text(encoding="utf-8"),
+        (root / "capability" / "context_scheduler" / "seat_plugin.py").read_text(encoding="utf-8"),
+        (root / "kernel" / "scheduler" / "turn" / "drive.py").read_text(encoding="utf-8"),
         (root / "kernel" / "communication" / "page.py").read_text(encoding="utf-8"),
     ]
     for text in texts:

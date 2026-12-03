@@ -101,7 +101,7 @@ def test_a_short_wait_returns_quietly() -> None:
 def test_a_threaded_process_accepts_another_line_and_releases_on_the_last() -> None:
     process = CapabilityProcess(
         ProcessActivation(
-            definition=CapabilityDefinition(instance_id="agent_loop"),
+            definition=CapabilityDefinition(instance_id="context_scheduler"),
             pid=1,
         )
     )
@@ -135,7 +135,7 @@ sys.stdout.flush()
     )
     process = CapabilityProcess(
         ProcessActivation(
-            definition=CapabilityDefinition(instance_id="agent_loop"),
+            definition=CapabilityDefinition(instance_id="context_scheduler"),
             pid=int(child.pid or 0),
         ),
         child=child,

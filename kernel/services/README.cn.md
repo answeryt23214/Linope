@@ -35,5 +35,5 @@
 [`kernel/command/service.py`](../command/service.py)。`service start` 先查
 进程账本，再调用 `add`。有一个坏的 pid，就什么都不写。`service load`
 从组内活进程中选一个入口；它不寻找模型进程，模型通过
-`model_scheduler` 处理。每个成员保留自己的 pid 和资源记录。见
+`model_core` 处理。每个成员保留自己的 pid 和资源记录。见
 [`kernel/process`](../process/README.cn.md)。

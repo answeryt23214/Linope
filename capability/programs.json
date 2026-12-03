@@ -1,10 +1,10 @@
 {
-  "agent_loop": {
+  "context_scheduler": {
     "argv": [
       "python",
       "-m",
       "capability.program",
-      "capability/agent_loop/seat_plugin.py"
+      "capability/context_scheduler/seat_plugin.py"
     ],
     "changes": [
       "model"
@@ -21,38 +21,25 @@
       }
     ],
     "secret_names": [],
-    "settings": {
-      "model": "model.openai_chat_model",
-      "tools": [
-        "tools.read",
-        "tools.write",
-        "tools.edit",
-        "tools.glob",
-        "tools.grep",
-        "tools.pwsh",
-        "tools.ddgs",
-        "tools.mcp_tool_manager",
-        "agent_loop.kernel_scheduler"
-      ]
-    }
+    "settings": {}
   },
-  "agent_loop.kernel_scheduler": {
+  "context_scheduler.kernel_scheduler": {
     "argv": [
       "python",
       "-m",
       "capability.program",
-      "capability/agent_loop/kernel_scheduler_plugin.py"
+      "capability/context_scheduler/kernel_scheduler_plugin.py"
     ],
     "changes": [],
     "entrypoint": "load",
     "module_paths": [
-      "capability/agent_loop/kernel_scheduler_plugin.py"
+      "capability/context_scheduler/kernel_scheduler_plugin.py"
     ],
     "resources": [
       {
         "call_params": {},
         "identity": {
-          "id": "agent_loop.kernel_scheduler"
+          "id": "context_scheduler.kernel_scheduler"
         },
         "kind": "tool"
       }
@@ -87,10 +74,10 @@
     "secret_names": [],
     "settings": {}
   },
-  "agent_loop_pi": {
+  "context_scheduler_pi": {
     "argv": [
       "node",
-      "capability/agent_loop/pi/main.mjs"
+      "capability/context_scheduler/pi/main.mjs"
     ],
     "changes": [
       "model"
@@ -107,18 +94,7 @@
       }
     ],
     "secret_names": [],
-    "settings": {
-      "model": "model.openai_chat_model",
-      "tools": [
-        "tools.read",
-        "tools.write",
-        "tools.edit",
-        "tools.glob",
-        "tools.grep",
-        "tools.pwsh",
-        "tools.ddgs"
-      ]
-    }
+    "settings": {}
   },
   "sandbox.sandbox": {
     "argv": [

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -37,7 +38,10 @@ class MemoryStore(Protocol):
         place: int | None,
         replace: bool,
         when: str,
+        until: str = "",
     ) -> MemoryRow: ...
+
+    def take_expired(self, resource_id: str) -> list[dict[str, str]]: ...
 
     def row(self, resource_id: str, real: str) -> MemoryRow | None: ...
 
@@ -80,6 +84,8 @@ class InMemoryStore:
         self._seq: dict[str, int] = {}
         self._next: dict[str, dict[str, int]] = {}
         self._prompts: dict[str, list[dict[str, str]]] = {}
+        self._expired: dict[str, list[dict[str, str]]] = {}
+        self._just_expired: list[dict[str, str]] = []
         self._system: dict[str, str] = {}
         self._pages: dict[tuple[str, str], dict[str, list[str]]] = {}
         self._scopes: dict[str, str] = {}
@@ -109,24 +115,69 @@ class InMemoryStore:
         place: int | None,
         replace: bool,
         when: str,
+        until: str = "",
     ) -> MemoryRow:
         with self._lock:
             previous = self._rows.get(resource_id, {}).get("system")
             sections = [] if replace else list(self._prompts.get(resource_id) or [])
-            sections = _place_section(sections, name, text, None if replace else place)
-            joined = "\n\n".join(item["content"] for item in sections)
-            seq = int(self._seq.get(resource_id) or 0) + 1
-            self._seq[resource_id] = seq
-            self._scopes[resource_id] = scope
-            self._prompts[resource_id] = sections
-            self._system[resource_id] = joined
-            marked = "!" if replace or (previous is not None and previous.state == "!") else ""
-            row = _row_from("system", "system", "system", joined, when, seq, marked)
-            self._rows.setdefault(resource_id, {})["system"] = row
-            order = self._order.setdefault(resource_id, {}).setdefault("system", [])
-            if "system" not in order:
-                order.append("system")
-            return row
+            sections = _place_section(
+                sections,
+                name,
+                text,
+                None if replace else place,
+                until,
+            )
+            return self._store_system(resource_id, scope, sections, previous, when, replace)
+
+    def _store_system(
+        self,
+        resource_id: str,
+        scope: str,
+        sections: list[dict[str, str]],
+        previous: MemoryRow | None,
+        when: str,
+        replace: bool,
+    ) -> MemoryRow:
+        joined = _store_join(sections)
+        seq = int(self._seq.get(resource_id) or 0) + 1
+        self._seq[resource_id] = seq
+        self._scopes[resource_id] = scope
+        self._prompts[resource_id] = sections
+        self._system[resource_id] = joined
+        marked = "!" if replace or (previous is not None and previous.state == "!") else ""
+        row = _row_from("system", "system", "system", joined, when, seq, marked)
+        self._rows.setdefault(resource_id, {})["system"] = row
+        order = self._order.setdefault(resource_id, {}).setdefault("system", [])
+        if "system" not in order:
+            order.append("system")
+        return row
+
+    def _drop_expired(self, resource_id: str) -> list[dict[str, str]]:
+        sections = list(self._prompts.get(resource_id) or [])
+        if not sections:
+            return []
+        now = _utc_now()
+        kept: list[dict[str, str]] = []
+        dropped: list[dict[str, str]] = []
+        for item in sections:
+            until = str(item.get("until") or "")
+            moment = _expired_at(until, now)
+            if moment is not None:
+                dropped.append({"name": item.get("name") or "", "until": until})
+                continue
+            kept.append(item)
+        if not dropped:
+            return []
+        previous = self._rows.get(resource_id, {}).get("system")
+        self._store_system(
+            resource_id,
+            str(self._scopes.get(resource_id) or ""),
+            kept,
+            previous,
+            now.isoformat(),
+            False,
+        )
+        return dropped
 
     def row(self, resource_id: str, real: str) -> MemoryRow | None:
         with self._lock:
@@ -143,7 +194,14 @@ class InMemoryStore:
 
     def system_text(self, resource_id: str) -> str:
         with self._lock:
+            self._just_expired = self._drop_expired(resource_id)
+            if self._just_expired:
+                self._expired.setdefault(resource_id, []).extend(self._just_expired)
             return str(self._system.get(resource_id) or "")
+
+    def take_expired(self, resource_id: str) -> list[dict[str, str]]:
+        with self._lock:
+            return self._expired.pop(resource_id, [])
 
     def save_page(self, pid: str, resource_id: str, pages: dict[str, list[str]]) -> None:
         with self._lock:
@@ -184,7 +242,11 @@ class InMemoryStore:
                 "artifact": int(nxt.get("artifact") or 0),
             }
             self._prompts[resource_id] = [
-                {"name": str(item.get("name") or ""), "content": str(item.get("content") or "")}
+                {
+                    "name": str(item.get("name") or ""),
+                    "content": str(item.get("content") or ""),
+                    "until": str(item.get("until") or ""),
+                }
                 for item in prompts
             ]
             self._system[resource_id] = system
@@ -274,6 +336,7 @@ class LocalStore:
         place: int | None,
         replace: bool,
         when: str,
+        until: str = "",
     ) -> MemoryRow:
         with self._lock:
             self._ensure(resource_id)
@@ -285,6 +348,7 @@ class LocalStore:
                 place=place,
                 replace=replace,
                 when=when,
+                until=until,
             )
             folder = self._folder(resource_id)
             folder.mkdir(parents=True, exist_ok=True)
@@ -309,7 +373,17 @@ class LocalStore:
     def system_text(self, resource_id: str) -> str:
         with self._lock:
             self._ensure(resource_id)
-            return self._inner.system_text(resource_id)
+            text = self._inner.system_text(resource_id)
+            if self._inner._just_expired:
+                folder = self._folder(resource_id)
+                folder.mkdir(parents=True, exist_ok=True)
+                _replace_json(folder / "state.json", self._inner.state_snapshot(resource_id))
+            return text
+
+    def take_expired(self, resource_id: str) -> list[dict[str, str]]:
+        with self._lock:
+            self._ensure(resource_id)
+            return self._inner.take_expired(resource_id)
 
     def save_page(self, pid: str, resource_id: str, pages: dict[str, list[str]]) -> None:
         with self._lock:
@@ -355,7 +429,11 @@ class LocalStore:
         prompts = []
         for item in raw.get("prompts") or []:
             if isinstance(item, dict):
-                prompts.append({"name": str(item.get("name") or ""), "content": str(item.get("content") or "")})
+                prompts.append({
+                    "name": str(item.get("name") or ""),
+                    "content": str(item.get("content") or ""),
+                    "until": str(item.get("until") or ""),
+                })
         system = str(raw.get("system") or "")
         system_seq = int(raw.get("system_seq") or 0)
         system_row = None
@@ -396,11 +474,35 @@ class LocalStore:
             pages.unlink()
 
 
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _expired_at(until: str, now: datetime) -> datetime | None:
+    text = until.strip()
+    if not text:
+        return None
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    if moment <= now:
+        return moment
+    return None
+
+
+def _store_join(sections: list[dict[str, str]]) -> str:
+    return "\n\n".join(item["content"] for item in sections if item.get("content"))
+
+
 def _place_section(
     sections: list[dict[str, str]],
     name: str,
     text: str,
     place: int | None,
+    until: str = "",
 ) -> list[dict[str, str]]:
     label = str(name).strip()
     if not label:
@@ -410,7 +512,7 @@ def _place_section(
     index = next((i for i, item in enumerate(sections) if item["name"] == label), None)
     if index is not None:
         sections.pop(index)
-    section = {"name": label, "content": text}
+    section = {"name": label, "content": text, "until": str(until or "")}
     if place is None and index is not None:
         sections.insert(index, section)
     elif place is None or int(place) - 1 >= len(sections):

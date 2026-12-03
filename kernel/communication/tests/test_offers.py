@@ -3,7 +3,7 @@
 from kernel.communication.page import CommandOffer, model_page
 
 
-def test_a_page_can_carry_a_command_the_agent_loop_chose() -> None:
+def test_a_page_can_carry_a_command_the_context_scheduler_chose() -> None:
     page = model_page(
         [{"kind": "user", "content": "hello", "state": "asked"}],
         scope="chat",

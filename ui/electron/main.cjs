@@ -159,7 +159,7 @@ ipcMain.on("connection:stop", (event) => {
   }
 });
 
-const promptCapabilities = new Set(["agent_loop", "agent_loop_pi"]);
+const promptCapabilities = new Set(["context_scheduler", "context_scheduler_pi"]);
 
 function promptFile(capability) {
   if (!promptCapabilities.has(capability)) {

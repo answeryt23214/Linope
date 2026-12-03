@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""plugin-unit: load message blocks by file, never through Host."""
+"""plugin-unit: load tool blocks by file, never through Host."""
 
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ELECTRON = ROOT / "ui" / "electron"
-LOOPS = ROOT / "capability" / "agent_loop"
+LOOPS = ROOT / "capability" / "context_scheduler"
 
 
 def sources(folder: Path, suffix: str) -> list[Path]:

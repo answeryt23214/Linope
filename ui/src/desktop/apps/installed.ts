@@ -46,8 +46,15 @@ function load(): InstalledApp[] {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     const stored = sortInstalledApps(parsed.filter(isStoredInstalledApp));
-    const visible = stored.filter((app) => !retiredIds.has(app.id));
-    if (visible.length !== stored.length) {
+    let renamed = false;
+    const migrated = stored.flatMap((app) => {
+      if (app.id !== "loop:linope") return [app];
+      renamed = true;
+      if (stored.some((other) => other.id === "loop:context_scheduler")) return [];
+      return [{ ...app, id: "loop:context_scheduler" }];
+    });
+    const visible = migrated.filter((app) => !retiredIds.has(app.id));
+    if (renamed || visible.length !== stored.length) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(visible));
       } catch {

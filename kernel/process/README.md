@@ -7,7 +7,7 @@ Capability processes are peers. There is no process tree: a process and the proc
 The operating system still records the creator at creation. This directory does not inherit pipes, place the process in a job object or a process group, or signal the process from that relationship. A new process still receives the environment variables from creation, so it can start on Windows. Isolation is the handles on this record.
 
 One non-model capability process loads one plugin. The model is managed by
-`kernel/scheduler/model_scheduler`; it has no pid or process record.
+`kernel/scheduler/model_core`; it has no pid or process record.
 
 | Directory | Role |
 |---|---|

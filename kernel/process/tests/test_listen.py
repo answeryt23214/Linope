@@ -224,7 +224,7 @@ def test_load_reaches_the_waiting_adapter(tmp_path: Path) -> None:
     _book, process = _process(tmp_path, plugin=_echo(tmp_path))
     service = _Service(process)
     pid = process.pid
-    assert hold(service, lines=[f"load message {pid} -- hello"], timeout=5)
+    assert hold(service, lines=[f"load tool {pid} -- hello"], timeout=5)
     assert service.closed
     assert "seen:hello" in _values(service)
     assert not any(event["kind"] == "done" for event in service.events)
@@ -300,7 +300,7 @@ def test_adapter_stays_open_until_the_process_closes(tmp_path: Path) -> None:
 def test_load_without_an_id_is_refused(tmp_path: Path) -> None:
     _book, process = _process(tmp_path)
     service = _Service(process)
-    hold(service, lines=["load message -- hello"], timeout=5)
+    hold(service, lines=["load tool -- hello"], timeout=5)
     assert "full pid" in "\n".join(_errors(service))
 
 
@@ -308,7 +308,7 @@ def test_a_short_id_is_refused(tmp_path: Path) -> None:
     _book, process = _process(tmp_path)
     pid = str(process.pid)
     service = _Service(process)
-    hold(service, lines=[f"load message {pid[:-1]} -- hello"], timeout=5)
+    hold(service, lines=[f"load tool {pid[:-1]} -- hello"], timeout=5)
     assert pid in "\n".join(_errors(service))
 
 
@@ -316,7 +316,7 @@ def test_full_id_reaches_only_that_process(tmp_path: Path) -> None:
     _book, first = _process(tmp_path, plugin=_echo(tmp_path))
     _other, second = _process(tmp_path, plugin=_echo(tmp_path))
     service = _Service(first, second)
-    hold(service, lines=[f"load message {first.pid} -- hello"], timeout=5)
+    hold(service, lines=[f"load tool {first.pid} -- hello"], timeout=5)
     seen = [value for value in _values(service) if isinstance(value, str) and value.startswith("seen:")]
     assert seen == ["seen:hello"]
 
@@ -358,8 +358,8 @@ def test_ping_does_not_finish_a_once_process(tmp_path: Path) -> None:
         once=True,
         lines=[
             f"ping {pid}",
-            f"load message {pid} -- hello",
-            f"load message {pid} -- the second",
+            f"load tool {pid} -- hello",
+            f"load tool {pid} -- the second",
         ],
         timeout=5,
     )
@@ -376,8 +376,8 @@ def test_a_wrong_id_does_not_finish_a_once_process(tmp_path: Path) -> None:
         service,
         once=True,
         lines=[
-            "load message missing -- hello",
-            f"load message {pid} -- hello",
+            "load tool missing -- hello",
+            f"load tool {pid} -- hello",
         ],
         timeout=5,
     )
@@ -394,7 +394,7 @@ def test_same_window_can_list_show_and_trace(tmp_path: Path) -> None:
         lines=[
             "list",
             f"show {pid}",
-            f"load message {pid} -- hello",
+            f"load tool {pid} -- hello",
             f"trace {pid}",
         ],
         timeout=5,
@@ -424,8 +424,8 @@ def test_a_crashed_capability_does_not_stop_the_other(tmp_path: Path) -> None:
     hold(
         service,
         lines=[
-            f"load message {first.pid} -- boom",
-            f"load message {second.pid} -- hello",
+            f"load tool {first.pid} -- boom",
+            f"load tool {second.pid} -- hello",
         ],
         timeout=5,
     )
@@ -451,9 +451,9 @@ def test_a_prompt_file_is_kept_in_memory_and_sent_with_the_next_question(
     hold(
         service,
         lines=[
-            f"load message {pid} -- {prompt}",
-            f"load message {pid} -- hello",
-            f"load message {pid} -- goodbye",
+            f"load tool {pid} forever -- {prompt}",
+            f"load tool {pid} -- hello",
+            f"load tool {pid} -- goodbye",
             f"show {pid}",
         ],
         timeout=5,
@@ -485,8 +485,8 @@ def test_a_trailing_mark_replaces_the_system_prompt(tmp_path: Path, monkeypatch)
     hold(
         service,
         lines=[
-            f"load message {pid} -- {first}",
-            f"load message {pid} -- {second} !",
+            f"load tool {pid} forever -- {first}",
+            f"load tool {pid} forever -- {second} !",
             f"show {pid}",
         ],
         timeout=5,
@@ -513,8 +513,8 @@ def test_show_prints_the_words_kept_in_memory(tmp_path: Path, monkeypatch) -> No
     hold(
         service,
         lines=[
-            f"load message {pid} -- {prompt}",
-            f"load message {pid} -- hello",
+            f"load tool {pid} forever -- {prompt}",
+            f"load tool {pid} with model -- hello",
             f"show {pid}",
         ],
         timeout=5,
@@ -524,7 +524,7 @@ def test_show_prints_the_words_kept_in_memory(tmp_path: Path, monkeypatch) -> No
     dialogue = [
         item for item in page["memory"]["items"] if item["kind"] != "system"
     ]
-    assert [item["content"] for item in dialogue] == ["hello", "model answered"]
+    assert [item["content"] for item in dialogue] == ["hello", "tool done"]
     assert [item["kind"] for item in dialogue] == ["user", "model"]
     assert all(item["time"] for item in page["memory"]["items"])
     saved = (tmp_path / "ledger.json").read_text(encoding="utf-8")
@@ -551,13 +551,13 @@ def test_later_prompt_files_stay_and_a_place_inserts(
     pid = process.pid
 
     def lines():
-        yield f"load message {pid} -- {first}"
-        yield f"load message {pid} -- {second}"
+        yield f"load tool {pid} forever -- {first}"
+        yield f"load tool {pid} forever -- {second}"
         yield f"show {pid}"
         first.write_text("alpha-edited", encoding="utf-8")
-        yield f"load message {pid} -- {first}"
-        yield f"load message {pid} -- 1 {second}"
-        yield f"load message {pid} -- question"
+        yield f"load tool {pid} forever -- {first}"
+        yield f"load tool {pid} forever -- 1 {second}"
+        yield f"load tool {pid} -- question"
         yield f"show {pid}"
 
     service = _Service(process)
@@ -585,7 +585,7 @@ def test_a_reply_slower_than_a_ping_is_kept(tmp_path: Path) -> None:
     _book, process = _process(tmp_path, plugin=plugin)
     pid = process.pid
     service = _Service(process)
-    assert hold(service, lines=[f"load message {pid} -- hello"])
+    assert hold(service, lines=[f"load tool {pid} -- hello"])
     assert "seen:hello" in _values(service)
     assert not any("gone" in message for message in _errors(service))
 
@@ -604,7 +604,7 @@ def test_a_status_line_stays_a_notice_until_the_reply(tmp_path: Path) -> None:
     _book, process = _process(tmp_path, plugin=plugin)
     pid = process.pid
     service = _Service(process)
-    hold(service, lines=[f"load message {pid} -- hello"], timeout=5)
+    hold(service, lines=[f"load tool {pid} -- hello"], timeout=5)
     kinds = [event["kind"] for event in service.events]
     assert kinds.index("status") < kinds.index("command.completed")
     assert service.events[kinds.index("status")]["data"]["text"] == "正在问模型"
@@ -625,7 +625,7 @@ def test_a_text_fragment_is_shown_before_the_reply(tmp_path: Path) -> None:
     _book, process = _process(tmp_path, plugin=plugin)
     pid = process.pid
     service = _Service(process)
-    hold(service, lines=[f"load message {pid} -- hello"], timeout=5)
+    hold(service, lines=[f"load tool {pid} -- hello"], timeout=5)
     kinds = [event["kind"] for event in service.events]
     assert kinds.index("model.delta") < kinds.index("command.completed")
     assert "translated" in _values(service)
@@ -644,7 +644,7 @@ def test_an_exited_process_is_still_reported_gone(tmp_path: Path) -> None:
     _book, process = _process(tmp_path, plugin=crash)
     pid = process.pid
     service = _Service(process)
-    hold(service, lines=[f"load message {pid} -- hello"], timeout=5)
+    hold(service, lines=[f"load tool {pid} -- hello"], timeout=5)
     assert any("gone" in message for message in _errors(service))
 
 
@@ -657,8 +657,8 @@ def test_a_prompt_file_without_memory_is_refused(tmp_path: Path) -> None:
     hold(
         service,
         lines=[
-            f"load message {pid} -- {prompt}",
-            f"load message {pid} -- hello",
+            f"load tool {pid} forever -- {prompt}",
+            f"load tool {pid} -- hello",
         ],
         timeout=5,
     )
@@ -693,10 +693,10 @@ def test_shared_memory_keeps_system_model_and_tool_output(
         service,
         lines=[
             f"show {first_id}",
-            f"load message {first_id} -- {prompt}",
-            f"load message {first_id} -- question",
+            f"load tool {first_id} forever -- {prompt}",
+            f"load tool {first_id} with model -- question",
             f'load tool {first_id} -- {{"query": "lookup"}}',
-            f"load message {second_id} -- next turn",
+            f"load tool {second_id} with model -- next turn",
         ],
         timeout=5,
     )
@@ -742,10 +742,10 @@ def test_ask_hands_the_task_and_writes_the_result_back(
     hold(
         service,
         lines=[
-            f"load message {sender_id} -- {sender_prompt}",
-            f"load message {receiver_id} -- {receiver_prompt}",
+            f"load tool {sender_id} forever -- {sender_prompt}",
+            f"load tool {receiver_id} forever -- {receiver_prompt}",
             f"ask {receiver_id} -- please handle",
-            f"load message {sender_id} -- anything else",
+            f"load tool {sender_id} -- anything else",
         ],
         timeout=5,
     )
@@ -797,6 +797,76 @@ def test_a_tool_string_is_sent_unchanged(tmp_path: Path) -> None:
     assert _calls(tmp_path) == [{"kind": "tool", "body": "just text"}]
 
 
+def test_a_path_without_a_term_is_a_question(tmp_path: Path) -> None:
+    prompt = tmp_path / "note.md"
+    prompt.write_text("secret", encoding="utf-8")
+    _book, process = _process(
+        tmp_path,
+        plugin=_recording_plugin(tmp_path),
+        resources=(
+            ResourceClaim(kind="network", identity={"channel": "ledger"}),
+            ResourceClaim(kind="memory", identity={"scope": "chat"}),
+        ),
+    )
+    pid = process.pid
+    service = _Service(process)
+    hold(
+        service,
+        lines=[f"load tool {pid} -- {prompt}", f"show {pid}"],
+        timeout=5,
+    )
+    assert _calls(tmp_path)[0]["body"] == str(prompt)
+    assert _pages(service)[-1]["memory"]["system"] == ""
+
+
+def test_a_missing_termed_file_is_an_error(tmp_path: Path) -> None:
+    _book, process = _process(
+        tmp_path,
+        plugin=_recording_plugin(tmp_path),
+        resources=(
+            ResourceClaim(kind="network", identity={"channel": "ledger"}),
+            ResourceClaim(kind="memory", identity={"scope": "chat"}),
+        ),
+    )
+    pid = process.pid
+    missing = tmp_path / "missing.md"
+    service = _Service(process)
+    hold(service, lines=[f"load tool {pid} forever -- {missing}", f"show {pid}"], timeout=5)
+    assert any(str(missing) in message and "No such file" in message for message in _errors(service))
+    items = _pages(service)[-1]["memory"]["items"]
+    assert items == [] or all(item.get("kind") == "system" and not item.get("content") for item in items)
+
+
+def test_an_expired_file_is_reported_once(tmp_path: Path) -> None:
+    from kernel.scheduler.access import keep_memory_system
+
+    _book, process = _process(
+        tmp_path,
+        plugin=_recording_plugin(tmp_path),
+        resources=(
+            ResourceClaim(kind="network", identity={"channel": "ledger"}),
+            ResourceClaim(kind="memory", identity={"scope": "chat"}),
+        ),
+    )
+    grants = process.activation.grants
+    keep_memory_system(process._pool, grants, "stay", name="stay.md", until="")
+    keep_memory_system(
+        process._pool,
+        grants,
+        "gone",
+        name="gone.md",
+        until="2000-01-01T00:00:00+00:00",
+    )
+    service = _Service(process)
+    hold(service, lines=[f"show {process.pid}", f"show {process.pid}"], timeout=5)
+    assert _pages(service)[-1]["memory"]["system"] == "stay"
+    expired = [event for event in service.events if event["kind"] == "memory.expired"]
+    assert len(expired) == 1
+    assert expired[0]["data"]["files"] == [
+        {"name": "gone.md", "until": "2000-01-01T00:00:00+00:00"}
+    ]
+
+
 def test_show_accepts_an_address() -> None:
     assert _parse_line("show abc message/3-7 artifact/1-2") == (
         "show",
@@ -805,23 +875,44 @@ def test_show_accepts_an_address() -> None:
     )
 
 
-def test_load_message_accepts_an_address() -> None:
+def test_load_tool_accepts_an_address() -> None:
     from kernel.command.convention import UsageError
 
-    assert _parse_line("load message 12 message/0-1 task/0 -- 总结") == (
+    assert _parse_line("load tool 12 with model message/0-1 task/0 -- 总结") == (
         "load",
-        "message",
+        "tool",
         "总结",
         "12",
         "message/0-1 task/0",
+        "",
+        "with model",
     )
-    assert _parse_line("load message 12 -- hello") == (
+    assert _parse_line("load tool 12 -- hello") == (
         "load",
-        "message",
+        "tool",
         "hello",
         "12",
         "",
+        "",
+        "no model",
     )
+    assert _parse_line("load tool 12 forever -- note.md")[5] == "forever"
+    assert _parse_line("load tool 12 fe -- note.md")[5] == "forever"
+    assert _parse_line("load tool 12 for 30s -- note.md")[5] == 30
+    assert _parse_line("load tool 12 for 2h -- note.md")[5] == 7200
+    assert _parse_line("load tool 12 for 3days -- note.md")[5] == 3 * 86400
+    assert _parse_line("load tool 12 for 1w -- note.md")[5] == 604800
+    for line in (
+        "load tool 12 for 0s -- note.md",
+        "load tool 12 for 2x -- note.md",
+        "load tool 12 for -- note.md",
+        "load tool 12 forever message/0 -- note.md",
+    ):
+        try:
+            _parse_line(line)
+        except UsageError:
+            continue
+        raise AssertionError(line)
     try:
         _parse_line('load tool 12 message/0 -- {"query": "x"}')
     except UsageError:
@@ -836,11 +927,8 @@ def _page_plugin(tmp_path: Path) -> Path:
         "from pathlib import Path\n"
         f"LOG = Path({str(tmp_path / 'pages.jsonl')!r})\n"
         "def load(kind, body, call_params=None):\n"
-        "    page = json.loads(body[-1]['content'])\n"
         "    with LOG.open('a', encoding='utf-8') as handle:\n"
-        "        handle.write(json.dumps(page, ensure_ascii=False) + '\\n')\n"
-        "    if any(row.get('address') for row in page.get('rows') or []):\n"
-        "        return '已看到原文'\n"
+        "        handle.write(json.dumps({'kind': kind, 'body': body}, ensure_ascii=False) + '\\n')\n"
         "    return '记得带伞'\n"
         "async def load_async(kind, body, call_params=None):\n"
         "    return load(kind, body, call_params)\n",
@@ -899,9 +987,9 @@ def test_an_address_is_read_on_the_first_page(tmp_path: Path, monkeypatch) -> No
     hold(
         window,
         lines=[
-            f"load message {pid} -- 上海今天下雨",
+            f"load tool {pid} with model -- 上海今天下雨",
             f"show {pid} message/0-1",
-            f"load message {pid} message/0-1 -- 查询北京天气",
+            f"load tool {pid} with model message/0-1 -- 查询北京天气",
         ],
         timeout=5,
     )
@@ -927,8 +1015,8 @@ def test_a_bad_address_is_refused_before_the_question(
     hold(
         window,
         lines=[
-            f"load message {pid} -- 上海今天下雨",
-            f"load message {pid} message/0-9 -- 查询北京天气",
+            f"load tool {pid} with model -- 上海今天下雨",
+            f"load tool {pid} with model message/0-9 -- 查询北京天气",
         ],
         timeout=5,
     )

@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from kernel.command.convention import UsageError
+from kernel.command.convention import UsageError, duration_seconds
 from kernel.command.events import KernelEvent, current_event_sink
 from kernel.communication.address import (
     keep_memory_system,
@@ -158,6 +158,8 @@ def _one_line(
         else:
             try:
                 selector = parsed[4] if len(parsed) > 4 else ""
+                term = parsed[5] if len(parsed) > 5 else ""
+                mode = parsed[6] if len(parsed) > 6 else "no model"
                 result = _load(
                     service,
                     parsed[1],
@@ -165,6 +167,8 @@ def _one_line(
                     parsed[3],
                     selector=selector,
                     source=text,
+                    term=term,
+                    mode=mode,
                 )
             except _Handed as handed_error:
                 raise RuntimeError(str(handed_error)) from handed_error
@@ -215,6 +219,48 @@ def _can_schedule(service: Any) -> bool:
     return not bool(getattr(service, "nested", False))
 
 
+def _land_step(process: Any, result: Any, error: str = "") -> None:
+    """Write this load's result onto the process's leader task."""
+
+    from kernel.thread.task import ensure_threads
+
+    task = ensure_threads(process).first
+    if error:
+        task.land(error, "done", error=error)
+        return
+    task.land(result, "done")
+
+
+def _ask_and_land(
+    service: Any,
+    process: Any,
+    message: dict[str, Any],
+    *,
+    kind: str,
+    body: Any,
+    keep: bool,
+) -> Any:
+    """Run one load in the process and store the outcome on its task."""
+
+    try:
+        reply = process.ask(
+            message,
+            timeout=None,
+            on_notice=_notice_handler(service, process),
+            on_command=_command_runner(service),
+        )
+        result = _result(reply)
+    except Exception as exc:
+        text = str(exc) or type(exc).__name__
+        _land_step(process, text, error=text)
+        raise
+    if keep:
+        _keep_rows(process, reply.get("rows") if isinstance(reply, dict) else None)
+        _keep_output(process, kind, body, result)
+    _land_step(process, result)
+    return result
+
+
 def _load(
     service: Any,
     kind: str,
@@ -224,6 +270,8 @@ def _load(
     selector: str = "",
     keep: bool = True,
     source: str = "",
+    term: str | int = "",
+    mode: str = "no model",
 ) -> Any:
     process = _choose(service, pid)
     threaded = (
@@ -235,10 +283,12 @@ def _load(
         raise RuntimeError("process_busy")
     addressed = bool(selector)
     if addressed and (
-        kind != "message" or not isinstance(body, str) or not _pages(service, process)
+        mode != "with model" or not isinstance(body, str) or not _pages(service, process)
     ):
-        raise UsageError("usage: load message <full pid> <address> -- <question>")
-    if not addressed and _remember_prompt(process, body):
+        raise UsageError("usage: load tool <full pid> with model <address> -- <question>")
+    if term:
+        if not _remember_prompt(process, body, term):
+            raise UsageError(f"No such file: {body}")
         return None
     if addressed:
         from kernel.scheduler.access import memory_contents as read_memory
@@ -249,7 +299,7 @@ def _load(
             selector,
         )
     address = ""
-    if kind == "message" and isinstance(body, str):
+    if mode == "with model" and isinstance(body, str):
         if not threaded:
             from kernel.thread.task import note_arrival
 
@@ -264,25 +314,20 @@ def _load(
         "address": address,
         "selector": selector,
     }
-    if _can_schedule(service):
-        service.admit_load(process, message, kind, body, keep, source or f"load {kind} {_pid_of(process)}")
-        return _LATER
     _note(process, "self")
     try:
-        reply = process.ask(
+        result = _ask_and_land(
+            service,
+            process,
             message,
-            timeout=None,
-            on_notice=_notice_handler(service, process),
-            on_command=_command_runner(service),
+            kind="message" if mode == "with model" else kind,
+            body=body,
+            keep=keep,
         )
+        return result
     finally:
         if getattr(process, "is_alive", False):
             _note(process, "sleeping")
-    result = _result(reply)
-    if keep:
-        _keep_rows(process, reply.get("rows") if isinstance(reply, dict) else None)
-        _keep_output(process, kind, body, result)
-    return result
 
 
 def _notice_handler(service: Any, process: Any):
@@ -320,10 +365,13 @@ def _ask(service: Any, pid: str | int, task: str, source: str = "") -> Any:
     if _busy_blocks(service, receiver):
         raise RuntimeError("process_busy")
     sender = _sender(service, receiver)
-    if _can_schedule(service):
-        service.admit_ask(sender, receiver, task, source or f"ask {_pid_of(receiver)}")
-        return _LATER
-    result = _hand(service, sender, receiver, task)
+    try:
+        result = _hand(service, sender, receiver, task)
+    except Exception as exc:
+        text = str(exc) or type(exc).__name__
+        _land_step(receiver, text, error=text)
+        raise
+    _land_step(receiver, result)
     _remember(sender, "other", _output_text(result))
     return result
 
@@ -374,8 +422,9 @@ def _command_runner(service: Any):
     return run
 
 
-def _remember_prompt(process: Any, body: Any) -> bool:
-    """A prompt file is copied into memory and is not sent to the model."""
+def _remember_prompt(process: Any, body: Any, term: str | int) -> bool:
+    """A named prompt file is copied into memory and is not sent to the model."""
+
     loaded = _prompt_load(body)
     if loaded is None:
         return False
@@ -383,6 +432,11 @@ def _remember_prompt(process: Any, body: Any) -> bool:
     grants = getattr(process.activation, "grants", ()) or ()
     if memory_grant(grants) is None:
         raise RuntimeError("This process has no memory")
+    until = ""
+    if term != "forever":
+        from datetime import datetime, timedelta, timezone
+
+        until = (datetime.now(timezone.utc) + timedelta(seconds=int(term))).isoformat()
     keep_memory_system(
         process._pool,
         grants,
@@ -390,8 +444,28 @@ def _remember_prompt(process: Any, body: Any) -> bool:
         name=str(path),
         place=None if replace else place,
         replace=replace,
+        until=until,
     )
     return True
+
+
+def _note_expired(service: Any, process: Any) -> None:
+    """Publish files removed because their term ended. One read publishes them once."""
+
+    from kernel.scheduler.access import take_expired_sections
+
+    dropped = take_expired_sections(
+        getattr(process, "_pool", None),
+        getattr(getattr(process, "activation", None), "grants", ()) or (),
+    )
+    if not dropped:
+        return
+    _publish(
+        service,
+        "memory.expired",
+        {"files": dropped},
+        pid=_pid_of(process),
+    )
 
 
 def _keep_rows(process: Any, rows: Any) -> None:
@@ -551,11 +625,35 @@ def parse_line(line: str) -> tuple[Any, ...]:
             return ("ask", argv[1], content)
         raise UsageError("usage: ask <peer pid> -- <task>")
     if not argv or argv[0] != "load" or content is None or len(argv) < 3:
-        raise UsageError("usage: load <kind> <full pid> -- <body>")
-    selector = " ".join(argv[3:])
-    if selector and argv[1] != "message":
-        raise UsageError("usage: load <kind> <full pid> -- <body>")
-    return ("load", argv[1], _body(content), argv[2], selector)
+        raise UsageError("usage: load tool <full pid> [with model|no model] -- <body>")
+    if argv[1] == "message":
+        raise UsageError("usage: load tool <full pid> [with model|no model] -- <body>")
+    mode, tail = _load_mode(argv[3:])
+    term: str | int = ""
+    if tail and tail[0] in {"forever", "fe"}:
+        if len(tail) != 1:
+            raise UsageError("usage: load tool <full pid> forever -- <path>")
+        term = "forever"
+        tail = []
+    elif tail and tail[0] == "for":
+        if len(tail) != 2:
+            raise UsageError("usage: load tool <full pid> for <duration> -- <path>")
+        term = duration_seconds(tail[1])
+        tail = []
+    selector = " ".join(tail)
+    if selector and mode != "with model":
+        raise UsageError("usage: load tool <full pid> with model <address> -- <question>")
+    return ("load", argv[1], _body(content), argv[2], selector, term, mode)
+
+
+def _load_mode(tail: list[str]) -> tuple[str, list[str]]:
+    """``with model`` asks the model. Anything else calls the process itself."""
+
+    if len(tail) >= 2 and tail[0] == "with" and tail[1] == "model":
+        return "with model", tail[2:]
+    if len(tail) >= 2 and tail[0] == "no" and tail[1] == "model":
+        return "no model", tail[2:]
+    return "no model", tail
 
 
 _parse_line = parse_line
@@ -662,6 +760,7 @@ def _print_show(service: Any, pid: str, selector: str = "") -> dict[str, Any]:
     )
     if contents is not None:
         document["memory"] = contents
+    _note_expired(service, process)
     return document
 
 

@@ -7,7 +7,7 @@
 操作系统仍会在创建时记下创建者。本目录不从这层关系继承管道，不把进程放进作业对象或进程组，也不据此向进程发信号。能力通道是该进程自己的三根匿名管道。窗口的标准输入不交给其他程序。新进程仍会收到创建时的环境变量，因此能在 Windows 上启动。隔离来自这份记录上的句柄。
 
 一个非模型 capability 进程加载一个插件。模型由
-`kernel/scheduler/model_scheduler` 管理，不创建模型 pid，也没有自己的进程记录。
+`kernel/scheduler/model_core` 管理，不创建模型 pid，也没有自己的进程记录。
 
 | 目录 | 职责 |
 |---|---|
@@ -22,7 +22,7 @@
 | 文件 | 职责 |
 |---|---|
 | `profile.py` | 调用第一个 `capability_profile`。能力没有可用画像时，在协调器之前抛出 `ProfileUnavailable`。这里不读卡片文件。 |
-| `declaration.py` | `ProcessDeclaration` 是非模型进程的创建输入：能力、资源声明和 `settings`。模型 provider、模型 id 和温度由 model_scheduler 的卡片配置管理。`append_chosen` 加上画像尚未声明的种类；已经存在的种类保持画像所写的内容。`stamp_memory_space` 把 `--change space=` 抄到记忆声明上。 |
+| `declaration.py` | `ProcessDeclaration` 是非模型进程的创建输入：能力、资源声明和 `settings`。模型 provider、模型 id 和温度由 model_core 的卡片配置管理。`append_chosen` 加上画像尚未声明的种类；已经存在的种类保持画像所写的内容。`stamp_memory_space` 把 `--change space=` 抄到记忆声明上。 |
 | `reconcile.py` | `ProcessReconciler` 编译声明、绑定租约、按记录建造房间，然后启动。任一步失败就丢弃该记录。 |
 | `resource_record.py` | 每个 pid 一份内存账户。状态为 `opening`、`ready`、`closing` 或 `closed`。 |
 | `ledger.py` | 这些账户的一份文件副本，默认 `.linope/processes.json`。调用结果和文件正文不进入该文件。 |
