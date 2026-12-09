@@ -182,6 +182,8 @@ def _schemas(module: Any) -> list[Any] | None:
 def _secret_names(module: Any) -> list[str]:
     card = getattr(module, "CARD_CONFIG", None)
     if not isinstance(card, dict):
+        card = getattr(module, "CARD", None)
+    if not isinstance(card, dict):
         return []
     name = str(card.get("api_key_env") or "").strip()
     if not name:

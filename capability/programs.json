@@ -386,7 +386,9 @@
         }
       }
     ],
-    "secret_names": [],
+    "secret_names": [
+      "BRAVE_SEARCH_API_KEY"
+    ],
     "settings": {}
   },
   "tools.ddgs": {
@@ -443,6 +445,64 @@
       }
     ],
     "secret_names": [],
+    "settings": {}
+  },
+  "tools.deepseek": {
+    "argv": [
+      "python",
+      "-m",
+      "capability.program",
+      "capability/tools/agent_tools/web_search_tools/deepseek_plugin.py"
+    ],
+    "changes": [],
+    "entrypoint": "load",
+    "module_paths": [
+      "capability/tools/agent_tools/web_search_tools/deepseek_plugin.py"
+    ],
+    "resources": [
+      {
+        "call_params": {},
+        "identity": {
+          "id": "tools.deepseek"
+        },
+        "kind": "tool"
+      },
+      {
+        "call_params": {},
+        "identity": {
+          "channel": "ledger"
+        },
+        "kind": "network"
+      }
+    ],
+    "schemas": [
+      {
+        "description": "Search the web with DeepSeek. Returns titles, URLs, and descriptions.",
+        "name": "deepseek",
+        "parameters": {
+          "properties": {
+            "limit": {
+              "default": 5,
+              "description": "Maximum number of results. Defaults to 5.",
+              "maximum": 10,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "query": {
+              "description": "The search query. Operators such as site: and lang: are sent as written.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      }
+    ],
+    "secret_names": [
+      "DEEPSEEK_API_KEY"
+    ],
     "settings": {}
   },
   "tools.edit": {
@@ -564,7 +624,9 @@
         }
       }
     ],
-    "secret_names": [],
+    "secret_names": [
+      "EXA_API_KEY"
+    ],
     "settings": {}
   },
   "tools.firecrawl": {
@@ -620,7 +682,9 @@
         }
       }
     ],
-    "secret_names": [],
+    "secret_names": [
+      "FIRECRAWL_API_KEY"
+    ],
     "settings": {}
   },
   "tools.glob": {
@@ -792,7 +856,9 @@
         }
       }
     ],
-    "secret_names": [],
+    "secret_names": [
+      "KEENABLE_API_KEY"
+    ],
     "settings": {}
   },
   "tools.list_dir": {
@@ -922,7 +988,9 @@
         }
       }
     ],
-    "secret_names": [],
+    "secret_names": [
+      "PARALLEL_API_KEY"
+    ],
     "settings": {}
   },
   "tools.pwsh": {
@@ -1220,7 +1288,9 @@
         }
       }
     ],
-    "secret_names": [],
+    "secret_names": [
+      "SEARXNG_URL"
+    ],
     "settings": {}
   },
   "tools.str_replace_editor": {
@@ -1362,7 +1432,9 @@
         }
       }
     ],
-    "secret_names": [],
+    "secret_names": [
+      "TAVILY_API_KEY"
+    ],
     "settings": {}
   },
   "tools.terminal_close_session": {

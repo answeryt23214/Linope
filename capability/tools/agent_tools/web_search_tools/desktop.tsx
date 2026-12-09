@@ -22,6 +22,7 @@ const providers = [
   { id: "tools.firecrawl", name: "Firecrawl" },
   { id: "tools.parallel", name: "Parallel" },
   { id: "tools.keenable", name: "Keenable" },
+  { id: "tools.deepseek", name: "DeepSeek" },
   { id: "tools.searxng", name: "SearXNG" },
 ];
 

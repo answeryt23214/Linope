@@ -32,6 +32,7 @@ ALLOWED_CAPABILITIES = frozenset(
         "tools.firecrawl",
         "tools.parallel",
         "tools.keenable",
+        "tools.deepseek",
         "tools.searxng",
         "tools.mcp_tool_manager",
         "sandbox.sandbox",

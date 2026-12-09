@@ -13,6 +13,7 @@
 | `firecrawl_plugin.py` | `firecrawl` | Firecrawl |
 | `parallel_plugin.py` | `parallel` | Parallel |
 | `keenable_plugin.py` | `keenable` | Keenable |
+| `deepseek_plugin.py` | `deepseek` | DeepSeek Search API。`limit` 是 1–10，默认 5，作为 `count` 发送。需要 `DEEPSEEK_API_KEY`。 |
 | `searxng_plugin.py` | `searxng` | 一个 SearXNG 实例 |
 
 ## 模型体验

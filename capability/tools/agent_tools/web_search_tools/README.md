@@ -13,6 +13,7 @@ One plugin per search provider. `load` accepts kind `tool` and a mapping with `q
 | `firecrawl_plugin.py` | `firecrawl` | Firecrawl |
 | `parallel_plugin.py` | `parallel` | Parallel |
 | `keenable_plugin.py` | `keenable` | Keenable |
+| `deepseek_plugin.py` | `deepseek` | DeepSeek Search API. `limit` is 1–10, default 5, sent as `count`. Requires `DEEPSEEK_API_KEY`. |
 | `searxng_plugin.py` | `searxng` | A SearXNG instance |
 
 ## Model Experience
