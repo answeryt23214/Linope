@@ -42,31 +42,10 @@ class PwshPluginTest(unittest.TestCase):
     def test_runs_write_output_when_powershell_exists(self) -> None:
         if self.pwsh._powershell() is None:
             self.skipTest("powershell is not installed")
-        import os
-
-        from kernel.environment import (
-            HostExecutionPolicy,
-            KernelEnvironment,
-            ProcessEnvironment,
-            using_room,
-        )
-
-        shell = ProcessEnvironment.current(pid=os.getpid(), capability_id="tools.pwsh")
-        room = KernelEnvironment.build(
-            shell=shell,
-            policy=HostExecutionPolicy(),
-            max_concurrent_tasks=1,
-            max_sync_workers=1,
-            access_mode="danger-full-access",
-            confine=False,
-        )
-        with using_room(room):
-            payload = json.loads(
-                self.pwsh.dispatch(
-                    "pwsh",
-                    {"command": "Write-Output hello-from-pwsh", "description": "Print a marker"},
-                )
-            )
+        from capability.tests.native_support import native_tool
+        plugin = Path(__file__).resolve().parents[1] / 'pwsh_plugin.py'
+        with native_tool(plugin, Path.cwd(), 'danger-full-access') as load:
+            payload = load({'command': 'Write-Output hello-from-pwsh', 'description': 'Print a marker'})
         self.assertTrue(payload["success"], payload)
         self.assertEqual(payload["exitCode"], 0)
         self.assertIn("hello-from-pwsh", payload["text"])

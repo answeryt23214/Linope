@@ -2,7 +2,7 @@
 
 English | [中文](README.cn.md)
 
-This directory is the blue terminal. It draws one screen, reads the keyboard, and sends each line to the shared connection gateway. The gateway drives the existing `python -m kernel.command session`.
+This directory is the blue terminal. It draws one screen, reads the keyboard, and sends each line to the shared connection gateway. The gateway drives the existing `linope-kernel server`.
 
 ## Scripts
 
@@ -27,7 +27,7 @@ This directory is the blue terminal. It draws one screen, reads the keyboard, an
 
 `bin.js` is what Node runs first. It puts one directory on `PYTHONPATH`, sets `PYTHONIOENCODING` and `PYTHONUTF8` to UTF-8, and starts `python -m tui.launch` with the arguments it was given. `LINOPE_ROOT` is that directory when it is set. Otherwise the directory is the install next to this file. One launch uses that one tree. Inside this checkout, `python -m tui.launch` runs this tree and does not go through an installed `linope`. An installed `linope` is that install, unless `LINOPE_ROOT` names another directory. `LINOPE_PYTHON` or `PYTHON` names the interpreter. Otherwise the command is `python`. The child's exit code is this process's exit code.
 
-`launch.py` looks at those arguments. No arguments, or the single argument `terminal`, opens the screen. Any other arguments go to `kernel.command.dispatch` and this screen stays closed. Opening the screen needs Node.js. It runs `tui/main.ts` with the `tsx` installed under `ui-tui/node_modules`. When that copy is missing, it tries `npx --yes tsx`. On Windows it waits for that process. Elsewhere it replaces this process with it.
+`launch.py` looks at those arguments. No arguments, or the single argument `terminal`, opens the screen. Any other arguments go to the native kernel executable and this screen stays closed. Opening the screen needs Node.js. It runs `tui/main.ts` with the `tsx` installed under `ui-tui/node_modules`. When that copy is missing, it tries `npx --yes tsx`. On Windows it waits for that process. Elsewhere it replaces this process with it.
 
 `main.ts` is the screen while it is open. On a terminal it switches to the alternate screen, sets the window title to `Linope`, turns on SGR mouse tracking and bracketed paste, and reads keys one by one. Without a terminal it reads whole lines. Each key goes through `keys.ts` into `focus.ts`. The binding edits the input or scrolls the history, then the frame is drawn again. Mouse tracking keeps the terminal from starting its own selection, so a drag on this screen selects the text itself and copies it on release.
 

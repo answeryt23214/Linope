@@ -1,0 +1,913 @@
+{
+  "entity_keys": [
+    {
+      "canonical": "{\"identity\":{\"scope\":\"chat\"},\"kind\":\"memory\"}",
+      "hash": "a33fe597a9dd648af8a2f6e76e5bcea6ba4de97f66a07e4d8889fce190031cb3",
+      "identity": {
+        "scope": "chat"
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"scope\":\"chat\"},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "167bfd89f67cc09cc00465acbf2152cba9026212eb5537602df9fd446eb7debb",
+      "identity": {
+        "scope": "chat"
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"nested\":{\"a\":[null,1.0],\"z\":false},\"scope\":\"中文😀\"},\"kind\":\"memory\"}",
+      "hash": "91409324e5d60ab07c1154b5f2a13b34ee76dcff1d7eb81d34383142dbbeb4ac",
+      "identity": {
+        "nested": {
+          "a": [
+            null,
+            1.0
+          ],
+          "z": false
+        },
+        "scope": "中文😀"
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"nested\":{\"a\":[null,1.0],\"z\":false},\"scope\":\"中文😀\"},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "862e54d9341f5e923329f30aa8882c4ef7feb246f81ed349e2088758308cfee7",
+      "identity": {
+        "nested": {
+          "a": [
+            null,
+            1.0
+          ],
+          "z": false
+        },
+        "scope": "中文😀"
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0},\"kind\":\"memory\"}",
+      "hash": "bd5bb75cd35fd763d0c3d909c69b77906b474c2e5d59cf4429143086d0c3f32f",
+      "identity": {
+        "id": 0
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "f4d7eefcf811df38cf497b2a9f8f84bb2892103ba692c55d54e927767bdae6c5",
+      "identity": {
+        "id": 0
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1},\"kind\":\"memory\"}",
+      "hash": "caf8b52607be2c18b06dd18a1b8db0b0e4c11587ee89af76b7eba6cf49039883",
+      "identity": {
+        "id": 1
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "225b1c7e073753b6d3be7e758b7e52687ddbc9c539c9cd52c0be9e0de84c195e",
+      "identity": {
+        "id": 1
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-1},\"kind\":\"memory\"}",
+      "hash": "7b48e9321a9ecfb1d3fd8a00db683f4d23e55216a426afe58b97114e20e99f46",
+      "identity": {
+        "id": -1
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-1},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "d0e6b6b6bc2dc12e46c862d948cebce6182b94476639b5c3962de657e58e8d5e",
+      "identity": {
+        "id": -1
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":9007199254740992},\"kind\":\"memory\"}",
+      "hash": "bd9723a51681c3a6d89358a53def1fab2aa3ad5f5748453c8e8c41db9e41396c",
+      "identity": {
+        "id": 9007199254740992
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":9007199254740992},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "92699a8d7d33b102cbdb2335789f5927c7c76a1c1454f13c973090e153e089e4",
+      "identity": {
+        "id": 9007199254740992
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0.0},\"kind\":\"memory\"}",
+      "hash": "66817c245c36ac7ce1846c1796e97206a0f9ccbc2a3d4b21753678cfe0a9314e",
+      "identity": {
+        "id": 0.0
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0.0},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "09da586a184aa993823d3451616e96b91f794b620dbff1c82946da4b1a1c0ef4",
+      "identity": {
+        "id": 0.0
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-0.0},\"kind\":\"memory\"}",
+      "hash": "e82973fb3338d06adfcc92b36b37bb2740c66930945fe6150aa15390bca87f08",
+      "identity": {
+        "id": -0.0
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-0.0},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "eb149c096c11ed6e2785d5161e3c7235eb1737fce0f404fd60a2f2c1dca9c1e0",
+      "identity": {
+        "id": -0.0
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.0},\"kind\":\"memory\"}",
+      "hash": "b8b9f43dae3624f74151d80fcde4d20b4fc4de532f2d803ef6bca72f9e093e14",
+      "identity": {
+        "id": 1.0
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.0},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "672d9a5028f2a5a02c38e5479f21ac02344072a41f21aa52f75cac605a8c42c2",
+      "identity": {
+        "id": 1.0
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e-07},\"kind\":\"memory\"}",
+      "hash": "9359054227fdcf5a6935a1b9768464f45c4d5d7920a7308f7536c304be95e2e6",
+      "identity": {
+        "id": 1e-07
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e-07},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "01cadee313f329c96e62c37a81c71abd7176597d957c2546f5bce9c19edb022f",
+      "identity": {
+        "id": 1e-07
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e-06},\"kind\":\"memory\"}",
+      "hash": "11c2c315ddd34848e117b3323b8db890a39c5611851fa2c0c5c37b6d36da00a2",
+      "identity": {
+        "id": 1e-06
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e-06},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "561c6b99b7f3f6854ac2be8436c1e325338d0cb8116f88aefd97e090e453afad",
+      "identity": {
+        "id": 1e-06
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e-05},\"kind\":\"memory\"}",
+      "hash": "28aa97378c27213f0fae2ee6d5f313423774df3c97b4f78c9e2a13ed2ce05559",
+      "identity": {
+        "id": 1e-05
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e-05},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "ad9ca5833d37991a6b72d76dc638c8038013e5d8c0732cab44411aeedbf71d79",
+      "identity": {
+        "id": 1e-05
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0.0001},\"kind\":\"memory\"}",
+      "hash": "6722726b695f8cf1fac8b554b9d14f1a624230aa450d54cf9c17f708c5a3c5d6",
+      "identity": {
+        "id": 0.0001
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0.0001},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "97bc887b30d40ffb1447472459bf480382a129fc4e4a3daf1981aa5146bb3733",
+      "identity": {
+        "id": 0.0001
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1000000000000000.0},\"kind\":\"memory\"}",
+      "hash": "63a09eb85818c4fbf56e4c32ce135f0d8a814c1cf91034fa48aee77639c5df5a",
+      "identity": {
+        "id": 1000000000000000.0
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1000000000000000.0},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "8ac9637f6de90ef82a4c5dec331790c98f101cd3a2e9b4c32ba5951fb3697dc5",
+      "identity": {
+        "id": 1000000000000000.0
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e+16},\"kind\":\"memory\"}",
+      "hash": "b2836872ab37d9b1cca466200195a60c54f888a3098635e98779d1e479128d15",
+      "identity": {
+        "id": 1e+16
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e+16},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "550846cd6c36c6f59c91b3bca65c857b94f962ff012224c4d896c721636ce49d",
+      "identity": {
+        "id": 1e+16
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e+20},\"kind\":\"memory\"}",
+      "hash": "682849b1aa65c7f6d2e5e01b9e8f4f3b335788174028c9a397e206316419461d",
+      "identity": {
+        "id": 1e+20
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1e+20},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "803d59a4fb177e6a5cab096aed7ac280473bcf756e09ad007f0e4babef4b0353",
+      "identity": {
+        "id": 1e+20
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.23e-05},\"kind\":\"memory\"}",
+      "hash": "88c2484096e2a5796a94edac3f53ae3bdf7a78f7e5cf0edff46a7dedc2730db7",
+      "identity": {
+        "id": 1.23e-05
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.23e-05},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "0ff87e1c9d05095157fcc11b65b3dbdafc86ece45df795d3c5cf39960e005c74",
+      "identity": {
+        "id": 1.23e-05
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.2345678901234567},\"kind\":\"memory\"}",
+      "hash": "c394b8dc9b86960942d9383acc95a1b4fecc61a2576099de922f1c81ca243844",
+      "identity": {
+        "id": 1.2345678901234567
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.2345678901234567},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "cca03f16ef4cd3d9f9b10ccb0fee2561a6c5ad5cc730ec16b8190662ff90c8f6",
+      "identity": {
+        "id": 1.2345678901234567
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0.30000000000000004},\"kind\":\"memory\"}",
+      "hash": "77b249d7d1025a4314f37d834a2176e4ba03c0811f286e9d3f8a0f220eccdbb8",
+      "identity": {
+        "id": 0.30000000000000004
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":0.30000000000000004},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "af7a8022a70df25f903eda6054456dd29238cc2439238562c5ed150dfd3c0208",
+      "identity": {
+        "id": 0.30000000000000004
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.7976931348623157e+308},\"kind\":\"memory\"}",
+      "hash": "b5c3bd37a6b30f28285f93c500e418aa5a4d9adae2fd1cbbfb367148396aae5b",
+      "identity": {
+        "id": 1.7976931348623157e+308
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.7976931348623157e+308},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "3dfb0dfcdf026c83e0a3a99ce874d9be9befcf4ea16ff778b75fd4928398062f",
+      "identity": {
+        "id": 1.7976931348623157e+308
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":5e-324},\"kind\":\"memory\"}",
+      "hash": "3a4460a1f5445f79cc3f21b85514b300bd7def8fc2bca21ebf19afa377e6ccc3",
+      "identity": {
+        "id": 5e-324
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":5e-324},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "234247a115e184e543d0a7a130d549c0445329745e5cc661d03135d549ad8f31",
+      "identity": {
+        "id": 5e-324
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-2.6439407859831628e-303},\"kind\":\"memory\"}",
+      "hash": "df6b78b5d4dae61afe0f486632a23ed1033b12ddf3e96c7f973e069588c91a2b",
+      "identity": {
+        "id": -2.6439407859831628e-303
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-2.6439407859831628e-303},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "a351fd1a40141335a56598e86fd90045256cb90d8e4743cbbaeb82ab4b0c3dab",
+      "identity": {
+        "id": -2.6439407859831628e-303
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.6855200398112105e+64},\"kind\":\"memory\"}",
+      "hash": "192b55d9d214a0c8cc5080910d39aaeea4a88c67147532966242dd14843f783c",
+      "identity": {
+        "id": 1.6855200398112105e+64
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.6855200398112105e+64},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "f346e49769865420079c4a4771ec16cc456c26a9d2e81123a891e0dc0ef9b798",
+      "identity": {
+        "id": 1.6855200398112105e+64
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-5.230636990025305e-192},\"kind\":\"memory\"}",
+      "hash": "499ee68aa787f764e67b2c17d77db7770025ca1f007f5bcb6e9123c8a3c7b703",
+      "identity": {
+        "id": -5.230636990025305e-192
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-5.230636990025305e-192},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "4c1789313a9861045d051d0596c3a99ccd5dabf099110f14a0fedc77a5038aa3",
+      "identity": {
+        "id": -5.230636990025305e-192
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":4.743536106469249e-58},\"kind\":\"memory\"}",
+      "hash": "31b588320b0832d0b0320c0aed526e7ff31a941cccb7b8084c4b3a1649cf8f7c",
+      "identity": {
+        "id": 4.743536106469249e-58
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":4.743536106469249e-58},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "8e903f5e950c4a30f40962ec96cfb2f623b3bc22559026d9a6f7ea60973321fa",
+      "identity": {
+        "id": 4.743536106469249e-58
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":5.264979065899575e-87},\"kind\":\"memory\"}",
+      "hash": "6bf08bfd824f951c748cc06a61755e2f6b43b9064d7c0b497cae666db03a863a",
+      "identity": {
+        "id": 5.264979065899575e-87
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":5.264979065899575e-87},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "7b0954e266cb176c46227c9671137b9233dd320a7514328cdbc9e4121b8f4ab1",
+      "identity": {
+        "id": 5.264979065899575e-87
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":7.097399697032434e-177},\"kind\":\"memory\"}",
+      "hash": "98059fc07dc9909636c202d3127ed295f8b6d2bdb25006551a7c042732a1d485",
+      "identity": {
+        "id": 7.097399697032434e-177
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":7.097399697032434e-177},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "4d06651bf0d287dcd8d07f630a078a7e883c576804cc018b02799e20dba62133",
+      "identity": {
+        "id": 7.097399697032434e-177
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":5.380034268380923e+216},\"kind\":\"memory\"}",
+      "hash": "63081a2f004e4556fc282955f97252ab29cdca43456cd9b0d91f8151be00d0d6",
+      "identity": {
+        "id": 5.380034268380923e+216
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":5.380034268380923e+216},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "407c7fbeae51380b17ae39b5807c511e490dfb95b5e43eeeaa2ad0d8eba51f2c",
+      "identity": {
+        "id": 5.380034268380923e+216
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-1.5622405797805777e-200},\"kind\":\"memory\"}",
+      "hash": "dd3d3834ace00bc428b3d17508d7b587b443044c8466cdd9526d8c7ff2f3ef9c",
+      "identity": {
+        "id": -1.5622405797805777e-200
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-1.5622405797805777e-200},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "0cb2e01d79500edb8caaa73f76a3072a4122b924ba3fe1b9b894f4d45166c4c2",
+      "identity": {
+        "id": -1.5622405797805777e-200
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-2.0817245299373256e+183},\"kind\":\"memory\"}",
+      "hash": "9252a4eae9b2d30464ee2c0b2d334dc3f50548463cd7367064fec71f435546fe",
+      "identity": {
+        "id": -2.0817245299373256e+183
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-2.0817245299373256e+183},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "986da60480218c4d2fe9bbd3f3f66d66a4a33ef6948095e0c0b9c452e18a0034",
+      "identity": {
+        "id": -2.0817245299373256e+183
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-0.0006960948597674846},\"kind\":\"memory\"}",
+      "hash": "314257dedd365b1b19000ec4ff953175fbc19d76b26746198917796745229fde",
+      "identity": {
+        "id": -0.0006960948597674846
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-0.0006960948597674846},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "dda144ea0f95f6e1cdca3cb7452161fab847671df2b6eaa3b7c46249d794358f",
+      "identity": {
+        "id": -0.0006960948597674846
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":3.5769987226783413e-121},\"kind\":\"memory\"}",
+      "hash": "371576912675502c55443e7a3ce200840dddcfebeaffc466d10e54447e375569",
+      "identity": {
+        "id": 3.5769987226783413e-121
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":3.5769987226783413e-121},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "f023d7dddf3247b4fedc0df82eddcd45a1f685f31df03d0baab7af7e5f54e4c3",
+      "identity": {
+        "id": 3.5769987226783413e-121
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":4.243567319055542e-209},\"kind\":\"memory\"}",
+      "hash": "54ade0c4b44f0c8e81cab84bccfe5c60e9795f30d8f4d059562136885407e8f7",
+      "identity": {
+        "id": 4.243567319055542e-209
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":4.243567319055542e-209},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "df6e220852ae4c38194a3c4f1632707524666404d55bcccc2013db52557e37f2",
+      "identity": {
+        "id": 4.243567319055542e-209
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-2.1693231430418925e-232},\"kind\":\"memory\"}",
+      "hash": "420f5989c0265ae0158d35b00046ae19b4080a565e3bcccfb75a9f2221b495fb",
+      "identity": {
+        "id": -2.1693231430418925e-232
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-2.1693231430418925e-232},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "9a06fae264623c03d96466d3ace77056f38b366146a24f28c12ec0929ae7f614",
+      "identity": {
+        "id": -2.1693231430418925e-232
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-5.2642771581247985e-79},\"kind\":\"memory\"}",
+      "hash": "bef0cd4413c2ad824a9e1f2e5b7319db60685e3ffc723591762bdb0dbbb55d79",
+      "identity": {
+        "id": -5.2642771581247985e-79
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":-5.2642771581247985e-79},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "5c1a75a3233bfe72ae6c0e7feb3c8b696a172e590aa394348127d08586f19654",
+      "identity": {
+        "id": -5.2642771581247985e-79
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.2148298755455009e-77},\"kind\":\"memory\"}",
+      "hash": "9741e538029f815d0ad0f3264c6fd5a9b7933388899f9de806fc7996743cbf26",
+      "identity": {
+        "id": 1.2148298755455009e-77
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.2148298755455009e-77},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "c3d0ee443d00120c451eddcf12d205304d5135d3c2f9bbe29e5f38dae35d6b8e",
+      "identity": {
+        "id": 1.2148298755455009e-77
+      },
+      "kind": "memory",
+      "pid": 41
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.1993487413085467e-291},\"kind\":\"memory\"}",
+      "hash": "7d04e658b728dfa516aec94b4872a759527ff07207801539fc5d804cc3697be8",
+      "identity": {
+        "id": 1.1993487413085467e-291
+      },
+      "kind": "memory",
+      "pid": null
+    },
+    {
+      "canonical": "{\"identity\":{\"id\":1.1993487413085467e-291},\"kind\":\"memory\",\"pid\":41}",
+      "hash": "a8804213e6e460326eebcd20150fbe48f51c13f4593db9c42b7b1262246f42e4",
+      "identity": {
+        "id": 1.1993487413085467e-291
+      },
+      "kind": "memory",
+      "pid": 41
+    }
+  ],
+  "reference_commit": "b6263ff6",
+  "tokens": [
+    {
+      "content": "",
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": "a",
+      "model": "model",
+      "tokens": 1
+    },
+    {
+      "content": "abcd",
+      "model": "model",
+      "tokens": 1
+    },
+    {
+      "content": "abcde",
+      "model": "model",
+      "tokens": 2
+    },
+    {
+      "content": "中文😀abcdef",
+      "model": "model",
+      "tokens": 3
+    },
+    {
+      "content": "é",
+      "model": "model",
+      "tokens": 1
+    },
+    {
+      "content": "👨‍👩‍👧‍👦",
+      "model": "model",
+      "tokens": 2
+    },
+    {
+      "content": "https://site/image.PNG?query=1",
+      "model": "model",
+      "tokens": 85
+    },
+    {
+      "content": "data:image/png;base64,AA",
+      "model": "model",
+      "tokens": 85
+    },
+    {
+      "content": {
+        "url": "image"
+      },
+      "model": "model",
+      "tokens": 85
+    },
+    {
+      "content": {
+        "url": ""
+      },
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": null,
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": 0
+      },
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": null
+      },
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": false
+      },
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": []
+      },
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": {}
+      },
+      "model": "model",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": true
+      },
+      "model": "model",
+      "tokens": 85
+    },
+    {
+      "content": {
+        "url": 1
+      },
+      "model": "model",
+      "tokens": 85
+    },
+    {
+      "content": "",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "a",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "abcd",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "abcde",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "中文😀abcdef",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "é",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "👨‍👩‍👧‍👦",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "https://site/image.PNG?query=1",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": "data:image/png;base64,AA",
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": "image"
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": ""
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": null,
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": 0
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": null
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": false
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": []
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": {}
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": true
+      },
+      "model": "",
+      "tokens": 0
+    },
+    {
+      "content": {
+        "url": 1
+      },
+      "model": "",
+      "tokens": 0
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 
 ## 内核如何找到插件
 
-[`kernel/process/process_creat`](../kernel/process/process_creat/README.cn.md) 里的 [`discover_instances`](../kernel/process/process_creat/instances.py) 遍历本目录。一个文件被登记，需要同时满足两条：
+[`kernel/process/process_creat`](../kernel/process/process_creat/README.cn.md) 里的 [`discover_instances`](../kernel/process/process_creat/instances.rs) 遍历本目录。一个文件被登记，需要同时满足两条：
 
 - 文件名以 `_plugin.py` 结尾。
 - 文件文本里有 `def load(` 或 `async def load(`。
@@ -38,7 +38,7 @@
 
 之后的请求调用 `load(kind, body, call_params=None)`。`kind` 是资源种类，例如 `tool`。`body` 是这次调用。`call_params` 是租约带进来的参数。异步插件再写一个参数相同的 `async def load_async(...)`。希望模型能看见的工具再提供 `tool_schemas()`。
 
-工具的这份声明由 [`kernel/process/profiles.py`](../kernel/process/profiles.py) 里的 `tool_with_workspace` 和 `tool_only` 生成。哪些名字算只读、命令或写入，以及 `--change permission=` 和 `--change capabilities=` 如何选择模型能看见的工具，在 [`kernel/process`](../kernel/process/README.cn.md)。
+工具声明由能力层的 [`tools/profile.py`](tools/profile.py) 生成。Rust 内核消费声明和沙盒策略；工具名单与卡片仍由能力层维护。
 
 ## 应用市场
 

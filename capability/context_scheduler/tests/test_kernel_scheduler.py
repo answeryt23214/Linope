@@ -38,7 +38,7 @@ def test_a_wide_show_does_not_call_dispatch(monkeypatch) -> None:
     def dispatch_main(*args: object, **kwargs: object) -> None:
         called.append((args, kwargs))
 
-    monkeypatch.setattr("kernel.command.dispatch.main", dispatch_main)
+    monkeypatch.setattr("capability.context_scheduler.door.run_line", dispatch_main)
     notice = show_command(7, "message/0-6", runtime=object())
     assert called == []
     assert "The current context is outside the scheduler's range." in notice
@@ -50,13 +50,13 @@ def test_a_short_show_uses_the_existing_command(monkeypatch) -> None:
     def dispatch_main(*args: object, **kwargs: object) -> None:
         called.append((args, kwargs))
 
-    monkeypatch.setattr("kernel.command.dispatch.main", dispatch_main)
+    monkeypatch.setattr("capability.context_scheduler.door.run_line", dispatch_main)
     runtime = object()
     line = show_command(7, "message/0-5", runtime=runtime)
     assert line == "show 7 message/0-5"
     assert called == [(
-        (["show", "7", "message/0-5"],),
-        {"runtime": runtime, "request": {"line": "show 7 message/0-5"}},
+        ("show 7 message/0-5",),
+        {},
     )]
 
 
@@ -68,7 +68,7 @@ def test_a_bad_address_still_raises() -> None:
 def test_a_short_show_without_a_runtime_is_only_the_line(monkeypatch) -> None:
     called: list[object] = []
     monkeypatch.setattr(
-        "kernel.command.dispatch.main",
+        "capability.context_scheduler.door.run_line",
         lambda *args, **kwargs: called.append((args, kwargs)),
     )
     assert show_command(7, "message/3-5") == "show 7 message/3-5"

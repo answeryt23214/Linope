@@ -6,31 +6,31 @@
 
 ## 每个脚本
 
-`hints.py`
+`hints.rs`
 
 从账本里列出还占着这份资源的进程。代码里这一行叫 `Seat`，就是该进程此刻的负荷：几件还在等、几件已经领走、上下文窗口满了没有、最近一次来回花了多久、这份资源能不能和别人共用。不另做一张忙闲表。`one_resource` 要求这些进程占的是同一份资源。各拿各的副本不能当成一池来分活。
 
-`pick.py`
+`pick.rs`
 
 在还接得下新工作的进程里挑一个。两个或更少时，挑手头活更少的。多于两个时，随机抽两个，留下手头活更少的。比较顺序是：已经领走的件数、还在等的件数、最近来回时间、进程 id。
 
-`process_scale.py`
+`process_scale.rs`
 
 开一个新的对等进程，或请空闲的对等进程停掉。`open_peer` 调用协调器去开；进程数已经到上限就拒绝。`close_idle` 请空闲进程停止，至少留下下限那么多个。还在干活的不停。属于某个服务的不停。`reconciler_opener` 把一次 `reconciler.start` 包成「再开一个」的函数。
 
-`inflight.py`
+`inflight.rs`
 
 同时可以等多少个模型回复。`sample` 记一次往返时间，把下一次允许的等待数夹在最小值和最大值之间。往返变长就收紧，变短就放开。
 
-`relieve.py`
+`relieve.rs`
 
 [`kernel/calculate`](../calculate/README.cn.md) 报压力时，为该进程再开一条线程。好几条理由同时成立也只加一条。找不到记录时保持 1。
 
-`route.py`
+`route.rs`
 
 把 `kernel.scheduler.route` 再导出一次。选择算法不写在这个文件里。
 
-`__init__.py`
+`mod.rs`
 
 对外只给 `route`。
 

@@ -96,7 +96,7 @@ def edit_file(
 
 
 def _door(workspace: Optional[str]):
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
     from capability.sandbox.access import door_for
 
     return door_for(current_room(), workspace)

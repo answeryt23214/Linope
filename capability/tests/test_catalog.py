@@ -13,8 +13,7 @@ def test_a_python_plugin_records_its_own_command(tmp_path: Path) -> None:
     plugin = root / "model" / "sample_model" / "sample_model_plugin.py"
     plugin.parent.mkdir(parents=True)
     plugin.write_text(
-        "from kernel.process.declaration import ProcessDeclaration, ResourceClaim\n"
-        "from kernel.resource.definition import ResourceKind\n"
+        "from capability.process_adapter import ProcessDeclaration, ResourceClaim, ResourceKind\n"
         "CARD_CONFIG = {'model': 'demo', 'provider': 'local', 'api_key_env': 'DEMO_KEY',"
         " 'parameters': {'temperature': 'UNSET'}}\n"
         "def load(kind, body, call_params=None):\n"
@@ -50,8 +49,7 @@ def test_a_tool_schema_is_stored_on_the_row(tmp_path: Path) -> None:
     plugin = root / "tools" / "read_plugin.py"
     plugin.parent.mkdir(parents=True)
     plugin.write_text(
-        "from kernel.process.declaration import ProcessDeclaration, ResourceClaim\n"
-        "from kernel.resource.definition import ResourceKind\n"
+        "from capability.process_adapter import ProcessDeclaration, ResourceClaim, ResourceKind\n"
         "def load(kind, body, call_params=None):\n"
         "    return body\n"
         "def tool_schemas():\n"

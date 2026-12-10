@@ -6,7 +6,7 @@
 
 [English](README.md) | 中文
 
-Linope 是一个灵活、通用的轻量级 Agent 内核。模型、搜索、文件处理和上下文处理都是能力。一种能力是一个平级进程，自己持有资源租约。进程之间没有父子关系。
+Linope 是一个灵活、通用的轻量级 Agent 内核。模型占用逻辑计算核；搜索、文件和上下文处理等外部能力运行在平级进程中，各自持有资源租约。进程之间没有父子关系。
 
 Linope 借鉴传统操作系统内核的开发思想来构建 Agent 内核。模型会不断更新换代，许多Agent架构里面的逻辑和机制都要变化，这是很多开发者的苦恼，Linope想通过维护一个灵活且稳定的内核来避免这种情况。稳定的机制放在内核里，未来的开发主要是维护这一套内核。
 
@@ -18,10 +18,11 @@ Linope 借鉴传统操作系统内核的开发思想来构建 Agent 内核。模
 
 ## 快速开始
 
-需要 Python 3.11 或更高版本。Linope终端还需要 Node.js 20 或更高版本。
+使用 stable Rust 构建原生内核；外部 Python 能力需要 Python 3.11 或更高版本，终端需要 Node.js 20 或更高版本。在源码目录执行：
 
 ```sh
-pip install linope
+cargo install --path kernel --locked
+pip install -e .
 linope
 ```
 
@@ -49,7 +50,7 @@ process start context_scheduler
 
 你需要记下 context_scheduler 进程号（如果忘记，可以用 list 命令来查看）。
 
-运行时会自动提供模型所需的核心协议。
+发送问题前，用 `model use model.openai_chat_model` 配置模型核。模型卡片保留在 `capability/`。搬移二进制时，以 `LINOPE_ROOT` 指定安装根目录，也可用 `LINOPE_KERNEL` 指定内核可执行文件的绝对路径。
 
 ```text
 load tool <进程号> forever -- capability/prompt/prompt_card/context_scheduler/identity.md

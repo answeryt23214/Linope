@@ -117,7 +117,7 @@ def _resolve_api_key(card: dict[str, Any], api_key: object) -> str:
     env_name = card.get("api_key_env")
     if _is_unset(env_name) or env_name == "":
         raise ValueError("model card is missing api_key_env")
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
 
     room = current_room()
     if room is not None:

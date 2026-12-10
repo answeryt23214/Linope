@@ -156,14 +156,14 @@ def grep_files(
 
 
 def _root(path: Optional[str], workspace: Optional[str]) -> Path:
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
     from capability.sandbox.access import door_for
 
     return door_for(current_room(), workspace).resolve(path or ".", write=False, base=workspace)
 
 
 def _run_rg(argv: list[str], root: Path):
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
 
     room = current_room()
     if room is None:

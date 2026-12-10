@@ -8,7 +8,7 @@ Commands return structured values and errors to the host adapter. The kernel doe
 
 ## Contract
 
-`process.py` accepts:
+`process.rs` accepts:
 
 ```text
 linope process start <capability> [--change topic=value] [--count count] [--share resource kind] [--with kind=identity] [--once] [--ping]
@@ -21,7 +21,7 @@ Inside a living window the same words run against that window. Outside it, `list
 
 ### Start
 
-`start.py` asks the capability for its profile, opens one resource record per pid, returns process identity facts, and stays in the launching process. It does not detach and it does not enter the `process_runtime` request loop by itself.
+`start.rs` asks the capability for its profile, opens one resource record per pid, returns process identity facts, and stays in the launching process. It does not detach and it does not enter the `process_runtime` request loop by itself.
 
 | Flag | Meaning |
 |---|---|
@@ -41,7 +41,7 @@ Without `--once` the command stays until the process exits or the window stops.
 
 ### Lines in the window
 
-`listen.py` reads lines after start. None of these lines are written into the resource ledger.
+`listen.rs` reads lines after start. None of these lines are written into the resource ledger.
 
 | Line | Result |
 |---|---|

@@ -8,7 +8,7 @@
 
 ## 契约
 
-`process.py` 接受：
+`process.rs` 接受：
 
 ```text
 linope process start <capability> [--change topic=value] [--count count] [--share resource kind] [--with kind=identity] [--once] [--ping]
@@ -22,7 +22,7 @@ linope process trace <pid>
 
 ### 启动
 
-`start.py` 向能力要它的画像，为每个 pid 打开一份资源记录，返回进程身份事实，并留在启动它的进程里。它不脱离，也不会自己进入 `process_runtime` 的请求循环。
+`start.rs` 向能力要它的画像，为每个 pid 打开一份资源记录，返回进程身份事实，并留在启动它的进程里。它不脱离，也不会自己进入 `process_runtime` 的请求循环。
 
 | 标志 | 含义 |
 |---|---|
@@ -42,7 +42,7 @@ linope process trace <pid>
 
 ### 运行时请求
 
-`listen.py` 在启动之后读行。这些行都不写入资源账本。
+`listen.rs` 在启动之后读行。这些行都不写入资源账本。
 
 | 行 | 结果 |
 |---|---|

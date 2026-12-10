@@ -14,7 +14,7 @@ In this directory a page is the current state. The facts say what it is now. The
 
 The caller does not keep a second list of what is allowed. The current page is that list. After one step, the service returns the next page, and the links change with the state. The menu cannot drift from the state: an expired menu is rejected.
 
-A file page has three states. The transitions are written in `representation_json.py` and carried out by `http_server.py`:
+A file page has three states. The transitions are written in `representation_json.rs` and carried out by `http_server.rs`:
 
 | Now | Transitions on the page | After the step |
 |---|---|---|
@@ -24,7 +24,7 @@ A file page has three states. The transitions are written in `representation_jso
 
 After a swap the page has no `content` link. Reading the body returns `409` with `relation not offered`. After a pin the page has no `swap` link, and another swap is refused the same way. A successful POST writes the new state back to the ledger. The response is the new page.
 
-The process page is `process_page.py`. `activity` is the current state. The links are the next steps allowed now:
+The process page is `process_page.rs`. `activity` is the current state. The links are the next steps allowed now:
 
 | State | Extra links |
 |---|---|
@@ -35,29 +35,29 @@ The process page is `process_page.py`. `activity` is the current state. The link
 
 `closed` does not offer `stop`. `show` prints this page: the facts plus these links.
 
-The memory page is `memory_page.py`. It shows only the rows for this request and does not link every historical address. Command handles still include the current sequence. After another row is written, the sequence changes and the handle on the old page no longer matches.
+The memory page is `memory_page.rs`. It shows only the rows for this request and does not link every historical address. Command handles still include the current sequence. After another row is written, the sequence changes and the handle on the old page no longer matches.
 
 The command menu a model may run is assembled in [`kernel/communication`](../communication/README.md). It uses the page and the links from here to put "start a process, load a tool, or ask" on the page the model sees. This directory supplies the page, the links, and the local HTTP service. The command that starts the service is [`kernel/command/screen`](../command/screen/README.md).
 
 ## Each script
 
-`link.py`
+`link.rs`
 
 One link: a relation name, the resource it points at, and a handle. A link with no handle cannot be followed.
 
-`representation.py`
+`representation.rs`
 
 One document. `facts` are the facts. `links` are the links. A link names another resource. It does not include that resource's body.
 
-`handle.py`
+`handle.rs`
 
 Turns the parts into one hexadecimal handle. A pid or an address by itself is not the right to follow. When a part such as the sequence changes, the handle changes.
 
-`uri.py`
+`uri.rs`
 
 Writes the handle as a URI for this machine. A resource is `/resources/<handle>`. Content and actions have their own paths. The base must be `http` or `https`. Parsing accepts only the loopback hosts `127.0.0.1`, `localhost`, and `::1`. The URI does not contain a filesystem path.
 
-`representation_json.py`
+`representation_json.rs`
 
 Turns a page into JSON. `self` and `content` are GET. `pin`, `swap`, and `admit` are POST. A file page offers only these relations:
 
@@ -67,31 +67,31 @@ Turns a page into JSON. `self` and `content` are GET. `pin`, `swap`, and `admit`
 | `pinned` | `self`, `content` |
 | `swapped` | `self`, `admit` |
 
-`file_link.py`
+`file_link.rs`
 
 Turns one file on disk into a page with a single `self` link. An empty handle cannot be followed.
 
-`memory_page.py`
+`memory_page.rs`
 
 Turns memory rows into a page. The page contains only the rows named for this request. Earlier rows are not on it. This page does not grant entry to those addresses. The pointer space remains [`kernel/scheduler`](../scheduler/README.md).
 
-`process_page.py`
+`process_page.rs`
 
 The process page that `show` prints. The facts say what the process is doing. The links list only the next steps allowed now.
 
-`link_selector.py`
+`link_selector.rs`
 
 Picks links on a page. A selected link that carries a handle goes into `followed`. A link with no handle stays in `left`. This returns links only. It does not read memory, start a process, or call a tool.
 
-`follow.py`
+`follow.rs`
 
 The old name. New code uses `link_selector`. A model turn is [`kernel/scheduler`](../scheduler/README.md).
 
-`http_server.py`
+`http_server.rs`
 
 Local HTTP. `serve_resources` listens only on `127.0.0.1`, `localhost`, and `::1`. An empty store path uses `file:.linope/resources.json`. A `memory:` store cannot start this service by itself. A second server for the same store is refused. A relation the page does not offer returns `409`, with the body `relation not offered`.
 
-`__init__.py`
+`mod.rs`
 
 Marks this package as the local HATEOAS representations.
 

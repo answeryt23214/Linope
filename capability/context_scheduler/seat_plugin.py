@@ -10,7 +10,7 @@ from typing import Any
 from capability.context_scheduler.compose import model_body
 from capability.context_scheduler.door import run_line
 from capability.model.model_runtime.blocks import turn_from_payload
-from kernel.communication.page import _looks_like_command, _pointer_payload
+from capability.process_adapter import _looks_like_command, _pointer_payload
 
 
 def load(kind: str, body: Any = None, call_params: dict[str, Any] | None = None) -> str:

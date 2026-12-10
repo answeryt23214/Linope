@@ -4,7 +4,7 @@ English | [中文](README.cn.md)
 
 This process holds one memory. A `with model` load here chooses the prompts and the question, then asks with `model run`. `turn` only queues that call and lends a core.
 
-Command offers still live in [`kernel/communication/page.py`](../../kernel/communication/page.py). This turn does not assemble that page.
+Command offers still live in [`kernel/communication/page.rs`](../../kernel/communication/page.rs). This turn does not assemble that page.
 
 | File | Role |
 |---|---|

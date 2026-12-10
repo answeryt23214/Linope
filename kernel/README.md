@@ -4,6 +4,8 @@ English | [中文](README.cn.md)
 
 The kernel starts capability processes, binds their resource records, and accepts the `linope` commands that talk to those processes. Model cards, tool plugins, and prompt text live in [`capability/`](../capability/README.md).
 
+The native Rust kernel now provides `linope-kernel server` and one-shot commands in the existing source directories. The Python kernel has been removed. See [architecture, directory results and validation](../docs/kernel-rust-migration.cn.md).
+
 | Directory | Role |
 |---|---|
 | [`process/`](process/README.md) | One operating-system pid, one resource record |

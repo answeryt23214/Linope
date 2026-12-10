@@ -22,8 +22,8 @@ line, and each keeps its own registers.
 
 | Script | Role |
 |---|---|
-| `task.py` | `Task` is a process leader or sibling thread. `ThreadTable` is the task group of one process. The leader task is created with the process. |
-| `contracts.py` | Names `Task` and `ThreadTable` for other modules. |
-| `__init__.py` | Exports a name the first time it is used. |
+| `task.rs` | `Task` is a process leader or sibling thread. `ThreadTable` is the task group of one process. The leader task is created with the process. |
+| `contracts.rs` | Names `Task` and `ThreadTable` for other modules. |
+| `mod.rs` | Explicitly exports task and contract modules. |
 
 The program counter uses these names for now: `idle`, `ask_model`, `using_model`, `wait_tool`, `wait_helpers`, `answer`, `done`. The registers hold only the short notes the next step needs, such as the user's sentence, the command to run, and the tool name. The long conversation stays in process memory. The leader's `tgid` is its pid, and sibling tasks share that `tgid`.

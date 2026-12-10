@@ -2,7 +2,7 @@
 
 English | [中文](README.cn.md)
 
-`dispatch.py` reads the first word and hands the rest to that script. An unknown word, or a bad usage line, raises `UsageError`. The terminal host turns that into exit code 2. A session emits the failure as a structured event.
+`dispatch.rs` reads the first word and hands the rest to that script. An unknown word, or a bad usage line, raises `UsageError`. The terminal host turns that into exit code 2. A session emits the failure as a structured event.
 
 There are two layers. The first word names an object: create a file, start a process, look at a process, or record pids that are already running as one service. A short line typed after the window is open talks to a process that is already open, for example `load message`. A short line does not start a process.
 
@@ -74,7 +74,7 @@ kernel over IPC and owns terminal input and output.
 
 ## Lines inside the window
 
-After `process start` leaves the window open, [`process/listen.py`](process/listen.py) reads these lines. They are not written into the resource ledger. Arguments and failures are in [`process/`](process/README.md).
+After `process start` leaves the window open, [`process/listen.rs`](process/listen.rs) reads these lines. They are not written into the resource ledger. Arguments and failures are in [`process/`](process/README.md).
 
 `load message <pid> -- <body>`
 
@@ -97,7 +97,7 @@ Sends that call to the tool process. The process must already be open, and it mu
 
 Copies a `.txt`, `.md`, or `.json` file into the `system` section of that process's memory. This step does not call the model. A process with no memory refuses it.
 
-When the second word of `load` is not `env`, `dispatch.py` does not treat the line as `load env`. It hands the line to the open window. `load env` remembers an env file. `load message` talks to a process.
+When the second word of `load` is not `env`, `dispatch.rs` does not treat the line as `load env`. It hands the line to the open window. `load env` remembers an env file. `load message` talks to a process.
 
 `ask <pid> -- <task>`
 

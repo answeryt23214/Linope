@@ -10,11 +10,11 @@ Neither platform has been tested in a real environment yet.
 
 On Linux, the sandbox is designed to use `bwrap` followed by Landlock. On macOS, it is designed to use Seatbelt. See [capability/sandbox/sandbox-local](capability/sandbox/sandbox-local/README.md).
 
-To determine whether a process is still alive, Linux reads `/proc/<pid>/stat` and uses it to match the start time. When this file is unavailable, the code can only tell whether the process exists; it cannot confirm that it is the original process. macOS usually does not have this file. See [kernel/process/process_manager/liveness.py](kernel/process/process_manager/liveness.py).
+To determine whether a process is still alive, Linux reads `/proc/<pid>/stat` and uses it to match the start time. When this file is unavailable, the code can only tell whether the process exists; it cannot confirm that it is the original process. macOS uses the start time reported by `ps -o lstart=`. These platform adapters still require native platform validation. See [kernel/process/process_manager/liveness.rs](kernel/process/process_manager/liveness.rs).
 
 ## Services and gRPC
 
-The current “service” implementation records the pids of several already-running processes in `.linope/services.json`. It is a list, not a network connection. See [kernel/services/collection.py](kernel/services/collection.py).
+The current “service” implementation records the pids of several already-running processes in `.linope/services.json`. It is a list, not a network connection. See [kernel/services/collection.rs](kernel/services/collection.rs).
 
 The [bindings](bindings) directory also contains gRPC, NATS, and ZeroMQ transports. The kernel does not open them when starting services, and the code does not import `bindings` from `kernel`. When the corresponding libraries are not installed locally, [bindings/tests/test_transports.py](bindings/tests/test_transports.py) is skipped. A real one-message exchange between two processes over gRPC has not yet been completed.
 

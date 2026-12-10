@@ -10,7 +10,7 @@ Adding a capability is adding a file this tree's scan can see. The kernel has no
 
 ## How the kernel finds a plugin
 
-[`discover_instances`](../kernel/process/process_creat/instances.py) in [`kernel/process/process_creat`](../kernel/process/process_creat/README.md) walks this directory. A file is registered only when both are true:
+[`discover_instances`](../kernel/process/process_creat/instances.rs) in [`kernel/process/process_creat`](../kernel/process/process_creat/README.md) walks this directory. A file is registered only when both are true:
 
 - The file name ends with `_plugin.py`.
 - The file text contains `def load(` or `async def load(`.
@@ -38,7 +38,7 @@ A file named `prompt_main.py` under `capability/prompt` is also registered, as `
 
 A later request calls `load(kind, body, call_params=None)`. `kind` is the resource kind, such as `tool`. `body` is the call. `call_params` is what the lease carried in. An async plugin adds `async def load_async(...)` with the same arguments. A tool the model should be offered also exposes `tool_schemas()`.
 
-`tool_with_workspace` and `tool_only` in [`kernel/process/profiles.py`](../kernel/process/profiles.py) build that declaration for a tool. Which names count as read, command, or write, and how `--change permission=` and `--change capabilities=` choose the tools a model sees, is [`kernel/process`](../kernel/process/README.md).
+Tool declarations come from capability-owned [`tools/profile.py`](tools/profile.py). The Rust kernel consumes declarations and sandbox policy; tool lists and cards remain capability-owned.
 
 ## App store
 

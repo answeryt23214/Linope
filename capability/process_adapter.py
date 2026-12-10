@@ -44,8 +44,6 @@ class ProcessAdapter:
         self._resource_params = _resource_params(resource_context)
         self._room = room
         if room is not None:
-            from kernel.environment import bind_room
-
             bind_room(room)
 
     def handle(self, request: dict[str, Any]) -> Any:
@@ -90,8 +88,6 @@ class ProcessAdapter:
 
     def shutdown(self) -> None:
         if self._room is not None:
-            from kernel.environment import bind_room
-
             bind_room(None)
             self._room = None
 
@@ -186,3 +182,256 @@ def _module_path(module: Any) -> str | None:
     if name.startswith("capability."):
         return None
     return str(path)
+
+
+# Capability-side data and transport. Kernel state lives exclusively in Rust.
+from dataclasses import dataclass, field
+from enum import StrEnum
+from types import SimpleNamespace
+from contextvars import ContextVar
+import json
+import os
+import queue
+import threading
+import uuid
+
+class ResourceKind(StrEnum):
+    MEMORY = 'memory'
+    TOOL = 'tool'
+    SANDBOX = 'sandbox'
+    NETWORK = 'network'
+
+@dataclass(frozen=True)
+class ResourceClaim:
+    kind: str
+    identity: dict[str, Any] = field(default_factory=dict)
+    call_params: dict[str, Any] = field(default_factory=dict)
+
+@dataclass(frozen=True)
+class ProcessDeclaration:
+    capability: str
+    resources: tuple[ResourceClaim, ...] = ()
+    settings: dict[str, Any] = field(default_factory=dict)
+
+_room = None
+_session = None
+_step = ContextVar('capability_step', default={})
+
+def bind_room(room):
+    global _room
+    _room = room
+
+def current_room():
+    return _room
+
+def repo_root() -> Path:
+    return Path(os.environ.get('LINOPE_ROOT') or Path(__file__).resolve().parent.parent)
+
+def kernel_call(operation: str, arguments: dict[str, Any] | None = None):
+    call = {'operation': operation, 'arguments': arguments or {}}
+    if _session is not None:
+        return _session.call({'call': call})
+    import subprocess
+    from connection.transport.kernel_session import kernel_command
+    completed = subprocess.run(
+        [*kernel_command(), 'call', '--', json.dumps(call, ensure_ascii=False)],
+        capture_output=True, text=True, encoding='utf-8', cwd=repo_root(),
+        env={**os.environ, 'LINOPE_ROOT': str(repo_root())},
+    )
+    try:
+        result = json.loads(completed.stdout)
+    except (ValueError, TypeError) as error:
+        raise RuntimeError(completed.stderr.strip() or 'native kernel returned no result') from error
+    if not result.get('ok'):
+        error = result.get('error') or {}
+        raise ValueError(str(error.get('message') or 'native kernel call failed'))
+    return result.get('value')
+
+def parse_selector(selector, allowed):
+    return [tuple(item) for item in kernel_call('memory.parse_selector', {'selector': selector, 'allowed': list(allowed)})]
+
+CLASSES = ('system', 'message', 'task', 'artifact')
+
+def parse_resource_uri(value):
+    return kernel_call('hypermedia.parse_uri', {'uri': value})
+
+def _pointer_payload(text):
+    return kernel_call('communication.syntax', {'text': text}).get('pointer')
+
+def _looks_like_command(text):
+    return bool(kernel_call('communication.syntax', {'text': text}).get('command'))
+
+def emit_notice(payload):
+    if _session is not None:
+        context = _step.get()
+        _session.write({'event': 'notice', 'pid': _session.pid, 'thread': context.get('thread', str(_session.pid)), 'turn_id': context.get('turn_id', ''), 'notice': payload})
+
+class _FileProxy:
+    def resolve(self, path, *, write, base=None):
+        return Path(kernel_call('file.resolve', {'path': str(path), 'write': write, 'base': str(base) if base is not None else None}))
+    def read_text(self, path, *, base=None):
+        return kernel_call('file.read_text', {'path': str(path), 'base': str(base) if base is not None else None})
+    def write_text(self, path, content, *, base=None):
+        return Path(kernel_call('file.write_text', {'path': str(path), 'content': content, 'base': str(base) if base is not None else None}))
+
+class _IdentityProxy:
+    def __init__(self, payload):
+        self.__dict__.update(payload)
+    def resolve_secret(self, name):
+        return kernel_call('identity.resolve_secret', {'name': name})
+
+class _ComputeProxy:
+    def prepare(self, argv, *, cwd, timeout_seconds):
+        return SimpleNamespace(**kernel_call('compute.prepare', {'argv': list(argv), 'cwd': str(cwd), 'timeout_seconds': timeout_seconds}))
+    def run(self, argv, *, cwd, timeout_seconds):
+        result = kernel_call('compute.run', {'argv': list(argv), 'cwd': str(cwd), 'timeout_seconds': timeout_seconds})
+        return SimpleNamespace(**result['completed']), SimpleNamespace(**result['permit'])
+
+class RoomProxy:
+    _native = True
+    def __init__(self, payload):
+        self.shell = SimpleNamespace(**payload['shell'])
+        self.policy = SimpleNamespace(**payload.get('policy', {}))
+        self.filesystem = SimpleNamespace(**payload['filesystem'])
+        self.identity = _IdentityProxy(payload['identity'])
+        self.compute = _ComputeProxy()
+        self.file_io = _FileProxy()
+        self.lifecycle = SimpleNamespace(**payload.get('lifecycle', {}))
+
+class PipeSession:
+    """One pipe reader routes requests and correlated reverse-call replies."""
+    def __init__(self, modules, incoming=None, outgoing=None):
+        self.modules = modules
+        self.incoming = incoming or sys.stdin
+        self.outgoing = outgoing or sys.stdout
+        self.requests = queue.Queue()
+        self.pending = {}
+        self.lock = threading.Lock()
+        self.write_lock = threading.Lock()
+        self.closed = False
+        self.pid = 0
+    def write(self, frame):
+        with self.write_lock:
+            self.outgoing.write(json.dumps(frame, ensure_ascii=False) + '\n')
+            self.outgoing.flush()
+    def call(self, payload):
+        ident = uuid.uuid4().hex
+        reply_queue = queue.Queue()
+        with self.lock:
+            if self.closed:
+                raise RuntimeError('The kernel closed the command door')
+            self.pending[ident] = reply_queue
+        try:
+            context = _step.get()
+            self.write({'event': 'command', **payload, 'call_id': ident, 'thread': context.get('thread', str(self.pid))})
+            reply = reply_queue.get()
+            if reply.get('error'):
+                error_type = {'ValueError': ValueError, 'PermissionError': PermissionError,
+                              'FileNotFoundError': FileNotFoundError, 'KeyError': KeyError,
+                              'LookupError': LookupError, 'TypeError': TypeError}.get(reply.get('error_type'), RuntimeError)
+                raise error_type(str(reply['error']))
+            return reply.get('result')
+        finally:
+            with self.lock:
+                self.pending.pop(ident, None)
+    def read(self):
+        try:
+            for raw in self.incoming:
+                if not raw.strip():
+                    continue
+                try:
+                    frame = json.loads(raw)
+                    if not isinstance(frame, dict):
+                        raise ValueError('The request must be one record')
+                except ValueError as error:
+                    self.write({'event': 'error', 'error_type': type(error).__name__, 'error': str(error)})
+                    continue
+                if frame.get('event') == 'command_result':
+                    with self.lock:
+                        target = self.pending.get(frame.get('call_id'))
+                        if target is None and len(self.pending) == 1 and 'call_id' not in frame:
+                            target = next(iter(self.pending.values()))
+                        if target is not None:
+                            target.put(frame)
+                else:
+                    self.requests.put(frame)
+        finally:
+            with self.lock:
+                self.closed = True
+                for target in self.pending.values():
+                    target.put({'error': 'The kernel closed the command door'})
+            self.requests.put(None)
+    def serve(self):
+        global _session
+        for stream in (self.incoming, self.outgoing):
+            if hasattr(stream, 'reconfigure'):
+                stream.reconfigure(encoding='utf-8')
+        first = self.incoming.readline()
+        if not first:
+            return
+        adapter = None
+        try:
+            activation = json.loads(first).get('activation')
+            if not isinstance(activation, dict):
+                raise ValueError('The startup message does not name this capability')
+            self.pid = int(activation['pid'])
+            os.environ['LINOPE_PID'] = str(self.pid)
+            room = RoomProxy(activation['room'])
+            os.chdir(room.shell.cwd)
+            os.environ.update(getattr(room.shell, 'env', {}))
+            for name in getattr(room.shell, 'env_file_keys', ()):
+                os.environ.pop(name, None)
+            bind_room(room)
+            context = activation['resource_context']
+            grants = tuple(SimpleNamespace(**grant) for grant in context.get('grants', ()))
+            context = SimpleNamespace(**{**context, 'grants': grants})
+            for module in self.modules:
+                factory = getattr(module, 'create_adapter', None)
+                if callable(factory):
+                    try:
+                        inspect.signature(factory).bind(self.modules)
+                    except TypeError:
+                        adapter = factory()
+                    else:
+                        adapter = factory(self.modules)
+                    break
+            if adapter is None:
+                raise RuntimeError('This process has no load')
+            adapter.initialize(context, room=room)
+            _session = self
+            threading.Thread(target=self.read, daemon=True, name='capability-pipe-reader').start()
+            self.write({'event': 'ready', 'pid': self.pid})
+            while True:
+                request = self.requests.get()
+                if request is None or request.get('operation') == 'shutdown':
+                    break
+                token = _step.set(request)
+                try:
+                    if request.get('operation') == 'ping':
+                        if int(request.get('pid', self.pid)) != self.pid:
+                            self.write({'event': 'error', 'error': 'This is not this capability pid'})
+                            continue
+                        reply = {'event': 'pong', 'pid': self.pid, 'seq': request.get('seq'), 'channel': request.get('channel', '')}
+                    else:
+                        handler = adapter.handle_async if getattr(adapter, 'is_async', False) else adapter.handle
+                        result = handler({key: value for key, value in request.items() if key != 'request_id'})
+                        if inspect.isawaitable(result):
+                            result = asyncio.run(result)
+                        reply = {'event': 'result', 'result': result}
+                    reply['thread'] = request.get('thread', str(self.pid))
+                    self.write(reply)
+                except Exception as error:
+                    self.write({'event': 'error', 'error_type': type(error).__name__, 'error': str(error), 'thread': request.get('thread', str(self.pid))})
+                finally:
+                    _step.reset(token)
+        except Exception as error:
+            self.write({'event': 'error', 'error_type': type(error).__name__, 'error': str(error)})
+        finally:
+            if adapter is not None:
+                adapter.shutdown()
+            bind_room(None)
+            _session = None
+
+
+def denial_in_output(exit_code, stderr, signatures):
+    return bool(kernel_call('compute.denial_in_output', {'exit_code': exit_code, 'stderr': stderr, 'signatures': list(signatures)}))

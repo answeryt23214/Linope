@@ -6,7 +6,7 @@
 
 English | [中文](README.zh.md)
 
-Linope is a flexible, general, lightweight agent kernel. A model, a search tool, file handling, and context handling are capabilities. One capability is one peer process, and that process holds its own resource leases. There is no parent-child process tree.
+Linope is a flexible, general, lightweight agent kernel. Models occupy logical compute cores. Search, file handling and context handling run as external peer capability processes holding their own resource leases. There is no parent-child process tree.
 
 Linope builds an agent kernel with the development ideas of a traditional operating-system kernel. As models keep being replaced, the logic and mechanisms inside many agent architectures have to change with them, which frustrates many developers. Linope aims to avoid that by maintaining a kernel that stays flexible and stable. The stable mechanisms live in the kernel, so later development is mainly maintaining that kernel.
 
@@ -18,10 +18,11 @@ If you want to learn Linope's command line, read the [command-line documentation
 
 ## Quick start
 
-Python 3.11 or newer is required. Linope terminal also requires Node.js 20 or newer.
+Build the Rust kernel with a stable Rust toolchain. External Python capabilities require Python 3.11 or newer; the terminal requires Node.js 20 or newer. From this source checkout:
 
 ```sh
-pip install linope
+cargo install --path kernel --locked
+pip install -e .
 linope
 ```
 
@@ -39,7 +40,7 @@ process start context_scheduler
 
 Note the context_scheduler process id. If you forget it, use the `list` command.
 
-The runtime supplies the core model protocol automatically.
+Select the model core configuration with `model use model.openai_chat_model` before sending a question. Model cards stay under `capability/`. Set `LINOPE_ROOT` to the installation directory if moving the binary; `LINOPE_KERNEL` may specify its absolute path.
 
 ```text
 load tool <process id> forever -- capability/prompt/prompt_card/context_scheduler/identity.md

@@ -18,10 +18,9 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit("usage: python -m capability.program <plugin>")
     plugin_path = _plugin_path(arguments[0])
     plugin = _load(plugin_path, f"linope_plugin_{plugin_path.stem}")
-    adapter = _load(Path(__file__).resolve().parent / "process_adapter.py", "linope_process_adapter")
-    from kernel.process.process_runtime.runtime import serve_stdio
+    from capability import process_adapter
 
-    serve_stdio(modules=[plugin, adapter])
+    process_adapter.PipeSession([plugin, process_adapter]).serve()
 
 
 def _plugin_path(raw: str) -> Path:

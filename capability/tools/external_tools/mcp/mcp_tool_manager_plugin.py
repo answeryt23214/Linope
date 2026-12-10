@@ -41,8 +41,8 @@ def capability_profile(capability_id, changes):
     """This process leases a tool resource. MCPHub is outside the kernel."""
 
     del changes
-    from kernel.process.declaration import ProcessDeclaration, ResourceClaim
-    from kernel.resource.definition import ResourceKind
+    from capability.process_adapter import ProcessDeclaration, ResourceClaim
+    from capability.process_adapter import ResourceKind
 
     return ProcessDeclaration(
         capability=capability_id,

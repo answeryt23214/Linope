@@ -1,58 +1,33 @@
-"""A real conversation process asks the model with the prompts it stored."""
-
-from __future__ import annotations
-
+"""The actual Python conversation process uses native commands and model IPC."""
 import json
+import sys
 from pathlib import Path
-
-from kernel.command.events import CollectingEventSink
-from kernel.command.process.clerk import KernelRuntime
+from capability.tests.native_support import NativeKernel, PROJECT
 
 
-def test_with_model_sends_the_prompts_and_returns_the_answer(monkeypatch) -> None:
-    root = Path(__file__).resolve().parents[3]
-    monkeypatch.chdir(root)
-    sink = CollectingEventSink()
-    clerk = KernelRuntime(sink)
-    seen: list[object] = []
-
-    def model_run(body: object, **_kwargs: object) -> str:
-        seen.append(body)
-        return "项目分析在这里"
-
-    clerk.drive.model.run = model_run
-    assert clerk.command("process start context_scheduler") is False
-    pid = next(
-        event.pid
-        for event in sink.events
-        if event.kind == "process.started" and event.pid
-    )
-    prompt = "capability/prompt/prompt_card/context_scheduler"
-    try:
-        assert clerk.serve(
-            lines=[
-                f"load tool {pid} forever -- {prompt}/identity.md",
-                f"load tool {pid} forever -- {prompt}/system_02_tools.md",
-                f"load tool {pid} with model -- 请你详细分析桌面上的Linope项目",
-                "exit",
-            ]
-        ) == 0
-    finally:
-        for process in clerk.processes():
-            if getattr(process, "is_alive", False):
-                process.stop()
-
-    assert seen
-    text = seen[0] if isinstance(seen[0], str) else json.dumps(seen[0], ensure_ascii=False)
-    assert "You are the linope agent" in text
-    assert "Use the read tool" in text or "tools.read" in text
-    assert "请你详细分析桌面上的Linope项目" in text
-    completed = [
-        event.data.get("value")
-        for event in sink.events
-        if event.kind == "command.completed"
-        and "with model" in str(event.data.get("command") or "")
-    ]
-    assert completed == ["项目分析在这里"]
-    failed = [event for event in sink.events if event.kind == "command.failed"]
-    assert failed == []
+def test_with_model_sends_the_prompts_and_returns_the_answer(tmp_path):
+    provider = tmp_path / 'provider.py'
+    recorded = tmp_path / 'seen.json'
+    provider.write_text('''import json,sys
+from pathlib import Path
+request=json.loads(sys.stdin.readline())
+if request['operation']=='resolve':
+    value={'capability':request['capability'],'card_id':'test','provider':'fixture','model':'fixture','context_limit':256000,'call_params':{},'api_key_env':'','env_file':''}
+else:
+    Path(sys.argv[1]).write_text(json.dumps(request['body'],ensure_ascii=False),encoding='utf-8')
+    value='项目分析在这里'
+print(json.dumps({'event':'result','result':value},ensure_ascii=False),flush=True)
+''', encoding='utf-8')
+    with NativeKernel(tmp_path, {'LINOPE_MODEL_DRIVER': json.dumps([sys.executable, str(provider), str(recorded)])}) as kernel:
+        kernel.call('model use model.fixture')
+        pid = kernel.call('process start context_scheduler')['processes'][0]['pid']
+        prompt = PROJECT / 'capability/prompt/prompt_card/context_scheduler'
+        kernel.call(f'load tool {pid} forever -- {prompt / "identity.md"}')
+        kernel.call(f'load tool {pid} forever -- {prompt / "system_02_tools.md"}')
+        result = kernel.call(f'load tool {pid} with model -- 请你详细分析桌面上的Linope项目')
+        assert result == '项目分析在这里'
+        text = recorded.read_text(encoding='utf-8')
+        assert 'You are the linope agent' in text
+        assert 'tools.read' in text or 'Use the read tool' in text
+        assert '请你详细分析桌面上的Linope项目' in text
+        assert not any(event['kind'] == 'command.failed' for event in kernel.events)

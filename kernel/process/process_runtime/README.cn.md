@@ -2,28 +2,8 @@
 
 [English](README.md) | 中文
 
-进程里面真正跑能力插件的地方。激活里写了要加载哪个文件，本目录把它装上，接到工作目录、环境变量和资源句柄，然后一直接请求，直到关掉。人敲的命令在 [`kernel/command`](../../command/README.cn.md)。`process start` 留在启动它的那个进程里；之后的 `load message` 和 `load tool` 打到这里已经打开的适配器上。
+本目录是 Rust 协议与适配器契约，不在内核加载 Python 插件。Python 插件仍由能力层原有 [program.py](../../../capability/program.py) 加载，[process_adapter.py](../../../capability/process_adapter.py) 负责能力侧协议编解码；它们不再导入 Python kernel。
 
-## 每个脚本
+`adapter.rs` 定义 `CapabilityAdapter`：`initialize`、`handle`、`shutdown`。`runtime.rs` 的 `serve` 为原生适配器处理 activation、ready、load、ping/pong 和 shutdown；`command_result` 保留结果、错误、thread，以及可选 call_id/error_type。实际 OS 子进程由 [process_manager](../process_manager/README.cn.md) 管理。
 
-`adapter.py`
-
-插件要做成的样子，名叫 `CapabilityAdapter`。句柄到了调用 `initialize`。一条请求走 `handle`，或者走 `handle_async`。停止前调用 `shutdown`。`is_async` 说它能不能异步。进来的一条请求是这个进程那条线程的当前一步。
-
-`runtime.py`
-
-`open_adapter` 先换上这次启动定好的工作目录，并核对要读的环境变量名字。代码里这一步叫 `apply()`，作用的对象是 [`kernel/environment`](../../environment/README.cn.md) 里的 `KernelEnvironment`。然后再按激活里的路径加载模块。某个模块有 `create_adapter` 时，用它造适配器并 `initialize`。没有的话，工作目录已经换好，但返回的是没有适配器。打开中途失败会先关掉已经造好的适配器，再把错误抛出去。
-
-`close_adapter` 调用 `shutdown`。再关一次也没有事。
-
-`serve_capability` 在同一次调用里打开再关掉，并在结束时用 pid 回调 `on_exit`。适合跑完就走的一次。
-
-`serve_stdio` 是这个进程自己的循环。先读一行启动 JSON，里面必须有 `activation`。然后每来一行请求就落到这个进程的组长 task 上，作为它的当前一步，交给适配器，把回复写回标准输出，直到管道关掉。它不决定调用方要不要只跑一件事。
-
-`__main__.py`
-
-作为程序入口时调用 `serve_stdio`。什么时候退出由拉起它的一方决定。
-
-`__init__.py`
-
-对外仍给出 `CapabilityProcess`、`ProcessActivation`、`ProcessStatus`。这三个名字真正定义在 `process_manager` 和 `process_creat`，这里晚点导入，避免两边互相导入。
+内核持有 task 表、资源池、地址授权与账本。外部适配器只加载业务插件、分派请求和发送通知。反向命令在父内核执行，关联回包由同一个能力侧读取器分派，等待函数不再直接读取 stdin。进程退出后由内核清理同组 task、租约及秘密副本。

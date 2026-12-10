@@ -1,26 +1,27 @@
-"""Render one-shot kernel command values for a human or JSON host."""
-
+"""Render one-shot native kernel values for a human host."""
 from __future__ import annotations
-
 import json
+import os
+import subprocess
 import sys
-from typing import Any
-
-from kernel.command.dispatch import main
-from kernel.command.parser import UsageError
+from pathlib import Path
+from connection.transport.kernel_session import kernel_command
 
 
 def run(argv: list[str]) -> int:
-    """Run a command and choose presentation outside the kernel."""
-
+    environment = {**os.environ, 'LINOPE_ROOT': os.environ.get('LINOPE_ROOT', str(Path(__file__).resolve().parents[1])), 'LINOPE_PYTHON': os.environ.get('LINOPE_PYTHON', sys.executable)}
     try:
-        value = main(argv)
-    except (UsageError, ValueError, KeyError, RuntimeError, OSError) as exc:
-        print(str(exc), file=sys.stderr)
+        if argv[:1] in (['session'], ['terminal']):
+            return subprocess.call([*kernel_command(), *argv], env=environment)
+        completed = subprocess.run([*kernel_command(), *argv], env=environment, text=True, encoding='utf-8', capture_output=True)
+        result = json.loads(completed.stdout)
+    except (OSError, RuntimeError, ValueError) as error:
+        print(str(error), file=sys.stderr)
         return 2
+    if not result.get('ok'):
+        print(str((result.get('error') or {}).get('message') or 'kernel command failed'), file=sys.stderr)
+        return 2
+    value = result.get('value')
     if value is not None:
-        if isinstance(value, str):
-            print(value)
-        else:
-            print(json.dumps(value, ensure_ascii=False, default=str))
-    return 0
+        print(value if isinstance(value, str) else json.dumps(value, ensure_ascii=False))
+    return completed.returncode

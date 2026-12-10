@@ -7,11 +7,29 @@ import os
 import subprocess
 import sys
 import threading
+import shutil
 from json import JSONDecodeError
 from pathlib import Path
 from typing import Any
 
 from connection.transport.jsonl import read_json_line
+
+
+def kernel_command() -> list[str]:
+    """Locate the native kernel; never fall back to a Python kernel."""
+    explicit = os.environ.get("LINOPE_KERNEL", "").strip()
+    if explicit:
+        return [explicit]
+    installed = shutil.which("linope-kernel")
+    if installed:
+        return [installed]
+    root = Path(os.environ.get("LINOPE_ROOT") or Path(__file__).resolve().parents[2])
+    suffix = ".exe" if os.name == "nt" else ""
+    for mode in ("release", "debug"):
+        candidate = root / "kernel" / "target" / mode / f"linope-kernel{suffix}"
+        if candidate.is_file():
+            return [str(candidate)]
+    raise RuntimeError("Native kernel is missing. Build kernel/Cargo.toml or set LINOPE_KERNEL.")
 
 
 class KernelWireError(RuntimeError):
@@ -24,17 +42,19 @@ class KernelWireError(RuntimeError):
 
 
 class KernelSession:
-    """A blocking adapter for ``python -m kernel.command session``."""
+    """A blocking adapter for the native version-one JSONL server."""
 
     def __init__(self, cwd: str | Path | None = None) -> None:
         environment = {
             **os.environ,
             "PYTHONIOENCODING": "utf-8",
             "PYTHONUTF8": "1",
+            "LINOPE_ROOT": os.environ.get("LINOPE_ROOT", str(Path(__file__).resolve().parents[2])),
+            "LINOPE_PYTHON": os.environ.get("LINOPE_PYTHON", sys.executable),
         }
         self._write_lock = threading.Lock()
         self._process = subprocess.Popen(
-            [sys.executable, "-u", "-m", "kernel.command.server"],
+            [*kernel_command(), "server"],
             cwd=str(cwd) if cwd is not None else None,
             env=environment,
             stdin=subprocess.PIPE,

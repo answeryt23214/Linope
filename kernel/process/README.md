@@ -12,7 +12,7 @@ One non-model capability process loads one plugin. The model is managed by
 | Directory | Role |
 |---|---|
 | [`process_creat/`](process_creat/README.md) | Resolve the capability name and pack one `ProcessActivation` |
-| [`process_runtime/`](process_runtime/README.md) | Load the plugin and serve requests inside the process |
+| [`process_runtime/`](process_runtime/README.md) | Native adapter/protocol contract; plugin loading remains capability-owned |
 | [`process_manager/`](process_manager/README.md) | Lifetime of one `CapabilityProcess` |
 
 ## Contract
@@ -21,17 +21,17 @@ Files in this directory own the record. The start command is [`kernel/command/pr
 
 | File | Role |
 |---|---|
-| `profile.py` | Calls the first `capability_profile`. `ProfileUnavailable` is raised before the reconciler when the capability has no usable profile. The card file is not read here. |
-| `declaration.py` | `ProcessDeclaration` is the creation input for non-model processes: a capability, resource claims, and `settings`. Model provider, model id, and temperature are model-scheduler card state. `append_chosen` adds a kind the profile did not claim; a kind already present stays as the profile wrote it. `stamp_memory_space` copies `--change space=` onto the memory claim. |
-| `reconcile.py` | `ProcessReconciler` compiles the declaration, binds leases, builds the room from the record, then spawns. A failed step drops that record. |
-| `resource_record.py` | One in-memory account per pid. Status is `opening`, `ready`, `closing`, or `closed`. |
-| `ledger.py` | One file copy of those accounts, default `.linope/processes.json`. Call results and file bodies stay out of the file. |
+| `profile.rs` | Reads data declarations and allowed changes from the capability table, without importing plugins or model cards. |
+| `declaration.rs` | `ProcessDeclaration` is the creation input for non-model processes: a capability, resource claims, and `settings`. Model provider, model id, and temperature are model-scheduler card state. `append_chosen` adds a kind the profile did not claim; a kind already present stays as the profile wrote it. `stamp_memory_space` copies `--change space=` onto the memory claim. |
+| `reconcile.rs` | `start` resolves external sandbox policy, creates the OS child, compiles/binds resources and sends activation. Failure stops the child, releases leases and discards its record. |
+| `resource_record.rs` | One in-memory account per pid. Status is `opening`, `ready`, `closing`, or `closed`. |
+| `ledger.rs` | One file copy of those accounts, default `.linope/processes.json`. Call results and file bodies stay out of the file. |
 
 ## Which tools a model may use
 
-A folder under [`capability/tools`](../../capability/tools/README.md) only places the file. Which commands a page offers is decided by [`kernel/communication/page.py`](../communication/page.py) from the tools named in the process settings. The kernel does not mark a tool read-only because of its name.
+A folder under [`capability/tools`](../../capability/tools/README.md) only places the file. Which commands a page offers is decided by [`kernel/communication/page.rs`](../communication/page.rs) from the tools named in the process settings. The kernel does not mark a tool read-only because of its name.
 
-Sandbox modes live in [`capability/sandbox`](../../capability/sandbox/README.md). When nobody names one, the default is `read-only`. `permission` is still a `--change` on start. `reconcile.py` records it as a `sandbox/mode` event for the session. [`kernel/environment`](../environment/README.md) enforces the mode on the room: a read-only room rejects file writes, and a confined mode wraps external commands.
+Sandbox policy lives in [`capability/sandbox`](../../capability/sandbox/README.md). Capability declarations select the mode; the external gate resolves roots/scope and `reconcile.rs` passes the resulting policy in activation. [`kernel/environment`](../environment/README.md) enforces the mode on the room: a read-only room rejects file writes, and a confined mode wraps external commands.
 
 Creation order is: take the operating-system pid, open an empty record, write leases from the claims, build the room, then mark the record ready.
 

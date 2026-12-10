@@ -1,0 +1,45 @@
+[package]
+name = "linope-kernel"
+version = "0.1.2"
+edition = "2024"
+description = "Linope native kernel, migrated in place from Python"
+license = "Apache-2.0"
+
+[lib]
+name = "linope_kernel"
+path = "lib.rs"
+
+[[bin]]
+name = "linope-kernel"
+path = "main.rs"
+
+[features]
+test-peer = []
+
+[[bin]]
+name = "linope-kernel-test-peer"
+path = "process/tests/ipc_peer.rs"
+required-features = ["test-peer"]
+test = false
+bench = false
+
+[[test]]
+name = "native-session"
+path = "command/tests/test_session.rs"
+required-features = ["test-peer"]
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+shlex = "1"
+hmac = "0.12"
+url = "2"
+tiny_http = "0.12"
+ctrlc = "3"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+

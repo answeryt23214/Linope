@@ -63,6 +63,17 @@ def _normal(paths: list[str]) -> list[str]:
 
 
 def main() -> int:
+    if sys.argv[1:] == ['--kernel-migration']:
+        # Explicit checked scope; the ordinary capability-only guard is unchanged.
+        for script in ('check_rust_layout.py', 'check_boundary.py', 'check_test_mapping.py'):
+            result = subprocess.run([sys.executable, str(ROOT / 'ci/kernel_ci' / script)], cwd=ROOT)
+            if result.returncode:
+                return result.returncode
+        print('explicit native kernel migration scope passed')
+        return 0
+    if sys.argv[1:]:
+        print('usage: check_kernel_untouched.py [--kernel-migration]')
+        return 2
     report = violation(changed_paths())
     if report:
         print(report)

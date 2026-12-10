@@ -165,6 +165,8 @@ class SandboxFileAccess:
 
 def door_for(room: object | None, workspace: str | None = None) -> SandboxFileAccess:
     """Return the policy-backed file API for a capability room."""
+    if getattr(room, "_native", False):
+        return room.file_io
     filesystem = getattr(room, "filesystem", None)
     policy = getattr(filesystem, "policy", None)
     if not isinstance(policy, dict) or not policy:

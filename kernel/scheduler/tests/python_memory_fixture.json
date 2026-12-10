@@ -1,0 +1,60 @@
+{
+  "actions": [
+    {
+      "content": "你好😀\nfirst",
+      "kind": "user",
+      "operation": "append",
+      "row_state": "asked"
+    },
+    {
+      "content": "answer",
+      "kind": "model",
+      "operation": "append",
+      "row_state": "answered"
+    },
+    {
+      "content": "{\"file\":\"x\"}",
+      "kind": "tool",
+      "operation": "append",
+      "row_state": "resulted"
+    },
+    {
+      "content": "delegated",
+      "kind": "other",
+      "operation": "append",
+      "row_state": ""
+    },
+    {
+      "name": "role",
+      "operation": "system",
+      "place": null,
+      "replace": false,
+      "text": "rules",
+      "until": ""
+    },
+    {
+      "name": "policy",
+      "operation": "system",
+      "place": 1,
+      "replace": false,
+      "text": "policy",
+      "until": "2999-01-01T00:00:00+00:00"
+    },
+    {
+      "name": "role",
+      "operation": "system",
+      "place": null,
+      "replace": false,
+      "text": "updated rules",
+      "until": ""
+    }
+  ],
+  "files": {
+    "rows.jsonl": "{\"class\": \"message\", \"content\": \"你好😀\\nfirst\", \"kind\": \"user\", \"real\": \"message/0\", \"seq\": 1, \"state\": \"asked\", \"time\": \"2026-01-01T00:00:00.123456+00:00\", \"tokens\": 3}\n{\"class\": \"message\", \"content\": \"answer\", \"kind\": \"model\", \"real\": \"message/1\", \"seq\": 2, \"state\": \"answered\", \"time\": \"2026-01-01T00:00:00.123456+00:00\", \"tokens\": 2}\n{\"class\": \"artifact\", \"content\": \"{\\\"file\\\":\\\"x\\\"}\", \"kind\": \"tool\", \"real\": \"artifact/0\", \"seq\": 3, \"state\": \"resulted\", \"time\": \"2026-01-01T00:00:00.123456+00:00\", \"tokens\": 3}\n{\"class\": \"task\", \"content\": \"delegated\", \"kind\": \"other\", \"real\": \"task/0\", \"seq\": 4, \"state\": \"\", \"time\": \"2026-01-01T00:00:00.123456+00:00\", \"tokens\": 3}\n",
+    "state.json": "{\"next\": {\"artifact\": 1, \"message\": 2, \"task\": 1}, \"prompts\": [{\"content\": \"policy\", \"name\": \"policy\", \"until\": \"2999-01-01T00:00:00+00:00\"}, {\"content\": \"updated rules\", \"name\": \"role\", \"until\": \"\"}], \"scope\": \"chat\", \"seq\": 7, \"system\": \"policy\\n\\nupdated rules\", \"system_seq\": 7, \"system_time\": \"2026-01-01T00:00:00.123456+00:00\", \"system_tokens\": 6}"
+  },
+  "reference_commit": "b6263ff6",
+  "resource_id": "shared",
+  "scope": "chat",
+  "when": "2026-01-01T00:00:00.123456+00:00"
+}
