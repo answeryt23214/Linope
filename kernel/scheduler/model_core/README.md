@@ -13,6 +13,6 @@ registers and its own turn. A model call that has started is allowed to finish.
 Consecutive model requests stay on the same core until the task waits or ends.
 
 `model cores <count>` sets the number of model cores, defaulting to one.
-`model use` installs one provider card on every core. `model.py` calls
+`model use` installs one provider card on every core. `model.rs` calls
 `capability.model.model_runtime` directly. Models have no pid and no
 process-resource ledger entry.

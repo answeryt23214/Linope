@@ -6,31 +6,31 @@ A request names a resource kind and an identity. It does not name a pid. This di
 
 ## Each script
 
-`hints.py`
+`hints.rs`
 
 Lists the processes that still hold this resource, read from the ledger. The code calls one such row a `Seat`. It is that process's load right now: how many items are waiting, how many are already claimed, whether the context window is full, how long the last round trip took, and whether this resource may be shared. There is no second busy table. `one_resource` requires these processes to hold the same resource. Separate copies cannot be treated as one pool of work.
 
-`pick.py`
+`pick.rs`
 
 Picks one process that can still take new work. Two or fewer candidates keep the one with less work on hand. More than two draws two at random and keeps the one with less work on hand. The order is claimed items, waiting items, latest round-trip time, then process id.
 
-`process_scale.py`
+`process_scale.rs`
 
 Opens another peer process, or asks an idle peer to stop. `open_peer` calls the reconciler to open one, and refuses once the process count is at the ceiling. `close_idle` asks idle processes to stop and leaves at least the floor count. A process that still has work stays. A process that belongs to a service stays. `reconciler_opener` wraps one `reconciler.start` as the function that opens another process.
 
-`inflight.py`
+`inflight.rs`
 
 How many model replies may be waited on at once. `sample` records one round trip and keeps the next allowance between the minimum and the maximum. A longer round trip tightens it. A shorter one lets it rise.
 
-`relieve.py`
+`relieve.rs`
 
 When [`kernel/calculate`](../calculate/README.md) reports pressure, opens one more thread for that process. Several reasons at once still add only one thread. A missing record stays at 1.
 
-`route.py`
+`route.rs`
 
 Re-exports `kernel.scheduler.route`. The choice is not written in this file.
 
-`__init__.py`
+`mod.rs`
 
 Exports `route` only.
 

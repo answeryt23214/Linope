@@ -61,60 +61,20 @@ class RunCodePluginTest(unittest.TestCase):
         self.assertIn("alpha", payload["result"])
 
     def test_write_follows_the_bound_room(self) -> None:
-        import os
-
-        from kernel.environment import (
-            HostExecutionPolicy,
-            KernelEnvironment,
-            ProcessEnvironment,
-            using_room,
-        )
-
+        from capability.tests.native_support import native_tool
+        plugin = Path(__file__).resolve().parents[1] / 'run_code_plugin.py'
         with tempfile.TemporaryDirectory() as directory:
-            shell = ProcessEnvironment.current(
-                pid=os.getpid(),
-                capability_id="tools.run_code",
-                cwd=directory,
-            )
-            readonly = KernelEnvironment.build(
-                shell=shell,
-                policy=HostExecutionPolicy(),
-                max_concurrent_tasks=1,
-                max_sync_workers=1,
-                access_mode="read-only",
-                confine=False,
-            )
-            code = "return tools.write({'file_path': 'made.txt', 'content': 'hello'})"
-            with using_room(readonly):
-                denied = json.loads(
-                    self.run_code.dispatch(
-                        "run_code",
-                        {"code": code, "description": "Try to write a file"},
-                        workspace=directory,
-                    )
-                )
-            self.assertTrue(denied["success"], denied)
-            self.assertFalse(denied["result"]["success"])
-            self.assertFalse((Path(directory) / "made.txt").exists())
-
-            writable = KernelEnvironment.build(
-                shell=shell,
-                policy=HostExecutionPolicy(),
-                max_concurrent_tasks=1,
-                max_sync_workers=1,
-                access_mode="workspace-write",
-                confine=False,
-            )
-            with using_room(writable):
-                allowed = json.loads(
-                    self.run_code.dispatch(
-                        "run_code",
-                        {"code": code, "description": "Write a file"},
-                        workspace=directory,
-                    )
-                )
-            self.assertTrue(allowed["success"], allowed)
-            self.assertEqual((Path(directory) / "made.txt").read_text(encoding="utf-8"), "hello")
+            root = Path(directory)
+            body = {'code': "return tools.write({'file_path': 'made.txt', 'content': 'hello'})", 'description': 'Write a file'}
+            with native_tool(plugin, root, 'read-only') as load:
+                denied = load(body)
+            self.assertTrue(denied['success'], denied)
+            self.assertFalse(denied['result']['success'])
+            self.assertFalse((root / 'made.txt').exists())
+            with native_tool(plugin, root, 'workspace-write') as load:
+                allowed = load(body)
+            self.assertTrue(allowed['success'], allowed)
+            self.assertEqual((root / 'made.txt').read_text(encoding='utf-8'), 'hello')
 
     def test_rejects_calling_itself(self) -> None:
         payload = json.loads(

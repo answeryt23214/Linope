@@ -1,0 +1,1246 @@
+{
+  "reference_commit": "b6263ff6",
+  "mapping_level": "behavior-group",
+  "note": "Groups combine old test functions into native suites. This is a traceability map, not a line or branch coverage percentage. Reference implementation tests are run independently; platform integration must also run on its platform.",
+  "groups": [
+    {
+      "python_file": "kernel/command/tests/test_clerk.py",
+      "python_tests": [
+        "test_two_starts_return_before_the_window_closes",
+        "test_create_writes_a_file_without_leaving_the_window",
+        "test_a_one_shot_start_still_waits",
+        "test_ask_reaches_the_living_window",
+        "test_a_typed_line_and_exit_are_journaled",
+        "test_an_unknown_line_uses_the_command_table"
+      ],
+      "rust": [
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_contracts.rs",
+          "tests": [
+            "event_optional_fields_match_the_python_wire",
+            "result_has_exactly_one_value_or_error"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/command/tests/test_command_result.py",
+      "python_tests": [
+        "test_nested_command_returns_structured_value"
+      ],
+      "rust": [
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_contracts.rs",
+          "tests": [
+            "event_optional_fields_match_the_python_wire",
+            "result_has_exactly_one_value_or_error"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/command/tests/test_file_env.py",
+      "python_tests": [
+        "test_create_writes_one_line_and_hides_the_value",
+        "test_load_env_names_an_existing_file",
+        "test_started_process_uses_that_env_file",
+        "test_the_capability_program_gets_only_its_own_secret"
+      ],
+      "rust": [
+        {
+          "file": "kernel/environment/tests/test_native_environment.rs",
+          "tests": [
+            "file_door_enforces_roots_missing_tails_secrets_and_read_only_packages",
+            "symlink_then_parent_cannot_escape_the_file_door",
+            "only_named_secrets_are_copied_and_resolvable",
+            "host_limits_and_supervisor_deadlines_remain_separate_from_virtual_pages"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/command/tests/test_model.py",
+      "python_tests": [
+        "test_model_cores_command_resizes_an_idle_runtime",
+        "test_model_cores_command_rejects_a_live_turn",
+        "test_model_run_forwards_text_and_reasoning_notices"
+      ],
+      "rust": [
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        },
+        {
+          "file": "kernel/scheduler/model_core/tests/test_cores.rs",
+          "tests": [
+            "resizing_and_repeated_use_keep_effective_configuration",
+            "error_releases_the_core_without_retrying",
+            "two_cores_execute_independently_and_a_third_call_reports_busy",
+            "busy_calls_cannot_be_preempted_or_reconfigured"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/command/tests/test_runtime_pointers.py",
+      "python_tests": [
+        "test_command_pointers_do_not_require_a_runtime_context",
+        "test_resource_uri_pointer_keeps_its_address"
+      ],
+      "rust": [
+        {
+          "file": "kernel/hypermedia/tests/test_native_http.rs",
+          "tests": [
+            "state_menus_and_opaque_uri_roundtrips_match_the_reference",
+            "memory_pages_select_rows_and_expose_commands_without_executing_them",
+            "real_loopback_http_preserves_ledger_fields_and_cleans_the_server_marker",
+            "invalid_ledger_rows_are_ignored_and_missing_body_reports_404"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/command/tests/test_server_task_step.py",
+      "python_tests": [
+        "test_a_task_step_is_sent_before_the_command_returns",
+        "test_ipc_forwards_each_task_without_mixing_registers",
+        "test_the_next_command_is_read_while_a_turn_is_open",
+        "test_a_command_without_a_value_still_completes"
+      ],
+      "rust": [
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_contracts.rs",
+          "tests": [
+            "event_optional_fields_match_the_python_wire",
+            "result_has_exactly_one_value_or_error"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/command/tests/test_service.py",
+      "python_tests": [
+        "test_two_living_pids_become_one_service",
+        "test_a_missing_pid_writes_nothing",
+        "test_a_closed_pid_writes_nothing",
+        "test_a_dead_process_writes_nothing",
+        "test_one_bad_pid_does_not_keep_a_partial_service",
+        "test_a_repeated_pid_writes_nothing",
+        "test_get_finds_a_service_by_its_number",
+        "test_the_first_living_process_is_the_entry",
+        "test_living_process_is_still_an_entry",
+        "test_multiple_processes_use_the_lowest_member",
+        "test_membership_controls_the_entry",
+        "test_service_load_hands_the_entry_the_same_load_message_line",
+        "test_service_load_with_a_word_for_a_number_sends_nothing",
+        "test_service_load_of_a_missing_service_sends_nothing",
+        "test_arrived_words_go_to_the_entry_as_load_message",
+        "test_arrived_words_for_a_missing_service_are_not_handed",
+        "test_service_load_without_a_window_sends_nothing"
+      ],
+      "rust": [
+        {
+          "file": "kernel/communication/tests/test_native_channel.rs",
+          "tests": [
+            "memory_channel_reads_all_rows_after_a_sequence_and_preserves_address_strings",
+            "command_offers_only_advertise_explicit_catalog_schemas",
+            "services_validate_all_members_before_writing_and_select_monotonic_ids"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/command/tests/test_session_wire.py",
+      "python_tests": [
+        "test_a_real_session_emits_only_structured_events"
+      ],
+      "rust": [
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_contracts.rs",
+          "tests": [
+            "event_optional_fields_match_the_python_wire",
+            "result_has_exactly_one_value_or_error"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/communication/tests/test_address.py",
+      "python_tests": [
+        "test_address_zero_can_differ_and_still_share_one_real_name",
+        "test_a_class_outside_the_space_is_refused",
+        "test_a_written_range_reads_only_those_addresses",
+        "test_the_old_name_check_still_refuses_another_scope",
+        "test_a_named_address_stays_inside_the_pointer_space"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/tests/test_native_memory.rs",
+          "tests": [
+            "local_format_is_compatible_with_python_in_both_directions",
+            "concurrent_appends_do_not_lose_or_reuse_addresses",
+            "joining_a_shared_memory_does_not_backfill_local_addresses",
+            "class_and_resource_authorization_happen_before_writes",
+            "local_reopen_keeps_rows_but_drops_page_tables",
+            "expiration_order_and_replacement_match_existing_storage",
+            "backend_config_and_legacy_sqlite_selection",
+            "cache_eviction_does_not_change_stored_content",
+            "budgets_count_json_separator_spaces_and_refuse_oversize"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/communication/tests/test_channel.py",
+      "python_tests": [
+        "test_the_kernel_does_not_name_a_transport",
+        "test_memory_channel_reads_every_row_after_a_seq",
+        "test_deliver_passes_the_address_string_through",
+        "test_publish_names_a_topic",
+        "test_a_missing_channel_is_refused"
+      ],
+      "rust": [
+        {
+          "file": "kernel/communication/tests/test_native_channel.rs",
+          "tests": [
+            "memory_channel_reads_all_rows_after_a_sequence_and_preserves_address_strings",
+            "command_offers_only_advertise_explicit_catalog_schemas",
+            "services_validate_all_members_before_writing_and_select_monotonic_ids"
+          ]
+        },
+        {
+          "file": "kernel/hypermedia/tests/test_native_http.rs",
+          "tests": [
+            "state_menus_and_opaque_uri_roundtrips_match_the_reference",
+            "memory_pages_select_rows_and_expose_commands_without_executing_them",
+            "real_loopback_http_preserves_ledger_fields_and_cleans_the_server_marker",
+            "invalid_ledger_rows_are_ignored_and_missing_body_reports_404"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/communication/tests/test_follow.py",
+      "python_tests": [
+        "test_context_scheduler_turn_uses_the_kernel"
+      ],
+      "rust": [
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/communication/tests/test_offers.py",
+      "python_tests": [
+        "test_a_page_can_carry_a_command_the_context_scheduler_chose"
+      ],
+      "rust": [
+        {
+          "file": "kernel/communication/tests/test_native_channel.rs",
+          "tests": [
+            "memory_channel_reads_all_rows_after_a_sequence_and_preserves_address_strings",
+            "command_offers_only_advertise_explicit_catalog_schemas",
+            "services_validate_all_members_before_writing_and_select_monotonic_ids"
+          ]
+        },
+        {
+          "file": "kernel/hypermedia/tests/test_native_http.rs",
+          "tests": [
+            "state_menus_and_opaque_uri_roundtrips_match_the_reference",
+            "memory_pages_select_rows_and_expose_commands_without_executing_them",
+            "real_loopback_http_preserves_ledger_fields_and_cleans_the_server_marker",
+            "invalid_ledger_rows_are_ignored_and_missing_body_reports_404"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/communication/tests/test_verify.py",
+      "python_tests": [
+        "test_communication_does_not_parse_model_output"
+      ],
+      "rust": [
+        {
+          "file": "kernel/communication/tests/test_native_channel.rs",
+          "tests": [
+            "memory_channel_reads_all_rows_after_a_sequence_and_preserves_address_strings",
+            "command_offers_only_advertise_explicit_catalog_schemas",
+            "services_validate_all_members_before_writing_and_select_monotonic_ids"
+          ]
+        },
+        {
+          "file": "kernel/hypermedia/tests/test_native_http.rs",
+          "tests": [
+            "state_menus_and_opaque_uri_roundtrips_match_the_reference",
+            "memory_pages_select_rows_and_expose_commands_without_executing_them",
+            "real_loopback_http_preserves_ledger_fields_and_cleans_the_server_marker",
+            "invalid_ledger_rows_are_ignored_and_missing_body_reports_404"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/environment/tests/test_file_and_command_sandbox.py",
+      "python_tests": [
+        "test_modes_and_writable_roots_come_from_the_sandbox",
+        "test_file_door_blocks_escape_and_secrets",
+        "test_read_only_file_door_rejects_writes",
+        "test_read_only_command_can_start_and_a_missing_runner_fails_closed",
+        "test_danger_full_access_is_not_wrapped",
+        "test_host_scope_allows_home_and_a_drive_root",
+        "test_windows_names_a_temp_directory_inside_the_workspace",
+        "test_a_confined_mode_without_an_isolator_is_refused"
+      ],
+      "rust": [
+        {
+          "file": "kernel/environment/tests/test_native_environment.rs",
+          "tests": [
+            "file_door_enforces_roots_missing_tails_secrets_and_read_only_packages",
+            "symlink_then_parent_cannot_escape_the_file_door",
+            "only_named_secrets_are_copied_and_resolvable",
+            "host_limits_and_supervisor_deadlines_remain_separate_from_virtual_pages"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/hypermedia/tests/test_memory_page.py",
+      "python_tests": [
+        "test_only_the_named_rows_are_shown_and_addresses_are_not_linked",
+        "test_command_links_carry_their_pointer_pid_and_schema",
+        "test_a_handle_changes_when_the_seq_changes",
+        "test_a_memory_projection_lists_addresses_without_commands",
+        "test_a_process_page_names_the_memory_entity",
+        "test_stop_is_not_followed_with_the_bare_pid"
+      ],
+      "rust": [
+        {
+          "file": "kernel/hypermedia/tests/test_native_http.rs",
+          "tests": [
+            "state_menus_and_opaque_uri_roundtrips_match_the_reference",
+            "memory_pages_select_rows_and_expose_commands_without_executing_them",
+            "real_loopback_http_preserves_ledger_fields_and_cleans_the_server_marker",
+            "invalid_ledger_rows_are_ignored_and_missing_body_reports_404"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/hypermedia/tests/test_minimal.py",
+      "python_tests": [
+        "test_resource_kinds_are_only_the_process_resources",
+        "test_page_menu_has_only_state_actions",
+        "test_resource_uris_keep_the_handle_opaque"
+      ],
+      "rust": [
+        {
+          "file": "kernel/hypermedia/tests/test_native_http.rs",
+          "tests": [
+            "state_menus_and_opaque_uri_roundtrips_match_the_reference",
+            "memory_pages_select_rows_and_expose_commands_without_executing_them",
+            "real_loopback_http_preserves_ledger_fields_and_cleans_the_server_marker",
+            "invalid_ledger_rows_are_ignored_and_missing_body_reports_404"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/load_balancing/tests/test_route.py",
+      "python_tests": [
+        "test_route_without_a_channel_does_not_name_one"
+      ],
+      "rust": [
+        {
+          "file": "kernel/load_balancing/tests/test_native_route.rs",
+          "tests": [
+            "picks_and_scaling_respect_capacity_budget_sharing_and_service_protection",
+            "inflight_samples_stay_within_limits_and_relief_never_uses_context_full_as_a_worker_trigger",
+            "route_requires_a_channel_and_valid_reservation_before_delivery"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_ask_queue.py",
+      "python_tests": [
+        "test_a_second_ask_waits_for_the_first",
+        "test_a_short_wait_returns_quietly",
+        "test_a_threaded_process_accepts_another_line_and_releases_on_the_last",
+        "test_a_ready_line_marks_a_process_that_accepts_threads",
+        "test_a_new_line_still_does_not_wait"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_records.rs",
+          "tests": [
+            "records_reopen_strictly_and_reaping_detects_a_reused_identity",
+            "catalog_errors_and_explicit_commands_do_not_depend_on_an_interpreter",
+            "receipt_waits_are_quiet_until_the_result_arrives"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_calculate.py",
+      "python_tests": [
+        "test_text_tokens_match_the_kernel_estimate",
+        "test_an_image_adds_tokens",
+        "test_full_context_does_not_add_a_helper",
+        "test_busy_handoff_adds_one_helper",
+        "test_channel_peer_while_with_adds_one_helper",
+        "test_sleeping_alone_does_not_add",
+        "test_repeated_context_pressure_does_not_add_workers"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/load_balancing/tests/test_native_route.rs",
+          "tests": [
+            "picks_and_scaling_respect_capacity_budget_sharing_and_service_protection",
+            "inflight_samples_stay_within_limits_and_relief_never_uses_context_full_as_a_worker_trigger",
+            "route_requires_a_channel_and_valid_reservation_before_delivery"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_chosen_resources.py",
+      "python_tests": [
+        "test_with_is_parsed_as_extra_resources",
+        "test_model_is_not_a_resource"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_command_convention.py",
+      "python_tests": [
+        "test_marker_commands_are_not_accepted",
+        "test_process_start_is_a_command"
+      ],
+      "rust": [
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_declaration.py",
+      "python_tests": [
+        "test_space_is_stamped_onto_the_memory_claim"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_native_parser.rs",
+          "tests": [
+            "quotes_body_repeat_flags_and_global_environment_keep_their_values",
+            "duration_aliases_and_invalid_markers_are_checked"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_listen.py",
+      "python_tests": [
+        "test_load_reaches_the_waiting_adapter",
+        "test_tool_body_stays_a_mapping",
+        "test_ping_comes_from_the_process_and_adds_no_lease",
+        "test_wrong_sequence_is_not_an_answer",
+        "test_a_dead_process_does_not_answer",
+        "test_adapter_stays_open_until_the_process_closes",
+        "test_load_without_an_id_is_refused",
+        "test_a_short_id_is_refused",
+        "test_full_id_reaches_only_that_process",
+        "test_a_wrong_id_lists_the_living_ones",
+        "test_once_closes_after_one_delivered_load",
+        "test_ping_does_not_finish_a_once_process",
+        "test_a_wrong_id_does_not_finish_a_once_process",
+        "test_same_window_can_list_show_and_trace",
+        "test_a_crashed_capability_does_not_stop_the_other",
+        "test_a_prompt_file_is_kept_in_memory_and_sent_with_the_next_question",
+        "test_a_trailing_mark_replaces_the_system_prompt",
+        "test_show_prints_the_words_kept_in_memory",
+        "test_later_prompt_files_stay_and_a_place_inserts",
+        "test_a_reply_slower_than_a_ping_is_kept",
+        "test_a_status_line_stays_a_notice_until_the_reply",
+        "test_a_text_fragment_is_shown_before_the_reply",
+        "test_an_exited_process_is_still_reported_gone",
+        "test_a_prompt_file_without_memory_is_refused",
+        "test_shared_memory_keeps_system_model_and_tool_output",
+        "test_ask_hands_the_task_and_writes_the_result_back",
+        "test_ask_without_memory_sends_the_task_text",
+        "test_a_tool_string_is_sent_unchanged",
+        "test_a_path_without_a_term_is_a_question",
+        "test_a_missing_termed_file_is_an_error",
+        "test_an_expired_file_is_reported_once",
+        "test_show_accepts_an_address",
+        "test_load_tool_accepts_an_address",
+        "test_an_address_is_read_on_the_first_page",
+        "test_a_bad_address_is_refused_before_the_question"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_records.rs",
+          "tests": [
+            "records_reopen_strictly_and_reaping_detects_a_reused_identity",
+            "catalog_errors_and_explicit_commands_do_not_depend_on_an_interpreter",
+            "receipt_waits_are_quiet_until_the_result_arrives"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_program_table.py",
+      "python_tests": [
+        "test_the_model_card_accepts_runtime_changes",
+        "test_an_unknown_name_is_not_called_a_missing_profile",
+        "test_a_row_without_a_command_is_refused",
+        "test_the_kernel_does_not_choose_the_program_language",
+        "test_a_start_line_runs_the_table_command",
+        "test_context_scheduler_is_the_linope_command",
+        "test_file_tools_defer_scope_to_the_runtime_sandbox",
+        "test_a_manifest_command_is_executed_unchanged"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_records.rs",
+          "tests": [
+            "records_reopen_strictly_and_reaping_detects_a_reused_identity",
+            "catalog_errors_and_explicit_commands_do_not_depend_on_an_interpreter",
+            "receipt_waits_are_quiet_until_the_result_arrives"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_protocol_events.py",
+      "python_tests": [
+        "test_runtime_frames_notice_before_final_result",
+        "test_parent_delivers_notice_to_the_active_exchange",
+        "test_a_command_reply_keeps_the_asking_thread"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_records.rs",
+          "tests": [
+            "records_reopen_strictly_and_reaping_detects_a_reused_identity",
+            "catalog_errors_and_explicit_commands_do_not_depend_on_an_interpreter",
+            "receipt_waits_are_quiet_until_the_result_arrives"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_resource_record.py",
+      "python_tests": [
+        "test_one_process_has_one_record_and_its_handles",
+        "test_another_process_cannot_use_the_handle",
+        "test_share_is_only_the_named_kind",
+        "test_startup_failure_discards_the_record",
+        "test_once_closes_the_record_and_a_call_adds_no_line",
+        "test_reaper_closes_a_dead_process",
+        "test_reaping_a_saved_book_does_not_need_a_live_service",
+        "test_a_new_kind_registers_without_a_pool_change",
+        "test_memory_scope_is_the_only_address_space"
+      ],
+      "rust": [
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_records.rs",
+          "tests": [
+            "records_reopen_strictly_and_reaping_detects_a_reused_identity",
+            "catalog_errors_and_explicit_commands_do_not_depend_on_an_interpreter",
+            "receipt_waits_are_quiet_until_the_result_arrives"
+          ]
+        },
+        {
+          "file": "kernel/command/tests/test_session.rs",
+          "tests": [
+            "native_session_accepts_commands_and_has_no_python_dependency",
+            "actual_native_peer_supports_ping_load_and_resource_cleanup",
+            "reverse_commands_do_not_deadlock_the_pipe_reader",
+            "fragmented_ready_and_late_pong_do_not_become_load_results",
+            "broken_peer_closes_its_ledger_and_returns_a_correlated_error",
+            "shared_memory_prompt_loading_services_and_once_are_integrated",
+            "two_native_model_cores_use_the_provider_protocol_and_stream_notices",
+            "malformed_requests_do_not_end_the_session",
+            "one_shot_commands_work_from_an_unrelated_working_directory",
+            "startup_timeout_kills_the_child_and_threaded_replies_are_demultiplexed",
+            "wrong_pong_does_not_answer_and_a_bad_request_does_not_close_other_processes",
+            "prompt_order_replacement_addresses_and_tool_memory_match_the_old_commands",
+            "eof_releases_processes_and_secret_copies_without_requiring_exit",
+            "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_thread_runtime.py",
+      "python_tests": [
+        "test_land_stores_this_step_and_names_the_next",
+        "test_two_threads_keep_separate_program_counters",
+        "test_the_resource_ledger_does_not_store_a_program_counter",
+        "test_a_step_copies_the_task_and_keeps_the_full_command",
+        "test_a_question_without_a_new_step_is_still_copied"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/turn/tests/test_book.rs",
+          "tests": [
+            "free_core_takes_queue_head_and_waiter_returns_to_tail",
+            "duplicate_admission_does_not_duplicate_a_task",
+            "tasks_share_a_group_but_keep_their_own_registers_and_events"
+          ]
+        },
+        {
+          "file": "kernel/scheduler/turn/tests/test_native_drive.rs",
+          "tests": [
+            "two_cores_run_together_and_a_waiting_task_takes_the_first_released_core"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_records.rs",
+          "tests": [
+            "records_reopen_strictly_and_reaping_detects_a_reused_identity",
+            "catalog_errors_and_explicit_commands_do_not_depend_on_an_interpreter",
+            "receipt_waits_are_quiet_until_the_result_arrives"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/process/tests/test_tool_permissions.py",
+      "python_tests": [
+        "test_the_default_mode_is_read_only",
+        "test_an_approved_mode_is_the_mode_that_was_named",
+        "test_the_context_scheduler_does_not_choose_a_sandbox_mode"
+      ],
+      "rust": [
+        {
+          "file": "kernel/environment/tests/test_native_environment.rs",
+          "tests": [
+            "file_door_enforces_roots_missing_tails_secrets_and_read_only_packages",
+            "symlink_then_parent_cannot_escape_the_file_door",
+            "only_named_secrets_are_copied_and_resolvable",
+            "host_limits_and_supervisor_deadlines_remain_separate_from_virtual_pages"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/scheduler/model_core/tests/test_cores.py",
+      "python_tests": [
+        "test_resizing_copies_the_current_card_to_new_cores",
+        "test_a_repeat_use_keeps_the_applied_model_and_address",
+        "test_resizing_rejects_zero_and_can_shrink_when_idle"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/model_core/tests/test_cores.rs",
+          "tests": [
+            "resizing_and_repeated_use_keep_effective_configuration",
+            "error_releases_the_core_without_retrying",
+            "two_cores_execute_independently_and_a_third_call_reports_busy",
+            "busy_calls_cannot_be_preempted_or_reconfigured"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/scheduler/tests/test_dispatch.py",
+      "python_tests": [
+        "test_the_scheduler_exports_route_only",
+        "test_a_thread_is_a_task_with_its_own_program_counter"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/turn/tests/test_book.rs",
+          "tests": [
+            "free_core_takes_queue_head_and_waiter_returns_to_tail",
+            "duplicate_admission_does_not_duplicate_a_task",
+            "tasks_share_a_group_but_keep_their_own_registers_and_events"
+          ]
+        },
+        {
+          "file": "kernel/load_balancing/tests/test_native_route.rs",
+          "tests": [
+            "picks_and_scaling_respect_capacity_budget_sharing_and_service_protection",
+            "inflight_samples_stay_within_limits_and_relief_never_uses_context_full_as_a_worker_trigger",
+            "route_requires_a_channel_and_valid_reservation_before_delivery"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/scheduler/tests/test_memory_access.py",
+      "python_tests": [
+        "test_an_expired_section_drops_on_read_and_survives_reopen",
+        "test_a_new_memory_is_a_scope_handle",
+        "test_a_row_keeps_the_original_text",
+        "test_prompt_budget_raises_when_the_page_exceeds_the_limit",
+        "test_the_prompt_budget_uses_the_model_limit",
+        "test_a_named_lookup_is_not_an_access_right",
+        "test_the_public_address_entry_is_the_scheduler"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/tests/test_native_memory.rs",
+          "tests": [
+            "local_format_is_compatible_with_python_in_both_directions",
+            "concurrent_appends_do_not_lose_or_reuse_addresses",
+            "joining_a_shared_memory_does_not_backfill_local_addresses",
+            "class_and_resource_authorization_happen_before_writes",
+            "local_reopen_keeps_rows_but_drops_page_tables",
+            "expiration_order_and_replacement_match_existing_storage",
+            "backend_config_and_legacy_sqlite_selection",
+            "cache_eviction_does_not_change_stored_content",
+            "budgets_count_json_separator_spaces_and_refuse_oversize"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/scheduler/tests/test_virtual_memory.py",
+      "python_tests": [
+        "test_local_keeps_rows_and_drops_pages_after_a_new_runtime",
+        "test_local_pages_round_trip_in_one_runtime",
+        "test_concurrent_appends_do_not_lose_a_row",
+        "test_releasing_the_cache_does_not_delete_the_row",
+        "test_revoke_unloads_the_entity_and_keeps_the_stored_row",
+        "test_reaper_accepts_a_ready_account",
+        "test_host_limits_are_not_memory_pages",
+        "test_the_memory_command_records_the_chosen_backend",
+        "test_an_old_sqlite_config_reads_as_memory"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/tests/test_native_memory.rs",
+          "tests": [
+            "local_format_is_compatible_with_python_in_both_directions",
+            "concurrent_appends_do_not_lose_or_reuse_addresses",
+            "joining_a_shared_memory_does_not_backfill_local_addresses",
+            "class_and_resource_authorization_happen_before_writes",
+            "local_reopen_keeps_rows_but_drops_page_tables",
+            "expiration_order_and_replacement_match_existing_storage",
+            "backend_config_and_legacy_sqlite_selection",
+            "cache_eviction_does_not_change_stored_content",
+            "budgets_count_json_separator_spaces_and_refuse_oversize"
+          ]
+        },
+        {
+          "file": "kernel/process/tests/test_native_resources.rs",
+          "tests": [
+            "resource_keys_and_tokens_match_the_frozen_python_reference",
+            "explicit_share_is_required_and_parameters_do_not_change_identity",
+            "python_canonical_numbers_and_unicode_are_preserved",
+            "grant_payload_does_not_disclose_entity_identity",
+            "shared_leases_survive_one_holder_and_old_handles_are_rejected",
+            "exclusive_reacquisition_advances_fencing_token",
+            "custom_kind_and_failed_loader_roll_back_leases",
+            "declaration_changes_are_validated_before_commit",
+            "budgets_use_unicode_characters_and_reserve_output_room"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/scheduler/turn/tests/test_book.py",
+      "python_tests": [
+        "test_one_process_holds_the_model",
+        "test_a_waiting_task_lets_the_next_task_ask",
+        "test_a_wait_lets_the_next_process_ask",
+        "test_ready_tasks_take_whichever_core_becomes_free",
+        "test_a_finished_wait_stands_at_the_back"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/turn/tests/test_book.rs",
+          "tests": [
+            "free_core_takes_queue_head_and_waiter_returns_to_tail",
+            "duplicate_admission_does_not_duplicate_a_task",
+            "tasks_share_a_group_but_keep_their_own_registers_and_events"
+          ]
+        },
+        {
+          "file": "kernel/scheduler/turn/tests/test_native_drive.rs",
+          "tests": [
+            "two_cores_run_together_and_a_waiting_task_takes_the_first_released_core"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/scheduler/turn/tests/test_lend.py",
+      "python_tests": [
+        "test_one_sentence_asks_once",
+        "test_a_second_sentence_waits_until_the_first_model_call_ends",
+        "test_a_second_message_to_a_threaded_process_is_a_new_task",
+        "test_a_second_message_to_a_busy_process_is_refused",
+        "test_two_cores_run_together_and_the_next_sentence_takes_the_first_free_core"
+      ],
+      "rust": [
+        {
+          "file": "kernel/scheduler/turn/tests/test_book.rs",
+          "tests": [
+            "free_core_takes_queue_head_and_waiter_returns_to_tail",
+            "duplicate_admission_does_not_duplicate_a_task",
+            "tasks_share_a_group_but_keep_their_own_registers_and_events"
+          ]
+        },
+        {
+          "file": "kernel/scheduler/turn/tests/test_native_drive.rs",
+          "tests": [
+            "two_cores_run_together_and_a_waiting_task_takes_the_first_released_core"
+          ]
+        }
+      ]
+    },
+    {
+      "python_file": "kernel/trace/tests/test_journal.py",
+      "python_tests": [
+        "test_two_appends_come_back_in_order",
+        "test_log_prints_every_line_and_one_process",
+        "test_log_without_a_file_says_so"
+      ],
+      "rust": [
+        {
+          "file": "kernel/trace/tests/test_native_journal.rs",
+          "tests": [
+            "journal_preserves_lines_and_activity_reuse_drops_only_target_pid",
+            "offline_log_filters_a_pid_and_reports_missing_journals"
+          ]
+        }
+      ]
+    }
+  ]
+}

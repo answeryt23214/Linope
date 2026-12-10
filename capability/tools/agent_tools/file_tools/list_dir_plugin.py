@@ -79,7 +79,7 @@ def list_dir(path: Optional[str] = None, workspace: Optional[str] = None) -> str
 
 
 def _root(path: str, workspace: Optional[str]) -> Path:
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
     from capability.sandbox.access import door_for
 
     door = door_for(current_room(), workspace)

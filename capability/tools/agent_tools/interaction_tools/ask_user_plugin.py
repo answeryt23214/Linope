@@ -126,8 +126,8 @@ def _error(message: str, **details: Any) -> str:
 
 def capability_profile(capability_id, changes):
     """Tell the process this tool needs a tool resource."""
-    from kernel.process.declaration import ProcessDeclaration, ResourceClaim
-    from kernel.resource.definition import ResourceKind
+    from capability.process_adapter import ProcessDeclaration, ResourceClaim
+    from capability.process_adapter import ResourceKind
 
     return ProcessDeclaration(
         capability=capability_id,

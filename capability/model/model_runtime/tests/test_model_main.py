@@ -132,7 +132,7 @@ class ModelMainTest(unittest.TestCase):
         with patch("capability.model.model_runtime.call_model.call_model", runtime.call_model):
             with patch("capability.model.model_runtime.call_model.load_interface", runtime.load_interface):
                 with patch(
-                    "kernel.process.process_runtime.runtime.emit_notice"
+                    "capability.process_adapter.emit_notice"
                 ) as emit_notice:
                     result = asyncio.run(
                         main.load_named_card_async("openai_chat_model", "message", "hello")
@@ -167,7 +167,7 @@ class ModelMainTest(unittest.TestCase):
         with patch("capability.model.model_runtime.call_model.call_model", runtime.call_model):
             with patch("capability.model.model_runtime.call_model.load_interface", runtime.load_interface):
                 with patch(
-                    "kernel.process.process_runtime.runtime.emit_notice"
+                    "capability.process_adapter.emit_notice"
                 ) as emit_notice:
                     result = asyncio.run(
                         main.load_named_card_async("openai_chat_model", "message", "hello")

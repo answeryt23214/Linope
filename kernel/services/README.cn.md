@@ -8,12 +8,12 @@
 
 | 脚本 | 作用 |
 |---|---|
-| `__init__.py` | 导出 `ServiceBook` 和 `ServiceGroup` |
-| `collection.py` | 读写服务名单文件 |
+| `mod.rs` | 导出 `ServiceBook` 和 `ServiceGroup` |
+| `collection.rs` | 读写服务名单文件 |
 
-`__init__.py` 从 `collection.py` 把这两个名字再导出一次。调用方从 `kernel.services` 导入即可。
+`mod.rs` 从 `collection.rs` 把这两个名字再导出一次。调用方从 `kernel.services` 导入即可。
 
-`collection.py` 放这份名单。
+`collection.rs` 放这份名单。
 
 `ServiceGroup` 是一组：一个正整数编号 `service_id`，以及里面的进程号 `pids`。
 
@@ -32,7 +32,7 @@
 一条记录只能有 `id` 和 `pids`。多出来的字段、缺字段、编号或进程号小于等于 0、空的进程号列表、同一个进程号出现两次，都会拒绝这个文件。`add` 先写到旁边的临时文件，再替换正式文件，这样写到一半不会留下半份名单。
 
 进程号是否还开着、正文交给组里的哪一个活进程，在
-[`kernel/command/service.py`](../command/service.py)。`service start` 先查
+[`kernel/command/service.rs`](../command/service.rs)。`service start` 先查
 进程账本，再调用 `add`。有一个坏的 pid，就什么都不写。`service load`
 从组内活进程中选一个入口；它不寻找模型进程，模型通过
 `model_core` 处理。每个成员保留自己的 pid 和资源记录。见

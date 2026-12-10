@@ -13,7 +13,7 @@
 |---|---|
 | `route` | 把正文交给持有所点名资源种类和身份的对等进程。调用方提供通道和打开器。 |
 
-`memory_space.py` 是指针空间。记忆授予上的 `space` 点名哪些类属于这个指针。类是 `system`、`message`、`task` 和 `artifact`。指针是进入一份记忆资源的权利。`message/0` 和 `message/0-10` 是该资源内部的选择器。
+`memory_space.rs` 是指针空间。记忆授予上的 `space` 点名哪些类属于这个指针。类是 `system`、`message`、`task` 和 `artifact`。指针是进入一份记忆资源的权利。`message/0` 和 `message/0-10` 是该资源内部的选择器。
 
 ## 用地址共享一份记忆
 
@@ -52,7 +52,7 @@ A 的 `message/1` 和 B 的 `message/0` 是同一行。某个类不在一个进�
 
 带 scope 的读取，例如 `chat/message/0`，不用这张私有表。`real_slice` 按真名走 scope 为 `chat` 的那个实体。本进程有指向该 scope 的指针时，这次走访才被允许。
 
-`access.py` 批准并执行这些访问。token 数达到一个正的上下文上限时，`capacity_full` 为真。token 数来自 [`kernel/calculate`](../calculate/README.cn.md)。地址表留在这次运行的 `_MAPS` 里。记忆字典保存那些行。
+`access.rs` 批准并执行这些访问。token 数达到一个正的上下文上限时，`capacity_full` 为真。token 数来自 [`kernel/calculate`](../calculate/README.cn.md)。地址表留在这次运行的 `_MAPS` 里。记忆字典保存那些行。
 
 外部 capability 通过 `model use`、`model run` 使用模型，通过
 `process start` 和 `load tool` 使用工具。本目录不认识会话或 Agent；

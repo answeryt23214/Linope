@@ -91,8 +91,8 @@ def load(kind, body, call_params=None):
 
 
 def capability_profile(capability_id, changes):
-    from kernel.process.declaration import ProcessDeclaration, ResourceClaim
-    from kernel.resource.definition import ResourceKind
+    from capability.process_adapter import ProcessDeclaration, ResourceClaim
+    from capability.process_adapter import ResourceKind
 
     mode = "workspace-write"
     for topic, raw in changes or ():

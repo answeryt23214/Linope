@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-这个目录是蓝色终端。它画一屏，读键盘，把每一行发给共享连接网关。网关再驱动现有的 `python -m kernel.command session`。
+这个目录是蓝色终端。它画一屏，读键盘，把每一行发给共享连接网关。网关再驱动现有的 `linope-kernel server`。
 
 ## 脚本
 
@@ -27,7 +27,7 @@
 
 `bin.js` 是 Node 最先跑的文件。它把一个目录放进 `PYTHONPATH`，把 `PYTHONIOENCODING` 和 `PYTHONUTF8` 设成 UTF-8，然后用传来的参数启动 `python -m tui.launch`。设了 `LINOPE_ROOT` 时，这个目录就是它。否则用这份文件旁边的安装目录。一次启动只用这一棵树。在这份仓库里，`python -m tui.launch` 跑的是这一棵，不经过已经安装的 `linope`。已经安装的 `linope` 只代表那一份安装，除非 `LINOPE_ROOT` 指到别的目录。`LINOPE_PYTHON` 或 `PYTHON` 指定解释器。没有这两个变量时，命令就是 `python`。子进程的退出码就是本进程的退出码。
 
-`launch.py` 看这些参数。没有参数，或者唯一的参数是 `terminal`，就打开画面。其它参数交给 `kernel.command.dispatch`，画面不打开。打开画面需要 Node.js。它用 `ui-tui/node_modules` 里的 `tsx` 跑 `tui/main.ts`。那一份不在时，改试 `npx --yes tsx`。在 Windows 上它等这个进程结束。在其它系统上，它用这个进程替换自己。
+`launch.py` 看这些参数。没有参数，或者唯一的参数是 `terminal`，就打开画面。其它参数交给 Rust 内核可执行程序，画面不打开。打开画面需要 Node.js。它用 `ui-tui/node_modules` 里的 `tsx` 跑 `tui/main.ts`。那一份不在时，改试 `npx --yes tsx`。在 Windows 上它等这个进程结束。在其它系统上，它用这个进程替换自己。
 
 `main.ts` 是画面打开之后的那一层。在终端里，它切到备用屏幕，把窗口标题设成 `Linope`，打开 SGR 鼠标跟踪和括号粘贴，并逐个读按键。没有终端时，它按整行来读。每个按键经 `keys.ts` 进到 `focus.ts`。绑定决定这一下是改输入行，还是滚动历史，然后画面再画一次。鼠标跟踪开着时，终端自己的选区不会开始，所以在这个画面上拖动就是在选字，松开时复制。
 

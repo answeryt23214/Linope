@@ -10,16 +10,20 @@ import json
 import subprocess
 import sys
 import threading
+import os
 
 
 def main() -> int:
+    from connection.transport.kernel_session import kernel_command
+
     server = subprocess.Popen(
-        [sys.executable, "-m", "kernel.command.server"],
+        [*kernel_command(), "server"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         text=True,
         encoding="utf-8",
         cwd=None,
+        env={**os.environ, "LINOPE_PYTHON": os.environ.get("LINOPE_PYTHON", sys.executable)},
     )
     assert server.stdin is not None
     assert server.stdout is not None

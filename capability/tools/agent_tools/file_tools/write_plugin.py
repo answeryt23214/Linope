@@ -55,7 +55,7 @@ def dispatch(name: str, arguments: dict[str, Any], **kwargs: Any) -> str:
 
 
 def write_file(file_path: str, content: str, workspace: Optional[str] = None) -> str:
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
     from capability.sandbox.access import door_for
 
     try:

@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-`dispatch.py` 只认第一个词，把后面的参数交给对应脚本。不认识的词，或用法不对，抛出 `UsageError`。终端宿主把它变成退出码 2。会话则把这次失败发成结构化事件。
+`dispatch.rs` 只认第一个词，把后面的参数交给对应脚本。不认识的词，或用法不对，抛出 `UsageError`。终端宿主把它变成退出码 2。会话则把这次失败发成结构化事件。
 
 命令分成两层。第一词是对象：建文件、开进程、看进程、把几个已经在跑的进程记成一个服务。外部会话 capability 通过内核 IPC 发送短命令；内核不读取终端输入。
 
@@ -74,7 +74,7 @@
 
 ## 窗口里的短行
 
-`process start` 留下窗口之后，由 [`process/listen.py`](process/listen.py) 读这些行。它们不写入资源账本。参数和失败情况见 [`process/`](process/README.cn.md)。
+`process start` 留下窗口之后，由 [`process/listen.rs`](process/listen.rs) 读这些行。它们不写入资源账本。参数和失败情况见 [`process/`](process/README.cn.md)。
 
 `load message <pid> -- <正文>`
 
@@ -106,7 +106,7 @@
 
 把一个 `.txt`、`.md` 或 `.json` 文件抄进该进程记忆的 `system`。这一步不调用模型。没有记忆的进程会拒绝。
 
-第二个词不是 `env` 的 `load`，`dispatch.py` 不把它当成 `load env`，而是交给还开着的窗口。所以 `load env` 和 `load message` 是两件事：前者记住环境文件，后者对进程说话。
+第二个词不是 `env` 的 `load`，`dispatch.rs` 不把它当成 `load env`，而是交给还开着的窗口。所以 `load env` 和 `load message` 是两件事：前者记住环境文件，后者对进程说话。
 
 `ask <pid> -- <任务>`
 

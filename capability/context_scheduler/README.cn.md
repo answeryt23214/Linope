@@ -4,7 +4,7 @@
 
 这个进程保住一份记忆。它决定一次 `with model` 带上哪些提示词和问题，再通过 `model run` 交给模型核。内核的 `turn` 只负责排队和领核。
 
-命令名单仍在 [`kernel/communication/page.py`](../../kernel/communication/page.py)。这一轮不装那一页。
+命令名单仍在 [`kernel/communication/page.rs`](../../kernel/communication/page.rs)。这一轮不装那一页。
 
 | 文件 | 职责 |
 |---|---|

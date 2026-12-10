@@ -99,7 +99,7 @@ def read_file(
 
 
 def _resolve(file_path: str, workspace: Optional[str]) -> Path:
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
     from capability.sandbox.access import door_for
 
     return door_for(current_room(), workspace).resolve(

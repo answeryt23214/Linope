@@ -98,7 +98,7 @@ def bash_persistent(
         'printf "\\n__DSH_CWD__:%s\\n" "$(pwd -P)"\n'
         "exit $__dsh_status"
     )
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
 
     room = current_room()
     if room is None:

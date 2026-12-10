@@ -8,7 +8,7 @@ from __future__ import annotations
 import sys
 from typing import Any
 
-from kernel.scheduler.memory_space import CLASSES, parse_selector
+from capability.process_adapter import CLASSES, parse_selector
 
 SPAN = 6
 
@@ -55,13 +55,9 @@ def show_command(pid: int, selector: str, runtime: Any = None) -> str:
     line = f"show {pid} {text}"
     if runtime is None:
         return line
-    from kernel.command.dispatch import main as dispatch_main
+    from capability.context_scheduler.door import run_line
 
-    dispatch_main(
-        ["show", str(pid), *text.split()],
-        runtime=runtime,
-        request={"line": line},
-    )
+    run_line(line)
     return line
 
 

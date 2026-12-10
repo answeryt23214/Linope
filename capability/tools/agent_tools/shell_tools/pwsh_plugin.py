@@ -152,7 +152,7 @@ def _powershell() -> str | None:
 
 
 def _permit(argv: list[str], cwd: str, timeout: Optional[float]):
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
 
     room = current_room()
     if room is None:
@@ -223,8 +223,8 @@ def _start_background(
 
 
 def _run_foreground(argv: list[str], cwd: str, timeout: Optional[float]) -> str:
-    from kernel.environment import current_room
-    from kernel.environment.confine import denial_in_output
+    from capability.process_adapter import current_room
+    from capability.process_adapter import denial_in_output
 
     room = current_room()
     if room is None:

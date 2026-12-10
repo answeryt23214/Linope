@@ -13,7 +13,7 @@ is [`kernel/load_balancing`](../load_balancing/README.md).
 |---|---|
 | `route` | Hands a body to a peer that holds the named resource kind and identity. The caller supplies the channel and the opener. |
 
-`memory_space.py` is the pointer space. `space` on a memory grant names which classes belong in the pointer. The classes are `system`, `message`, `task`, and `artifact`. The pointer is the right to enter one memory resource. `message/0` and `message/0-10` are selectors inside that resource.
+`memory_space.rs` is the pointer space. `space` on a memory grant names which classes belong in the pointer. The classes are `system`, `message`, `task`, and `artifact`. The pointer is the right to enter one memory resource. `message/0` and `message/0-10` are selectors inside that resource.
 
 ## Sharing one memory through addresses
 
@@ -52,7 +52,7 @@ A's `message/1` and B's `message/0` are the same row. A class left out of a proc
 
 A read that names a scope, such as `chat/message/0`, does not use the private list. `real_slice` walks the stored names in the entity whose scope is `chat`. The walk is allowed when this process has a pointer for that scope.
 
-`access.py` approves and performs that access. `capacity_full` is true when the token count is at least a positive context limit. The token number comes from [`kernel/calculate`](../calculate/README.md). The address lists stay in `_MAPS` for this run. The memory dict keeps the rows.
+`access.rs` approves and performs that access. `capacity_full` is true when the token count is at least a positive context limit. The token number comes from [`kernel/calculate`](../calculate/README.md). The address lists stay in `_MAPS` for this run. The memory dict keeps the rows.
 
 External capabilities use `model use` and `model run` for the model, and
 `process start` plus `load tool` for tools. This directory does not know about

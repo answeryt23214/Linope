@@ -6,13 +6,13 @@
 
 | 文件 | 职责 |
 |---|---|
-| `page.py` | 一页模型页：记忆入口、它可以读的地址，以及它可以运行的命令 |
-| `channel.py` | 本进程的笔记，以及调用方已经打开的通道上的 `deliver` / `publish` |
-| `address.py` | 把记忆调用转发到 `kernel.scheduler.access` |
+| `page.rs` | 一页模型页：记忆入口、它可以读的地址，以及它可以运行的命令 |
+| `channel.rs` | 本进程的笔记，以及调用方已经打开的通道上的 `deliver` / `publish` |
+| `address.rs` | 把记忆调用转发到 `kernel.scheduler.access` |
 
 ## 契约
 
-这一页可以提供哪些命令行，由 [`page.py`](page.py) 按进程配置里点了名、并且带有 schema 的工具生成。内核执行模型写在这一页上的那一行。
+这一页可以提供哪些命令行，由 [`page.rs`](page.rs) 按进程配置里点了名、并且带有 schema 的工具生成。内核执行模型写在这一页上的那一行。
 
 `MemoryChannel` 向本进程的记忆写入一行。`send` 通过 `remember` 记录。这些是进程自己的笔记。它们不是两个服务之间的传输。
 

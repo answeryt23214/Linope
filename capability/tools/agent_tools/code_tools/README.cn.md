@@ -10,7 +10,7 @@
 
 程序在一组受限制的内建名字下运行：常用构造器和迭代器，加上 `Exception`、`IndexError`、`KeyError`、`RuntimeError`、`StopIteration`、`TypeError` 和 `ValueError`。工具调用通过插件得到的宿主桥出去。本插件不导入那些工具插件。
 
-`capability_profile` 是一次启动的进程声明。命令类工具由 [`kernel/process/profiles.py`](../../../../kernel/process/profiles.py) 分成 `command`。
+`capability_profile` 是一次启动的进程声明。工具声明由 [`capability/tools/profile.py`](../../../../capability/tools/profile.py) 生成，沙盒执行由 Rust 内核按声明授权。
 
 ## 模型体验
 

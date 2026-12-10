@@ -96,7 +96,7 @@ def _forward_display(part: Any, *, on_notice: Any = None) -> None:
     if callable(on_notice):
         on_notice(notice)
         return
-    from kernel.process.process_runtime.runtime import emit_notice
+    from capability.process_adapter import emit_notice
 
     emit_notice(notice)
 
@@ -196,7 +196,7 @@ def _prompt_text(body: str) -> str:
 
 
 def _resource_handle(value: str) -> str | None:
-    from kernel.hypermedia.uri import parse_resource_uri
+    from capability.process_adapter import parse_resource_uri
 
     try:
         return parse_resource_uri(value)
@@ -205,8 +205,8 @@ def _resource_handle(value: str) -> str | None:
 
 
 def _read_prompt_file(href: str) -> str:
-    from kernel.environment import current_room
-    from kernel.environment.file_io import door_for
+    from capability.process_adapter import current_room
+    from capability.sandbox.access import door_for
 
     handle = _resource_handle(href)
     if handle is None:
@@ -245,7 +245,7 @@ def _normalize_locator(value: str) -> str:
 def _project_config() -> dict[str, Any]:
     import json
 
-    from kernel.process.process_creat.instances import repo_root
+    from capability.process_adapter import repo_root
 
     path = repo_root() / ".linope" / "config.json"
     try:
@@ -256,7 +256,7 @@ def _project_config() -> dict[str, Any]:
 
 
 def _store_path(locator: str) -> Path:
-    from kernel.process.process_creat.instances import repo_root
+    from capability.process_adapter import repo_root
 
     raw = locator.split(":", 1)[1]
     if raw.startswith("//"):
@@ -305,5 +305,59 @@ def main(argv: list[str] | None = None) -> int:
     return asyncio.run(_async_main(args, runtime))
 
 
+
+def _kernel_bridge() -> int:
+    """Provider-only transport. It owns no kernel task, lease or page table."""
+    import json
+    import os
+    from capability.model.model_provider.card_profile import declaration_from_card
+
+    def write(frame):
+        sys.stdout.write(json.dumps(frame, ensure_ascii=False) + "\n")
+        sys.stdout.flush()
+    try:
+        for stream in (sys.stdin, sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
+        request = json.loads(sys.stdin.readline())
+        if request.get("operation") == "resolve":
+            capability = str(request["capability"]).strip()
+            if not capability.startswith("model.") or not capability.split(".", 1)[1]:
+                raise ValueError(f"Unknown model card: {capability}")
+            import importlib
+            plugin = capability.split(".", 1)[1]
+            module = importlib.import_module(f"capability.model.model_provider.{plugin}.{plugin}_plugin")
+            raw = getattr(module, "CARD_CONFIG", None)
+            if not isinstance(raw, dict):
+                raise ValueError(f"Model card is unavailable: {capability}")
+            resolved = declaration_from_card(capability, raw, request.get("changes") or ())
+            card = {key: getattr(resolved, key) for key in ("capability", "card_id", "provider", "model", "context_limit", "call_params", "api_key_env")}
+            card["env_file"] = str(request.get("env_file") or "")
+            result = card
+        elif request.get("operation") == "run":
+            card = request["card"]
+            params = dict(card.get("call_params") or {})
+            name = str(card.get("api_key_env") or "")
+            env_file = str(card.get("env_file") or "")
+            if env_file and name:
+                value = ""
+                for line in Path(env_file).read_text(encoding="utf-8").splitlines():
+                    key, sep, candidate = line.partition("=")
+                    if sep and key.strip() == name:
+                        value = candidate.strip().strip("'\"")
+                        break
+                if not value:
+                    raise RuntimeError(f"Environment has no such secret: {name}")
+                params["api_key"] = value
+            result = asyncio.run(load_named_card_async(card["card_id"], "message", request.get("body"), params, on_notice=lambda notice: write({"event": "notice", "notice": notice})))
+        else:
+            raise ValueError("Unknown model bridge operation")
+        write({"event": "result", "result": result})
+        return 0
+    except Exception as error:
+        write({"event": "error", "error_type": type(error).__name__, "error": str(error)})
+        return 1
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(_kernel_bridge() if sys.argv[1:] == ["--kernel-bridge"] else main())

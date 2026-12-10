@@ -12,8 +12,8 @@
 
 | 脚本 | 作用 |
 |---|---|
-| `task.py` | `Task` 是进程组长或同组线程。`ThreadTable` 是一个进程名下的 task 组。第一条组长 task 和进程一起出生。 |
-| `contracts.py` | 对外说出 `Task` 和 `ThreadTable` 这两个名字。 |
-| `__init__.py` | 第一次用到某个名字时才导出。 |
+| `task.rs` | `Task` 是进程组长或同组线程。`ThreadTable` 是一个进程名下的 task 组。第一条组长 task 和进程一起出生。 |
+| `contracts.rs` | 对外说出 `Task` 和 `ThreadTable` 这两个名字。 |
+| `mod.rs` | 显式导出 task 与契约模块。 |
 
 程序计数器目前用这些名字：`idle`、`ask_model`、`using_model`、`wait_tool`、`wait_helpers`、`answer`、`done`。寄存器只放下一步要用的小抄，例如用户原话、要跑的命令、工具名字。长对话仍留在进程的记忆里。组长 task 的 `tgid` 等于 pid，同组 task 的 `tgid` 相同。

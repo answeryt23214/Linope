@@ -153,7 +153,7 @@ def _post(url: str, body: dict[str, Any], headers: dict[str, str]):
 
 
 def _secret(name: str) -> str | None:
-    from kernel.environment import current_room
+    from capability.process_adapter import current_room
 
     room = current_room()
     if room is not None:

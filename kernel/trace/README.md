@@ -11,9 +11,9 @@ Two append-only files. The scheduler and the model page do not read either of th
 | `.linope/activity.jsonl` | Whether a process is `sleeping`, `self`, `with`, or `closed`, in the order it happened. `with` may name a counterpart and a way such as `task`. | `trace <pid>` prints that process |
 | `.linope/log/session.jsonl` | The turn journal: each line a person typed, and the original text and verdict each time the model finishes a write. A typed line has no pid. | `log` prints every line in time order. `log <pid>` prints only rows whose `pid` matches. |
 
-`activity.py` is `ActivityLog`. `journal.py` is `Journal`. `journal_path` is `.linope/log/session.jsonl` under the working directory. `journal_beside` is the journal next to a ledger file.
+`activity.rs` is `ActivityLog`. `journal.rs` is `Journal`. `journal_path` is `.linope/log/session.jsonl` under the working directory. `journal_beside` is the journal next to a ledger file.
 
-`kernel/command/log.py` prints the journal. A missing file prints `No turn log yet` and exits 1. A pid that appears in no row exits 1. A non-numeric pid exits 1.
+`kernel/command/log.rs` returns structured journal rows. A missing file reports `No turn log yet`; an unmatched or invalid pid also returns a structured error. One-shot failures exit 2; the host renders presentation.
 
 `trace` with no living window reads the saved activity file. The command entry is [`kernel/command/process`](../command/process/README.md).
 

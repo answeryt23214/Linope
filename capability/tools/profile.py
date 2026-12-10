@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from kernel.process.declaration import ProcessDeclaration, ResourceClaim
-from kernel.resource.definition import ResourceKind
+from capability.process_adapter import ProcessDeclaration, ResourceClaim
+from capability.process_adapter import ResourceKind
 
 
 def workspace_tool(capability_id, changes, mode):

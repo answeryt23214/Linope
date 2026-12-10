@@ -14,7 +14,7 @@ task 可以执行 `model run`，每条占一个模型核。还没有拿到核的
 完成。连续的 `model run` 仍留在原核，直到进入等待或回合结束。
 
 模型核数量由 `model cores <数量>` 设置，默认是一核。模型卡片由
-`model use` 安装到每一个核，真正执行由 `model.py` 调用
+`model use` 安装到每一个核，真正执行由 `model.rs` 调用
 `capability.model.model_runtime`。模型没有 pid，也不进入进程资源账本。
 
 book.py：三条队。ready 是等着问，using 是正在问、占着一颗核，waiting 是离开去干别的、核已经让出来。哪颗核先空，就给当时的队头。

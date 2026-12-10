@@ -6,13 +6,13 @@ This directory builds the page a model sees, checks the model's reply, and write
 
 | File | Role |
 |---|---|
-| `page.py` | One model page: the memory entry, the addresses it may read, and the commands it may run |
-| `channel.py` | This process's notes, and `deliver` / `publish` on a channel the caller already opened |
-| `address.py` | Forwards memory calls to `kernel.scheduler.access` |
+| `page.rs` | One model page: the memory entry, the addresses it may read, and the commands it may run |
+| `channel.rs` | This process's notes, and `deliver` / `publish` on a channel the caller already opened |
+| `address.rs` | Forwards memory calls to `kernel.scheduler.access` |
 
 ## Contract
 
-Which command lines a page may offer is decided in [`page.py`](page.py) from the tools named in the process settings that have a schema. The kernel runs the one line the model writes on that page.
+Which command lines a page may offer is decided in [`page.rs`](page.rs) from the tools named in the process settings that have a schema. The kernel runs the one line the model writes on that page.
 
 `MemoryChannel` writes one row into this process's memory. `send` records through `remember`. These are the process's own notes. They are not a transport between two services.
 

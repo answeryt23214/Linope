@@ -71,8 +71,8 @@ def capability_profile(capability_id: str, changes: Any) -> Any:
     """This process leases a tool. It does not read files."""
 
     del changes
-    from kernel.process.declaration import ProcessDeclaration, ResourceClaim
-    from kernel.resource.definition import ResourceKind
+    from capability.process_adapter import ProcessDeclaration, ResourceClaim
+    from capability.process_adapter import ResourceKind
 
     return ProcessDeclaration(
         capability=capability_id,

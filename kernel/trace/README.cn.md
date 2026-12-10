@@ -11,9 +11,9 @@
 | `.linope/activity.jsonl` | 进程是 `sleeping`、`self`、`with` 还是 `closed`，按发生顺序。`with` 可以点名对方和方式，例如 `task`。 | `trace <pid>` 打印该进程 |
 | `.linope/log/session.jsonl` | 回合日志：人键入的每一行，以及模型每次写完时的原文和判定。人键入的行没有 pid。 | `log` 按时间顺序打印每一行。`log <pid>` 只打印 `pid` 相符的行。 |
 
-`activity.py` 是 `ActivityLog`。`journal.py` 是 `Journal`。`journal_path` 是工作目录下的 `.linope/log/session.jsonl`。`journal_beside` 是账本文件旁边的日志。
+`activity.rs` 是 `ActivityLog`。`journal.rs` 是 `Journal`。`journal_path` 是工作目录下的 `.linope/log/session.jsonl`。`journal_beside` 是账本文件旁边的日志。
 
-`kernel/command/log.py` 打印日志。文件缺失时打印 `No turn log yet` 并以 1 退出。没有任何行出现该 pid 时以 1 退出。非数字 pid 以 1 退出。
+`kernel/command/log.rs` 返回结构化日志。文件缺失时报 `No turn log yet`；pid 无匹配行或格式错误也返回结构化错误。单次命令错误退出码为 2，显示由宿主处理。
 
 没有活窗口时，`trace` 读取已保存的活动文件。命令入口在 [`kernel/command/process`](../command/process/README.cn.md)。
 

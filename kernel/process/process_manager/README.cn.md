@@ -2,40 +2,15 @@
 
 [English](README.md) | 中文
 
-管一个已经开起来的能力进程：问它、等它回答、确认它还活着、关掉它。声明怎么编译在 [`reconcile.py`](../reconcile.py)。新工作交给哪个进程在 [`kernel/load_balancing`](../../load_balancing/README.cn.md)。资源账本在 [`resource_record.py`](../resource_record.py)。
+`CapabilityProcess` 拥有真实子进程、activation、输入管道及状态。一个 stdout 读取线程负责 JSONL 组帧，另一线程把 stderr 转为诊断。请求等待只消费已分派的帧，不重复读取管道；分段 JSON、notice、反向 command、迟到 pong 和最终结果分别处理。
 
-一个进程是一个 `CapabilityProcess`。它拿着启动时的激活和自己的资源记录。同一能力开多份，就是协调器为每一份建一个操作系统 pid。没有父子一起停。
+| 文件 | 职责 |
+|---|---|
+| `capability_process.rs` | spawn/open_program、begin/end_exchange、next/next_for、stop；非 threads 能力拒绝重入，带 thread 的结果可缓冲分流 |
+| `client.rs` | `Receipt` 的 ready/complete/限时 wait，与账本分离 |
+| `handle.rs` | 只有 pid 的对外 `ProcessHandle` |
+| `lifecycle.rs` | created/starting/running/stopping/stopped/failed 状态 |
+| `liveness.rs` | Windows 创建时间、Linux proc 启动时间、macOS ps 启动时间与存活检查，检测 PID 复用 |
+| `reaper.rs`、`monitor.rs` | 死进程的清理回调与窄接口导出 |
 
-## 每个脚本
-
-`capability_process.py`
-
-这个进程本身。`ask` 送一条消息并等回复。`submit` 接一次调用，交回一张 `Receipt`，不往资源账本追加一行。`answer_ping` 只在被问的 pid 就是自己时回答 `pong`，并带上这次的序号；双方都写了通道时，通道也必须一样，否则不回答。序号对不对，由 [`kernel/command/process`](../../command/process/README.cn.md) 再查一次。`stop` 关掉这份资源记录，把租约还回去，并丢掉这个进程的全部 task。命令结果可以带上 task 号，这样同一进程里的两条 task 不会串线。
-
-`lifecycle.py`
-
-进程状态的名字：`created`、`starting`、`running`、`stopping`、`stopped`、`failed`。
-
-`handle.py`
-
-给外面看的 `ProcessHandle`。上面只有这个进程的 pid，看不到资源实体。
-
-`client.py`
-
-`Receipt` 是一次调用的回执。它记请求号和 pid，不把整个进程对象留在手里。`ready` 看回复到了没有，`wait` 等到这次调用结束。
-
-`liveness.py`
-
-账本上的 pid 是否还是当时那个操作系统进程。`process_matches` 对得上才算还活着。`reap_dead` 把已经死掉、但账本仍标着就绪的记录关掉。
-
-`reaper.py`
-
-`ProcessReaper` 看一行记录。状态是 `starting` 或 `running`，而进程已经不在了，就执行传进来的清理。
-
-`monitor.py`
-
-看这些对等进程，并可以停掉其中一个。它不把它们收成父子关系。`handle` 取出对外的 pid 视图。`reap_if_dead` 交给 `reaper.py`。
-
-`__init__.py`
-
-对外给出 `CapabilityProcess`、`ProcessActivation`、`ProcessStatus`。
+[命令运行时](../../command/runtime.rs) 负责交换期间执行反向命令；执行时不持有整个能力调用的资源锁。内核停止路径统一回收进程、租约、记录、task 和秘密副本。没有增加父子联动停止。

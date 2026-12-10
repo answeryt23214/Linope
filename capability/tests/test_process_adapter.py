@@ -6,7 +6,8 @@ import asyncio
 import json
 import types
 
-from kernel.resource.definition import ResourceGrant, ResourceKind
+from capability.process_adapter import ResourceKind
+ResourceGrant = types.SimpleNamespace
 
 from capability.process_adapter import ProcessAdapter
 from capability.tools.agent_tools.file_tools import glob_plugin, grep_plugin, read_plugin
@@ -29,6 +30,27 @@ def test_a_tool_call_does_not_receive_sandbox_or_network_parameters() -> None:
     assert seen == [("sync", "tool", {"workspace": "C:/project"})]
     assert "scope" not in seen[0][2]
     assert "mode" not in seen[0][2]
+
+
+def test_custom_adapter_factory_keeps_its_zero_argument_and_keyword_room_contract(tmp_path):
+    from capability.tests.native_support import native_tool
+    plugin = tmp_path / 'custom_plugin.py'
+    plugin.write_text('''class Adapter:
+    def initialize(self, context, *, room=None):
+        self.pid = context.pid
+        self.cwd = room.shell.cwd
+    def handle(self, request):
+        return {'body': request['body'], 'pid': self.pid, 'cwd': self.cwd}
+    def shutdown(self):
+        pass
+def create_adapter():
+    return Adapter()
+''', encoding='utf-8')
+    with native_tool(plugin, tmp_path) as load:
+        result = load({'message': 'native custom adapter'})
+    assert result['body'] == {'message': 'native custom adapter'}
+    assert result['pid'] > 0
+    assert result['cwd'] == str(tmp_path)
 
 
 def test_an_async_tool_call_uses_the_same_parameter_boundary() -> None:
