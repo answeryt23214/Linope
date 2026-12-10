@@ -9,7 +9,8 @@ impl FileDoor<'_> {
         let base = base
             .map(Path::to_path_buf)
             .unwrap_or(self.filesystem.root_path("workspace")?);
-        self.filesystem.locate(&base.join(path), write)
+        self.filesystem
+            .locate(&super::mount::from_base(&base, Path::new(path))?, write)
     }
     pub fn read_text(&self, path: &str, base: Option<&Path>) -> Result<String> {
         Ok(std::fs::read_to_string(self.resolve(path, false, base)?)?)

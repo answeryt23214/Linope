@@ -180,7 +180,9 @@ fn actual_native_peer_supports_ping_load_and_resource_cleanup() {
         json!({"x":1})
     );
     let page = session.ok(&format!("show {pid}"));
-    assert!(session.seen.iter().any(|event| event["kind"] == "task.step" && event["pid"] == pid && event["data"]["pc"] == "wait_tool"));
+    assert!(session.seen.iter().any(|event| event["kind"] == "task.step"
+        && event["pid"] == pid
+        && event["data"]["pc"] == "wait_tool"));
     assert_eq!(page["facts"]["pid"], pid);
     assert_eq!(page["memory"]["items"][0]["kind"], "tool");
     session.close();
