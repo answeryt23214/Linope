@@ -1,5 +1,13 @@
 use crate::Result;
 use std::path::{Component, Path, PathBuf};
+/// Expand the caller's home before applying a session-relative base.
+pub fn from_base(base: &Path, path: &Path) -> Result<PathBuf> {
+    if path.strip_prefix("~").is_ok() {
+        canonical(path)
+    } else {
+        canonical(&base.join(path))
+    }
+}
 pub fn canonical(path: &Path) -> Result<PathBuf> {
     let expanded = if let Ok(rest) = path.strip_prefix("~") {
         PathBuf::from(

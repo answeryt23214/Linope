@@ -13,6 +13,17 @@ use serde_json::json;
 
 #[test]
 fn file_door_enforces_roots_missing_tails_secrets_and_read_only_packages() {
+    let home = std::env::var_os("USERPROFILE")
+        .or_else(|| std::env::var_os("HOME"))
+        .unwrap();
+    assert_eq!(
+        mount::from_base(
+            std::path::Path::new("unrelated"),
+            std::path::Path::new("~/linope-test-missing")
+        )
+        .unwrap(),
+        mount::canonical(&std::path::PathBuf::from(home).join("linope-test-missing")).unwrap()
+    );
     let temp = Temp::new();
     let workspace = temp.0.join("workspace");
     let package = workspace.join("package");
