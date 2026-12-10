@@ -62,12 +62,9 @@ pub fn normalize_locator(value: &str, root: &Path) -> String {
     });
     if scheme { raw } else { format!("file:{raw}") }
 }
-fn local_path(locator: &str, root: &Path) -> PathBuf {
-    let raw = locator
-        .split_once(':')
-        .map_or(locator, |(_, p)| p)
-        .trim_start_matches("//");
-    root.join(raw)
+fn local_path(locator: &str, root: &Path) -> Result<PathBuf> {
+    let raw = locator.split_once(':').map_or(locator, |(_, p)| p);
+    crate::environment::mount::from_base(root, Path::new(raw.strip_prefix("//").unwrap_or(raw)))
 }
 impl ResourceServer {
     pub fn bind(root: &Path, locator: &str, host: &str, port: u16) -> Result<Self> {
@@ -82,7 +79,7 @@ impl ResourceServer {
                 "The resource service only reads the local ledger",
             ));
         }
-        let path = local_path(&locator, root);
+        let path = local_path(&locator, root)?;
         let state_path = path.with_file_name("http-server.json");
         if let Ok(state) = crate::resource::memory::backends::read_json(&state_path)
             && state["resource_store"] == locator

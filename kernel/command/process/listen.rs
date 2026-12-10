@@ -184,7 +184,7 @@ fn prompt_file(cwd: &Path, body: &str) -> Option<(std::path::PathBuf, Option<usi
         place = Some(number);
         raw = tail.trim();
     }
-    let path = crate::environment::mount::canonical(&cwd.join(raw)).ok()?;
+    let path = crate::environment::mount::from_base(cwd, Path::new(raw)).ok()?;
     if !path.is_file()
         || !path.extension().is_some_and(|ext| {
             ["md", "txt", "json"].contains(&ext.to_str().unwrap_or("").to_lowercase().as_str())

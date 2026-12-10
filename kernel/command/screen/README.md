@@ -16,13 +16,13 @@ linope resource serve [--host 127.0.0.1] [--port 0]
 
 `run` reads the first word. Missing arguments, or any word other than `serve`, raise `UsageError`. The terminal host turns that into exit code 2.
 
-`_serve` parses `--host` and `--port`, then calls `serve_resources` in `kernel/hypermedia/http_server.rs`. The store path passed in is empty. An empty path means: use `LINOPE_RESOURCE_STORE` if it is set, otherwise the `resource_store` value in the project config, otherwise `file:.linope/resources.json`.
+`run` parses `--host` and `--port`, then calls `ResourceServer::bind` in `kernel/hypermedia/http_server.rs`. The store path passed in is empty. An empty path means: use `LINOPE_RESOURCE_STORE` if it is set, otherwise the `resource_store` value in the project config, otherwise `file:.linope/resources.json`.
 
-The call blocks in `serve_forever` until the process is stopped. On startup the server emits a structured `resource.started` fact (`host`, `port`) and writes `http-server.json` next to the store, with host, port, pid, and the store locator. When the process exits, that file is removed.
+A standalone command serves until Ctrl+C; a JSONL session hosts it in the background until session exit. On startup the server emits a structured `resource.started` fact (`host`, `port`) and writes `http-server.json` next to the store, with host, port, pid, and the store locator. When the process exits, that file is removed.
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--host` | `127.0.0.1` | Bind address. `serve_resources` accepts only `127.0.0.1`, `localhost`, and `::1`. |
+| `--host` | `127.0.0.1` | Bind address. `ResourceServer::bind` accepts only `127.0.0.1`, `localhost`, and `::1`. |
 | `--port` | `0` | TCP port. `0` asks the operating system for a free port. A value outside `0`–`65535` is a usage error. The terminal host exits 2. |
 
 These cases raise. The terminal host prints the message and exits 2:
