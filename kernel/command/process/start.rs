@@ -40,11 +40,18 @@ pub fn run(runtime: &mut KernelRuntime, args: &[String]) -> Result<Value> {
         .as_str()
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| runtime.cwd.clone());
-    let env_file = if invocation.env_file.is_empty() {
+    let cwd = crate::environment::mount::from_base(&runtime.cwd, &cwd)?;
+    let mut env_file = if invocation.env_file.is_empty() {
         runtime.env_file.clone()
     } else {
         invocation.env_file
     };
+    if !env_file.is_empty() {
+        env_file =
+            crate::environment::mount::from_base(&runtime.cwd, std::path::Path::new(&env_file))?
+                .to_string_lossy()
+                .into();
+    }
     let once = invocation.options["once"] == true;
     let ping = invocation.options["ping"] == true;
     let policy = crate::environment::HostExecutionPolicy {

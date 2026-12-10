@@ -8,7 +8,7 @@ pub fn run(runtime: &KernelRuntime, args: &[String]) -> Result<Value> {
     if split != 1 || args.len().saturating_sub(split + 1) > 1 {
         return Err(usage("usage: create <path> [-- name=value]"));
     }
-    let path = crate::environment::mount::canonical(&runtime.cwd.join(&args[0]))?;
+    let path = crate::environment::mount::from_base(&runtime.cwd, std::path::Path::new(&args[0]))?;
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
     }

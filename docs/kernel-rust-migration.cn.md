@@ -56,7 +56,7 @@ linope-kernel server
 
 - Rust：48 项单元测试、15 项真实进程集成测试通过；包含外部 Python 对话/模型协议/文件工具完整链路。
 - 固定 Python 参考提交：183 项测试通过；74 组资源键、38 组 token 和 local 存储格式固定样本一致。
-- 能力、connection、bindings 与能力 CI 回归：201 项通过、2 项跳过，另有 13 项 subtests 通过；跳过项为未安装的可选传输。
+- 能力、connection、bindings 与能力 CI 回归：202 项通过、2 项跳过，另有 13 项 subtests 通过；跳过项为未安装的可选传输。
 - 原生测试会话将 PATH 清空并将 Python 设置为不存在的程序，仍可完成原生 IPC、记忆、模型协议测试驱动与 HTTP。真实 Python 能力由能力表显式提供解释器。
 - fmt、Clippy（含所有目标/测试功能）、原目录检查通过；删除后的边界门禁要求源码与缓存中不存在 Python 内核。
 

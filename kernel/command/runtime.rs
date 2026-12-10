@@ -166,12 +166,22 @@ impl KernelRuntime {
     }
     pub fn step(&mut self) {
         for completion in self.drive.step() {
-            if self.alive(completion.pid) && !self.drive.turns.values().any(|turn| turn.pid == completion.pid) {
+            if self.alive(completion.pid)
+                && !self
+                    .drive
+                    .turns
+                    .values()
+                    .any(|turn| turn.pid == completion.pid)
+            {
                 let _ = self.note(completion.pid, "sleeping", "", "");
             }
             match completion.result {
-                Ok(value) => self.journal(json!({"kind":"model","pid":completion.pid,"text":output_text(&value)})),
-                Err(error) => self.journal(json!({"kind":"model","pid":completion.pid,"error":error.message})),
+                Ok(value) => self.journal(
+                    json!({"kind":"model","pid":completion.pid,"text":output_text(&value)}),
+                ),
+                Err(error) => {
+                    self.journal(json!({"kind":"model","pid":completion.pid,"error":error.message}))
+                }
             }
             if self.once.contains(&completion.pid) {
                 let _ = self.stop(completion.pid);
@@ -571,10 +581,18 @@ impl KernelRuntime {
             .get(&pid)
             .cloned()
             .ok_or_else(|| parser::usage("No such open process"))?;
-        if let Some(text) = body.as_str() && with_model {
+        if let Some(text) = body.as_str()
+            && with_model
+        {
             table.lock().unwrap().note_arrival(text);
         } else {
-            table.lock().unwrap().first_mut().move_to("wait_tool", json!({"operation":"load","kind":kind}).as_object().unwrap().clone());
+            table.lock().unwrap().first_mut().move_to(
+                "wait_tool",
+                json!({"operation":"load","kind":kind})
+                    .as_object()
+                    .unwrap()
+                    .clone(),
+            );
         }
         let mut address = String::new();
         if with_model && let Some(text) = body.as_str() {
