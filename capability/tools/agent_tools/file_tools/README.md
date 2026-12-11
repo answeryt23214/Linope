@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # file_tools
 
 English | [中文](README.cn.md)
@@ -6,14 +8,14 @@ File tools for one capability process. `load` accepts kind `tool` and a mapping.
 
 | Plugin | Schema name | Role |
 |---|---|---|
-| `read_plugin.py` | `read` | UTF-8 text with line numbers. `offset` defaults to 1. `limit` defaults to 2000. |
-| `write_plugin.py` | `write` | Create or replace a whole UTF-8 file. Requires `file_path` and `content`. |
-| `edit_plugin.py` | `edit` | Replace literal `old_string` with `new_string`. Without `replace_all`, the old text must occur once. |
-| `str_replace_editor_plugin.py` | `str_replace_editor` | View, create, unique literal replace, and line insert. |
-| `glob_plugin.py` | `glob` | Files whose paths match a glob. |
-| `grep_plugin.py` | `grep` | File contents matched by a regular expression. |
-| `read_image_plugin.py` | `read_image` | PNG, JPEG, WebP, or GIF metadata for the model. |
-| `file_plugin.py` | `read_file`, `write_file`, `patch`, `search_files` | Combined module. `PLUGIN_NAME` is `file_ops`. |
+| `read_plugin.ts` | `read` | UTF-8 text with line numbers. `offset` defaults to 1. `limit` defaults to 2000. |
+| `write_plugin.ts` | `write` | Create or replace a whole UTF-8 file. Requires `file_path` and `content`. |
+| `edit_plugin.ts` | `edit` | Replace literal `old_string` with `new_string`. Without `replace_all`, the old text must occur once. |
+| `str_replace_editor_plugin.ts` | `str_replace_editor` | View, create, unique literal replace, and line insert. |
+| `glob_plugin.ts` | `glob` | Files whose paths match a glob. |
+| `grep_plugin.ts` | `grep` | File contents matched by a regular expression. |
+| `read_image_plugin.ts` | `read_image` | PNG, JPEG, WebP, or GIF metadata for the model. |
+| `file_plugin.ts` | `read_file`, `write_file`, `patch`, `search_files` | Combined module. `PLUGIN_NAME` is `file_ops`. |
 
 ## Model Experience
 
@@ -34,4 +36,4 @@ The schema is prefix-stable while the plugin and its visibility are unchanged. A
 ## Known Limitations and Deferred Work
 
 - **`read` is UTF-8 text** — a binary file is outside this plugin. Images go through `read_image`.
-- **`file_ops` is a second file surface** — `file_plugin.py` is a separate plugin from the single-purpose files above.
+- **`file_ops` is a second file surface** — `file_plugin.ts` is a separate plugin from the single-purpose files above.

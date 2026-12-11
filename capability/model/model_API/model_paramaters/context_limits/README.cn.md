@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../../README.md).
+
 # context_limits
 
 [English](README.md) | 中文
@@ -6,7 +8,7 @@
 
 ## 契约
 
-`context_limits.py` 按文件加载。它不导入仓库里的其他模块。
+`context_limits.ts` 按文件加载。它不导入仓库里的其他模块。
 
 | 函数 | 结果 |
 |---|---|

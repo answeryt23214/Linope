@@ -5,7 +5,7 @@ import type { Plugin } from "vite";
 const VIRTUAL_ID = "virtual:capability-desktops";
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
 const FILE_PREFIX = "virtual:capability-desktop/";
-const SKIP = new Set(["node_modules", "__pycache__", ".git", "dist", ".venv"]);
+const SKIP = new Set(["node_modules", "__pycache__", ".git", "dist", "build", ".venv"]);
 
 function findDesktops(directory: string, found: string[] = []): string[] {
   let entries: Dirent[];

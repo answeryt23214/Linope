@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # shell_tools
 
 English | [中文](README.cn.md)
@@ -6,9 +8,9 @@ Shell tools. Each `load` accepts kind `tool`. A string body for bash is treated 
 
 | Plugin | Schema name | Role |
 |---|---|---|
-| `pwsh_plugin.py` | `pwsh` | One `pwsh -Command` process. Looks for `pwsh`, then `powershell`, then `powershell.exe`. |
-| `bash_plugin.py` | `bash` | One `bash -c` process. The module has no `PLUGIN_NAME`. |
-| `bash_persistent_plugin.py` | `bash` | `PLUGIN_NAME` is `bash_persistent`. The schema name is `bash`. State survives across calls for that agent. |
+| `pwsh_plugin.ts` | `pwsh` | One `pwsh -Command` process. Looks for `pwsh`, then `powershell`, then `powershell.exe`. |
+| `bash_plugin.ts` | `bash` | One `bash -c` process. The module has no `PLUGIN_NAME`. |
+| `bash_persistent_plugin.ts` | `bash` | `PLUGIN_NAME` is `bash_persistent`. The schema name is `bash`. State survives across calls for that agent. |
 
 One-shot calls require `command` and `description`. `timeoutMs` defaults to 60000. `workdir` is the working directory for that call. `run_in_background: true` returns a job id and applies no timeout. Output longer than 100000 characters keeps the tail. A non-zero exit is marked `[exit code: N]`.
 
@@ -30,6 +32,6 @@ The schema is prefix-stable while the plugin is unchanged. Each result appends. 
 
 ## Known Limitations and Deferred Work
 
-- **`bash_persistent` publishes the schema name `bash`** — the same name `bash_plugin.py` uses. `PLUGIN_NAME` on the persistent plugin is `bash_persistent`.
+- **`bash_persistent` publishes the schema name `bash`** — the same name `bash_plugin.ts` uses. `PLUGIN_NAME` on the persistent plugin is `bash_persistent`.
 - **Background jobs stay inside the one-shot tool** — the schema says there is no separate tool here to read or stop that job. `system_02_tools.md` still names `tools.job_output` and `tools.job_kill`, which are not plugins in this tree.
-- **`bash` has no `PLUGIN_NAME`** — discovery that keys on `PLUGIN_NAME` will not see `bash_plugin.py`. `load` still dispatches the name `bash`.
+- **`bash` has no `PLUGIN_NAME`** — discovery that keys on `PLUGIN_NAME` will not see `bash_plugin.ts`. `load` still dispatches the name `bash`.

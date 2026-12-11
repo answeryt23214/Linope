@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # model_API/ — SDK 调用与请求恢复
 
 [English](README.md) | 中文

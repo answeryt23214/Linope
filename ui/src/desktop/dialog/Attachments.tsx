@@ -60,7 +60,7 @@ function isDirectory(item: DataTransferItem | undefined) {
 }
 
 function attachmentsFromDrop(files: FileList, items: DataTransferItemList | undefined) {
-  const pathFor = window.linopeKernel?.files?.pathFor;
+  const pathFor = window.linopeDesktop?.files?.pathFor;
   if (!pathFor) return [];
   const next: Attachment[] = [];
   Array.from(files).forEach((file, index) => {

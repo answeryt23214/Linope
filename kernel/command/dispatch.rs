@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 pub fn commands() -> Vec<&'static str> {
     vec![
         "create", "load", "ask", "ping", "list", "show", "trace", "process", "model", "memory",
-        "service", "resource", "log", "session", "terminal",
+        "service", "resource", "log",
     ]
 }
 pub fn run(runtime: &mut KernelRuntime, argv: &[String]) -> Result<Value> {
@@ -33,21 +33,6 @@ pub fn run(runtime: &mut KernelRuntime, argv: &[String]) -> Result<Value> {
         "service" => super::service::run(runtime, args),
         "resource" => super::screen::resource::run(runtime, args),
         "log" => super::log::run(runtime, args),
-        "session" | "terminal" => {
-            if !args.is_empty() {
-                return Err(usage("usage: session"));
-            }
-            let status = std::process::Command::new(crate::environment::sandbox_vocab::python())
-                .args(["-m", "capability.session.terminal"])
-                .env("PYTHONPATH", &runtime.root)
-                .env("LINOPE_KERNEL", std::env::current_exe()?)
-                .status()?;
-            Ok(json!({"exit_code":status.code().unwrap_or(1)}))
-        }
-        "call" if args.first().map(String::as_str) == Some("--") => {
-            let call = serde_json::from_str(&args[1..].join(" "))?;
-            runtime.call(None, &call)
-        }
         _ => Err(usage("unknown_command")),
     }
 }

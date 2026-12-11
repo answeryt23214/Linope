@@ -1,6 +1,6 @@
 /**
  * One Pi session. Tool execution, extensions, and the transcript are Pi's.
- * The model request is supplied by the caller, which writes a kernel command line.
+ * The model request is supplied through an explicit callback.
  */
 
 import { spawn } from "node:child_process";

@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # model_provider
 
 [English](README.md) | 中文
@@ -10,7 +12,7 @@
 - 每个提供者有一份 JSON 卡片。schema 见下文。
 - 没有 SDK 调用，也没有参数转换。请求由对应的 `model_interface.call_api` 发送。
 
-每个子目录是一个提供者。面向使用者的卡片是该目录里的 `<provider>.json`。运行时配置跟随对应 `*_plugin.py` 里的 `CARD_CONFIG`。
+每个子目录是一个提供者。面向使用者的卡片是该目录里的 `<provider>.json`。运行时配置跟随对应 `*_plugin.ts` 里的 `CARD_CONFIG`。
 
 ## 配置清单
 

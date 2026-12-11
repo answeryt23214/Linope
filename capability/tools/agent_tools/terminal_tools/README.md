@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # terminal_tools
 
 English | [中文](README.cn.md)
@@ -8,17 +10,17 @@ Persistent terminal sessions, plus desktop pane tools that run only when the hos
 
 | Plugin | Role |
 |---|---|
-| `terminal_open_plugin.py` | Create an owner-isolated session. Requires `type`. Optional `name` and `cwd`. |
-| `terminal_send_plugin.py` | Send text into a session. |
-| `terminal_read_session_plugin.py` | Read retained output without sending input. |
-| `terminal_list_plugin.py` | List sessions owned by the current agent. |
-| `terminal_close_session_plugin.py` | Close one session and wait until its process tree is gone. |
-| `terminal_signal_plugin.py` | Send an allowed signal to the foreground process group. |
-| `terminal_plugin.py` | Combined terminal plugin, `PLUGIN_NAME` `terminal`. |
-| `terminal_read_plugin.py` | Read the in-app pane when the host injects a callback. |
-| `terminal_preview_plugin.py` | Open a URL or file in the preview pane when the host injects an emitter. |
-| `terminal_focus_plugin.py` | Focus a desktop pane when the host injects an emitter. |
-| `terminal_close_plugin.py` | Close a background-process tab when the host injects a closer. |
+| `terminal_open_plugin.ts` | Create an owner-isolated session. Requires `type`. Optional `name` and `cwd`. |
+| `terminal_send_plugin.ts` | Send text into a session. |
+| `terminal_read_session_plugin.ts` | Read retained output without sending input. |
+| `terminal_list_plugin.ts` | List sessions owned by the current agent. |
+| `terminal_close_session_plugin.ts` | Close one session and wait until its process tree is gone. |
+| `terminal_signal_plugin.ts` | Send an allowed signal to the foreground process group. |
+| `terminal_plugin.ts` | Combined terminal plugin, `PLUGIN_NAME` `terminal`. |
+| `terminal_read_plugin.ts` | Read the in-app pane when the host injects a callback. |
+| `terminal_preview_plugin.ts` | Open a URL or file in the preview pane when the host injects an emitter. |
+| `terminal_focus_plugin.ts` | Focus a desktop pane when the host injects an emitter. |
+| `terminal_close_plugin.ts` | Close a background-process tab when the host injects a closer. |
 
 A sandbox or persistent terminal resource is the `sandbox` kind in [`kernel/resource`](../../../../kernel/resource/README.md). These plugins do not open that lease themselves. `capability_profile` does.
 
@@ -41,4 +43,4 @@ Schemas stay prefix-stable while the plugins are unchanged. Session output appen
 ## Known Limitations and Deferred Work
 
 - **Pane tools need an injected host callback** — `terminal_read`, `terminal_preview`, `terminal_focus`, and `terminal_close` do not reach a desktop on their own.
-- **`terminal_plugin.py` is a second terminal surface** — it sits beside the single-purpose session plugins.
+- **`terminal_plugin.ts` is a second terminal surface** — it sits beside the single-purpose session plugins.

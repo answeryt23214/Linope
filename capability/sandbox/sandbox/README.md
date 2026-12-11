@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # sandbox — process-sandbox vocabulary
 
 English | [中文](README.cn.md)
@@ -6,9 +8,9 @@ Linope same-world process-sandbox vocabulary plugins. They own the three file-ef
 
 | Plugin | File | Role |
 |---|---|---|
-| `sandbox_provider` | [`src/sandbox_plugin.py`](src/sandbox_plugin.py) | Mode vocabulary, `SANDBOX_UNAVAILABLE`, confined-argv shape |
-| `sandbox_roots` | [`src/roots_plugin.py`](src/roots_plugin.py) | `canonical_path` / `writable_roots` |
-| `sandbox_escalation` | [`src/escalation_plugin.py`](src/escalation_plugin.py) | Escalation ladder and fail-closed approval |
+| `sandbox_provider` | [`src/sandbox_plugin.ts`](src/sandbox_plugin.ts) | Mode vocabulary, `SANDBOX_UNAVAILABLE`, confined-argv shape |
+| `sandbox_roots` | [`src/roots_plugin.ts`](src/roots_plugin.ts) | `canonical_path` / `writable_roots` |
+| `sandbox_escalation` | [`src/escalation_plugin.ts`](src/escalation_plugin.ts) | Escalation ladder and fail-closed approval |
 
 Modes:
 

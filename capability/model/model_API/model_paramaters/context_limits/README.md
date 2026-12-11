@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../../README.md).
+
 # context_limits
 
 English | [中文](README.cn.md)
@@ -6,7 +8,7 @@ Default context windows and recovery when a provider error names a smaller windo
 
 ## Contract
 
-`context_limits.py` is loaded by file. It does not import another module in the repository.
+`context_limits.ts` is loaded by file. It does not import another module in the repository.
 
 | Function | Result |
 |---|---|

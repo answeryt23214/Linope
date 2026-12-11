@@ -97,7 +97,7 @@ function LoopWindow({
 }: LoopWindowProps) {
   const reduced = prefersReducedMotion();
   const selected = conversations.find((item) => item.id === selectedId) ?? conversations[0];
-  const status = cornerStatus(tasks, process, title);
+  const status = cornerStatus(tasks, process, title) || "未连接";
 
   return (
     <div style={{ color: ink, display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
@@ -136,6 +136,7 @@ function LoopWindow({
         >
           <button
             aria-label="新建对话"
+            disabled={!onCreateConversation}
             onClick={() => onCreateConversation?.()}
             style={{
               alignSelf: "flex-start",

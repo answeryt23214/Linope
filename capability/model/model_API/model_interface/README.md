@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # model_interface
 
 English | [中文](README.cn.md)
@@ -16,10 +18,10 @@ Provider-native SDK wrappers. Each file exposes `call_api`, plus message formatt
 
 | File | SDK | API |
 | --- | --- | --- |
-| `openai_chat.py` | `openai.AsyncClient` | `chat.completions.create` |
-| `openai_response.py` | `openai.AsyncClient` | `responses.create` |
-| `anthropic.py` | `anthropic.AsyncAnthropic` | `messages.create` |
-| `gemini.py` | `google.genai.Client` | `generate_content`, `generate_content_stream` |
+| `openai_chat.ts` | `openai.AsyncClient` | `chat.completions.create` |
+| `openai_response.ts` | `openai.AsyncClient` | `responses.create` |
+| `anthropic.ts` | `anthropic.AsyncAnthropic` | `messages.create` |
+| `gemini.ts` | `google.genai.Client` | `generate_content`, `generate_content_stream` |
 
 ## Call path
 

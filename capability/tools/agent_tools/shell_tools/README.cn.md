@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # shell_tools
 
 [English](README.md) | 中文
@@ -6,9 +8,9 @@ Shell 工具。每次 `load` 接受种类 `tool`。bash 的字符串正文同时
 
 | 插件 | Schema 名 | 职责 |
 |---|---|---|
-| `pwsh_plugin.py` | `pwsh` | 一个 `pwsh -Command` 进程。先找 `pwsh`，再找 `powershell`，再找 `powershell.exe`。 |
-| `bash_plugin.py` | `bash` | 一个 `bash -c` 进程。该模块没有 `PLUGIN_NAME`。 |
-| `bash_persistent_plugin.py` | `bash` | `PLUGIN_NAME` 是 `bash_persistent`。schema 名是 `bash`。状态在该代理的多次调用之间保留。 |
+| `pwsh_plugin.ts` | `pwsh` | 一个 `pwsh -Command` 进程。先找 `pwsh`，再找 `powershell`，再找 `powershell.exe`。 |
+| `bash_plugin.ts` | `bash` | 一个 `bash -c` 进程。该模块没有 `PLUGIN_NAME`。 |
+| `bash_persistent_plugin.ts` | `bash` | `PLUGIN_NAME` 是 `bash_persistent`。schema 名是 `bash`。状态在该代理的多次调用之间保留。 |
 
 一次性调用需要 `command` 和 `description`。`timeoutMs` 默认 60000。`workdir` 是那次调用的工作目录。`run_in_background: true` 返回一个作业 id，并且不施加超时。长于 100000 个字符的输出保留尾部。非零退出标成 `[exit code: N]`。
 
@@ -30,6 +32,6 @@ schema 文本说每次一次性调用都是一个新进程：工作目录、变�
 
 ## 已知限制与暂缓事项
 
-- **`bash_persistent` 公布的 schema 名是 `bash`** — 与 `bash_plugin.py` 使用的名字相同。持久插件上的 `PLUGIN_NAME` 是 `bash_persistent`。
+- **`bash_persistent` 公布的 schema 名是 `bash`** — 与 `bash_plugin.ts` 使用的名字相同。持久插件上的 `PLUGIN_NAME` 是 `bash_persistent`。
 - **后台作业留在一次性工具内部** — schema 说这里没有单独的工具去读或停止那个作业。`system_02_tools.md` 仍然点名 `tools.job_output` 和 `tools.job_kill`，它们不是这棵树里的插件。
-- **`bash` 没有 `PLUGIN_NAME`** — 按 `PLUGIN_NAME` 查找的发现看不到 `bash_plugin.py`。`load` 仍然按名字 `bash` 分发。
+- **`bash` 没有 `PLUGIN_NAME`** — 按 `PLUGIN_NAME` 查找的发现看不到 `bash_plugin.ts`。`load` 仍然按名字 `bash` 分发。

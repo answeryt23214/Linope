@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # mcp
 
 [English](README.md) | 中文
@@ -6,7 +8,7 @@
 
 | 文件 | 职责 |
 |---|---|
-| `mcp_tool_manager_plugin.py` | 一次工具调用的 `load`，以及进程声明 `capability_profile` |
+| `mcp_tool_manager_plugin.ts` | 一次工具调用的 `load`，以及进程声明 `capability_profile` |
 | `hub.json` | 网关地址。默认是 `http://127.0.0.1:3000/mcp` |
 
 `load` 只接受 `kind: tool`。名字为空或 `list` 时，返回 MCPHub 正在提供的工具。其他名字则调用那个工具。能力名仍是 `tools.mcp_tool_manager`。

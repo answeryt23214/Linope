@@ -30,6 +30,22 @@ pub trait ModelDriver: Send + Sync {
     ) -> Result<ModelCard>;
     fn run(&self, card: &ModelCard, body: &Value, on_notice: Option<Notice>) -> Result<Value>;
 }
+
+/// Native mechanisms can exist before an external capability is connected.
+pub struct DisconnectedModelDriver;
+impl ModelDriver for DisconnectedModelDriver {
+    fn resolve_card(
+        &self,
+        _capability: &str,
+        _changes: &[(String, String)],
+        _env_file: &str,
+    ) -> Result<ModelCard> {
+        Err(KernelError::new("CapabilityNotConnected", "能力未连接"))
+    }
+    fn run(&self, _card: &ModelCard, _body: &Value, _on_notice: Option<Notice>) -> Result<Value> {
+        Err(KernelError::new("CapabilityNotConnected", "能力未连接"))
+    }
+}
 #[derive(Default)]
 struct State {
     card: Option<ModelCard>,

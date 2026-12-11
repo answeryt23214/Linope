@@ -9,7 +9,6 @@ pub mod parser;
 pub mod process;
 pub mod runtime;
 pub mod screen;
-pub mod server;
 pub mod service;
 
 #[cfg(test)]

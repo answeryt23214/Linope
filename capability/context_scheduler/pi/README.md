@@ -1,15 +1,5 @@
-# pi/ — a Pi agent loop on the kernel
+# Pi business library
 
-English | [中文](README.cn.md)
+`loop.mjs` retains Pi's in-process session, extensions, tools and transcript. `index.ts` supplies model calls through explicit `context.model` and progress through `context.progress`. The kernel/frontend pipe entry and runtime dependency installer are removed.
 
-[Pi](https://github.com/earendil-works/pi) is used here to verify the flexibility and generality of the Linope kernel, and to verify that the kernel engineering paradigm is feasible.
-
-Pi is an existing agent loop. It keeps the tool loop, the extensions, and the transcript. Asking the model still writes `model use` and `model run`. The scheduler no longer runs the commands this process hands back. `load message` does not deliver the sentence into this process.
-
-| File | Role |
-|---|---|
-| [`main.mjs`](main.mjs) | One capability process. A model question becomes `process start` and `load message` |
-| [`loop.mjs`](loop.mjs) | Opens one Pi session. Tool execution, extensions, and the transcript are Pi's. The caller supplies the model request |
-| [`linope.json`](linope.json) | The start declaration. The name is `context_scheduler_pi`. The command is `node capability/context_scheduler/pi/main.mjs` |
-
-Processes, resources, and commands are [`kernel/`](../../../kernel/README.md).
+Pi package versions are pinned in the capability package. `desktop.tsx` is retained and offline. Tests exercise tool execution, continuity and local MCP/OAuth replacements. See [capability API](../../README.md).
