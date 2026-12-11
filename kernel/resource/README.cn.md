@@ -1,3 +1,5 @@
+> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
+
 # resource/ — 种类、租约与句柄
 
 [English](README.md) | 中文

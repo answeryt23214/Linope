@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../README.md).
+
 # sandbox/ — 进程沙箱能力家族
 
 [English](README.md) | 中文
@@ -13,7 +15,7 @@
 
 模式：`read-only` / `workspace-write` / `danger-full-access`。范围：`host` / `workspace`。
 
-`capability/sandbox/access.py` 是文件工具使用的策略入口；`gate.py` 返回策略、根集合、临时目录和敏感路径规则。kernel 只传递策略，不再因为用户从主目录或盘符根启动而拒绝建立房间。
+`capability/sandbox/access.ts` 是文件工具使用的策略入口；`gate.ts` 返回策略、根集合、临时目录和敏感路径规则。kernel 只传递策略，不再因为用户从主目录或盘符根启动而拒绝建立房间。
 
 ## 已知限制与暂缓事项
 

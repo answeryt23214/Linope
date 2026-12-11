@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # agent_tools/ — model-facing tools
 
 English | [中文](README.cn.md)
@@ -9,6 +11,6 @@ Each directory is one family of plugins. A plugin exposes `load`, `capability_pr
 | [`file_tools/`](file_tools/README.md) | Read, write, edit, search, and image files |
 | [`shell_tools/`](shell_tools/README.md) | One-shot and persistent shells |
 | [`terminal_tools/`](terminal_tools/README.md) | Persistent terminal sessions and desktop panes |
-| [`code_tools/`](code_tools/README.md) | Run a Python program that calls other tools |
+| [`code_tools/`](code_tools/README.md) | Run a TypeScript/JavaScript program that calls other tools |
 | [`web_search_tools/`](web_search_tools/README.md) | Provider-specific web search |
 | [`interaction_tools/`](interaction_tools/README.md) | Ask the user a question |

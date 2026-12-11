@@ -1,15 +1,7 @@
-# sandbox-windows-acl — Windows write-restriction backend
+# Windows ACL restricted-token backend
 
-English | [中文](README.cn.md)
+The TypeScript implementation uses Koffi for Win32 ACL/token/process APIs and keeps per-workspace write SIDs, disjoint private temp SIDs, command quoting and explicit Win32 errors. It is adapted from DeepSeek Harness; [MIT license](LICENSE.deepseek) is retained.
 
-Linope same-world Windows backend. Mechanism is still a `WRITE_RESTRICTED` token plus workspace/temp SIDs; koffi is ctypes. Sibling plugins do not import each other.
+The internal `runner_plugin.ts` wraps only sandboxed commands, not kernel/frontend messages. It never launches a child unrestricted after an initialization failure. Workspace grants are standing cached ACEs; private temp grants are revoked and temporary directories removed on exit.
 
-`read-only` and `workspace-write` are enforced here. `danger-full-access` skips the runner.
-
-```text
-python runner_plugin.py --workspace <dir> --temp <dir> --mode <read-only|workspace-write> -- <argv...>
-```
-
-## Known Limitations and Deferred Work
-
-- **Windows ACL only** — Linux `bwrap` / Landlock and macOS Seatbelt are [`sandbox-local`](../sandbox-local/README.md). This runner is the Windows path those selectors call.
+Enforcement remains partial: reads, network and process visibility are not restricted; ambient Everyone ACEs and NTFS hard links limit write confinement. Windows local tests cover read-only denial, permitted workspace writes, outside-write denial, path boundaries and quoting. Linux/macOS do not load Koffi bindings.

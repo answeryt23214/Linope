@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 
-import { initialUiState, reduceKernelEvent } from './state.ts'
+import { initialUiState, reduceViewEvent } from './state.ts'
 import {
   applyScroll,
   displayWidth,
@@ -79,14 +79,14 @@ assert.deepEqual(scrollToTrack(30, 10, 0), { scrollY: 0, follow: false })
 assert.equal(scrollToTrack(30, 10, 99).follow, true)
 
 let projected = initialUiState('D:/other/Linope')
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { capability: 'tools.bash' },
   kind: 'process.started',
   pid: 50040,
   seq: 1,
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { activity: 'working' },
   kind: 'process.activity',
   pid: 50040,
@@ -96,21 +96,21 @@ projected = reduceKernelEvent(projected, {
 assert.equal(projected.processes[0]?.id, '50040')
 assert.equal(projected.processes[0]?.capability, 'tools.bash')
 assert.equal(projected.processes[0]?.activity, 'busy')
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: {},
   kind: 'turn.started',
   seq: 3,
   turn_id: 'turn-1',
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { text: '你好' },
   kind: 'model.delta',
   seq: 4,
   turn_id: 'turn-1',
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { kind: 'agent.error', text: 'MCPHub is not running' },
   kind: 'agent.error',
   seq: 4,
@@ -119,7 +119,7 @@ projected = reduceKernelEvent(projected, {
 })
 assert.equal(projected.status, 'running')
 assert.equal(projected.activeTurns.has('turn-1'), true)
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { result: { type: 'model_turn', blocks: [{ type: 'text', text: '你好' }] } },
   kind: 'turn.completed',
   seq: 5,
@@ -132,28 +132,28 @@ assert.deepEqual(projected.turns, [
   { role: 'error', text: 'MCPHub is not running' }
 ])
 
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { text: '甲' },
   kind: 'model.delta',
   pid: 20,
   seq: 6,
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { text: '乙' },
   kind: 'model.delta',
   pid: 21,
   seq: 7,
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { text: '一' },
   kind: 'model.delta',
   pid: 20,
   seq: 8,
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { result: '甲一' },
   kind: 'turn.completed',
   pid: 20,
@@ -168,7 +168,7 @@ assert.equal(firstReply?.stream, undefined)
 assert.equal(secondReply?.text, '乙')
 assert.equal(secondReply?.stream, true)
 
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { text: 'A' },
   kind: 'model.delta',
   pid: 30,
@@ -176,7 +176,7 @@ projected = reduceKernelEvent(projected, {
   turn_id: '30',
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { text: 'B' },
   kind: 'model.delta',
   pid: 30,
@@ -184,7 +184,7 @@ projected = reduceKernelEvent(projected, {
   turn_id: '30.t1',
   version: 1
 })
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { text: '2' },
   kind: 'model.delta',
   pid: 30,
@@ -195,7 +195,7 @@ projected = reduceKernelEvent(projected, {
 const samePid = projected.turns.filter(turn => turn.source === '30')
 assert.deepEqual(samePid.map(turn => turn.text), ['A2', 'B'])
 const beforeEmpty = projected.turns.length
-projected = reduceKernelEvent(projected, {
+projected = reduceViewEvent(projected, {
   data: { command: 'list', value: null },
   kind: 'command.completed',
   seq: 10,

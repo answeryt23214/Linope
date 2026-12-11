@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../README.md).
+
 # workspace — Docker isolated environment
 
 English | [中文](README.cn.md)
@@ -6,9 +8,9 @@ Container workspace family. It builds or reuses a content-hashed image, starts a
 
 | Plugin | File | Role |
 |---|---|---|
-| `sandbox_workspace_dockerfile` | [`src/dockerfile_plugin.py`](src/dockerfile_plugin.py) | Dockerfile text, image tag hash, temp build context |
-| `sandbox_workspace_backend` | [`src/backend_plugin.py`](src/backend_plugin.py) | `exec_shell` / `read_file` / `write_file` over a started container |
-| `sandbox_workspace` | [`src/workspace_plugin.py`](src/workspace_plugin.py) | Lifecycle; Host injects `prepare_build_context` and `build_backend` |
+| `sandbox_workspace_dockerfile` | [`src/dockerfile_plugin.ts`](src/dockerfile_plugin.ts) | Dockerfile text, image tag hash, temp build context |
+| `sandbox_workspace_backend` | [`src/backend_plugin.ts`](src/backend_plugin.ts) | `exec_shell` / `read_file` / `write_file` over a started container |
+| `sandbox_workspace` | [`src/workspace_plugin.ts`](src/workspace_plugin.ts) | Lifecycle; Host injects `prepare_build_context` and `build_backend` |
 
 Image cache, bind-mount persistence, env, labels, and a Linux bind-mount `chown` on teardown stay in the backend plugins.
 

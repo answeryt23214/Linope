@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../../README.md).
+
 # tokens
 
 English | [中文](README.cn.md)
@@ -6,7 +8,7 @@ Rough token estimates for text, images, messages, and tool schemas. These number
 
 ## Contract
 
-`tokens.py` does not import another module in the repository.
+`tokens.ts` does not import another module in the repository.
 
 | Function | Result |
 |---|---|

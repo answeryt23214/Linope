@@ -33,22 +33,10 @@ fn records_reopen_strictly_and_reaping_detects_a_reused_identity() {
     assert!(serde_json::from_value::<ProcessResourceRecord>(invalid).is_err());
 }
 #[test]
-fn catalog_errors_and_explicit_commands_do_not_depend_on_an_interpreter() {
+fn declarations_require_an_explicit_host() {
     let temp = Temp::new();
-    std::fs::create_dir_all(temp.0.join("capability")).unwrap();
-    std::fs::write(temp.0.join("capability/programs.json"),json!({"native":{"argv":["custom-runtime","some-file"],"resources":[],"settings":{"limit":1},"changes":["limit"]}}).to_string()).unwrap();
-    let (declaration, definition) =
-        instances::described(&temp.0, "native", &[("limit".into(), "2".into())]).unwrap();
-    assert_eq!(definition.argv, vec!["custom-runtime", "some-file"]);
-    assert_eq!(declaration.settings["limit"], 2);
-    assert_eq!(
-        instances::described(&temp.0, "missing", &[])
-            .err()
-            .unwrap()
-            .code,
-        "KeyError"
-    );
-    assert!(instances::described(&temp.0, "native", &[("unknown".into(), "x".into())]).is_err());
+    let error = instances::described(&temp.0, "native", &[]).unwrap_err();
+    assert_eq!(error.code, "CapabilityNotConnected");
 }
 #[test]
 fn receipt_waits_are_quiet_until_the_result_arrives() {

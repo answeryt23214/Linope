@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # sandbox-policy — 按会话的沙箱策略
 
 [English](README.md) | 中文
@@ -6,8 +8,8 @@
 
 | 插件 | 文件 | 职责 |
 |---|---|---|
-| `sandbox_session_mode` | [`src/session_mode_plugin.py`](src/session_mode_plugin.py) | 三种模式、折叠、写入路径 |
-| `sandbox_policy` | [`src/sandbox_policy_plugin.py`](src/sandbox_policy_plugin.py) | `resolve()`；宿主注入 `canonical_path` 和 `effective_mode` |
+| `sandbox_session_mode` | [`src/session_mode_plugin.ts`](src/session_mode_plugin.ts) | 三种模式、折叠、写入路径 |
+| `sandbox_policy` | [`src/sandbox_policy_plugin.ts`](src/sandbox_policy_plugin.ts) | `resolve()`；宿主注入 `canonical_path` 和 `effective_mode` |
 
 `danger-full-access` 在这里解析，并跳过 `confine`。
 

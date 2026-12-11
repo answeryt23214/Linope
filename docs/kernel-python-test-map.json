@@ -1,7 +1,7 @@
 {
   "reference_commit": "b6263ff6",
   "mapping_level": "behavior-group",
-  "note": "Groups combine old test functions into native suites. This is a traceability map, not a line or branch coverage percentage. Reference implementation tests are run independently; platform integration must also run on its platform.",
+  "note": "Historical Rust migration behavior inventory. Old connection targets are retired; this is not a current coverage or runnable-test assertion.",
   "groups": [
     {
       "python_file": "kernel/command/tests/test_clerk.py",
@@ -13,7 +13,7 @@
         "test_a_typed_line_and_exit_are_journaled",
         "test_an_unknown_line_uses_the_command_table"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/command/tests/test_session.rs",
           "tests": [
@@ -47,14 +47,16 @@
             "result_has_exactly_one_value_or_error"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/command/tests/test_command_result.py",
       "python_tests": [
         "test_nested_command_returns_structured_value"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/command/tests/test_session.rs",
           "tests": [
@@ -88,7 +90,9 @@
             "result_has_exactly_one_value_or_error"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/command/tests/test_file_env.py",
@@ -98,7 +102,7 @@
         "test_started_process_uses_that_env_file",
         "test_the_capability_program_gets_only_its_own_secret"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/environment/tests/test_native_environment.rs",
           "tests": [
@@ -127,7 +131,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/command/tests/test_model.py",
@@ -136,7 +142,7 @@
         "test_model_cores_command_rejects_a_live_turn",
         "test_model_run_forwards_text_and_reasoning_notices"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/command/tests/test_session.rs",
           "tests": [
@@ -165,7 +171,9 @@
             "busy_calls_cannot_be_preempted_or_reconfigured"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/command/tests/test_runtime_pointers.py",
@@ -200,7 +208,7 @@
         "test_the_next_command_is_read_while_a_turn_is_open",
         "test_a_command_without_a_value_still_completes"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/command/tests/test_session.rs",
           "tests": [
@@ -234,7 +242,9 @@
             "result_has_exactly_one_value_or_error"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/command/tests/test_service.py",
@@ -257,7 +267,7 @@
         "test_arrived_words_for_a_missing_service_are_not_handed",
         "test_service_load_without_a_window_sends_nothing"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/communication/tests/test_native_channel.rs",
           "tests": [
@@ -285,14 +295,16 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/command/tests/test_session_wire.py",
       "python_tests": [
         "test_a_real_session_emits_only_structured_events"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/command/tests/test_session.rs",
           "tests": [
@@ -326,7 +338,9 @@
             "result_has_exactly_one_value_or_error"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/communication/tests/test_address.py",
@@ -388,7 +402,7 @@
       "python_tests": [
         "test_context_scheduler_turn_uses_the_kernel"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/command/tests/test_session.rs",
           "tests": [
@@ -408,7 +422,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/communication/tests/test_offers.py",
@@ -472,7 +488,7 @@
         "test_windows_names_a_temp_directory_inside_the_workspace",
         "test_a_confined_mode_without_an_isolator_is_refused"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/environment/tests/test_native_environment.rs",
           "tests": [
@@ -501,7 +517,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/hypermedia/tests/test_memory_page.py",
@@ -569,7 +587,7 @@
         "test_a_ready_line_marks_a_process_that_accepts_threads",
         "test_a_new_line_still_does_not_wait"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/process/tests/test_native_resources.rs",
           "tests": [
@@ -611,7 +629,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/process/tests/test_calculate.py",
@@ -685,7 +705,7 @@
         "test_marker_commands_are_not_accepted",
         "test_process_start_is_a_command"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/command/tests/test_native_parser.rs",
           "tests": [
@@ -712,7 +732,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/process/tests/test_declaration.py",
@@ -782,7 +804,7 @@
         "test_an_address_is_read_on_the_first_page",
         "test_a_bad_address_is_refused_before_the_question"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/process/tests/test_native_resources.rs",
           "tests": [
@@ -824,7 +846,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/process/tests/test_program_table.py",
@@ -838,7 +862,7 @@
         "test_file_tools_defer_scope_to_the_runtime_sandbox",
         "test_a_manifest_command_is_executed_unchanged"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/process/tests/test_native_resources.rs",
           "tests": [
@@ -880,7 +904,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/process/tests/test_protocol_events.py",
@@ -889,7 +915,7 @@
         "test_parent_delivers_notice_to_the_active_exchange",
         "test_a_command_reply_keeps_the_asking_thread"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/process/tests/test_native_resources.rs",
           "tests": [
@@ -931,7 +957,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/process/tests/test_resource_record.py",
@@ -946,7 +974,7 @@
         "test_a_new_kind_registers_without_a_pool_change",
         "test_memory_scope_is_the_only_address_space"
       ],
-      "rust": [
+      "retired_rust_targets": [
         {
           "file": "kernel/process/tests/test_native_resources.rs",
           "tests": [
@@ -988,7 +1016,9 @@
             "python_conversation_and_file_tool_use_the_native_kernel_end_to_end"
           ]
         }
-      ]
+      ],
+      "status": "retired-connection",
+      "replacement": "kernel/command/tests/test_offline.rs"
     },
     {
       "python_file": "kernel/process/tests/test_thread_runtime.py",
@@ -1242,5 +1272,7 @@
         }
       ]
     }
-  ]
+  ],
+  "status": "historical-snapshot",
+  "superseded_by": "docs/capability-typescript-migration.md"
 }

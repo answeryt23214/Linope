@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "models": {
+    "model.anthropic_model": {
+      "card": "model_provider/anthropic_model/anthropic_model.json",
+      "required_files": [
+        "model_API/model_interface/anthropic.js"
+      ]
+    },
+    "model.gemini_model": {
+      "card": "model_provider/gemini_model/gemini_model.json",
+      "required_files": [
+        "model_API/model_interface/gemini.js"
+      ]
+    },
+    "model.openai_chat_model": {
+      "card": "model_provider/openai_chat_model/openai_chat_model.json",
+      "required_files": [
+        "model_API/model_interface/openai_chat.js"
+      ]
+    },
+    "model.openai_response_model": {
+      "card": "model_provider/openai_response_model/openai_response_model.json",
+      "required_files": [
+        "model_API/model_interface/openai_response.js"
+      ]
+    }
+  },
+  "context_limits": {
+    "fallback": 256000,
+    "models": {
+      "claude-fable-5-1": 1000000,
+      "claude-fable-5": 1000000,
+      "claude-fable": 1000000,
+      "claude-opus-5": 1000000,
+      "claude-sonnet-5": 1000000,
+      "claude-opus-4-8": 1000000,
+      "claude-opus-4.8": 1000000,
+      "claude-opus-4-7": 1000000,
+      "claude-opus-4.7": 1000000,
+      "claude-opus-4-6": 1000000,
+      "claude-sonnet-4-6": 1000000,
+      "claude-opus-4.6": 1000000,
+      "claude-sonnet-4.6": 1000000,
+      "claude": 200000,
+      "gpt-5.6-luna": 1050000,
+      "gpt-5.6-terra": 1050000,
+      "gpt-5.6-sol": 1050000,
+      "gpt-5.5": 1050000,
+      "gpt-5.4-nano": 400000,
+      "gpt-5.4-mini": 400000,
+      "gpt-5.4": 1050000,
+      "gpt-5.3-codex-spark": 128000,
+      "gpt-5.1-chat": 128000,
+      "gpt-5": 400000,
+      "gpt-4.1": 1047576,
+      "gpt-4": 128000,
+      "gemini": 1048576,
+      "gemma-4": 256000,
+      "gemma4": 256000,
+      "gemma-4-31b": 256000,
+      "gemma-3": 131072,
+      "gemma": 8192,
+      "deepseek-v4-pro": 1048576,
+      "deepseek-v4-flash": 1048576,
+      "deepseek-flash": 1048576,
+      "deepseek-chat": 1000000,
+      "deepseek-reasoner": 1000000,
+      "deepseek": 128000,
+      "llama": 131072,
+      "qwen3.6-plus": 1048576,
+      "qwen3.7-plus": 1048576,
+      "qwen3-coder-plus": 1000000,
+      "qwen3-coder": 262144,
+      "qwen3-max": 262144,
+      "qwen": 131072,
+      "minimax-m3": 1000000,
+      "minimax": 204800,
+      "glm-5.2": 1048576,
+      "glm": 202752,
+      "grok-composer": 200000,
+      "grok-build-latest": 500000,
+      "grok-build": 256000,
+      "grok-code-fast": 256000,
+      "grok-2-vision": 8192,
+      "grok-4-fast": 2000000,
+      "grok-4.20": 2000000,
+      "grok-4.5": 500000,
+      "grok-4.3": 1000000,
+      "grok-4": 256000,
+      "grok-3": 131072,
+      "grok-2": 131072,
+      "grok": 131072,
+      "kimi-k3": 1048576,
+      "kimi": 262144,
+      "solar-open2": 262144,
+      "solar-pro3": 131072,
+      "solar-pro2": 65536,
+      "solar-mini": 32768,
+      "hy3-preview": 262144,
+      "hy3": 262144,
+      "nemotron": 131072,
+      "trinity": 262144,
+      "elephant": 262144,
+      "qwen/qwen3.5-397b-a17b": 131072,
+      "qwen/qwen3.5-35b-a3b": 131072,
+      "deepseek-ai/deepseek-v3.2": 65536,
+      "moonshotai/kimi-k2.5": 262144,
+      "moonshotai/kimi-k2.6": 262144,
+      "moonshotai/kimi-k2-thinking": 262144,
+      "minimaxai/minimax-m2.5": 204800,
+      "xiaomimimo/mimo-v2-flash": 262144,
+      "mimo-v2-pro": 1048576,
+      "mimo-v2.5-pro": 1048576,
+      "mimo-v2.5": 1048576,
+      "mimo-v2-omni": 262144,
+      "mimo-v2-flash": 262144,
+      "zai-org/glm-5": 202752
+    }
+  }
+}

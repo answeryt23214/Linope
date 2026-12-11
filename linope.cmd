@@ -1,4 +1,3 @@
 @echo off
-set "PYTHONPATH=%~dp0;%PYTHONPATH%"
-python -m tui.launch %*
+node "%~dp0tui\bin.js" %*
 exit /b %ERRORLEVEL%

@@ -27,7 +27,7 @@ import { SettingsBodySlot, SettingsIsland, SettingsLensSlot } from "@/desktop/se
 import { AppsBodySlot, AppsIsland, AppsLensSlot } from "@/desktop/apps/AppsPanel";
 import { ToolBodySlot, ToolIsland, ToolLensSlot } from "@/desktop/apps/HostedAppWindow";
 import { EdgeSidebar } from "@/desktop/apps/EdgeSidebar";
-import { useKernelSession } from "@/desktop/link/useKernelSession";
+import { useDesktopState } from "@/desktop/link/useDesktopState";
 import { currentWindowLines, hostedMessages } from "@/desktop/link/state";
 import { loopAppId, routeDraft } from "@/desktop/link/route";
 import { useSettings } from "@/desktop/setting/settings";
@@ -79,6 +79,7 @@ function Dialog({ children }: { children: ReactNode }) {
   const attachmentsRef = useRef(attachments);
   attachmentsRef.current = attachments;
   const {
+    canSend,
     callCapability,
     conversations,
     newConversation,
@@ -86,7 +87,7 @@ function Dialog({ children }: { children: ReactNode }) {
     sendToConversation,
     state,
     turns: messages,
-  } = useKernelSession();
+  } = useDesktopState();
   const settings = useSettings();
   const [shown, setShown] = useState(false);
   const [singleLine, setSingleLine] = useState(true);
@@ -383,7 +384,7 @@ function Dialog({ children }: { children: ReactNode }) {
     inputRef.current?.blur();
   };
   const openAttachment = (path: string) => {
-    const open = window.linopeKernel?.files?.open;
+    const open = window.linopeDesktop?.files?.open;
     if (!open) return Promise.resolve("当前环境打不开这个文件。");
     return open(path).catch(() => "打不开这个文件。");
   };
@@ -423,6 +424,7 @@ function Dialog({ children }: { children: ReactNode }) {
   };
 
   const send = () => {
+    if (!canSend) return;
     const value = messageWithAttachments(text, attachments);
     if (!value) return;
     const route = routeDraft(toolAppId, loops);
@@ -600,7 +602,7 @@ function Dialog({ children }: { children: ReactNode }) {
       {toolAppId ? (
         <ToolBodySlot
           appId={toolAppId}
-          call={callCapability}
+          call={canSend ? callCapability : undefined}
           capability={loopCapability}
           conversations={conversationTabs}
           cwd={state.cwd}
@@ -614,11 +616,11 @@ function Dialog({ children }: { children: ReactNode }) {
               setToolAppId(null);
             })
           }
-          onCreateConversation={() => {
+          onCreateConversation={canSend ? () => {
             if (!loopCapability) return;
             const id = newConversation(loopCapability, modelChanges());
             if (id) setSelectedConversationId(id);
-          }}
+          } : undefined}
           onFullscreen={toolFrame.toggleFullscreen}
           onMinimize={toolFrame.toggleMinimize}
           onResizeStart={toolFrame.startResize}
@@ -697,6 +699,7 @@ function Dialog({ children }: { children: ReactNode }) {
       >
         <textarea
           aria-label="输入"
+          placeholder={canSend ? "输入" : "未连接 · 可编辑草稿"}
           className="pointer-events-auto h-full min-w-0 flex-1 resize-none border-0 bg-transparent px-3 text-[15px] leading-5 text-[#1c1c1e]"
           onChange={(event) => setText(event.target.value)}
           onFocus={() => setExpanded(true)}

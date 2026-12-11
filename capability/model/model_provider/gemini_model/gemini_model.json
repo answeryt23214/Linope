@@ -14,5 +14,10 @@
   },
   "client_kwargs": {},
   "generate_kwargs": {},
-  "extra_body": {}
+  "extra_body": {},
+  "card_id": "gemini_model",
+  "routes": [
+    "gemini_model",
+    "gemini"
+  ]
 }

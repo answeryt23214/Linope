@@ -1,14 +1,17 @@
 {
   "name": "context_scheduler_pi",
-  "command": ["node", "capability/context_scheduler/pi/main.mjs"],
   "resources": [
     {
       "kind": "memory",
-      "identity": {"scope": "chat"},
+      "identity": {
+        "scope": "chat"
+      },
       "call_params": {}
     }
   ],
   "settings": {},
-  "changes": ["model"],
+  "changes": [
+    "model"
+  ],
   "secrets": []
 }

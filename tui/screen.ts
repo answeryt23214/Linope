@@ -584,7 +584,7 @@ const statusLine = (state: ScreenState, width: number) => {
   const clerk = state.clerk === 'here' ? 'clerk here' : 'clerk away'
   const note = state.notice ? ` │ ${state.notice}` : ''
   const running = state.runningTurns ?? 0
-  const status = running > 0 ? `running ${running}` : state.status
+  const status = state.clerk === 'away' ? '未连接' : running > 0 ? `running ${running}` : state.status
   const full = `${status} │ ${clerk} │ ${focusLabel}${paused}${note} │ /help`
   const maxText = Math.max(8, width - 6)
   const text = ` ${clip(full, maxText)} `

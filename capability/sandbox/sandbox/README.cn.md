@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # sandbox — 进程沙箱用词
 
 [English](README.md) | 中文
@@ -6,9 +8,9 @@ Linope 同一世界的进程沙箱用词插件。它们拥有三种文件效果�
 
 | 插件 | 文件 | 职责 |
 |---|---|---|
-| `sandbox_provider` | [`src/sandbox_plugin.py`](src/sandbox_plugin.py) | 模式用词、`SANDBOX_UNAVAILABLE`、被禁闭的 argv 形状 |
-| `sandbox_roots` | [`src/roots_plugin.py`](src/roots_plugin.py) | `canonical_path` / `writable_roots` |
-| `sandbox_escalation` | [`src/escalation_plugin.py`](src/escalation_plugin.py) | 升级阶梯和失败即关闭的批准 |
+| `sandbox_provider` | [`src/sandbox_plugin.ts`](src/sandbox_plugin.ts) | 模式用词、`SANDBOX_UNAVAILABLE`、被禁闭的 argv 形状 |
+| `sandbox_roots` | [`src/roots_plugin.ts`](src/roots_plugin.ts) | `canonical_path` / `writable_roots` |
+| `sandbox_escalation` | [`src/escalation_plugin.ts`](src/escalation_plugin.ts) | 升级阶梯和失败即关闭的批准 |
 
 模式：
 

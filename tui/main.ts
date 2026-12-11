@@ -15,10 +15,8 @@ import {
   recordSubmission,
   type EditorState
 } from './editor.js'
-import { startTerminalSession, type TerminalLink } from './link/session.js'
 import { bindingFor, type Focus } from './focus.js'
-import type { KernelEvent } from './link/protocol.js'
-import { initialUiState, reduceKernelEvent } from './state.js'
+import { initialUiState } from './state.js'
 import {
   helpText,
   historyLayout,
@@ -49,7 +47,6 @@ import { fg, reset, theme } from './theme.js'
 import { takeKey, type Key } from './keys.js'
 
 let uiState = initialUiState(process.cwd())
-let link: TerminalLink | null = null
 let focus: Focus = 'input'
 let view: HistoryScroll = { scrollY: 0, follow: true }
 let gesture = idleGesture()
@@ -126,7 +123,6 @@ const shutdown = (code: number) => {
     process.stdin.setRawMode(false)
   }
 
-  link?.stop()
   if (process.stdout.isTTY) {
     process.stdout.write(`${reset}\x1b[?25h\x1b[?1000l\x1b[?1002l\x1b[?1006l\x1b[?2004l\x1b[?1049l`)
   } else {
@@ -209,7 +205,6 @@ const submit = (line: string) => {
   }
 
   if (text === '/quit') {
-    link?.send('exit')
     shutdown(0)
 
     return
@@ -234,7 +229,7 @@ const submit = (line: string) => {
   uiState.turns.push({ role: 'user', text })
   stick()
   draw()
-  link?.send(text)
+  notice = '未连接：能力迁移完成后再接入后端'
 }
 
 const edit = (key: Key) => {
@@ -708,19 +703,5 @@ process.stdout.on('resize', () => {
 })
 
 setWindowTitle()
-link = startTerminalSession((event: KernelEvent) => {
-  uiState = reduceKernelEvent(uiState, event)
 
-  if (!gesture.anchor && gesture.mark) {
-    gesture = { ...gesture, mark: null }
-  }
-
-  if (!stopping) {
-    if (event.kind === 'model.delta') {
-      drawSoon()
-    } else {
-      draw()
-    }
-  }
-})
 draw()

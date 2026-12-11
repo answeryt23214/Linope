@@ -13,20 +13,9 @@ path = "lib.rs"
 name = "linope-kernel"
 path = "main.rs"
 
-[features]
-test-peer = []
-
-[[bin]]
-name = "linope-kernel-test-peer"
-path = "process/tests/ipc_peer.rs"
-required-features = ["test-peer"]
-test = false
-bench = false
-
 [[test]]
-name = "native-session"
-path = "command/tests/test_session.rs"
-required-features = ["test-peer"]
+name = "offline-command"
+path = "command/tests/test_offline.rs"
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }

@@ -42,8 +42,6 @@ pub fn run(runtime: &mut KernelRuntime, args: &[String]) -> Result<Value> {
                 return Err(usage("usage: model run -- <body>"));
             }
             let sink = runtime.sink.clone();
-            let request_id = runtime.request_id.clone();
-            let peer = runtime.peer.clone();
             let result = runtime.drive.cores.run(
                 &body_value(parsed.body.as_ref().unwrap()),
                 Some(Arc::new(move |notice| {
@@ -54,18 +52,17 @@ pub fn run(runtime: &mut KernelRuntime, args: &[String]) -> Result<Value> {
                     }
                     let mut data = notice.as_object().cloned().unwrap_or_default();
                     let kind = data.remove("kind").unwrap().as_str().unwrap().to_owned();
-                    let mut event = crate::command::events::KernelEvent::new(kind, data);
-                    event.request_id = request_id.clone();
-                    if let Some((pid, thread)) = &peer {
-                        event.pid = Some(*pid);
-                        event.turn_id = thread.clone();
-                    }
+                    let event = crate::command::events::KernelEvent::new(kind, data);
                     sink.emit(event);
                 })),
             );
             match &result {
-                Ok(value) => runtime.journal(serde_json::json!({"kind":"model","pid":runtime.peer.as_ref().map(|peer|peer.0),"text":super::runtime::output_text(value)})),
-                Err(error) => runtime.journal(serde_json::json!({"kind":"model","pid":runtime.peer.as_ref().map(|peer|peer.0),"error":error.message})),
+                Ok(value) => runtime.journal(
+                    serde_json::json!({"kind":"model","text":super::runtime::output_text(value)}),
+                ),
+                Err(error) => {
+                    runtime.journal(serde_json::json!({"kind":"model","error":error.message}))
+                }
             }
             result
         }

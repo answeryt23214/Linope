@@ -7,10 +7,11 @@ pub fn host_isolator(root: &Path, argv: &[String], cwd: &str, policy: &Value) ->
             json!({"argv":argv,"cwd":cwd,"enforcement":null,"denial_signatures":[],"runner_failure_rules":[]}),
         );
     }
-    super::sandbox_vocab::gate(
-        root,
-        &json!({"op":"confine","argv":argv,"mode":policy["mode"],"workspace_root":policy["cwd"],"scope":policy["scope"],"roots":policy["roots"],"writable_roots":policy["writable_roots"]}),
-    )
+    let _ = (root, argv, cwd);
+    Err(crate::KernelError::new(
+        "CapabilityNotConnected",
+        "沙盒能力未连接",
+    ))
 }
 pub fn runner_failure_detail(code: i32, stderr: &str, rules: &[Value]) -> Option<String> {
     if code == 0 {

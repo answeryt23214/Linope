@@ -1,4 +1,5 @@
-import type { KernelEvent } from './link/protocol.js'
+// Local presentation facts; no transport is attached.
+type ViewEvent = { kind: string; data: Record<string, unknown>; request_id?: string; turn_id?: string; pid?: number; seq?: number; version?: number }
 
 export type UiTurn = {
   role: 'assistant' | 'error' | 'system' | 'user'
@@ -27,7 +28,7 @@ export type UiState = {
 export function initialUiState(cwd: string): UiState {
   return {
     activeTurns: new Set(),
-    clerk: 'here',
+    clerk: 'away',
     cwd,
     failedRequests: new Set(),
     processes: [],
@@ -36,7 +37,7 @@ export function initialUiState(cwd: string): UiState {
   }
 }
 
-export function reduceKernelEvent(state: UiState, event: KernelEvent): UiState {
+export function reduceViewEvent(state: UiState, event: ViewEvent): UiState {
   const next: UiState = {
     ...state,
     activeTurns: new Set(state.activeTurns),
@@ -121,12 +122,12 @@ export function reduceKernelEvent(state: UiState, event: KernelEvent): UiState {
   }
 }
 
-function sourceOf(event: KernelEvent): string {
+function sourceOf(event: ViewEvent): string {
   if (event.pid !== undefined) return String(event.pid)
   return event.request_id ?? ''
 }
 
-function turnIdOf(event: KernelEvent): string {
+function turnIdOf(event: ViewEvent): string {
   return event.turn_id ?? ''
 }
 
@@ -134,7 +135,7 @@ function sameSource(turn: UiTurn, source: string): boolean {
   return (turn.source ?? '') === source
 }
 
-function completeTurn(state: UiState, event: KernelEvent): void {
+function completeTurn(state: UiState, event: ViewEvent): void {
   const error = event.data.error
   const source = sourceOf(event)
   const turnId = turnIdOf(event)
@@ -201,7 +202,7 @@ function appendSystem(state: UiState, text: string): void {
   if (text) state.turns.push({ role: 'system', text })
 }
 
-function failureSeen(state: UiState, event: KernelEvent): boolean {
+function failureSeen(state: UiState, event: ViewEvent): boolean {
   const requestId = event.request_id
   if (!requestId) return false
   if (state.failedRequests.has(requestId)) return true
@@ -209,7 +210,7 @@ function failureSeen(state: UiState, event: KernelEvent): boolean {
   return false
 }
 
-function showCommandValue(state: UiState, event: KernelEvent): void {
+function showCommandValue(state: UiState, event: ViewEvent): void {
   const command = textOf(event.data.command)
   if (!command || command.startsWith('process start')) return
   const value = event.data.value
