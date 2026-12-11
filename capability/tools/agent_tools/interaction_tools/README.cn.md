@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # interaction_tools
 
 [English](README.md) | 中文
@@ -6,7 +8,7 @@
 
 ## 契约
 
-`ask_user_plugin.py` 的 `PLUGIN_NAME` 是 `ask_user`。schema 名是 `ask_user_question`。`load` 接受种类 `tool`。
+`ask_user_plugin.ts` 的 `PLUGIN_NAME` 是 `ask_user`。schema 名是 `ask_user_question`。`load` 接受种类 `tool`。
 
 正文是 `questions`，一个列表。每一项有稳定的 `id` 和 `question`。可选字段包括 `header` 和 `options`。如果某个选项是推荐选择，schema 让模型把它放在第一项，并在该标签后加上 `(Recommended)`。
 

@@ -220,8 +220,8 @@ test("a permanent system row replaces the bundled opening", () => {
   );
 });
 
-test("the process source does not call a provider or open kernel memory", () => {
-  const source = readFileSync(new URL("./main.mjs", import.meta.url), "utf8");
+test("the standalone Pi library has no kernel pipe entry", () => {
+  const source = readFileSync(new URL("./index.js", import.meta.url), "utf8");
   assert.equal(source.includes("fetch("), false);
   assert.equal(source.includes("kernel/"), false);
   assert.equal(source.includes("from \"kernel"), false);

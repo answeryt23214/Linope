@@ -1,10 +1,9 @@
+//! Resource attachment and rollback are independent of process transport.
 use crate::{
-    Result,
-    environment::{HostExecutionPolicy, KernelEnvironment, ProcessEnvironment},
+    KernelError, Result,
+    environment::{HostExecutionPolicy, KernelEnvironment},
     process::{
         declaration::ProcessDeclaration,
-        process_creat::{activation::ProcessActivation, instances::CapabilityDefinition},
-        process_manager::CapabilityProcess,
         resource_record::{ProcessResourceBook, held_from_grant},
     },
     resource::{compile::compile_declaration, pool::ResourcePool},
@@ -19,78 +18,36 @@ pub struct StartOptions<'a> {
     pub env_keys: &'a [String],
     pub policy: HostExecutionPolicy,
 }
-pub fn start(
+/// Attach an already-owned native identity; any error rolls back the lease and record.
+pub fn attach_resources(
     pool: &mut ResourcePool,
     book: &mut ProcessResourceBook,
     declaration: &ProcessDeclaration,
-    definition: CapabilityDefinition,
-    options: StartOptions<'_>,
-) -> Result<CapabilityProcess> {
-    let claim = declaration.resources.iter().find(|r| r.kind == "sandbox");
-    let mode = claim
-        .and_then(|r| r.call_params.get("mode"))
-        .and_then(|v| v.as_str())
-        .unwrap_or("workspace-write");
-    let scope = claim
-        .and_then(|r| r.call_params.get("scope"))
-        .and_then(|v| v.as_str())
-        .unwrap_or("host");
-    let sandbox =
-        crate::environment::sandbox_vocab::resolve_policy(options.root, mode, scope, options.cwd)?;
-    let mut argv = definition.argv.clone();
-    if argv.first().is_some_and(|p| p == "node")
-        && argv.len() > 1
-        && options.root.join(&argv[1]).is_file()
+    pid: i64,
+    room: &KernelEnvironment,
+    shared: &[String],
+) -> Result<()> {
+    if book.records.get(&pid).is_some_and(|record| {
+        record.status != crate::process::resource_record::RecordStatus::Closed
+    }) || !pool.store.active_for(pid).is_empty()
     {
-        argv[1] = options.root.join(&argv[1]).to_string_lossy().into();
+        return Err(KernelError::runtime(format!(
+            "This process already owns resources: {pid}"
+        )));
     }
-    if scope != "host" && mode != "danger-full-access" {
-        let wrapped = crate::environment::confine::host_isolator(
-            options.root,
-            &argv,
-            &options.cwd.to_string_lossy(),
-            &sandbox,
-        )?;
-        argv = serde_json::from_value(wrapped["argv"].clone())?;
-    }
-    let (mut child, input, frames) = CapabilityProcess::spawn(&argv, options.cwd, options.root)?;
-    let pid = child.id() as i64;
     let result = (|| {
-        book.open(pid, &definition.instance_id)?;
-        let compiled = compile_declaration(declaration, pid, options.shared, &pool.registry)?;
-        let grants = pool.bind(pid, &definition.instance_id, &compiled)?;
-        let mut shell = ProcessEnvironment::current(pid, &definition.instance_id, options.cwd)?;
-        let keys = if options.env_keys.is_empty() {
-            &definition.secret_names
-        } else {
-            options.env_keys
-        };
-        if !options.env_file.is_empty() && !keys.is_empty() {
-            shell.env_file = options
-                .root
-                .join(".linope/secrets")
-                .join(pid.to_string())
-                .to_string_lossy()
-                .into();
-            crate::environment::identity::copy_named_secrets(
-                Path::new(options.env_file),
-                keys,
-                Path::new(&shell.env_file),
-            )?;
-            shell.env_file_keys = keys.to_vec();
-        }
-        let room =
-            KernelEnvironment::build(shell, options.policy, sandbox, &definition.module_paths)?;
-        let host_limits = crate::environment::host_adapter::apply_host_limits(pid, &room.policy);
+        book.open(pid, &declaration.capability)?;
+        let compiled = compile_declaration(declaration, pid, shared, &pool.registry)?;
+        let grants = pool.bind(pid, &declaration.capability, &compiled)?;
         let leases = pool.store.active_for(pid);
         let held = grants
             .iter()
-            .map(|g| {
+            .map(|grant| {
                 held_from_grant(
-                    g,
+                    grant,
                     leases
                         .iter()
-                        .find(|l| l.resource_id == g.resource_id)
+                        .find(|lease| lease.resource_id == grant.resource_id)
                         .unwrap(),
                 )
             })
@@ -99,54 +56,83 @@ pub fn start(
             pid,
             compiled
                 .iter()
-                .map(|r| {
-                    json!({"kind":r.kind,"identity":r.identity})
+                .map(|row| {
+                    json!({"kind":row.kind,"identity":row.identity})
                         .as_object()
                         .unwrap()
                         .clone()
                 })
                 .collect(),
             held,
-            json!({"mode":mode,"channel":crate::calculate::measure::channel(&grants),"host_limits":host_limits})
+            json!({"mode":room.filesystem.access_mode})
                 .as_object()
                 .unwrap()
                 .clone(),
         )?;
-        Ok(ProcessActivation {
-            definition,
+        book.note_os(
             pid,
-            grants,
-            settings: declaration.settings.clone(),
-            room,
-        })
+            crate::process::process_manager::liveness::process_identity(pid),
+        )?;
+        Ok(())
     })();
-    let activation = match result {
-        Ok(value) => value,
-        Err(error) => {
-            let _ = child.kill();
-            let _ = child.wait();
-            let _ = pool.release(pid);
-            let _ = book.discard(pid);
-            let _ =
-                std::fs::remove_file(options.root.join(".linope/secrets").join(pid.to_string()));
-            return Err(error);
-        }
-    };
-    let mut process = CapabilityProcess::new(child, input, frames, activation);
-    if !process.activation.room.shell.env_file.is_empty() {
-        process.secret_copy = Some(process.activation.room.shell.env_file.clone().into());
-    }
-    if let Err(error) = process.open_program() {
-        let _ = process.stop();
+    if result.is_err() {
         let _ = pool.release(pid);
         let _ = book.discard(pid);
-        return Err(error);
     }
-    if let Err(error) = book.note_os(pid, super::process_manager::liveness::process_identity(pid)) {
-        let _ = process.stop();
-        let _ = pool.release(pid);
-        let _ = book.discard(pid);
-        return Err(error);
+    result
+}
+pub fn disconnected() -> KernelError {
+    KernelError::new("CapabilityNotConnected", "能力未连接")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::process::resource_record::RecordStatus;
+    fn room(pid: i64, cwd: &Path) -> KernelEnvironment {
+        KernelEnvironment::build(crate::environment::ProcessEnvironment::current(pid,"test",cwd).unwrap(),HostExecutionPolicy::default(),json!({"mode":"read-only","scope":"workspace","cwd":cwd,"roots":[cwd],"writable_roots":[],"temp_root":std::env::temp_dir()}),&[]).unwrap()
     }
-    Ok(process)
+    #[test]
+    fn attachment_failure_rolls_back_only_its_new_record_and_leases() {
+        let temp = crate::test_support::Temp::new();
+        let mut pool = ResourcePool::default();
+        let mut book = ProcessResourceBook::new(None).unwrap();
+        let invalid: ProcessDeclaration = serde_json::from_value(
+            json!({"capability":"bad","resources":[{"kind":"unknown","identity":{}}]}),
+        )
+        .unwrap();
+        assert!(
+            attach_resources(
+                &mut pool,
+                &mut book,
+                &invalid,
+                101,
+                &room(101, &temp.0),
+                &[]
+            )
+            .is_err()
+        );
+        assert!(!book.records.contains_key(&101));
+        assert!(pool.store.active_for(101).is_empty());
+        let valid: ProcessDeclaration = serde_json::from_value(
+            json!({"capability":"test","resources":[{"kind":"tool","identity":{"id":"test"}}]}),
+        )
+        .unwrap();
+        attach_resources(&mut pool, &mut book, &valid, 102, &room(102, &temp.0), &[]).unwrap();
+        let handle = book.records[&102].leases[0].handle.clone();
+        assert!(
+            attach_resources(
+                &mut pool,
+                &mut book,
+                &invalid,
+                102,
+                &room(102, &temp.0),
+                &[]
+            )
+            .is_err()
+        );
+        assert_eq!(book.records[&102].status, RecordStatus::Ready);
+        assert_eq!(book.records[&102].leases[0].handle, handle);
+        assert_eq!(pool.store.active_for(102).len(), 1);
+    }
 }

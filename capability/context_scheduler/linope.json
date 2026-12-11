@@ -1,14 +1,17 @@
 {
   "name": "context_scheduler",
-  "command": ["python", "-m", "capability.program", "capability/context_scheduler/seat_plugin.py"],
   "resources": [
     {
       "kind": "memory",
-      "identity": {"scope": "chat"},
+      "identity": {
+        "scope": "chat"
+      },
       "call_params": {}
     }
   ],
   "settings": {},
-  "changes": ["model"],
+  "changes": [
+    "model"
+  ],
   "secrets": []
 }

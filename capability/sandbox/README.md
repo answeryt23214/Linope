@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../README.md).
+
 # sandbox/ — process-sandbox capability family
 
 English | [中文](README.cn.md)
@@ -13,7 +15,7 @@ This family owns runtime file-access policy and applies the same policy to file 
 
 Modes: `read-only` / `workspace-write` / `danger-full-access`. Scopes: `host` / `workspace`.
 
-`access.py` is the policy-backed file API used by file tools. `gate.py` resolves roots, writable roots, temporary paths, and sensitive-path rules. The kernel carries the resolved policy without rejecting a home directory or drive root.
+`access.ts` is the policy-backed file API used by file tools. `gate.ts` resolves roots, writable roots, temporary paths, and sensitive-path rules. The kernel carries the resolved policy without rejecting a home directory or drive root.
 
 ## Known Limitations and Deferred Work
 

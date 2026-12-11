@@ -1,35 +1,37 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # 滑动窗口压缩的原子函数
 
 [English](README.md) | 中文
 
-本目录是一组没有门面的原子函数。`load` 通过 [`load_in_directory`](../../README.cn.md) 选出其中一个。宿主也可以导入它们并组合。函数只处理 `list[dict]` 消息。它们互不导入，也不导入 `semantic_compression`、`summary_compression` 或 token 估计器。
+本目录是一组没有门面的原子函数。静态分组入口通过 `{operation,args}` 选择函数。宿主也可以导入它们并组合。函数只处理 `Message[]` 消息。它们互不导入，也不导入 `semantic_compression`、`summary_compression` 或 token 估计器。
 
 ## 文件与 API
 
-- `head_protection.py`
+- `head_protection.ts`
   - `restart_handoff_probe_bounds(...)`
   - `effective_protect_first_n(...)`
   - `protect_head_size(...)`
-- `tool_group_boundary.py`
+- `tool_group_boundary.ts`
   - `align_boundary_forward(...)`
   - `align_boundary_backward(...)`
-- `user_turns.py`
+- `user_turns.ts`
   - `is_blank_user_turn(...)`
   - `is_actionable_user_turn(...)`
   - `blank_echo_indices_after(...)`
-- `user_anchor.py`
+- `user_anchor.ts`
   - `find_last_user_message_index(...)`
   - `ensure_last_user_message_in_tail(...)`
-- `assistant_anchor.py`
+- `assistant_anchor.ts`
   - `find_last_assistant_message_index(...)`
   - `ensure_last_assistant_message_in_tail(...)`
-- `last_n_users.py`
+- `last_n_users.ts`
   - `ensure_last_n_user_messages_in_tail(...)`
-- `turn_pair.py`
+- `turn_pair.ts`
   - `find_turn_pair_end(...)`
-- `tail_token_cut.py`
+- `tail_token_cut.ts`
   - `find_tail_cut_by_tokens(...)`
-- `preflight.py`
+- `preflight.ts`
   - `has_compressible_window(...)`
 
 ## 调用方必须注入的策略

@@ -26,10 +26,6 @@ fn main() {
     let result = (|| {
         let root = repo_root()?;
         let cwd = std::env::current_dir()?;
-        if args.first().map(String::as_str) == Some("server") {
-            linope_kernel::command::server::serve(root, cwd)?;
-            return Ok(None);
-        }
         let resource = args.starts_with(&["resource".into(), "serve".into()]);
         let sink: Arc<dyn EventSink> = if resource {
             Arc::new(ResourceReporter)
@@ -38,15 +34,7 @@ fn main() {
         };
         let mut runtime = KernelRuntime::new(root, cwd, sink)?;
         let value = linope_kernel::command::dispatch::run(&mut runtime, &args)?;
-        if resource
-            || args
-                .first()
-                .is_some_and(|arg| ["session", "terminal"].contains(&arg.as_str()))
-        {
-            Ok(None)
-        } else {
-            Ok(Some(value))
-        }
+        if resource { Ok(None) } else { Ok(Some(value)) }
     })();
     match result {
         Ok(None) => {}

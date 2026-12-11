@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../../README.md).
+
 # tokens
 
 [English](README.md) | 中文
@@ -6,7 +8,7 @@
 
 ## 契约
 
-`tokens.py` 不导入仓库里的其他模块。
+`tokens.ts` 不导入仓库里的其他模块。
 
 | 函数 | 结果 |
 |---|---|

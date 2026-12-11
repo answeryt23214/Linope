@@ -61,64 +61,8 @@ declare module "virtual:capability-desktops" {
   export const introductions: Record<string, { summary: string; detail: string }>;
 }
 
-interface LinopeKernelApi {
-  chat: {
-    send(text: string): string;
-  };
-  process: {
-    send(input: { pid: number; text: string; addresses?: string[] }): string;
-    create(input: {
-      capability: string;
-      changes?: Array<{ topic: string; value: string }>;
-      count?: number;
-      cwd?: string;
-      maxRuntimeSeconds?: number;
-      shares?: string[];
-      with?: Array<{ kind: string; identity: string }>;
-      once?: boolean;
-      ping?: boolean;
-      envFile?: string;
-      envKeys?: string[];
-    }): string;
-  };
-  environment: {
-    load(input: { path: string; keys?: string[] }): string;
-    saveSecret(input: { key: string; value: string }): string;
-  };
-  model: {
-    catalog(): string;
-    configure(input: {
-      cores?: number;
-      capability?: string;
-      changes?: Array<{ topic: string; value: string }>;
-    }): string;
-  };
-  memory: {
-    configure(input: { backend: "memory" | "local"; path?: string }): string;
-  };
-  prompts: {
-    stage(input: { capability: string; text: string | null }): Promise<{ path: string }>;
-  };
-  capability: {
-    call(input: {
-      capability: string;
-      kind: "tool" | "sandbox";
-      body: Record<string, unknown>;
-      hold?: boolean;
-      cwd?: string;
-    }): string;
-  };
-  desktop: {
-    presented(): void;
-  };
-  files: {
-    pathFor(file: File): string;
-    open(path: string): Promise<string>;
-  };
-  stop(): void;
-  onEvent(callback: (event: unknown) => void): () => void;
+interface LinopeDesktopApi {
+  desktop: { presented(): void };
+  files: { pathFor(file: File): string; open(path: string): Promise<string> };
 }
-
-interface Window {
-  linopeKernel?: LinopeKernelApi;
-}
+interface Window { linopeDesktop?: LinopeDesktopApi }

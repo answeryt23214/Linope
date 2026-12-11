@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # model_message
 
 [English](README.md) | 中文
@@ -6,7 +8,7 @@
 
 ## 契约
 
-每个数据类都在 [`blocks.py`](blocks.py)：`TextBlock`、`ThinkingBlock`、`HintBlock`、`DataBlock`、`ToolCallBlock`、`ToolResultBlock`，以及它们的来源和状态类型。
+每个数据类都在 [`blocks.ts`](blocks.ts)：`TextBlock`、`ThinkingBlock`、`HintBlock`、`DataBlock`、`ToolCallBlock`、`ToolResultBlock`，以及它们的来源和状态类型。
 
 ## 模型体验
 

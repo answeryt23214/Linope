@@ -77,7 +77,7 @@ function presentDesktop(): () => void {
       frame = requestAnimationFrame(step);
       return;
     }
-    window.linopeKernel?.desktop?.presented();
+    window.linopeDesktop?.desktop?.presented();
     scheduleWarm();
   };
   frame = requestAnimationFrame(step);

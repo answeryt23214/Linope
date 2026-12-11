@@ -11,11 +11,11 @@ import {
   initialUiState,
   occupiedTokens,
   openConversation,
-  reduceKernelEvent,
+  reduceViewEvent,
 } from "./state.ts";
-import type { KernelEvent } from "./protocol.ts";
+import type { ViewEvent } from "./state.ts";
 
-function event(kind: string, data: Record<string, unknown>, extra: Partial<KernelEvent> = {}): KernelEvent {
+function event(kind: string, data: Record<string, unknown>, extra: Partial<ViewEvent> = {}): ViewEvent {
   return {
     data,
     kind,
@@ -37,22 +37,22 @@ if (selected.kind !== "loop" || selected.capability !== "context_scheduler") {
 if (loopAppId(loops) !== "loop:context_scheduler") throw new Error("linope app id was not found");
 
 let state = appendUserTurn(initialUiState(), "普通对话");
-state = reduceKernelEvent(state, event("model.delta", { text: "聊天回复" }));
+state = reduceViewEvent(state, event("model.delta", { text: "聊天回复" }));
 if (state.turns.map((item) => item.text).join("") !== "普通对话聊天回复") {
   throw new Error("chat text did not stay in the conversation");
 }
 if (Object.keys(state.hosted).length !== 0) throw new Error("chat text leaked into a loop");
 
 state = appendLoopUser(state, { capability: "context_scheduler", text: "搜索天气" });
-state = reduceKernelEvent(
+state = reduceViewEvent(
   state,
   event("process.started", { capability: "context_scheduler" }, { pid: 20 }),
 );
-state = reduceKernelEvent(
+state = reduceViewEvent(
   state,
   event("model.delta", { text: "晴" }, { pid: 20 }),
 );
-state = reduceKernelEvent(
+state = reduceViewEvent(
   state,
   event("task.step", {
     leader: true,
@@ -61,7 +61,7 @@ state = reduceKernelEvent(
     task_id: "20",
   }, { pid: 20 }),
 );
-state = reduceKernelEvent(
+state = reduceViewEvent(
   state,
   event("task.step", {
     leader: false,
@@ -98,7 +98,7 @@ let parallel = openConversation(
   },
   "甲",
 );
-parallel = reduceKernelEvent(
+parallel = reduceViewEvent(
   parallel,
   event("process.started", { capability: "context_scheduler" }, { pid: 20, request_id: "create-1" }),
 );
@@ -111,12 +111,12 @@ parallel = openConversation(parallel, {
   queue: [],
 });
 parallel = appendLoopUser(parallel, { capability: "context_scheduler", conversationId: "c2", text: "乙" });
-parallel = reduceKernelEvent(
+parallel = reduceViewEvent(
   parallel,
   event("process.started", { capability: "context_scheduler" }, { pid: 21, request_id: "create-2" }),
 );
-parallel = reduceKernelEvent(parallel, event("model.delta", { text: "二" }, { pid: 21 }));
-parallel = reduceKernelEvent(parallel, event("model.delta", { text: "一" }, { pid: 20 }));
+parallel = reduceViewEvent(parallel, event("model.delta", { text: "二" }, { pid: 21 }));
+parallel = reduceViewEvent(parallel, event("model.delta", { text: "一" }, { pid: 20 }));
 const firstConversation = hostedMessages(parallel, "context_scheduler", "20").map((item) => item.text).join("");
 const secondConversation = hostedMessages(parallel, "context_scheduler", "21").map((item) => item.text).join("");
 if (firstConversation !== "甲一") throw new Error(`first conversation mixed: ${firstConversation}`);
@@ -167,7 +167,7 @@ parallel = dequeueConversation(parallel, "c1");
 const remaining = parallel.conversations.find((item) => item.id === "c1");
 if (remaining?.queue.join(",") !== "丁") throw new Error(`dequeue order: ${remaining?.queue.join(",")}`);
 
-const quiet = reduceKernelEvent(
+const quiet = reduceViewEvent(
   parallel,
   event("command.completed", { command: "list", value: null }, { request_id: "listed" }),
 );
@@ -185,31 +185,31 @@ let mixed = openConversation(
   },
   "甲",
 );
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("process.started", { capability: "context_scheduler" }, { pid: 20, request_id: "create-1" }),
 );
 mixed = bindRequest(mixed, "req-a", "c1");
 mixed = dequeueConversation(mixed, "c1");
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("turn.started", {}, { pid: 20, request_id: "req-a", turn_id: "turn-a" }),
 );
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("model.reasoning.delta", { text: "想一" }, { pid: 20, request_id: "req-a", turn_id: "turn-a" }),
 );
 mixed = appendLoopUser(mixed, { capability: "context_scheduler", conversationId: "c1", pid: "20", text: "乙" });
 mixed = bindRequest(mixed, "req-b", "c1");
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("turn.started", {}, { pid: 20, request_id: "req-b", turn_id: "turn-b" }),
 );
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("model.reasoning.delta", { text: "想二" }, { pid: 20, request_id: "req-a", turn_id: "turn-a" }),
 );
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("model.delta", { text: "答乙" }, { pid: 20, request_id: "req-b", turn_id: "turn-b" }),
 );
@@ -227,13 +227,13 @@ if (midway[3]?.turnId !== "turn-b" || (midway[3]?.reasoning ?? "").includes("想
 const stillRunning = mixed.conversations.find((item) => item.id === "c1");
 if (!stillRunning?.awaiting) throw new Error("the conversation dropped its running flag while another turn was open");
 
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("turn.completed", { result: "答甲" }, { pid: 20, request_id: "req-a", turn_id: "turn-a" }),
 );
 const oneLeft = mixed.conversations.find((item) => item.id === "c1");
 if (!oneLeft?.awaiting) throw new Error("the conversation stopped while the second turn was still running");
-mixed = reduceKernelEvent(
+mixed = reduceViewEvent(
   mixed,
   event("turn.completed", { result: "答乙" }, { pid: 20, request_id: "req-b", turn_id: "turn-b" }),
 );
@@ -251,11 +251,11 @@ if ((finished[3]?.reasoning ?? "").includes("想")) {
 const settled = mixed.conversations.find((item) => item.id === "c1");
 if (settled?.awaiting) throw new Error("the conversation stayed running after both turns finished");
 
-let capability = reduceKernelEvent(
+let capability = reduceViewEvent(
   initialUiState(),
   event("action.accepted", { action: "capability.call" }, { request_id: "cap-1" }),
 );
-capability = reduceKernelEvent(
+capability = reduceViewEvent(
   capability,
   event(
     "command.completed",
@@ -263,7 +263,7 @@ capability = reduceKernelEvent(
     { request_id: "cap-1" },
   ),
 );
-capability = reduceKernelEvent(
+capability = reduceViewEvent(
   capability,
   event(
     "action.failed",
@@ -275,8 +275,8 @@ if (capability.turns.length !== 0) throw new Error("a capability call was writte
 
 const receipt = '{"state":"continue","pointer":"answer","body":"你好！有什么我可以帮你的吗？"}';
 let shown = appendLoopUser(initialUiState(), { capability: "context_scheduler", text: "你好" });
-shown = reduceKernelEvent(shown, event("process.started", { capability: "context_scheduler" }, { pid: 30 }));
-shown = reduceKernelEvent(
+shown = reduceViewEvent(shown, event("process.started", { capability: "context_scheduler" }, { pid: 30 }));
+shown = reduceViewEvent(
   shown,
   event("turn.completed", { result: receipt }, { pid: 30, turn_id: "turn-answer" }),
 );
@@ -285,12 +285,12 @@ if (bubble.join("|") !== "你好|你好！有什么我可以帮你的吗？") {
   throw new Error(`the answer receipt stayed wrapped: ${bubble.join("|")}`);
 }
 
-let hubDown = reduceKernelEvent(
+let hubDown = reduceViewEvent(
   initialUiState(),
   event("turn.started", {}, { pid: 30, turn_id: "turn-hub" }),
 );
 const hubStatus = hubDown.status;
-hubDown = reduceKernelEvent(
+hubDown = reduceViewEvent(
   hubDown,
   event(
     "agent.error",
@@ -304,7 +304,7 @@ const hubLines = hostedMessages(hubDown, "context_scheduler", "30");
 if (hubLines.length !== 1 || hubLines[0]?.role !== "error" || hubLines[0]?.text !== "MCPHub is not running") {
   throw new Error(`the hub failure was not shown: ${hubLines.map((item) => item.text).join("|")}`);
 }
-hubDown = reduceKernelEvent(
+hubDown = reduceViewEvent(
   hubDown,
   event("turn.completed", { result: "你好，我们聊吧。" }, { pid: 30, turn_id: "turn-hub" }),
 );

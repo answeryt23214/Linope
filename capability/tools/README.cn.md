@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../README.md).
+
 # tools/ — 代理工具与外部工具宿主
 
 [English](README.md) | 中文

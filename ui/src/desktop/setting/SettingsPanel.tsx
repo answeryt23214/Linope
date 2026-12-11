@@ -34,7 +34,7 @@ import {
   promptText,
   type LoadedLoop,
 } from "@/desktop/setting/loaded-loops";
-import { forgetFixedPrompts, useKernelSession } from "@/desktop/link/useKernelSession";
+import { useDesktopState } from "@/desktop/link/useDesktopState";
 import { occupiedTokens, type ModelPlugin, type UiProcess, type UiTask } from "@/desktop/link/state";
 import { activityTaskStore } from "@/desktop/activity/task-store";
 
@@ -248,7 +248,7 @@ const reasoningLabel = {
 
 function ModelPage() {
   const settings = useSettings();
-  const session = useKernelSession();
+  const session = useDesktopState();
   const [section, setSection] = useState<ModelSection | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const draft = settings.drafts[settings.card];
@@ -383,6 +383,8 @@ function ModelPage() {
       {section === null ? (
         <button
           className="cursor-pointer border-0"
+          disabled={!session.canSend}
+          title={session.canSend ? undefined : "未连接"}
           onClick={() => {
             const result = applyModelConfiguration(settings, plugin, session);
             if (result) setConfigTask(result);
@@ -408,9 +410,9 @@ function ModelPage() {
 function applyModelConfiguration(
   settings: ReturnType<typeof useSettings>,
   plugin: ModelPlugin | undefined,
-  session: ReturnType<typeof useKernelSession>,
+  session: ReturnType<typeof useDesktopState>,
 ): { taskId: string; configRequestId: string; secretRequestId?: string } | null {
-  if (!plugin || !plugin.ready) return null;
+  if (!session.canSend || !plugin || !plugin.ready) return null;
   const draft = settings.drafts[settings.card];
   if (!draft) return null;
 
@@ -1237,9 +1239,10 @@ function MemoryPage() {
 
 function StoreDetail({ onBack }: { onBack: () => void }) {
   const settings = useSettings();
-  const session = useKernelSession();
+  const session = useDesktopState();
 
   const applyMemory = (backend: "memory" | "local", path = "") => {
+    if (!session.canSend) return;
     if (backend === "local" && !path.trim()) return;
     session.actions.configureMemory(
       backend === "local" ? { backend, path: path.trim() } : { backend },
@@ -1403,7 +1406,6 @@ function PromptEditor({
   const restore = async () => {
     setBusy(true);
     setPromptOverride(loop.id, null);
-    forgetFixedPrompts(loop.capability);
     setDraft(loop.text);
     setEditing(false);
     const result = await stagePrompt(loop.capability, null);
@@ -1507,15 +1509,8 @@ function promptFileNotice(result: "saved" | "local" | "failed", restored: boolea
   return "界面已记下修改，写成提示文件没有成功。";
 }
 
-async function stagePrompt(capability: string, text: string | null): Promise<"saved" | "local" | "failed"> {
-  const api = window.linopeKernel?.prompts;
-  if (!api) return "local";
-  try {
-    await api.stage({ capability, text });
-    return "saved";
-  } catch {
-    return "failed";
-  }
+async function stagePrompt(_capability: string, _text: string | null): Promise<"saved" | "local" | "failed"> {
+  return "local";
 }
 
 function DesktopPage() {

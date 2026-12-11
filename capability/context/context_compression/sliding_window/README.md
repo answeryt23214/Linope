@@ -1,35 +1,37 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # Sliding-window compression atomic functions
 
 English | [中文](README.cn.md)
 
-This directory is a set of atomic functions with no facade. `load` selects one of them through [`load_in_directory`](../../README.md). A host may also import them and combine them. Functions handle only `list[dict]` messages. They do not import each other, and they do not import `semantic_compression`, `summary_compression`, or the token estimators.
+This directory is a set of atomic functions with no facade. The static group loader selects an explicit `{operation,args}` entry. A host may also import them and combine them. Functions handle only `Message[]` messages. They do not import each other, and they do not import `semantic_compression`, `summary_compression`, or the token estimators.
 
 ## Files and API
 
-- `head_protection.py`
+- `head_protection.ts`
   - `restart_handoff_probe_bounds(...)`
   - `effective_protect_first_n(...)`
   - `protect_head_size(...)`
-- `tool_group_boundary.py`
+- `tool_group_boundary.ts`
   - `align_boundary_forward(...)`
   - `align_boundary_backward(...)`
-- `user_turns.py`
+- `user_turns.ts`
   - `is_blank_user_turn(...)`
   - `is_actionable_user_turn(...)`
   - `blank_echo_indices_after(...)`
-- `user_anchor.py`
+- `user_anchor.ts`
   - `find_last_user_message_index(...)`
   - `ensure_last_user_message_in_tail(...)`
-- `assistant_anchor.py`
+- `assistant_anchor.ts`
   - `find_last_assistant_message_index(...)`
   - `ensure_last_assistant_message_in_tail(...)`
-- `last_n_users.py`
+- `last_n_users.ts`
   - `ensure_last_n_user_messages_in_tail(...)`
-- `turn_pair.py`
+- `turn_pair.ts`
   - `find_turn_pair_end(...)`
-- `tail_token_cut.py`
+- `tail_token_cut.ts`
   - `find_tail_cut_by_tokens(...)`
-- `preflight.py`
+- `preflight.ts`
   - `has_compressible_window(...)`
 
 ## Policy the caller must inject

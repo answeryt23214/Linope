@@ -1,4 +1,5 @@
-import type { KernelEvent } from "./protocol";
+// Local view-model projection, independent of a transport.
+export type ViewEvent = { kind: string; data: Record<string, unknown>; request_id?: string; turn_id?: string; pid?: number; version?: number; seq?: number };
 
 export type UiTurn = {
   id: string;
@@ -86,8 +87,8 @@ function createTurnId(prefix: string): string {
 export function initialUiState(cwd = ""): UiState {
   return {
     activeTurns: new Map(),
-    clerk: "here",
-    connection: "ready",
+    clerk: "away",
+    connection: "unavailable",
     cwd,
     failedRequests: new Set(),
     capabilityCalls: new Set(),
@@ -287,7 +288,7 @@ export function appendErrorMessage(state: UiState, text: string, conversationId 
   };
 }
 
-export function reduceKernelEvent(state: UiState, event: KernelEvent): UiState {
+export function reduceViewEvent(state: UiState, event: ViewEvent): UiState {
   const next: UiState = {
     ...state,
     activeTurns: new Map(state.activeTurns),
@@ -501,7 +502,7 @@ export function reduceKernelEvent(state: UiState, event: KernelEvent): UiState {
 
 function completeList(
   list: UiTurn[],
-  event: KernelEvent,
+  event: ViewEvent,
   completedResult: unknown | undefined,
   requestId: string,
 ): void {
@@ -628,7 +629,7 @@ function placeIndex(list: UiTurn[], turnId: string, requestId: string): number {
   return index;
 }
 
-function requestIdOf(state: UiState, event: KernelEvent): string {
+function requestIdOf(state: UiState, event: ViewEvent): string {
   const recorded = event.turn_id ? state.turnRequests.get(event.turn_id) : "";
   return recorded || event.request_id || "";
 }
@@ -676,7 +677,7 @@ function releaseConversation(state: UiState, requestId: string | undefined): voi
   }
 }
 
-function routeText(state: UiState, event: KernelEvent): UiTurn[] {
+function routeText(state: UiState, event: ViewEvent): UiTurn[] {
   if (event.pid !== undefined) return hostedList(state, String(event.pid));
   const conversationId = event.request_id ? state.requestConversation.get(event.request_id) : "";
   if (conversationId) {
@@ -694,7 +695,7 @@ function hostedList(state: UiState, key: string): UiTurn[] {
   return created;
 }
 
-function failureSeen(state: UiState, event: KernelEvent): boolean {
+function failureSeen(state: UiState, event: ViewEvent): boolean {
   const requestId = event.request_id;
   if (!requestId) return false;
   if (state.failedRequests.has(requestId)) return true;
@@ -757,7 +758,7 @@ function appendMessage(
     : state.turns;
 }
 
-function showCommandValue(state: UiState, event: KernelEvent, list = state.turns): void {
+function showCommandValue(state: UiState, event: ViewEvent, list = state.turns): void {
   const command = textOf(event.data.command);
   if (!command || command.startsWith("process start")) return;
   const value = event.data.value;
@@ -853,7 +854,7 @@ function parseJson(value: string): unknown {
   }
 }
 
-function taskOf(event: KernelEvent, previous: UiTask[]): UiTask | null {
+function taskOf(event: ViewEvent, previous: UiTask[]): UiTask | null {
   if (event.pid === undefined) return null;
   const id = textOf(event.data.task_id);
   if (!id) return null;

@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # model_message
 
 English | [中文](README.cn.md)
@@ -6,7 +8,7 @@ In-process message content blocks. These are type definitions, not replaceable p
 
 ## Contract
 
-Every dataclass is in [`blocks.py`](blocks.py): `TextBlock`, `ThinkingBlock`, `HintBlock`, `DataBlock`, `ToolCallBlock`, `ToolResultBlock`, and their source and state types.
+Every dataclass is in [`blocks.ts`](blocks.ts): `TextBlock`, `ThinkingBlock`, `HintBlock`, `DataBlock`, `ToolCallBlock`, `ToolResultBlock`, and their source and state types.
 
 ## Model Experience
 

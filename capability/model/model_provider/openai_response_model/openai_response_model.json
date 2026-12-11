@@ -18,5 +18,9 @@
   },
   "client_kwargs": {},
   "generate_kwargs": {},
-  "extra_body": {}
+  "extra_body": {},
+  "card_id": "openai_response_model",
+  "routes": [
+    "openai_response_model"
+  ]
 }

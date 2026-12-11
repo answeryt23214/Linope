@@ -2,7 +2,7 @@ use super::events::*;
 use serde_json::json;
 
 #[test]
-fn event_optional_fields_match_the_python_wire() {
+fn internal_event_optional_fields_preserve_correlation() {
     let event = KernelEvent::new("task.step", Default::default());
     assert_eq!(
         serde_json::to_value(&event).unwrap(),

@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # interaction_tools
 
 English | [中文](README.cn.md)
@@ -6,7 +8,7 @@ Ask the user a question and wait for an answer the host injects.
 
 ## Contract
 
-`ask_user_plugin.py` is `PLUGIN_NAME` `ask_user`. The schema name is `ask_user_question`. `load` accepts kind `tool`.
+`ask_user_plugin.ts` is `PLUGIN_NAME` `ask_user`. The schema name is `ask_user_question`. `load` accepts kind `tool`.
 
 The body is `questions`, a list. Each item has a stable `id` and a `question`. Optional fields include `header` and `options`. If one option is the recommended choice, the schema tells the model to put it first and append `(Recommended)` to that label.
 

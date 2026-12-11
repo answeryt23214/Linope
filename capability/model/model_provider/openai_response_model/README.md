@@ -1,22 +1,5 @@
 # openai_response_model
 
-English | [中文](README.cn.md)
+`openai_response_model.json` owns model defaults. `openai_response_model_plugin.ts` exposes async `load(kind, body, callParams, context)` and `capability_profile`. Cards and capacity rules come from `model/catalog.json`; caller changes are validated against declared parameters. The static module is registered as `model.openai_response_model` in `capability/index.ts`.
 
-OpenAI Responses provider plugin. `CARD_CONFIG` is the card. The shared field list is [`model_provider`](../README.md).
-
-## Contract
-
-| | |
-|---|---|
-| `provider` | `openai` |
-| `interface` | `openai_response` |
-| `card_id` | `openai_response_model` |
-| SDK call | `responses.create` in [`openai_response.py`](../../model_API/model_interface/openai_response.py) |
-
-`capability_profile` builds the process declaration from `CARD_CONFIG` plus `--change` topics the card understands. `load` and `load_async` call `load_named_card` with this `card_id`.
-
-The card file is `openai_response_model.json`.
-
-## Model Experience
-
-Indirectly, through [`model_runtime`](../../model_runtime/README.md). The card's model placeholder is `your-openai-response-model`. `stream` is `UNSET`. `base_url` is `https://api.openai.com/v1`.
+No kernel process is launched. Supply credentials explicitly through the capability context. Network tests use local replacements. See [capability API](../../../README.md).

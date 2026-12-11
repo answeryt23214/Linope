@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../../README.md).
+
 # mcp
 
 English | [中文](README.cn.md)
@@ -6,7 +8,7 @@ One tool process in front of a local [MCPHub](https://github.com/samanhappy/mcph
 
 | File | Role |
 |---|---|
-| `mcp_tool_manager_plugin.py` | `load` for one tool call, and `capability_profile` for the process |
+| `mcp_tool_manager_plugin.ts` | `load` for one tool call, and `capability_profile` for the process |
 | `hub.json` | The hub address. The default is `http://127.0.0.1:3000/mcp` |
 
 `load` accepts `kind: tool`. An empty name or `list` returns the tools MCPHub is serving. Any other name calls that tool. The capability name stays `tools.mcp_tool_manager`.

@@ -1,27 +1,11 @@
-# Current Status
+# 当前验证状态
 
-Return to the [English homepage](README.md).
+当前交付是相互断开的 Rust 内核、TUI/桌面和独立 Node.js 24 能力包，尚未恢复端到端代理服务。
 
-Development has been done on Windows. The code described below exists, but has not yet been run in a real environment on the corresponding machines, with a terminal opened, processes started, and an actual result observed.
+Windows 本机已验证 ACL、restricted-token 的只读拒绝/工作区写入/越界拒绝，以及 PTY 收发、超时、取消和退出清理。模型、搜索、MCP 和 Docker 使用本地替身验证；没有调用付费模型 API，没有宣称真实外部服务已验证。
 
-## macOS and Linux
+Linux/macOS 原生执行尚未验证。Linux 保留 bwrap/Landlock runner 选择，macOS 保留 Seatbelt 方案；无法使用限制后端时明确失败。Windows 仍为 partial enforcement：不限制读取/网络，Everyone ACE 和 NTFS 硬链接边界仍存在。
 
-Neither platform has been tested in a real environment yet.
+终端 desktop/preview 可选后端、旧独立 V4A patch 后端等原不可用功能仍明确不可用。现有 Pi 会话业务库保留；旧内核管道入口已移除。
 
-On Linux, the sandbox is designed to use `bwrap` followed by Landlock. On macOS, it is designed to use Seatbelt. See [capability/sandbox/sandbox-local](capability/sandbox/sandbox-local/README.md).
-
-To determine whether a process is still alive, Linux reads `/proc/<pid>/stat` and uses it to match the start time. When this file is unavailable, the code can only tell whether the process exists; it cannot confirm that it is the original process. macOS uses the start time reported by `ps -o lstart=`. These platform adapters still require native platform validation. See [kernel/process/process_manager/liveness.rs](kernel/process/process_manager/liveness.rs).
-
-## Services and gRPC
-
-The current “service” implementation records the pids of several already-running processes in `.linope/services.json`. It is a list, not a network connection. See [kernel/services/collection.rs](kernel/services/collection.rs).
-
-The [bindings](bindings) directory also contains gRPC, NATS, and ZeroMQ transports. The kernel does not open them when starting services, and the code does not import `bindings` from `kernel`. When the corresponding libraries are not installed locally, [bindings/tests/test_transports.py](bindings/tests/test_transports.py) is skipped. A real one-message exchange between two processes over gRPC has not yet been completed.
-
-`pip install linope` does not install `grpcio`, `nats-py`, or `pyzmq`. To use these three transports, install them separately and enable them yourself.
-
-## Other Notes
-
-A Docker workspace additionally requires `aiodocker`, and Docker must be installed on the machine. The default installation does not include it.
-
-`memory` is context for the current run. When a process exits and its references are gone, the contents are unloaded. The ledger records the pid, resource type, and handle, but not message bodies. It is not yet a database that persists across sessions. The “Memory Lifecycle” section of the technical report describes this behavior.
+查看 [实施说明](docs/capability-typescript-migration.md) 和 [源文件去向](docs/capability-ts-migration-map.json)。

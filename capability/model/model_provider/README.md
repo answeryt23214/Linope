@@ -1,3 +1,5 @@
+> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../../README.md).
+
 # model_provider
 
 English | [中文](README.cn.md)
@@ -10,7 +12,7 @@ Configuration templates for the user-facing model interfaces. Each provider card
 - Each provider has one JSON card. The schema is below.
 - No SDK calls and no parameter conversion. The request is sent by the matching `model_interface.call_api`.
 
-Each subdirectory is one provider. The user-facing card is `<provider>.json` in that directory. Runtime configuration follows `CARD_CONFIG` in the matching `*_plugin.py`.
+Each subdirectory is one provider. The user-facing card is `<provider>.json` in that directory. Runtime configuration follows `CARD_CONFIG` in the matching `*_plugin.ts`.
 
 ## Configuration list
 

@@ -18,5 +18,10 @@
   },
   "client_kwargs": {},
   "generate_kwargs": {},
-  "extra_body": {}
+  "extra_body": {},
+  "card_id": "openai_chat_model",
+  "routes": [
+    "openai_chat_model",
+    "openai"
+  ]
 }
