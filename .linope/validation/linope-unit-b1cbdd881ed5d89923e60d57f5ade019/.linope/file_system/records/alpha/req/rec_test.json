@@ -1,0 +1,27 @@
+{
+  "id": "rec_test",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "r1",
+    "method": "context.read",
+    "params": {
+      "selector": "message/0-1"
+    },
+    "instance_id": "alpha",
+    "request_id": "req",
+    "revision": "a56e9c73c47a72c46016c3dbee27ee07632e84ab"
+  },
+  "producer": {
+    "kind": "kernel",
+    "capability": "kernel",
+    "instance_id": "alpha",
+    "pid": 1,
+    "request_id": "req",
+    "revision": "a56e9c73c47a72c46016c3dbee27ee07632e84ab",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "a56e9c73c47a72c46016c3dbee27ee07632e84ab",
+  "relative": "alpha/req/rec_test.json"
+}

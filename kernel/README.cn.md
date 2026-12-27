@@ -1,16 +1,14 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../docs/capability-typescript-migration.md).
-
 # kernel/ — 进程、资源与命令核心
 
 [English](README.md) | 中文
 
 内核启动能力进程，绑定它们的资源记录，并接受与这些进程对话的 `linope` 命令。模型卡片、工具插件和提示词文本在 [`capability/`](../capability/README.cn.md)。
 
-内核已在原目录中替换为纯 Rust，提供 `linope-kernel server` 和单次命令入口，旧 Python 内核已删除。架构、逐目录结果、兼容边界和验证命令见 [Rust 内核迁移验收](../docs/kernel-rust-migration.cn.md)。
+原生 CLI、TUI、Electron 通过经过工作区认证的本机通道连接常驻内核。业务命令统一进入 `command.execute`。`linope-kernel serve` 启动服务，`status` 与 `stop` 只联系已有服务。
 
 | 目录 | 职责 |
 |---|---|
-| [`process/`](process/README.cn.md) | 一个操作系统 `pid`，一份资源记录 |
+| [`process/`](process/README.cn.md) | 按逻辑 PID、代次和实例绑定资源记录 |
 | [`command/`](command/README.cn.md) | `linope` 命令入口 |
 | [`resource/`](resource/README.cn.md) | 资源种类、租约与句柄 |
 | [`scheduler/`](scheduler/README.cn.md) | 模型回合、记忆准入与请求路由 |

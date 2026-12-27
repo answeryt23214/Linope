@@ -1,0 +1,23 @@
+Featurizing molecular graphs from SMILES...
+repeat=42 fold=0 best_epoch=28
+repeat=42 fold=1 best_epoch=50
+repeat=42 fold=2 best_epoch=46
+repeat=42 fold=3 best_epoch=30
+repeat=42 fold=4 best_epoch=10
+OOF repeat=42: FDA_AUC=0.9921 CT_TOX_AUC=0.9942
+repeat=2024 fold=0 best_epoch=12
+repeat=2024 fold=1 best_epoch=28
+repeat=2024 fold=2 best_epoch=70
+repeat=2024 fold=3 best_epoch=50
+repeat=2024 fold=4 best_epoch=76
+OOF repeat=2024: FDA_AUC=0.9908 CT_TOX_AUC=0.9923
+OOF calibrated FDA_APPROVED: AUC=0.9916 AP=0.9993 logloss=0.0587
+OOF calibrated CT_TOX: AUC=0.9932 AP=0.9644 logloss=0.0407
+Wrote 292 test predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q001\.dsh\eval-k6jvl9c6\pred_results\clintox_test_pred.csv
+FDA_APPROVED mean probability: 0.9501
+CT_TOX mean probability: 0.0570
+{
+  "instance_id": 1,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': True}"
+}

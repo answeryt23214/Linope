@@ -1,0 +1,16 @@
+{"event":"start","at":"2026-12-22T18:46:09.038Z","ms":131.898,"out":"C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-three-LlgsSt","wall":"2026-12-22T18:46:08.907Z","model":"deepseek-flash","endpoint":"https://api.deepseek.com","binary":"C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\release\\linope-kernel.exe","runs":[]}
+{"event":"init","at":"2026-12-22T18:46:09.394Z","ms":487.574,"label":"first","workspace":"C:\\Users\\86182\\AppData\\Local\\Temp\\linope-qa-Uqb0rF"}
+{"event":"ready","at":"2026-12-22T18:46:27.990Z","ms":19083.232,"label":"first","epoch":"48a39ef23970471562a4ec5d2ae2fe01","cores":1,"pids":[3,4,5]}
+{"event":"submitted","at":"2026-12-22T18:46:27.991Z","ms":19084.269,"label":"first","q":"Q1","pid":3,"sent":19084.021,"intervalMs":null,"request":"366390da-c983-4f9e-ac30-db3b0309c551"}
+{"event":"submitted","at":"2026-12-22T18:46:28.999Z","ms":20092.677,"label":"first","q":"Q2","pid":4,"sent":20092.326,"intervalMs":1008.305,"request":"f173ff34-bcdf-42f1-ab27-cd5a0b068496"}
+{"event":"submitted","at":"2026-12-22T18:46:30.002Z","ms":21095.872,"label":"first","q":"Q3","pid":5,"sent":21095.618,"intervalMs":1003.292,"request":"586f421f-4512-428f-be6f-c668eabb580c"}
+{"event":"answered","at":"2026-12-22T18:47:43.814Z","ms":94907.499,"label":"first","q":"Q1","solveMs":75822.195,"chars":803}
+{"event":"answered","at":"2026-12-22T18:47:52.798Z","ms":103890.977,"label":"first","q":"Q2","solveMs":83797.585,"chars":534}
+{"event":"answered","at":"2026-12-22T18:48:09.534Z","ms":120627.335,"label":"first","q":"Q3","solveMs":99530.785,"chars":475}
+{"event":"batch_returned","at":"2026-12-22T18:48:09.535Z","ms":120628.58,"label":"first","solveMs":101542.382}
+{"event":"init","at":"2026-12-22T18:48:09.901Z","ms":120994.356,"label":"repeat","workspace":"C:\\Users\\86182\\AppData\\Local\\Temp\\linope-qa-wypXfH"}
+{"event":"ready","at":"2026-12-22T18:48:15.873Z","ms":126965.986,"label":"repeat","epoch":"ca081617792fae511afc195861ee6c9a","cores":1,"pids":[3]}
+{"event":"submitted","at":"2026-12-22T18:48:15.874Z","ms":126966.915,"label":"repeat","q":"Q1","pid":3,"sent":126966.684,"intervalMs":null,"request":"0daa9900-bca3-46fc-9448-4b6021896edf"}
+{"event":"answered","at":"2026-12-22T18:49:33.992Z","ms":205085.978,"label":"repeat","q":"Q1","solveMs":78118.461,"chars":489}
+{"event":"batch_returned","at":"2026-12-22T18:49:33.994Z","ms":205087.302,"label":"repeat","solveMs":78118.461}
+{"event":"complete","at":"2026-12-22T18:49:33.998Z","ms":205091.304,"totalMs":205090.663,"firstToLastMs":186001.124}

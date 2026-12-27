@@ -1,6 +1,8 @@
 //! Runtime page maps and an address-read cache, never an implicit model prompt.
 use super::{
-    backends::{Append, InMemoryStore, MemoryStore, PageMap, PromptSection, SystemWrite},
+    backends::{
+        Append, InMemoryStore, MemoryStore, PageMap, PromptSection, SystemWrite, TurnWrite,
+    },
     records::{MemoryRow, STATES, class_of},
 };
 use crate::scheduler::memory_space::{CLASSES, Selector, outside};
@@ -13,6 +15,7 @@ pub type Holders = Vec<(String, Vec<String>)>;
 pub struct MemoryRuntime {
     pub store: Box<dyn MemoryStore>,
     pub cache_blocks: usize,
+    pub(crate) results: BTreeMap<String, ProcessResults>,
     pages: BTreeMap<(String, String), PageMap>,
     cache: BTreeMap<(String, String), MemoryRow>,
     cache_order: VecDeque<(String, String)>,
@@ -30,6 +33,7 @@ impl MemoryRuntime {
         Self {
             store,
             cache_blocks,
+            results: Default::default(),
             pages: BTreeMap::new(),
             cache: BTreeMap::new(),
             cache_order: VecDeque::new(),
@@ -54,6 +58,32 @@ impl MemoryRuntime {
         self.cache_put(resource_id, row.clone(), false);
         self.map(resource_id, &scope, class, &row.real, holders, writer)
     }
+    pub fn append_turn(&mut self, id: &str, holders: &Holders, turn: TurnWrite<'_>) -> Result<()> {
+        // Resolve every fallible lookup before committing. On replay (including
+        // after restart), only current message holders get these two addresses.
+        let mut targets = BTreeMap::new();
+        for (pid, classes) in holders {
+            if classes.iter().any(|class| class == "message") {
+                targets.insert(pid.clone(), self.page(pid, id)?.clone());
+            }
+        }
+        let rows = self.store.append_turn(id, turn)?;
+        // No fallible operation after the pair's commit point.
+        for (pid, page) in &mut targets {
+            let messages = page.entry("message".into()).or_default();
+            if !messages.contains(&rows[0].real) {
+                messages.extend(rows.iter().map(|row| row.real.clone()));
+            }
+            self.pages.insert((pid.clone(), id.into()), page.clone());
+        }
+        for row in rows {
+            self.cache_put(id, row, false);
+        }
+        if !targets.is_empty() {
+            self.store.publish_turn_pages(id, targets);
+        }
+        Ok(())
+    }
     pub fn write_system(
         &mut self,
         id: &str,
@@ -62,9 +92,16 @@ impl MemoryRuntime {
         request: SystemWrite<'_>,
     ) -> Result<()> {
         let scope = request.scope.to_owned();
+        if request.name.trim().is_empty() || request.place == Some(0) {
+            return Err(crate::KernelError::value(
+                "Invalid prompt file name or position",
+            ));
+        }
+        // The stable system address can be prepared before publishing a new row.
+        // Failed page writes must never replace the current prompt or its cache.
+        self.map(id, &scope, "system", "system", holders, writer)?;
         let row = self.store.write_system(id, request)?;
-        self.cache_put(id, row.clone(), true);
-        self.map(id, &scope, "system", &row.real, holders, writer)?;
+        self.cache_put(id, row, true);
         Ok(())
     }
     pub fn system_text(&mut self, id: &str) -> Result<String> {
@@ -79,6 +116,22 @@ impl MemoryRuntime {
     }
     pub fn latest_seq(&mut self, id: &str) -> Result<u64> {
         self.store.seq(id)
+    }
+    pub fn row(&mut self, id: &str, real: &str) -> Result<Option<MemoryRow>> {
+        self.store.row(id, real)
+    }
+    pub(crate) fn pinned(&mut self, id: &str, real: &str, version: u64) -> Result<MemoryRow> {
+        if let Some(row) = self.row(id, real)?
+            && row.version == version
+        {
+            return Ok(row);
+        }
+        self.historical(id, real, version)?
+            .filter(|r| r.version == version)
+            .ok_or_else(|| KernelError::value("Context version expired"))
+    }
+    pub fn historical(&mut self, id: &str, real: &str, version: u64) -> Result<Option<MemoryRow>> {
+        self.store.historical(id, real, version)
     }
     pub fn contents(
         &mut self,
@@ -232,4 +285,101 @@ fn indices(target: &Selector, length: usize) -> Result<std::ops::Range<usize>> {
 }
 pub fn now() -> String {
     Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Micros, false)
+}
+
+// Tool output belongs to the calling instance, never to all holders of a shared page.
+pub(crate) struct ToolResult {
+    pub reference: String,
+    pub source: String,
+    pub grant: String,
+    pub memory: String,
+    pub policy: u64,
+    pub turn: String,
+    pub committed: bool,
+    pub text: std::sync::Arc<String>,
+    pub label: String,
+    pub lines: usize,
+}
+#[derive(Default)]
+pub(crate) struct ProcessResults {
+    pub entries: VecDeque<ToolResult>,
+    bytes: usize,
+}
+impl ProcessResults {
+    pub fn store(&mut self, item: ToolResult, limit: usize) -> bool {
+        let size = item.text.len() + item.label.len() + 512;
+        if size > limit {
+            return false;
+        }
+        // A turn reading a range pins that exact body until the turn finishes.
+        let available = |e: &ToolResult| e.committed && std::sync::Arc::strong_count(&e.text) == 1;
+        if self.bytes + size > limit
+            && self
+                .entries
+                .iter()
+                .filter(|e| !available(e))
+                .map(|e| e.text.len() + e.label.len() + 512)
+                .sum::<usize>()
+                + size
+                > limit
+        {
+            return false;
+        }
+        while self.bytes + size > limit {
+            let Some(i) = self.entries.iter().position(available) else {
+                return false;
+            };
+            let old = self.entries.remove(i).unwrap();
+            self.bytes -= old.text.len() + old.label.len() + 512;
+        }
+        self.bytes += size;
+        self.entries.push_back(item);
+        true
+    }
+    pub fn finish(&mut self, turn: &str, commit: bool) {
+        self.entries.retain_mut(|e| {
+            if e.turn != turn {
+                return true;
+            }
+            if commit {
+                e.committed = true;
+                true
+            } else {
+                self.bytes -= e.text.len() + e.label.len() + 512;
+                false
+            }
+        });
+    }
+}
+
+#[test]
+fn result_budget_protects_uncommitted_turns_and_releases_cancelled_output() {
+    let make = |turn: &str| ToolResult {
+        reference: turn.into(),
+        source: "reader".into(),
+        grant: "read".into(),
+        memory: "chat".into(),
+        policy: 1,
+        turn: turn.into(),
+        committed: false,
+        text: "x".repeat(512).into(),
+        label: String::new(),
+        lines: 1,
+    };
+    let mut store = ProcessResults::default();
+    assert!(store.store(make("a"), 2048));
+    assert!(store.store(make("b"), 2048));
+    assert!(!store.store(make("c"), 2048));
+    store.finish("b", true);
+    let reading = store.entries[1].text.clone();
+    assert!(!store.store(make("c"), 2048));
+    assert_eq!(reading.len(), 512);
+    drop(reading);
+    assert!(store.store(make("c"), 2048));
+    assert_eq!(store.entries[0].turn, "a");
+    assert_eq!(store.entries[1].turn, "c");
+    store.finish("a", false);
+    store.finish("c", false);
+    assert_eq!(store.bytes, 0);
+    assert!(store.entries.is_empty());
 }

@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-6613f039-b0a4-4f30-9b9e-8e2e67edf4e0",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Completed ECG processing and HRV visualization.\n\n- Script: `pred_ecg_processing_vis2.py`\n- Output figure: `pred_results/ecg_processing_vis2_pred_result.png`\n- Sampling rate: 256 Hz\n- Detected R peaks: 874\n- Outlier correction: 0 RR intervals required correction\n- Phase 2 (12:35–12:38): 267 peaks, 266 RR intervals, mean HR 88.7 bpm, SDNN 55.1 ms, RMSSD 36.6 ms\n\nThe figure includes the phase-2 ECG with detected R peaks, RR-interval tachogram, Poincaré plot, RR distribution, and HRV metrics.",
+  "instance_id": 25,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

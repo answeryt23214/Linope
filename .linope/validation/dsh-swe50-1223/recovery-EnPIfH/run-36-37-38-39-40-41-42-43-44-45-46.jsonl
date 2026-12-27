@@ -1,0 +1,12 @@
+{"at":"2026-12-23T14:41:56.408Z","i":36,"phase":"start","freeGB":52.9}
+{"at":"2026-12-23T14:46:49.340Z","i":36,"phase":"score","freeGB":46.7,"rc":0,"output":"swe-score-8yqTM7","correct":true,"solveMs":184185,"verifyMs":61534}
+{"at":"2026-12-23T14:46:53.303Z","i":37,"phase":"pull","freeGB":46.7,"n":1}
+{"at":"2026-12-23T14:53:01.535Z","i":37,"phase":"ready","freeGB":32.9,"id":"sha256:0cef5023bc1e15285150f693e7a73ddfaaf1f4041c30551efa2af17e640d0425","temporary":true}
+{"at":"2026-12-23T14:53:01.538Z","i":37,"phase":"start","freeGB":32.9}
+{"at":"2026-12-23T14:54:08.156Z","i":37,"phase":"error","freeGB":29.8,"rc":2,"output":"swe-score-UOKqDP","why":"Error: Harbor failed with exit code 1"}
+{"at":"2026-12-23T14:54:09.885Z","i":38,"phase":"pull","freeGB":29.8,"n":1}
+{"at":"2026-12-23T15:08:26.351Z","i":38,"phase":"ready","freeGB":6.6,"id":"sha256:784cb1977e2cf574d44ea7056affd800e806e6c81a8a2f57643c045b4c449dcd","temporary":true}
+{"at":"2026-12-23T15:08:26.355Z","i":38,"phase":"start","freeGB":6.6}
+{"at":"2026-12-23T15:08:26.712Z","i":38,"phase":"error","freeGB":6.6,"rc":1}
+{"at":"2026-12-23T15:08:30.382Z","i":39,"phase":"low-disk","freeGB":6.6}
+{"at":"2026-12-23T15:08:30.383Z","i":null,"phase":"end","freeGB":6.6}

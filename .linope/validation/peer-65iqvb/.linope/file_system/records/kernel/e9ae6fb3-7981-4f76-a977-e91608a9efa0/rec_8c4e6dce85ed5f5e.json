@@ -1,0 +1,44 @@
+{
+  "id": "rec_8c4e6dce85ed5f5e",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "params": null,
+    "error": {
+      "code": -32000,
+      "message": "model_not_configured: model use <card>",
+      "data": {
+        "_links": {
+          "catalog": {
+            "method": "capability.list",
+            "params": {}
+          }
+        },
+        "message": "model_not_configured: model use <card>"
+      }
+    },
+    "kernel_epoch": "6cfc6b59040d133120b57561ae5246a1",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "e9ae6fb3-7981-4f76-a977-e91608a9efa0",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "e9ae6fb3-7981-4f76-a977-e91608a9efa0",
+      "revision": "533968fb95e661317772fd8846634b9a36a4e5a8",
+      "policy": "allow"
+    },
+    "revision": "533968fb95e661317772fd8846634b9a36a4e5a8"
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "e9ae6fb3-7981-4f76-a977-e91608a9efa0",
+    "revision": "533968fb95e661317772fd8846634b9a36a4e5a8",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "533968fb95e661317772fd8846634b9a36a4e5a8",
+  "relative": "kernel/e9ae6fb3-7981-4f76-a977-e91608a9efa0/rec_8c4e6dce85ed5f5e.json"
+}

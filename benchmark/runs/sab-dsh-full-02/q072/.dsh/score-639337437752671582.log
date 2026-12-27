@@ -1,0 +1,6 @@
+Saved C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q072\.dsh\eval-bln_v8kl\pred_results\eeg2eeg_sub01tosub03_pred.npy with shape (17, 200, 200), dtype float64
+{
+  "instance_id": 72,
+  "success": 0,
+  "detail": "0.6192502165027797"
+}

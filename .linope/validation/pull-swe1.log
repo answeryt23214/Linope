@@ -1,0 +1,37 @@
+instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e: Pulling from scaleapi/swe-bench_pro-v2
+b1f592fd7cd7: Pulling fs layer
+8c57fb01258d: Pulling fs layer
+ae120a523f58: Pulling fs layer
+9843dad143d6: Pulling fs layer
+b8e6ed38cc1a: Pulling fs layer
+74d6688aa568: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+19042790f1a3: Pulling fs layer
+a10b037bf25a: Pulling fs layer
+4b1abf194b4b: Pulling fs layer
+e8cc17e9f41d: Pulling fs layer
+4f4fb700ef54: Already exists
+9843dad143d6: Download complete
+b1f592fd7cd7: Download complete
+b1f592fd7cd7: Pull complete
+8c57fb01258d: Download complete
+4b1abf194b4b: Download complete
+4b1abf194b4b: Pull complete
+74d6688aa568: Download complete
+e8cc17e9f41d: Download complete
+b8e6ed38cc1a: Download complete
+b8e6ed38cc1a: Pull complete
+9843dad143d6: Pull complete
+74d6688aa568: Pull complete
+ae120a523f58: Download complete
+19042790f1a3: Download complete
+a10b037bf25a: Download complete
+a10b037bf25a: Pull complete
+8c57fb01258d: Pull complete
+4f4fb700ef54: Pull complete
+19042790f1a3: Pull complete
+e8cc17e9f41d: Pull complete
+ae120a523f58: Pull complete
+Digest: sha256:cc8c9217344bf50df0a4276abad046538bb20e5c2f2815a1b2e201871c5cf364
+Status: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e
+ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e

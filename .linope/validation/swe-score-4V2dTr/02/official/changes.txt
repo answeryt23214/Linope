@@ -1,0 +1,2 @@
+ src/controllers/admin/uploads.js | 9 +++++++++
+ 1 file changed, 9 insertions(+)

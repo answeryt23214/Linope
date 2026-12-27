@@ -1,0 +1,27 @@
+{
+  "index": 11,
+  "instance_id": "instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan",
+  "base_commit": "29c193210fc5297f0839f02eddea36aa63977516",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 24,
+    "read": 3,
+    "job_kill": 1,
+    "apply_patch": 1
+  },
+  "calls": 29,
+  "solveMs": 143992,
+  "session": "session-91aea6fb-57b3-4b74-893b-394e3073cc9e",
+  "patchSource": "workspace",
+  "patchBytes": 3407,
+  "final": "Implemented registration-token support in the interactive authentication flow.\n\nChanges in `src/components/views/auth/InteractiveAuthEntryComponents.tsx`:\n- Added `RegistrationTokenAuthEntry` component with:\n  - Token input field named `registrationTokenField`\n  - Primary `AccessibleButton` disabled when empty and enabled when populated\n  - Submission returning `{ type: props.loginType, token }`\n  - Error and busy-state handling\n- Mapped both `AuthType.RegistrationToken` (`m.login.registration_token`) and `AuthType.UnstableRegistrationToken` (`org.matrix.msc3231.login.registration_token`) to the new component.\n- Existing `InteractiveAuth` completion behavior continues to call `onAuthFinished(true, response, { clientSecret, emailSid })`.\n\nValidation:\n- ESLint passed for the changed file.\n- Prettier formatting applied.\n- Existing `InteractiveAuthDialog` test passed.\n- TypeScript check reported only pre-existing unrelated errors in SlidingSync-related files."
+}

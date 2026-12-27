@@ -1,0 +1,19 @@
+{
+  "index": 16,
+  "instance_id": "instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1",
+  "base_commit": "dc07fbbd64b05a6f14cc16aa5bcbade2863f9d53",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 254947,
+  "patchSource": "workspace",
+  "patchBytes": 7519,
+  "final": "Implemented export/import metadata and validation.\n\nChanges:\n- Added functional options to `internal/ext/importer.go`:\n  - `ImportOpt func(*Importer)`\n  - `WithNamespace(ns string) ImportOpt`\n  - `WithCreateNamespace() ImportOpt`\n  - `NewImporter(store Creator, opts ...ImportOpt) *Importer`\n- Added version validation for `\"1.0\"`, accepting empty/absent versions and returning `unsupported version: <version>` otherwise.\n- Added namespace mismatch validation with the exact required error message.\n- Resolved the effective namespace from the document or CLI options and applied it to all imported resources.\n- Updated namespace creation handling to create the resolved target namespace when requested and missing.\n- Added `Version` and `Namespace` fields to `Document`.\n- Updated the exporter to emit `version: \"1.0\"` and the current namespace.\n- Updated CLI import to use the new options and avoid implicitly treating the omitted namespace flag as `\"default\"`.\n- Updated existing tests, fuzz test, and export fixture.\n\nValidation: `go test ./internal/ext/...` passes."
+}

@@ -1,0 +1,761 @@
+Running selected tests: test/unit-tests/components/views/rooms/wysiwyg_composer/utils/autocomplete-test.ts test/unit-tests/components/views/messages/MStickerBody-test.ts test/unit-tests/vector/platform/WebPlatform-test.ts test/unit-tests/components/views/spaces/SpaceTreeLevel-test.ts test/unit-tests/components/views/settings/devices/DeviceDetails-test.ts test/unit-tests/components/views/spaces/useUnreadThreadRooms-test.ts test/unit-tests/components/views/elements/SettingsField-test.ts test/unit-tests/theme-test.ts test/unit-tests/utils/PinningUtils-test.ts test/unit-tests/utils/AutoDiscoveryUtils-test.ts test/unit-tests/components/views/messages/MVideoBody-test.ts test/unit-tests/components/views/settings/encryption/RecoveryPanel-test.ts test/unit-tests/components/structures/TimelinePanel-test.ts test/unit-tests/components/viewmodels/roomlist/RoomListViewModel-test.ts test/unit-tests/accessibility/RovingTabIndex-test.ts test/unit-tests/components/views/polls/pollHistory/PollHistory-test.ts test/unit-tests/components/views/settings/EventIndexPanel-test.ts test/unit-tests/components/views/settings/tabs/room/SecurityRoomSettingsTab-test.ts test/unit-tests/utils/local-room-test.ts test/unit-tests/editor/diff-test.ts test/unit-tests/components/views/dialogs/security/CreateKeyBackupDialog-test.ts test/unit-tests/utils/leave-behaviour-test.ts test/unit-tests/utils/permalinks/MatrixToPermalinkConstructor-test.ts test/unit-tests/components/views/spaces/SpacePanel-test.ts test/unit-tests/components/views/rooms/SendMessageComposer-test.ts test/unit-tests/hooks/useNotificationSettings-test.ts test/unit-tests/components/views/rooms/wysiwyg_composer/components/LinkModal-test.ts test/unit-tests/components/viewmodels/roomlist/RoomListViewModel-test.tsx test/unit-tests/components/views/settings/Notifications-test.ts test/unit-tests/settings/SettingsStore-test.ts test/unit-tests/components/views/rooms/UserIdentityWarning-test.ts test/unit-tests/components/views/messages/DateSeparator-test.ts test/unit-tests/components/views/emojipicker/EmojiPicker-test.ts test/unit-tests/components/views/rooms/NotificationDecoration-test.ts test/unit-tests/Rooms-test.ts test/unit-tests/components/views/room_settings/RoomProfileSettings-test.ts test/unit-tests/components/views/dialogs/AccessSecretStorageDialog-test.ts test/unit-tests/SupportedBrowser-test.ts test/unit-tests/stores/SpaceStore-test.ts
+Browserslist: browsers data (caniuse-lite) is 20 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+(node:5312) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 accountData listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5312) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 Event.decrypted listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+PASS test/unit-tests/stores/SpaceStore-test.ts (58.465 s)
+  SpaceStore
+    ✓ should add new DM Invites to the People Space Notification State (4 ms)
+    ✓ does not race with lazy loading (14 ms)
+    ✓ test user flow (28 ms)
+    ✓ correctly emits events for metaspace changes during onReady (2 ms)
+    ✓ Favourites and People meta spaces should not be returned when the feature_new_room_list labs flag is enabled (4 ms)
+    static hierarchy resolution tests
+      ✓ handles no spaces (32 ms)
+      ✓ handles 3 joined top level spaces (18 ms)
+      ✓ handles a basic hierarchy (31 ms)
+      ✓ handles a sub-space existing in multiple places in the space tree (20 ms)
+      ✓ handles full cycles (19 ms)
+      ✓ handles partial cycles (36 ms)
+      ✓ handles partial cycles with additional spaces coming off them (20 ms)
+      ✓ invite to a subspace is only shown at the top level (5 ms)
+      test fixture 1
+        ✓ dms are only added to Notification States for only the People Space (30 ms)
+        ✓ orphan rooms are added to Notification States for only the Home Space (26 ms)
+        ✓ favourites are added to Notification States for all spaces containing the room inc Home (14 ms)
+        ✓ other rooms are added to Notification States for all spaces containing the room exc Home (16 ms)
+        ✓ honours m.space.parent if sender has permission in parent space (27 ms)
+        ✓ does not honour m.space.parent if sender does not have permission in parent space (13 ms)
+        isRoomInSpace()
+          ✓ home space contains orphaned rooms (48 ms)
+          ✓ home space does not contain all favourites (45 ms)
+          ✓ home space contains dm rooms (17 ms)
+          ✓ home space contains invites (36 ms)
+          ✓ home space contains invites even if they are also shown in a space (41 ms)
+          ✓ all rooms space does contain rooms/low priority even if they are also shown in a space (16 ms)
+          ✓ favourites space does contain favourites even if they are also shown in a space (61 ms)
+          ✓ people space does contain people even if they are also shown in a space (30 ms)
+          ✓ orphans space does contain orphans even if they are also shown in all rooms (30 ms)
+          ✓ home space doesn't contain rooms/low priority if they are also shown in a space (24 ms)
+          ✓ video room space contains all video rooms (30 ms)
+          ✓ updates the video room space when the room type changes (17 ms)
+          ✓ space contains child rooms (24 ms)
+          ✓ returns true for all sub-space child rooms when includeSubSpaceRooms is undefined (38 ms)
+          ✓ returns true for all sub-space child rooms when includeSubSpaceRooms is true (31 ms)
+          ✓ returns false for all sub-space child rooms when includeSubSpaceRooms is false (42 ms)
+          ✓ space contains all sub-space's child rooms (34 ms)
+          ✓ space contains child favourites (35 ms)
+          ✓ space contains child invites (18 ms)
+          ✓ spaces contain dms which you have with members of that space (32 ms)
+          ✓ uses cached aggregated rooms (39 ms)
+    hierarchy resolution update tests
+      ✓ updates state when spaces are joined (2 ms)
+      ✓ updates state when spaces are left (14 ms)
+      ✓ updates state when space invite comes in (6 ms)
+      ✓ updates state when space invite is accepted (3 ms)
+      ✓ updates state when space invite is rejected (2 ms)
+      ✓ room invite gets added to relevant space filters (5 ms)
+      onRoomsUpdate()
+        ✓ emits events for parent spaces when child room is added (32 ms)
+        ✓ updates rooms state when a child room is added (55 ms)
+        ✓ emits events for parent spaces when a member is added (26 ms)
+        ✓ updates users state when a member is added (44 ms)
+    active space switching tests
+      ✓ switch to home space (13 ms)
+      ✓ switch to invited space (13 ms)
+      ✓ switch to top level space (8 ms)
+      ✓ switch to subspace (15 ms)
+      ✓ switch to unknown space is a nop (35 ms)
+    context switching tests
+      ✓ last viewed room in target space is the current viewed and in both spaces (14 ms)
+      ✓ last viewed room in target space is in the current space (13 ms)
+      ✓ last viewed room in target space is not in the current space (12 ms)
+      ✓ last viewed room is target space is not known (8 ms)
+      ✓ last viewed room is target space is no longer in that space (9 ms)
+      ✓ no last viewed room in target space (8 ms)
+      ✓ no last viewed room in home space (18 ms)
+      ✓ routes through getLastSelectedRoomIdForSpace when switching spaces with contextSwitch (7 ms)
+    space auto switching tests
+      ✓ no switch required, room is in current space (7 ms)
+      ✓ switch to canonical parent space for room (7 ms)
+      ✓ switch to first containing space for room (7 ms)
+      ✓ switch to other rooms for orphaned room (5 ms)
+      ✓ switch to first valid space when selected metaspace is disabled (5 ms)
+      ✓ when switching rooms in the all rooms home space don't switch to related space (17 ms)
+    traverseSpace
+      ✓ avoids cycles (5 ms)
+      ✓ including rooms (7 ms)
+      ✓ excluding rooms (6 ms)
+    when feature_dynamic_room_predecessors is not enabled
+      ✓ passes that value in calls to getVisibleRooms and getRoomUpgradeHistory during startup (8 ms)
+      ✓ passes that value in calls to getVisibleRooms during getSpaceFilteredRoomIds (4 ms)
+    when feature_dynamic_room_predecessors is enabled
+      ✓ passes that value in calls to getVisibleRooms and getRoomUpgradeHistory during startup (9 ms)
+      ✓ passes that value in calls to getVisibleRooms during getSpaceFilteredRoomIds (4 ms)
+    getLastSelectedRoomIdForSpace
+      ✓ returns the room id stored in localStorage for the given space (4 ms)
+      ✓ returns null when no room has been stored for the given space (3 ms)
+    setActiveRoomInSpace
+      ✓ should work with Home as all rooms space (8 ms)
+
+(node:5312) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+PASS test/unit-tests/components/views/settings/Notifications-test.tsx (10.82 s)
+  <Notifications />
+    ✓ renders spinner while loading (81 ms)
+    ✓ renders error message when fetching push rules fails (92 ms)
+    ✓ renders error message when fetching pushers fails (63 ms)
+    ✓ renders error message when fetching threepids fails (54 ms)
+    main notification switches
+      ✓ renders only enable notifications switch when notifications are disabled (118 ms)
+      ✓ renders switches correctly (225 ms)
+      ✓ toggles master switch correctly (371 ms)
+      ✓ toggles and sets settings correctly (261 ms)
+      email switches
+        ✓ renders email switches correctly when email 3pids exist (251 ms)
+        ✓ renders email switches correctly when notifications are on for email (250 ms)
+        ✓ enables email notification when toggling on (343 ms)
+        ✓ displays error when pusher update fails (586 ms)
+        ✓ enables email notification when toggling off (328 ms)
+    individual notification level settings
+      ✓ renders categories correctly (169 ms)
+      ✓ renders radios correctly (143 ms)
+      ✓ updates notification level when changed (263 ms)
+      ✓ adds an error message when updating notification level fails (298 ms)
+      ✓ clears error message for notification rule on retry (394 ms)
+      synced rules
+        ✓ succeeds when no synced rules exist for user (253 ms)
+        ✓ updates synced rules when they exist for user (255 ms)
+        ✓ does not update synced rules when main rule update fails (302 ms)
+        ✓ sets the UI toggle to rule value when no synced rule exist for the user (162 ms)
+        ✓ sets the UI toggle to the loudest synced rule value (252 ms)
+    keywords
+      ✓ updates individual keywords content rules when keywords rule is toggled (304 ms)
+      ✓ renders an error when updating keywords fails (218 ms)
+      ✓ adds a new keyword (554 ms)
+      ✓ adds a new keyword with same actions as existing rules when keywords rule is off (453 ms)
+      ✓ removes keyword (408 ms)
+    clear all notifications
+      ✓ clears all notifications (270 ms)
+
+PASS test/unit-tests/components/structures/TimelinePanel-test.tsx (6.391 s)
+  TimelinePanel
+    ✓ should scroll event into view when props.eventId changes (341 ms)
+    ✓ paginates (213 ms)
+    ✓ unpaginates (207 ms)
+    ✓ renders when the last message is an undecryptable thread root (845 ms)
+    ✓ should dump debug logs on Action.DumpDebugLogs (151 ms)
+    read receipts and markers
+      ✓ when there is no event, it should not send any receipt (102 ms)
+      when there is a non-threaded timeline
+        and reading the timeline
+          ✓ should send a fully read marker and a public receipt (233 ms)
+          and reading the timeline again
+            ✓ should not send receipts again (137 ms)
+            ✓ and forgetting the read markers, should send the stored marker again (230 ms)
+        and sending receipts is disabled
+          ✓ should send a fully read marker and a private receipt (152 ms)
+      and there is a thread timeline
+        ✓ should send receipts but no fully_read when reading the thread timeline (37 ms)
+    onRoomTimeline
+      ✓ ignores events for other timelines (137 ms)
+      ✓ ignores timeline updates without a live event (213 ms)
+      ✓ ignores timeline where toStartOfTimeline is true (124 ms)
+      ✓ advances the timeline window (159 ms)
+    when a thread updates
+      ✓ updates thread previews (219 ms)
+      ✓ ignores thread updates for unknown threads (155 ms)
+
+PASS test/unit-tests/components/viewmodels/roomlist/RoomListViewModel-test.tsx
+  RoomListViewModel
+    ✓ should return a list of rooms (333 ms)
+    ✓ should update list of rooms on event from room list store (201 ms)
+    Filters
+      ✓ should provide list of available filters (300 ms)
+      ✓ should get filtered rooms from RLS on toggle (20 ms)
+      ✓ should change active property on toggle (28 ms)
+      ✓ should select all activity as default secondary filter (26 ms)
+      ✓ should be able to filter using secondary filters (16 ms)
+      ✓ primary filters are applied on top of secondary filers (25 ms)
+      ✓ should return the current active primary filter (18 ms)
+      ✓ should remove any active primary filters when secondary filter is changed (19 ms)
+      ✓ should remove all filters when active space is changed (64 ms)
+      For secondary filter: Mentions only
+        ✓ should unapply incompatible primary filter that is already active: Unreads (21 ms)
+        ✓ should hide incompatible primary filter: Unreads (15 ms)
+      For secondary filter: Invites only
+        ✓ should unapply incompatible primary filter that is already active: Unreads (54 ms)
+        ✓ should hide incompatible primary filter: Unreads (9 ms)
+        ✓ should unapply incompatible primary filter that is already active: Favourites (14 ms)
+        ✓ should hide incompatible primary filter: Favourites (13 ms)
+      For secondary filter: Low priority
+        ✓ should unapply incompatible primary filter that is already active: Favourites (10 ms)
+        ✓ should hide incompatible primary filter: Favourites (33 ms)
+    Sorting
+      ✓ should change sort order (15 ms)
+      ✓ should set activeSortOption based on value from settings (9 ms)
+    message preview toggle
+      ✓ should return shouldShowMessagePreview based on setting (39 ms)
+      ✓ should change setting on toggle (13 ms)
+    Create room and chat
+      ✓ should be canCreateRoom=false if hasCreateRoomRights=false (4 ms)
+      ✓ should be canCreateRoom=true if hasCreateRoomRights=true (11 ms)
+      ✓ should call createRoom (4 ms)
+      ✓ should dispatch Action.CreateChat (35 ms)
+    Sticky room and active index
+      ✓ active index is calculated with the last opened room in a space (20 ms)
+      ✓ active room and active index are retained on order change (20 ms)
+      ✓ active room and active index are updated when another room is opened (11 ms)
+      ✓ active room and active index are updated when active index spills out of rooms array bounds (50 ms)
+      ✓ active room and active index are retained when rooms that appear after the active room are deleted (20 ms)
+      ✓ active room index becomes undefined when active room is deleted (9 ms)
+      ✓ active room index is initially undefined (11 ms)
+      ✓ activeIndex is undefined when space switches and the last active room for that space is not in the rooms list (38 ms)
+      ✓ active index is inferred from the currently viewed room when switching to a space with no stored last room (19 ms)
+
+PASS test/unit-tests/components/views/rooms/SendMessageComposer-test.tsx
+  <SendMessageComposer/>
+    ✓ should call prepareToEncrypt when the user is typing (273 ms)
+    createMessageContent
+      ✓ sends plaintext messages correctly (20 ms)
+      ✓ sends markdown messages correctly (32 ms)
+      ✓ strips /me from messages and marks them as m.emote accordingly (5 ms)
+      ✓ allows emoting with non-text parts (17 ms)
+      ✓ allows sending double-slash escaped slash commands correctly (2 ms)
+    attachMentions
+      ✓ no mentions (1 ms)
+      ✓ test user mentions (2 ms)
+      ✓ test reply (2 ms)
+      ✓ test room mention (1 ms)
+      ✓ test reply to room mention (2 ms)
+      ✓ test broken mentions (3 ms)
+      attachMentions with edit
+        ✓ no mentions (1 ms)
+        ✓ mentions do not propagate (1 ms)
+        ✓ test user mentions (1 ms)
+        ✓ test prev user mentions (1 ms)
+        ✓ test room mention (1 ms)
+        ✓ test prev room mention (1 ms)
+        ✓ test broken mentions (1 ms)
+    functions correctly mounted
+      ✓ renders text and placeholder correctly (103 ms)
+      ✓ correctly persists state to and from localStorage (185 ms)
+      ✓ persists state correctly without replyToEvent onbeforeunload (55 ms)
+      ✓ persists to session history upon sending (101 ms)
+      ✓ correctly sends a message (78 ms)
+      ✓ correctly sends a reply using a slash command (96 ms)
+      ✓ shows chat effects on message sending (94 ms)
+      ✓ not to send chat effects on message sending for threads (79 ms)
+    isQuickReaction
+      ✓ correctly detects quick reaction (1 ms)
+      ✓ correctly detects quick reaction with space (1 ms)
+      ✓ correctly rejects quick reaction with extra text (7 ms)
+
+PASS test/unit-tests/components/views/rooms/UserIdentityWarning-test.tsx
+  UserIdentityWarning
+    ✓ displays a warning when a user's identity needs approval (158 ms)
+    ✓ displays a warning when a user's identity is in verification violation (113 ms)
+    ✓ Should not display a warning if the user was verified and is still verified (28 ms)
+    ✓ displays pending warnings when encryption is enabled (57 ms)
+    ✓ updates the display when identity changes (89 ms)
+    ✓ displays the next user when the current user's identity is approved (36 ms)
+    ✓ displays the next user when the verification requirement is withdrawn (63 ms)
+    Warnings are displayed in consistent order
+      ✓ Ensure lexicographic order for prompt (21 ms)
+      ✓ Ensure existing prompt stays even if a new violation with lower lexicographic order detected (34 ms)
+    updates the display when a member joins/leaves
+      ✓ when invited users can see encrypted messages (61 ms)
+      ✓ when invited users cannot see encrypted messages (68 ms)
+      ✓ when member leaves immediately after component is loaded (37 ms)
+      ✓ when member leaves immediately after joining (37 ms)
+
+PASS test/unit-tests/components/views/polls/pollHistory/PollHistory-test.tsx (7.156 s)
+  <PollHistory />
+    ✓ throws when room is not found (82 ms)
+    ✓ renders a loading message while poll history is fetched (90 ms)
+    ✓ fetches poll history until end of timeline is reached while within time limit (61 ms)
+    ✓ fetches poll history until event older than history period is reached (69 ms)
+    ✓ renders a no polls message when there are no active polls in the room (56 ms)
+    ✓ renders a no polls message and a load more button when not at end of timeline (58 ms)
+    ✓ renders a no past polls message when there are no past polls in the room (64 ms)
+    ✓ renders a list of active polls when there are polls in the room (489 ms)
+    ✓ updates when new polls are added to the room (406 ms)
+    ✓ filters ended polls (499 ms)
+    Poll detail
+      ✓ displays poll detail on active poll list item click (450 ms)
+      ✓ links to the poll start event from an active poll detail (374 ms)
+      ✓ navigates in app when clicking view in timeline button (379 ms)
+      ✓ doesnt navigate in app when view in timeline link is ctrl + clicked (376 ms)
+      ✓ navigates back to poll list from detail view on header click (570 ms)
+      ✓ displays poll detail on past poll list item click (553 ms)
+      ✓ links to the poll end events from a ended poll detail (456 ms)
+
+PASS test/unit-tests/components/views/settings/tabs/room/SecurityRoomSettingsTab-test.tsx
+  <SecurityRoomSettingsTab />
+    join rule
+      ✓ warns when trying to make an encrypted room public (361 ms)
+      ✓ updates join rule (89 ms)
+      ✓ handles error when updating join rule fails (144 ms)
+      ✓ displays advanced section toggle when join rule is public (30 ms)
+      ✓ does not display advanced section toggle when join rule is not public (31 ms)
+    guest access
+      ✓ uses forbidden by default when room has no guest access event (52 ms)
+      ✓ updates guest access on toggle (100 ms)
+      ✓ logs error and resets state when updating guest access fails (119 ms)
+    history visibility
+      ✓ does not render section when RoomHistorySettings feature is disabled (17 ms)
+      ✓ uses shared as default history visibility when no state event found (38 ms)
+      ✓ does not render world readable option when room is encrypted (46 ms)
+      ✓ renders world readable option when room is encrypted and history is already set to world readable (28 ms)
+      ✓ updates history visibility (73 ms)
+      ✓ handles error when updating history visibility (84 ms)
+    encryption
+      ✓ displays encryption as enabled (114 ms)
+      ✓ asks users to confirm when setting room to encrypted (261 ms)
+      ✓ enables encryption after confirmation (248 ms)
+      ✓ renders world readable option when room is encrypted and history is already set to world readable (46 ms)
+      ✓ updates history visibility (50 ms)
+      ✓ handles error when updating history visibility (99 ms)
+      when encryption is force disabled by e2ee well-known config
+        ✓ displays encrypted rooms as encrypted (68 ms)
+        ✓ displays unencrypted rooms with toggle disabled (86 ms)
+
+PASS test/unit-tests/utils/AutoDiscoveryUtils-test.tsx
+  AutoDiscoveryUtils
+    buildValidatedConfigFromDiscovery()
+      ✓ throws an error when discovery result is falsy (20 ms)
+      ✓ throws an error when discovery result does not include homeserver config (3 ms)
+      ✓ throws an error when identity server config has fail error and recognised error string (12 ms)
+      ✓ throws an error when homeserver config has fail error and recognised error string (2 ms)
+      ✓ throws an error with fallback message identity server config has fail error (2 ms)
+      ✓ throws an error when error is ERROR_INVALID_HOMESERVER (2 ms)
+      ✓ throws an error when homeserver base_url is falsy (11 ms)
+      ✓ throws an error when homeserver base_url is not a valid URL (4 ms)
+      ✓ uses hs url hostname when serverName is falsy in args and config (24 ms)
+      ✓ uses serverName from props (18 ms)
+      ✓ ignores liveliness error when checking syntax only (34 ms)
+      ✓ handles homeserver too old error (4 ms)
+      ✓ should validate delegated oidc auth (50 ms)
+    authComponentStateForError
+      ✓ should return expected error for the registration page (3 ms)
+
+PASS test/unit-tests/accessibility/RovingTabIndex-test.tsx
+  RovingTabIndex
+    ✓ RovingTabIndexProvider renders children as expected (17 ms)
+    ✓ RovingTabIndexProvider works as expected with useRovingTabIndex (31 ms)
+    ✓ RovingTabIndexProvider provides a ref to the dom element (9 ms)
+    ✓ RovingTabIndexProvider works as expected with RovingTabIndexWrapper (31 ms)
+    reducer functions as expected
+      ✓ SetFocus works as expected (3 ms)
+      ✓ Unregister works as expected (3 ms)
+      ✓ Register works as expected (16 ms)
+    handles arrow keys
+      ✓ should handle up/down arrow keys work when handleUpDown=true (88 ms)
+      ✓ should call scrollIntoView if specified (23 ms)
+
+PASS test/unit-tests/components/views/messages/DateSeparator-test.tsx
+  DateSeparator
+    ✓ renders the date separator correctly (18 ms)
+    ✓ formats date correctly when current time is the exact same moment (7 ms)
+    ✓ formats date correctly when current time is same day as current day (5 ms)
+    ✓ formats date correctly when current time is day before the current day (5 ms)
+    ✓ formats date correctly when current time is 2 days ago (5 ms)
+    ✓ formats date correctly when current time is 144 hours ago (6 ms)
+    ✓ formats date correctly when current time is 6 days ago, but less than 144h (4 ms)
+    ✓ renders invalid date separator correctly (8 ms)
+    when forExport is true
+      ✓ formats date in full when current time is the exact same moment (5 ms)
+      ✓ formats date in full when current time is same day as current day (4 ms)
+      ✓ formats date in full when current time is day before the current day (4 ms)
+      ✓ formats date in full when current time is 2 days ago (4 ms)
+      ✓ formats date in full when current time is 144 hours ago (3 ms)
+      ✓ formats date in full when current time is 6 days ago, but less than 144h (4 ms)
+    when Settings.TimelineEnableRelativeDates is falsy
+      ✓ formats date in full when current time is the exact same moment (4 ms)
+      ✓ formats date in full when current time is same day as current day (6 ms)
+      ✓ formats date in full when current time is day before the current day (12 ms)
+      ✓ formats date in full when current time is 2 days ago (5 ms)
+      ✓ formats date in full when current time is 144 hours ago (6 ms)
+      ✓ formats date in full when current time is 6 days ago, but less than 144h (7 ms)
+    when feature_jump_to_date is enabled
+      ✓ renders the date separator correctly (18 ms)
+      ✓ can jump to last week (36 ms)
+      ✓ can jump to last month (29 ms)
+      ✓ can jump to the beginning (36 ms)
+      ✓ should not jump to date if we already switched to another room (42 ms)
+      ✓ should not show jump to date error if we already switched to another room (56 ms)
+      ✓ should show error dialog with submit debug logs option when non-networking error occurs (89 ms)
+      ✓ should show error dialog without submit debug logs option when networking error (ConnectionError) occurs (91 ms)
+      ✓ should show error dialog without submit debug logs option when networking error (Error) occurs (86 ms)
+      ✓ should show error dialog without submit debug logs option when networking error (M_FAKE_ERROR_CODE) occurs (142 ms)
+
+PASS test/unit-tests/utils/PinningUtils-test.ts
+  PinningUtils
+    isUnpinnable
+      ✓ should return true for pinnable event types (10 ms)
+      ✓ should return true for pinnable event types (7 ms)
+      ✓ should return true for pinnable event types (4 ms)
+      ✓ should return false for a non pinnable event type (8 ms)
+      ✓ should return true for a redacted event (7 ms)
+    isPinnable
+      ✓ should return true for pinnable event types (15 ms)
+      ✓ should return true for pinnable event types (5 ms)
+      ✓ should return true for pinnable event types (3 ms)
+      ✓ should return false for a redacted event (12 ms)
+    isPinned
+      ✓ should return false if no room (4 ms)
+      ✓ should return false if no pinned event (4 ms)
+      ✓ should return false if pinned events do not contain the event id (4 ms)
+      ✓ should return true if pinned events contains the event id (13 ms)
+    canPin & canUnpin
+      canPin
+        ✓ should return false if event is not actionable (13 ms)
+        ✓ should return false if no room (5 ms)
+        ✓ should return false if client cannot send state event (6 ms)
+        ✓ should return false if event is not pinnable (6 ms)
+        ✓ should return true if all conditions are met (3 ms)
+      canUnpin
+        ✓ should return false if event is not unpinnable (3 ms)
+        ✓ should return true if all conditions are met (12 ms)
+        ✓ should return true if the event is redacted (20 ms)
+    pinOrUnpinEvent
+      ✓ should do nothing if no room (8 ms)
+      ✓ should do nothing if no event id (3 ms)
+      ✓ should pin the event if not pinned (3 ms)
+      ✓ should unpin the event if already pinned (15 ms)
+    userHasPinOrUnpinPermission
+      ✓ should return true if user can pin or unpin (3 ms)
+      ✓ should return false if client cannot send state event (11 ms)
+    unpinAllEvents
+      ✓ should unpin all events in the given room (4 ms)
+
+PASS test/unit-tests/components/views/rooms/wysiwyg_composer/utils/autocomplete-test.ts
+  buildQuery
+    ✓ returns an empty string for a falsy argument (2 ms)
+    ✓ returns an empty string when keyChar is falsy (1 ms)
+    ✓ combines the keyChar and text of the suggestion in the query (1 ms)
+  getRoomFromCompletion
+    ✓ calls getRoom with completionId if present in the completion (3 ms)
+    ✓ calls getRoom with completion if present and correct format (11 ms)
+    ✓ calls getRooms if no completionId is present and completion starts with # (2 ms)
+  getMentionDisplayText
+    ✓ returns an empty string if we are not handling a user, room or at-room type (2 ms)
+    ✓ returns the completion if we are handling a user (1 ms)
+    ✓ returns the room name when the room has a valid completionId (2 ms)
+    ✓ falls back to the completion for a room if completion starts with # (1 ms)
+    ✓ returns the completion if we are handling an at-room completion (10 ms)
+  getMentionAttributes
+    ✓ returns an empty map for completion types other than room, user or at-room (2 ms)
+    user mentions
+      ✓ returns an empty map when no member can be found (1 ms)
+      ✓ returns expected attributes when avatar url is not default (2 ms)
+      ✓ returns expected style attributes when avatar url matches default (1 ms)
+    room mentions
+      ✓ returns expected attributes when avatar url for room is truthy (12 ms)
+      ✓ returns expected style attributes when avatar url for room is falsy (2 ms)
+    at-room mentions
+      ✓ returns expected attributes when avatar url for room is truthyf (1 ms)
+      ✓ returns expected style attributes when avatar url for room is falsy (1 ms)
+
+PASS test/unit-tests/vector/platform/WebPlatform-test.ts
+  WebPlatform
+    ✓ returns human readable name (3 ms)
+    ✓ registers service worker (2 ms)
+    ✓ should call reload on window location object (3 ms)
+    ✓ should call reload to install update (2 ms)
+    ✓ should return config from config.json (21 ms)
+    ✓ should re-render favicon when setting error status (19 ms)
+    getDefaultDeviceDisplayName
+      ✓ https://develop.element.io/#/room/!foo:bar & Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36 = develop.element.io: Chrome on macOS (10 ms)
+    notification support
+      ✓ supportsNotifications returns false when platform does not support notifications (3 ms)
+      ✓ supportsNotifications returns true when platform supports notifications (2 ms)
+      ✓ maySendNotifications returns true when notification permissions are not granted (2 ms)
+      ✓ maySendNotifications returns true when notification permissions are granted (4 ms)
+      ✓ requests notification permissions and returns result (8 ms)
+    app version
+      ✓ should return true from canSelfUpdate() (3 ms)
+      ✓ getAppVersion returns normalized app version (8 ms)
+      pollForUpdate()
+        ✓ should return not available and call showNoUpdate when current version matches most recent version (11 ms)
+        ✓ should strip v prefix from versions before comparing (34 ms)
+        ✓ should return ready and call showUpdate when current version differs from most recent version (19 ms)
+        ✓ should return ready without showing update when user registered in last 24 (5 ms)
+        ✓ should return error when version check fails (5 ms)
+
+PASS test/unit-tests/theme-test.ts
+  theme
+    setTheme
+      ✓ should switch theme on onload call (23 ms)
+      ✓ should switch to dark (14 ms)
+      ✓ should reject promise on onerror call (2 ms)
+      ✓ should switch theme if CSS are preloaded (13 ms)
+      ✓ should switch theme if CSS is loaded during pooling (10 ms)
+      ✓ should reject promise if pooling maximum value is reached (3 ms)
+      ✓ applies a custom Compound theme (12 ms)
+      ✓ should handle 4-char rgba hex strings (5 ms)
+      ✓ should handle 6-char rgb hex strings (12 ms)
+    enumerateThemes
+      ✓ should return a list of themes (2 ms)
+      ✓ should be robust to malformed custom_themes values (1 ms)
+    getOrderedThemes
+      ✓ should return a list of themes in the correct order (10 ms)
+
+PASS test/unit-tests/components/views/settings/EventIndexPanel-test.tsx
+  <EventIndexPanel />
+    when event index is initialised
+      ✓ renders event index information (32 ms)
+      ✓ opens event index management dialog (489 ms)
+    when event indexing is fully supported and enabled but not initialised
+      ✓ displays an error when no event index is found and enabling not in progress (24 ms)
+      ✓ displays an error from the event index (19 ms)
+      ✓ asks for confirmation when resetting seshat (160 ms)
+      ✓ resets seshat (177 ms)
+    when event indexing is supported but not enabled
+      ✓ renders enable text (19 ms)
+      ✓ enables event indexing on enable button click (38 ms)
+    when event indexing is supported but not installed
+      ✓ renders link to install seshat (21 ms)
+    when event indexing is not supported
+      ✓ renders link to download a desktop client (21 ms)
+
+PASS test/unit-tests/components/views/spaces/SpacePanel-test.tsx (7.639 s)
+  <SpacePanel />
+    ✓ should show all activated MetaSpaces in the correct order (341 ms)
+    ✓ should allow rearranging via drag and drop (1221 ms)
+    create new space button
+      ✓ renders create space button when UIComponent.CreateSpaces component should be shown (361 ms)
+      ✓ does not render create space button when UIComponent.CreateSpaces component should not be shown (454 ms)
+      ✓ opens context menu on create space button click (375 ms)
+
+PASS test/unit-tests/components/views/messages/MVideoBody-test.tsx
+  MVideoBody
+    ✓ does not crash when given a portrait image (697 ms)
+    ✓ should show poster for encrypted media before downloading it (15 ms)
+    with video previews/thumbnails disabled
+      ✓ should not download video (18 ms)
+      ✓ should render video poster after user consent (85 ms)
+
+PASS test/unit-tests/hooks/useNotificationSettings-test.tsx
+  useNotificationSettings
+    ✓ correctly parses model (64 ms)
+    ✓ correctly generates change calls (77 ms)
+
+PASS test/unit-tests/components/views/spaces/useUnreadThreadRooms-test.tsx
+  useUnreadThreadRooms
+    ✓ has no notifications with no rooms (25 ms)
+    ✓ an activity notification is ignored by default (50 ms)
+    ✓ an activity notification is displayed with the setting enabled (11 ms)
+    ✓ a notification and a highlight summarise to a highlight (16 ms)
+    updates
+      ✓ updates on decryption within 1s (18 ms)
+
+PASS test/unit-tests/utils/local-room-test.ts
+  local-room
+    doMaybeLocalRoomAction
+      ✓ should invoke the callback for a non-local room (8 ms)
+      ✓ should invoke the callback with the new room ID for a created room (4 ms)
+      for a local room
+        ✓ dispatch a local_room_event (17 ms)
+        ✓ should resolve the promise after invoking the callback (3 ms)
+    waitForRoomReadyAndApplyAfterCreateCallbacks
+      for an immediate ready room
+        ✓ should invoke the callbacks, set the room state to created and return the actual room id (8 ms)
+      for a room running into the create timeout
+        ✓ should invoke the callbacks, set the room state to created and return the actual room id (4 ms)
+      for a room that is ready after a while
+        ✓ should invoke the callbacks, set the room state to created and return the actual room id (4 ms)
+
+PASS test/unit-tests/SupportedBrowser-test.ts
+  SupportedBrowser
+    ✓ should warn for mobile browsers (19 ms)
+    ✓ should warn for mobile browsers (2 ms)
+    ✓ should warn for mobile browsers (7 ms)
+    ✓ should warn for unsupported desktop browsers (13 ms)
+    ✓ should warn for unsupported desktop browsers (11 ms)
+    ✓ should warn for unsupported desktop browsers (4 ms)
+    ✓ should warn for unsupported desktop browsers (2 ms)
+    ✓ should warn for unsupported desktop browsers (2 ms)
+    ✓ should not warn for supported browsers (2 ms)
+    ✓ should not warn for supported browsers (5 ms)
+    ✓ should not warn for supported browsers (2 ms)
+    ✓ should not warn for supported browsers (1 ms)
+    ✓ should not warn for supported browsers (2 ms)
+    ✓ should not warn for supported browsers (2 ms)
+    ✓ should not warn for supported browsers (1 ms)
+    ✓ should not warn for Element Desktop (2 ms)
+    ✓ should handle unknown user agent sanely (3 ms)
+    ✓ should not warn for unsupported browser if user accepted already (2 ms)
+
+PASS test/unit-tests/utils/leave-behaviour-test.ts
+  leaveRoomBehaviour
+    ✓ returns to the home page after leaving a room outside of a space that was being viewed (20 ms)
+    ✓ returns to the parent space after leaving a room inside of a space that was being viewed (11 ms)
+    ✓ returns to the home page after leaving a top-level space that was being viewed (16 ms)
+    ✓ returns to the parent space after leaving a subspace that was being viewed (7 ms)
+    If the feature_dynamic_room_predecessors is not enabled
+      ✓ Passes through the dynamic predecessor setting (3 ms)
+    If the feature_dynamic_room_predecessors is enabled
+      ✓ Passes through the dynamic predecessor setting (4 ms)
+
+PASS test/unit-tests/components/views/dialogs/AccessSecretStorageDialog-test.tsx
+  AccessSecretStorageDialog
+    ✓ Closes the dialog when the form is submitted with a valid key (258 ms)
+    ✓ Notifies the user if they input an invalid Recovery Key (151 ms)
+    ✓ Notifies the user if they input an invalid passphrase (185 ms)
+    ✓ Can reset secret storage (1326 ms)
+
+PASS test/unit-tests/editor/diff-test.ts
+  editor/diff
+    diffDeletion
+      with a single character removed
+        ✓ at start of string (2 ms)
+        ✓ in middle of string (12 ms)
+        ✓ in middle of string with duplicate character (1 ms)
+        ✓ at end of string (1 ms)
+      with a multiple removed
+        ✓ at start of string (1 ms)
+        ✓ removing whole string (1 ms)
+        ✓ in middle of string (1 ms)
+        ✓ in middle of string with duplicate character (2 ms)
+        ✓ at end of string (2 ms)
+    diffAtCaret
+      ✓ insert at start (11 ms)
+      ✓ insert at end (1 ms)
+      ✓ insert in middle (1 ms)
+      ✓ replace at start (1 ms)
+      ✓ replace at end (1 ms)
+      ✓ replace in middle (12 ms)
+      ✓ remove at start of string (2 ms)
+      ✓ removing whole string (1 ms)
+      ✓ remove in middle of string (1 ms)
+      ✓ forwards remove in middle of string (11 ms)
+      ✓ forwards remove in middle of string with duplicate character
+      ✓ remove at end of string (28 ms)
+
+PASS test/unit-tests/components/views/settings/devices/DeviceDetails-test.tsx
+  <DeviceDetails />
+    ✓ renders device without metadata (53 ms)
+    ✓ renders device with metadata (27 ms)
+    ✓ renders a verified device (27 ms)
+    ✓ disables sign out button while sign out is pending (34 ms)
+    ✓ renders the push notification section when a pusher exists (44 ms)
+    ✓ hides the push notification section when no pusher (51 ms)
+    ✓ disables the checkbox when there is no server support (26 ms)
+    ✓ changes the pusher status when clicked (36 ms)
+    ✓ changes the local notifications settings status when clicked (34 ms)
+
+PASS test/unit-tests/settings/SettingsStore-test.ts
+  SettingsStore
+    getValueAt
+      ✓ should return the value "platform"."Electron.showTrayIcon" (24 ms)
+      ✓ supportedLevelsAreOrdered correctly overrides setting (7 ms)
+      ✓ supportedLevelsAreOrdered doesn't incorrectly override setting (1 ms)
+    runMigrations
+      ✓ migrates URL previews setting for e2ee rooms (16 ms)
+      ✓ does not migrate e2ee URL previews on a fresh login (8 ms)
+      ✓ does not migrate if the device is flagged as migrated (4 ms)
+
+PASS test/unit-tests/components/views/rooms/NotificationDecoration-test.tsx
+  <NotificationDecoration />
+    ✓ should not render if RoomNotificationState.hasAnyNotificationOrActivity=true (33 ms)
+    ✓ should render the unset message decoration (21 ms)
+    ✓ should render the invitation decoration (16 ms)
+    ✓ should render the mention decoration (16 ms)
+    ✓ should render the notification decoration (19 ms)
+    ✓ should render the notification decoration without count (8 ms)
+    ✓ should render the activity decoration (14 ms)
+    ✓ should render the muted decoration (15 ms)
+    ✓ should render the video decoration (25 ms)
+
+PASS test/unit-tests/components/views/spaces/SpaceTreeLevel-test.tsx
+  SpaceButton
+    real space
+      ✓ activates the space on click (35 ms)
+      ✓ navigates to the space home on click if already active (19 ms)
+    metaspace
+      ✓ activates the metaspace on click (6 ms)
+      ✓ does nothing on click if already active (13 ms)
+      ✓ should render notificationState if one is provided (25 ms)
+
+PASS test/unit-tests/components/views/rooms/wysiwyg_composer/components/LinkModal-test.tsx
+  LinkModal
+    ✓ Should create a link (189 ms)
+    ✓ Should create a link with text (231 ms)
+    ✓ Should remove the link (95 ms)
+    ✓ Should display the link in editing (160 ms)
+
+PASS test/unit-tests/Rooms-test.ts
+  setDMRoom
+    when logged in as a guest and marking a room as DM
+      ✓ should not update the account data (10 ms)
+    when adding a new room to an existing DM relation
+      ✓ should update the account data accordingly (14 ms)
+    when adding a new DM room
+      ✓ should update the account data accordingly (3 ms)
+    when removing an existing DM
+      ✓ should update the account data accordingly (3 ms)
+    when the direct event is undefined
+      ✓ should update the account data accordingly (7 ms)
+    when the current content is undefined
+      ✓ should update the account data accordingly (3 ms)
+
+PASS test/unit-tests/components/views/emojipicker/EmojiPicker-test.tsx
+  EmojiPicker
+    ✓ should not mangle default order after filtering (635 ms)
+    ✓ sort emojis by shortcode and size (6 ms)
+    ✓ should allow keyboard navigation using arrow keys (1490 ms)
+
+PASS test/unit-tests/components/views/room_settings/RoomProfileSettings-test.tsx (6.146 s)
+  RoomProfileSetting
+    ✓ handles uploading a room avatar (632 ms)
+    ✓ removes a room avatar (1239 ms)
+    ✓ cancels changes (774 ms)
+
+PASS test/unit-tests/components/views/dialogs/security/CreateKeyBackupDialog-test.tsx
+  CreateKeyBackupDialog
+    ✓ should display the spinner when creating backup (62 ms)
+    ✓ should display an error message when backup creation failed (67 ms)
+    ✓ should display an error message when there is no Crypto available (55 ms)
+    ✓ should display the success dialog when the key backup is finished (118 ms)
+
+PASS test/unit-tests/components/views/messages/MStickerBody-test.tsx
+  <MStickerBody/>
+    ✓ should show a tooltip on hover (643 ms)
+
+PASS test/unit-tests/components/views/settings/encryption/RecoveryPanel-test.tsx
+  <RecoveryPanel />
+    ✓ should be in loading state when checking the recovery key and the cached keys (43 ms)
+    ✓ should ask to set up a recovery key when there is no recovery key (175 ms)
+    ✓ should allow to change the recovery key when everything is good (123 ms)
+
+PASS test/unit-tests/utils/permalinks/MatrixToPermalinkConstructor-test.ts
+  MatrixToPermalinkConstructor
+    parsePermalink
+      ✓ should raise an error for empty URL (16 ms)
+      ✓ should raise an error for something that is not an URL (2 ms)
+      ✓ should raise an error for should raise an error for a non-matrix.to URL (1 ms)
+      ✓ should parse an MXID (https) (1 ms)
+      ✓ should parse an MXID (http) (1 ms)
+      ✓ should parse an MXID without protocol (7 ms)
+    forRoom
+      ✓ constructs a link given a room ID and via servers (2 ms)
+    forEvent
+      ✓ constructs a link given an event ID, room ID and via servers (1 ms)
+
+PASS test/unit-tests/components/views/elements/SettingsField-test.tsx
+  <SettingsField />
+    ✓ should render with the default label (32 ms)
+    ✓ should call onChange when saving a change (1043 ms)
+
+Test Suites: 38 passed, 38 total
+Tests:       519 passed, 519 total
+Snapshots:   40 passed, 40 total
+Time:        182.606 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

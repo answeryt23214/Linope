@@ -1,0 +1,12 @@
+{
+  "index": 3,
+  "instance_id": "instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "base_commit": "db2d5b09eff918e981c9e10787a5f2c500d1784f",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "patchSource": "workspace",
+  "patchBytes": 5392,
+  "solveMs": 208055,
+  "verifyMs": null,
+  "final": "Implemented manual route-target support in `nxos_vrf_af`.\n\nChanges made in `lib/ansible/modules/network/nxos/nxos_vrf_af.py`:\n- Added `route_targets` list-of-dict option with:\n  - required `rt`\n  - `direction` choices `import`, `export`, `both` (default `both`)\n  - `state` choices `present`, `absent` (default `present`)\n- Added `match_current_rt(rt, direction, current, rt_commands)` to compare desired state against current configuration and append only the required add/remove commands.\n- Added processing that preserves input-list order, emits `import` before `export` for `both`, and handles mixed present/absent entries.\n- Ensured `route-target both auto evpn` is emitted before manual route-target commands.\n- Preserved idempotency, VRF/AF scoping, command ordering (`vrf context`, then `address-family`), and `state=absent` behavior ignoring route-target options.\n- Updated module documentation and examples.\n\nValidation:\n- Existing `nxos_vrf_af` unit tests pass.\n- Additional custom tests covering idempotency, default `both`, removals, mixed ordering, auto-EVPN ordering, absent-AF behavior, and new AF creation all pass."
+}

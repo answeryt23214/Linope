@@ -1,0 +1,35 @@
+{
+  "instance_id": 79,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 96",
+    "[FINAL SCORE]: 92",
+    "[FINAL SCORE]: 94"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "双峰、长尾和离群点范围一致，散点横向展开宽度、颜色和统计标记不同。",
+  "figures": [
+    {
+      "expected": "pred_results/violin.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q079\\pred_results\\violin.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\violin_gold.png",
+      "samples": [
+        96,
+        92,
+        94
+      ],
+      "score": 94.0,
+      "pred_sha256": "35f09af20e82da1c4a75e424f133712baf7e6997846c50c4f98e319518c9d0e1",
+      "ref_sha256": "1114a0ddb65fc03f62125b7557aefa7bcd9f13e6a1770eb4d4d4d6c48a9a176b"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    96,
+    92,
+    94
+  ],
+  "score": 94.0
+}

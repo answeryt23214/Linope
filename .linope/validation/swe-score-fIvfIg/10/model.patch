@@ -1,0 +1,6 @@
+Implemented the reusable selection utility.
+
+- Added `src/components/views/rooms/wysiwyg_composer/utils/selection.ts` exporting `setSelection`.
+- It restores the document selection from anchor/focus nodes and offsets using a DOM `Range`.
+- If either node is missing, it leaves the current selection unchanged.
+- Updated `useSelection` to reuse `setSelection`, removing duplicated range-manipulation logic.

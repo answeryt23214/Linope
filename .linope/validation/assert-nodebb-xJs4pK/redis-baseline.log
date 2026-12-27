@@ -1,0 +1,63 @@
+info: configJSON
+info: {"url":"http://127.0.0.1:4567","secret":"local-disposable","database":"redis","redis":{"host":"127.0.0.1","port":6379,"database":0},"test_database":{"host":"127.0.0.1","port":6379,"database":1}}
+info: database config redis {"database":1,"host":"127.0.0.1","port":6379}
+info: environment production
+
+
+info: test_database flushed
+info: Populating database with default configs, if not already set...
+
+warn: [cache-buster] could not read cache buster ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster' {"code":"ENOENT","errno":-2,"path":"/tmp/verify/build/cache-buster","stack":"Error: ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster'","syscall":"open"}
+info: Giving default global privileges...
+
+info: Enabling default plugins
+
+info: [install/enableDefaultPlugins] activating default plugins {"0":"nodebb-plugin-dbsearch","1":"nodebb-widget-essentials","2":"nodebb-plugin-composer-default"}
+info: [socket.io] Restricting access to origin: *:*
+info: [api] Adding 0 route(s) to `api/v3/plugins`
+info: [router] Routes added
+info: 🎉 NodeBB Ready
+info: 🤝 Enabling 'trust proxy'
+info: 📡 NodeBB is now listening on: 0.0.0.0:4567
+info: 🔗 Canonical URL: http://127.0.0.1:4567
+  Test database
+    Sorted Set methods
+      sortedSetsCardSum()
+        ✔ should return the total number of elements in sorted sets
+        ✔ should return 0 if keys is falsy
+        ✔ should return 0 if keys is empty array
+        ✔ should return the total number of elements in sorted set
+        1) should work with min/max
+info: test_database flushed
+info: Populating database with default configs, if not already set...
+
+warn: [cache-buster] could not read cache buster ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster' {"code":"ENOENT","errno":-2,"path":"/tmp/verify/build/cache-buster","stack":"Error: ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster'","syscall":"open"}
+info: Giving default global privileges...
+
+info: Enabling default plugins
+
+info: [install/enableDefaultPlugins] activating default plugins {"0":"nodebb-plugin-dbsearch","1":"nodebb-widget-essentials","2":"nodebb-plugin-composer-default"}
+
+
+  4 passing (2s)
+  1 failing
+
+  1) Test database
+       Sorted Set methods
+         sortedSetsCardSum()
+           should work with min/max:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+7 !== 5
+
+      + expected - actual
+
+      -7
+      +5
+      
+      at Context.<anonymous> (test/database/sorted.js:613:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+
+

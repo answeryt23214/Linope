@@ -1,0 +1,24 @@
+export function workspace_tool(capability, _changes, mode) {
+    return {
+        capability,
+        settings: {},
+        resources: [
+            { kind: "tool", identity: { id: capability }, call_params: {} },
+            {
+                kind: "sandbox",
+                identity: { root: "host" },
+                call_params: { mode, scope: "host" },
+            },
+        ],
+    };
+}
+export function network_tool(capability) {
+    return {
+        capability,
+        settings: {},
+        resources: [
+            { kind: "tool", identity: { id: capability }, call_params: {} },
+            { kind: "network", identity: { channel: "ledger" }, call_params: {} },
+        ],
+    };
+}

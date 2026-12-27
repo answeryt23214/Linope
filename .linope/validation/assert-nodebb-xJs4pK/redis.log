@@ -1,0 +1,26 @@
+info: configJSON
+info: {"url":"http://127.0.0.1:4567","secret":"local-disposable","database":"redis","redis":{"host":"127.0.0.1","port":6379,"database":0},"test_database":{"host":"127.0.0.1","port":6379,"database":1}}
+info: database config redis {"database":1,"host":"127.0.0.1","port":6379}
+info: environment production
+
+
+info: test_database flushed
+info: Populating database with default configs, if not already set...
+
+warn: [cache-buster] could not read cache buster ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster' {"code":"ENOENT","errno":-2,"path":"/tmp/verify/build/cache-buster","stack":"Error: ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster'","syscall":"open"}
+info: Giving default global privileges...
+
+info: Enabling default plugins
+
+info: [install/enableDefaultPlugins] activating default plugins {"0":"nodebb-plugin-dbsearch","1":"nodebb-widget-essentials","2":"nodebb-plugin-composer-default"}
+  1) "before all" hook in "{root}"
+
+  0 passing (2s)
+  1 failing
+
+  1) "before all" hook in "{root}":
+     Error: ENOENT: no such file or directory, open '/tmp/verify/node_modules/spider-detector/package.json'
+  
+
+
+

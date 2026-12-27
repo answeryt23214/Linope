@@ -1,0 +1,17 @@
+Wrote 77 ranked drugs to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q012\.dsh\eval-9hv57pyr\pred_results\davis_dti_repurposing.txt
+Top 10 predicted binders:
+  Grazoprevir               pKd=5.408
+  Methisazone               pKd=5.380
+  Baloxavir                 pKd=5.365
+  Indinavir                 pKd=5.352
+  Podophyllotoxin           pKd=5.326
+  Imunovir                  pKd=5.324
+  Darunavir                 pKd=5.324
+  Glecaprevir               pKd=5.320
+  Taribavirin               pKd=5.303
+  Ribavirin                 pKd=5.294
+{
+  "instance_id": 12,
+  "success": 0,
+  "detail": "{'data_correctness': True, 'func_correctness': False}"
+}

@@ -1,0 +1,103 @@
+{
+  "i": 1,
+  "k": 3,
+  "name": "grep",
+  "body": {
+    "include": "*.js",
+    "path": ".",
+    "pattern": "invalid-path"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 17880,
+  "result": {
+    "success": true,
+    "path": ".",
+    "matches": {
+      "test/uploads.js": [
+        {
+          "line": 140,
+          "text": "\t\t\t\tassert.equal(err.message, '[[error:invalid-path]]');"
+        },
+        {
+          "line": 147,
+          "text": "\t\t\t\tassert.equal(err.message, '[[error:invalid-path]]');"
+        },
+        {
+          "line": 400,
+          "text": "\t\t\tassert.strictEqual(body.error, '[[error:invalid-path]]');"
+        }
+      ],
+      "test/user/uploads.js": [
+        {
+          "line": 50,
+          "text": "\t\t\t\tassert.strictEqual(e.message, '[[error:invalid-path]]');"
+        },
+        {
+          "line": 64,
+          "text": "\t\t\t\tassert.strictEqual(e.message, '[[error:invalid-path]]');"
+        },
+        {
+          "line": 135,
+          "text": "\t\t\t\tassert.strictEqual(e.message, '[[error:invalid-path]]');"
+        },
+        {
+          "line": 146,
+          "text": "\t\t\t\tassert.strictEqual(e.message, '[[error:invalid-path]]');"
+        }
+      ],
+      "test/file.js": [
+        {
+          "line": 103,
+          "text": "\t\t\t\tassert.strictEqual(err.message, '[[error:invalid-path]]');"
+        }
+      ],
+      "src/user/uploads.js": [
+        {
+          "line": 26,
+          "text": "\t\tthrow new Error('[[error:invalid-path]]');"
+        }
+      ],
+      "src/languages.js": [
+        {
+          "line": 18,
+          "text": "\t\tthrow new Error('[[error:invalid-path]]');"
+        }
+      ],
+      "src/middleware/assert.js": [
+        {
+          "line": 100,
+          "text": "\t\treturn controllerHelpers.formatApiResponse(403, res, new Error('[[error:invalid-path]]'));"
+        },
+        {
+          "line": 104,
+          "text": "\t\treturn controllerHelpers.formatApiResponse(404, res, new Error('[[error:invalid-path]]'));"
+        },
+        {
+          "line": 116,
+          "text": "\t\treturn controllerHelpers.formatApiResponse(403, res, new Error('[[error:invalid-path]]'));"
+        }
+      ],
+      "src/file.js": [
+        {
+          "line": 25,
+          "text": "\t\tthrow new Error('[[error:invalid-path]]');"
+        }
+      ],
+      "src/controllers/admin/themes.js": [
+        {
+          "line": 33,
+          "text": "\t\tthrow new Error('[[error:invalid-path]]');"
+        }
+      ],
+      "src/controllers/admin/uploads.js": [
+        {
+          "line": 21,
+          "text": "\t\treturn next(new Error('[[error:invalid-path]]'));"
+        }
+      ]
+    },
+    "count": 16,
+    "truncated": false
+  }
+}

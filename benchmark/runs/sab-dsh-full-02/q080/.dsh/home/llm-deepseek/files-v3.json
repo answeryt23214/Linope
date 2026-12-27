@@ -1,0 +1,14 @@
+{
+  "formatVersion": 3,
+  "records": [
+    {
+      "scope": "ec1bb275087b3ebaf289afb039476aebfbeb006e845e057cf3ff2b7796dc4ce6",
+      "attachmentId": "sha256:a993ef01d0aac5223e87551cbaea5a23fdfaac4bca13d0c7ea7617d1f7aacf55",
+      "variantId": "sha256:ccbcc0755bc99bcda9539431f644cfa7203f409f6a5681c850006cdd684a008d",
+      "fileId": "file-api-63e3dd49-6e04-4313-a301-3142778e2577",
+      "bytes": 148160,
+      "createdAt": 1798126566000,
+      "expiresAt": 1798731366000
+    }
+  ]
+}

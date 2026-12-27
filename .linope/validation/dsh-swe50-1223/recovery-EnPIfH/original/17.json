@@ -1,0 +1,27 @@
+{
+  "index": 16,
+  "instance_id": "instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1",
+  "base_commit": "dc07fbbd64b05a6f14cc16aa5bcbade2863f9d53",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 10,
+    "read": 7,
+    "apply_patch": 1,
+    "job_kill": 1
+  },
+  "calls": 19,
+  "solveMs": 216040,
+  "session": "session-0af04f28-85ef-4565-97b3-56befad56ccd",
+  "patchSource": "workspace",
+  "patchBytes": 7152,
+  "final": "Implemented the metadata and validation changes:\n\n- Added `Version` and `Namespace` fields to `ext.Document`.\n- Exporter now writes `version: \"1.0\"` and the current namespace.\n- Replaced the positional importer constructor with `NewImporter(store, opts ...ImportOpt)`.\n- Added `ImportOpt`, `WithNamespace`, and `WithCreateNamespace`.\n- Added version validation (`unsupported version: <version>`) and namespace mismatch validation with the required error format.\n- Import resolves namespace from the document or CLI option, uses it for all resources and namespace creation, and leaves it empty by default.\n- Updated the CLI import command, existing tests, fuzz test, and export fixture.\n\n`go test ./internal/ext/...` passes. The `cmd/flipt` test suite was stopped because it ran beyond the timeout; its changed code compiles within the package test build."
+}

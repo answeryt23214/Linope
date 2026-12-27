@@ -1,0 +1,10 @@
+import { read, write, grep } from "./harness.js";
+import { type CapabilityContext, type JsonObject } from "../../../types.js";
+export { read, write, grep };
+export declare function target(value: unknown, write: boolean, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function lines(text: string): string[];
+export declare function edit(args: JsonObject, _params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function globRegex(pattern: string): RegExp;
+export declare const handlers: Record<string, (a: JsonObject, p: JsonObject, c: CapabilityContext) => Promise<string>>;
+export declare function locked<T>(file: string, fn: () => Promise<T>): Promise<T>;
+export declare function dispatch(name: string, args: JsonObject, params?: JsonObject, context?: CapabilityContext): Promise<string>;

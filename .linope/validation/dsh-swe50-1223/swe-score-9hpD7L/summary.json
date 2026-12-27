@@ -1,0 +1,55 @@
+{
+  "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+  "replay": false,
+  "check": false,
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "accuracy": 1,
+  "solveMs": 602051,
+  "totalMs": 699590,
+  "results": [
+    {
+      "index": 17,
+      "instance_id": "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+      "base_commit": "9e469bf851c6519616c2b220f946138b71fab047",
+      "repo": "flipt-io/flipt",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+      "agent": "deepseek-harness",
+      "version": "0.3.0-rc.4",
+      "model": "deepseek-flash",
+      "host": "api.deepseek.com",
+      "port": 443,
+      "network": "none+socket",
+      "tls": true,
+      "blocked": true,
+      "toolCounts": {
+        "bash": 45,
+        "job_output": 2
+      },
+      "calls": 47,
+      "solveMs": 602051,
+      "session": "session-f8434bc1-d994-4d3c-901a-b4f0e3f39039",
+      "patchSource": "workspace",
+      "patchBytes": 39035,
+      "official": {
+        "reward": 1,
+        "applies": true,
+        "failToPass": {
+          "total": 15,
+          "passed": 15,
+          "missing": []
+        },
+        "passToPass": {
+          "total": 0,
+          "passed": 0,
+          "missing": []
+        }
+      },
+      "correct": true,
+      "verifyMs": 30689,
+      "elapsedMs": 698379
+    }
+  ]
+}

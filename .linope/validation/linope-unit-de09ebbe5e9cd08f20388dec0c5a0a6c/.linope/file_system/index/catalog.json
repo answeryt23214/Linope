@@ -1,0 +1,134 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-de09ebbe5e9cd08f20388dec0c5a0a6c\\.linope/file_system\\index\\catalog.json",
+  "next_order": 5,
+  "requests": [
+    {
+      "pid": 1,
+      "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+      "kernel_epoch": "ed0dc98654a04e80caf2e71248baa2d1",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_5660370d4871c871",
+      "status": "completed",
+      "archive": "6fca044187d41502e515f247477add44fc175607",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "req_5087ec55b2cf4ee0a45f7042"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 4,
+      "started_at": "2026-12-23T17:00:34.843987+00:00",
+      "dispatched_at": "2026-12-23T17:00:34.843992+00:00",
+      "finished_at": "2026-12-23T17:00:34.844093+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 0,
+      "output_record_id": "rec_e551b160229713b7",
+      "root_request_id": "turn",
+      "reply_status": "received",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "ed0dc98654a04e80caf2e71248baa2d1",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "req_5087ec55b2cf4ee0a45f7042",
+      "status": "completed",
+      "archive": "6fca044187d41502e515f247477add44fc175607",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 1,
+          "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+          "task_id": "1",
+          "request_id": "req_5660370d4871c871"
+        }
+      ],
+      "order": 5,
+      "started_at": "2026-12-23T17:00:34.843079+00:00",
+      "dispatched_at": "2026-12-23T17:00:34.843308+00:00",
+      "finished_at": "2026-12-23T17:00:34.844339+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 1,
+      "duration_ms": 1,
+      "input_record_id": "rec_96850ce9e0d090ec",
+      "output_record_id": "rec_e551b160229713b7",
+      "root_request_id": "turn",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_30040eb4267efbf7",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "ed0dc98654a04e80caf2e71248baa2d1",
+      "request_id": "turn",
+      "task_id": "",
+      "method": "model.run",
+      "role": "request",
+      "capability": "ed0dc98654a04e80caf2e71248baa2d1-1",
+      "producer_kind": "model",
+      "revision": "6fca044187d41502e515f247477add44fc175607",
+      "status": "committed",
+      "relative": "batch_be161f535040cb98/00000000/rec_30040eb4267efbf7.json",
+      "order": 1,
+      "depends_on": []
+    },
+    {
+      "id": "rec_96850ce9e0d090ec",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "ed0dc98654a04e80caf2e71248baa2d1",
+      "request_id": "req_5087ec55b2cf4ee0a45f7042",
+      "task_id": "",
+      "method": "model",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "6fca044187d41502e515f247477add44fc175607",
+      "status": "committed",
+      "relative": "batch_be161f535040cb98/00000001/rec_96850ce9e0d090ec.json",
+      "order": 2,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "provider",
+          "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+          "pid": 1,
+          "request_id": "req_5087ec55b2cf4ee0a45f7042",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_e551b160229713b7",
+      "pid": 1,
+      "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+      "kernel_epoch": "ed0dc98654a04e80caf2e71248baa2d1",
+      "request_id": "req_5660370d4871c871",
+      "task_id": "1",
+      "method": "",
+      "role": "result",
+      "capability": "provider",
+      "producer_kind": "model",
+      "revision": "6fca044187d41502e515f247477add44fc175607",
+      "status": "committed",
+      "relative": "batch_be161f535040cb98/00000002/rec_e551b160229713b7.json",
+      "order": 3,
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-kTjxxO',
+  revision: '66f92766bba642462d4bbe5479e83f91f9211862',
+  replay: false
+}
+{
+  index: 0,
+  instance_id: 'instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 27686, patchSource: 'workspace', patchBytes: 0 }
+{
+  index: 0,
+  instance_id: 'instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan',
+  base_commit: '6ecc791db9bfbb2a22e113e4630071da87ce3c1e',
+  repo: 'NodeBB/NodeBB',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  error: 'Error: terminated',
+  solveMs: 27686,
+  patchSource: 'workspace',
+  patchBytes: 0,
+  official: {
+    reward: 0,
+    applies: false,
+    failToPass: {
+      total: 1,
+      passed: 0,
+      missing: [
+        'test/database/sorted.js | Test database | Sorted Set methods | sortedSetsCardSum() | should work with min/max'
+      ]
+    },
+    passToPass: { total: 277, passed: 277, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: null,
+  verifyMs: 59950,
+  elapsedMs: 172622
+}
+{
+  index: 1,
+  instance_id: 'instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 36804, patchSource: 'workspace', patchBytes: 663 }
+{
+  index: 1,
+  instance_id: 'instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e',
+  base_commit: '61d17c95e573f91ab5c65d25218451e9afd07d77',
+  repo: 'NodeBB/NodeBB',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 36804,
+  patchSource: 'workspace',
+  patchBytes: 663,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 1, passed: 1, missing: [] },
+    passToPass: { total: 34, passed: 34, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 16914,
+  elapsedMs: 95412
+}
+{
+  index: 2,
+  instance_id: 'instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 10628, patchSource: 'workspace', patchBytes: 0 }
+{
+  index: 2,
+  instance_id: 'instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad',
+  base_commit: 'd7fbb209b403e782c6e2b7883a106e6dca15b330',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  error: 'Error: fetch failed',
+  solveMs: 10628,
+  patchSource: 'workspace',
+  patchBytes: 0,
+  official: {
+    reward: 0,
+    applies: false,
+    failToPass: {
+      total: 1,
+      passed: 0,
+      missing: [
+        'test/units/executor/test_play_iterator.py::TestPlayIterator::test_play_iterator_add_tasks'
+      ]
+    },
+    passToPass: { total: 7, passed: 7, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: null,
+  verifyMs: 68784,
+  elapsedMs: 134346
+}
+{
+  index: 3,
+  instance_id: 'instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 91729, patchSource: 'workspace', patchBytes: 5401 }
+{
+  index: 3,
+  instance_id: 'instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a',
+  base_commit: 'db2d5b09eff918e981c9e10787a5f2c500d1784f',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 91729,
+  patchSource: 'workspace',
+  patchBytes: 5401,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 33, passed: 33, missing: [] },
+    passToPass: { total: 8, passed: 8, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 424247,
+  elapsedMs: 576330
+}
+{
+  index: 4,
+  instance_id: 'instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 255148, patchSource: 'workspace', patchBytes: 11808 }
+{
+  index: 4,
+  instance_id: 'instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  base_commit: '43300e22798e4c9bd8ec2e321d28c5e8d2018aeb',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 255148,
+  patchSource: 'workspace',
+  patchBytes: 11808,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 8, passed: 8, missing: [] },
+    passToPass: { total: 10, passed: 10, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 63823,
+  elapsedMs: 357018
+}
+{
+  index: 5,
+  instance_id: 'instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 218973, patchSource: 'workspace', patchBytes: 10354 }
+{
+  index: 5,
+  instance_id: 'instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59',
+  base_commit: '375d3889de9f437bc120ade623c170198629375d',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 218973,
+  patchSource: 'workspace',
+  patchBytes: 10354,
+  official: {
+    reward: 0,
+    applies: true,
+    failToPass: {
+      total: 8,
+      passed: 7,
+      missing: [ 'test/units/galaxy/test_token.py::test_client_id' ]
+    },
+    passToPass: { total: 66, passed: 66, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: false,
+  verifyMs: 69350,
+  elapsedMs: 339414
+}
+{
+  index: 6,
+  instance_id: 'instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 45217, patchSource: 'workspace', patchBytes: 4757 }
+{
+  index: 6,
+  instance_id: 'instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2',
+  base_commit: '6d34eb88d95c02013d781a29dfffaaf2901cd81f',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 45217,
+  patchSource: 'workspace',
+  patchBytes: 4757,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 3, passed: 3, missing: [] },
+    passToPass: { total: 17, passed: 17, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 81310,
+  elapsedMs: 385068
+}
+{
+  index: 7,
+  instance_id: 'instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 58152, patchSource: 'workspace', patchBytes: 3981 }
+{
+  index: 7,
+  instance_id: 'instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  base_commit: 'fc8197e32675dd0343939f107b5f017993e36f62',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 58152,
+  patchSource: 'workspace',
+  patchBytes: 3981,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 7, passed: 7, missing: [] },
+    passToPass: { total: 3, passed: 3, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 75095,
+  elapsedMs: 184099
+}
+{
+  index: 8,
+  instance_id: 'instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 159704, patchSource: 'workspace', patchBytes: 3956 }
+{
+  index: 8,
+  instance_id: 'instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan',
+  base_commit: '4f32727829c1087e9d3d9955785d8a6255457c7d',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 159704,
+  patchSource: 'workspace',
+  patchBytes: 3956,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 115, passed: 115, missing: [] },
+    passToPass: { total: 388, passed: 388, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 80537,
+  elapsedMs: 332918
+}
+{
+  index: 9,
+  instance_id: 'instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 19675, patchSource: 'workspace', patchBytes: 2741 }
+{
+  index: 9,
+  instance_id: 'instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan',
+  base_commit: '29f9ccfb633dd2bac9082fff9016b90945a77b53',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 19675,
+  patchSource: 'workspace',
+  patchBytes: 2741,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 3, passed: 3, missing: [] },
+    passToPass: { total: 149, passed: 149, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 44514,
+  elapsedMs: 94191
+}
+{
+  index: 10,
+  instance_id: 'instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 145038, patchSource: 'workspace', patchBytes: 4651 }
+{
+  index: 10,
+  instance_id: 'instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan',
+  base_commit: '6bc4523cf7c2c48bdf76b7a22e12e078f2c53f7f',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 145038,
+  patchSource: 'workspace',
+  patchBytes: 4651,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 42, passed: 42, missing: [] },
+    passToPass: { total: 108, passed: 108, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 42746,
+  elapsedMs: 217153
+}
+{
+  index: 11,
+  instance_id: 'instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 170427, patchSource: 'workspace', patchBytes: 3752 }
+{
+  index: 11,
+  instance_id: 'instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan',
+  base_commit: '29c193210fc5297f0839f02eddea36aa63977516',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 170427,
+  patchSource: 'workspace',
+  patchBytes: 3752,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 2, passed: 2, missing: [] },
+    passToPass: { total: 161, passed: 161, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 41259,
+  elapsedMs: 246912
+}
+{
+  index: 12,
+  instance_id: 'instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 88955, patchSource: 'workspace', patchBytes: 13790 }
+{
+  index: 12,
+  instance_id: 'instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446',
+  base_commit: '3ddd2d16f10a3a0c55c135bdcfa0d1a0307929f4',
+  repo: 'flipt-io/flipt',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 88955,
+  patchSource: 'workspace',
+  patchBytes: 13790,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 2, passed: 2, missing: [] },
+    passToPass: { total: 0, passed: 0, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 17951,
+  elapsedMs: 137649
+}
+{
+  index: 13,
+  instance_id: 'instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{
+  index: 13,
+  instance_id: 'instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63',
+  base_commit: 'f3421c143953d2a2e3f4373f8ec366e0904f9bdd',
+  repo: 'flipt-io/flipt',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 52221
+}
+{
+  index: 14,
+  instance_id: 'instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{
+  index: 14,
+  instance_id: 'instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6',
+  base_commit: '25a5f278e1116ca22f86d86b4a5259ca05ef2623',
+  repo: 'flipt-io/flipt',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 15366
+}
+{
+  index: 15,
+  instance_id: 'instance_flipt-io__flipt-af7a0be46d15f0b63f16a868d13f3b48a838e7ce'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 308803, patchSource: 'workspace', patchBytes: 9871 }
+{
+  index: 15,
+  instance_id: 'instance_flipt-io__flipt-af7a0be46d15f0b63f16a868d13f3b48a838e7ce',
+  base_commit: '165ba79a44732208147f516fa6fa4d1dc72b7008',
+  repo: 'flipt-io/flipt',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-af7a0be46d15f0b63f16a868d13f3b48a838e7ce',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 308803,
+  patchSource: 'workspace',
+  patchBytes: 9871,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 2, passed: 2, missing: [] },
+    passToPass: { total: 0, passed: 0, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 17229,
+  elapsedMs: 357489
+}
+{
+  index: 16,
+  instance_id: 'instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 254947, patchSource: 'workspace', patchBytes: 7519 }
+{
+  index: 16,
+  instance_id: 'instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1',
+  base_commit: 'dc07fbbd64b05a6f14cc16aa5bcbade2863f9d53',
+  repo: 'flipt-io/flipt',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 254947,
+  patchSource: 'workspace',
+  patchBytes: 7519,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 6, passed: 6, missing: [] },
+    passToPass: { total: 0, passed: 0, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 18243,
+  elapsedMs: 309851
+}
+{
+  index: 17,
+  instance_id: 'instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443

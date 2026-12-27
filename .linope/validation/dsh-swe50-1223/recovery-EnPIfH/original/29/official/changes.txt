@@ -1,0 +1,7 @@
+ openlibrary/catalog/marc/marc_base.py              | 23 ++++++++++++++++++
+ openlibrary/catalog/marc/marc_binary.py            | 23 ++++++------------
+ openlibrary/catalog/marc/marc_xml.py               |  4 ++--
+ openlibrary/catalog/marc/parse.py                  | 28 ++++++++++++----------
+ .../880_arabic_french_many_linkages.json           |  1 +
+ .../tests/test_data/xml_expect/nybc200247.json     | 10 +++++---
+ 6 files changed, 56 insertions(+), 33 deletions(-)

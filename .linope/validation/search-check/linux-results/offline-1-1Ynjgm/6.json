@@ -1,0 +1,44 @@
+{
+  "i": 1,
+  "k": 6,
+  "name": "glob",
+  "body": {
+    "path": "src/controllers/admin",
+    "pattern": "*.js"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 185,
+  "result": {
+    "success": true,
+    "path": "src/controllers/admin",
+    "files": [
+      "admins-mods.js",
+      "appearance.js",
+      "cache.js",
+      "categories.js",
+      "dashboard.js",
+      "database.js",
+      "digest.js",
+      "errors.js",
+      "events.js",
+      "groups.js",
+      "hooks.js",
+      "info.js",
+      "logger.js",
+      "logs.js",
+      "plugins.js",
+      "privileges.js",
+      "rewards.js",
+      "settings.js",
+      "tags.js",
+      "themes.js",
+      "uploads.js",
+      "users.js",
+      "widgets.js"
+    ],
+    "count": 23,
+    "total": 23,
+    "truncated": false
+  }
+}

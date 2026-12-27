@@ -1,0 +1,41 @@
+{
+  "id": "rec_577141110a93ce95",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "params": null,
+    "error": {
+      "code": -32000,
+      "message": "Explicit administrator authorization required",
+      "data": {
+        "_links": {
+          "catalog": {
+            "method": "capability.list",
+            "params": {}
+          }
+        },
+        "message": "Explicit administrator authorization required"
+      }
+    },
+    "kernel_epoch": "f6ddaeda2b74a1cbe14477da8e01c6bd",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "req_94a4be66-fa79-4db4-9ec4-ca56d15f31aa",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "req_94a4be66-fa79-4db4-9ec4-ca56d15f31aa",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "req_94a4be66-fa79-4db4-9ec4-ca56d15f31aa",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_996a979658b04505/00000001/rec_577141110a93ce95.json"
+}

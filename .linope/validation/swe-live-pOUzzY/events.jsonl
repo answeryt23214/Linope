@@ -1,0 +1,6 @@
+{"at":"2026-12-23T07:38:54.966Z","out":"C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-live-pOUzzY","model":"deepseek-flash"}
+{"at":"2026-12-23T07:38:55.511Z","n":4,"event":"setup","workspace":"C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-M0RKdJ\\db2d5b09eff918e981c9e10787a5f2c500d1784f"}
+{"at":"2026-12-23T07:38:55.513Z","n":4,"event":"image","cached":true,"freeGB":66}
+{"at":"2026-12-23T07:38:56.230Z","n":4,"event":"extract","imageMs":720,"rev":"db2d5b09eff918e981c9e10787a5f2c500d1784f"}
+{"at":"2026-12-23T07:38:59.458Z","event":"complete","n":4,"repo":"ansible/ansible","base":"db2d5b09eff918e981c9e10787a5f2c500d1784f","workspace":"C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-M0RKdJ\\db2d5b09eff918e981c9e10787a5f2c500d1784f","imageMs":720,"error":"Error [ERR_STREAM_PREMATURE_CLOSE]: Premature close","totalMs":3948}
+{"at":"2026-12-23T07:38:59.460Z","event":"end","count":1,"freeGB":66}

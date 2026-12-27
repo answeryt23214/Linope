@@ -1,0 +1,35 @@
+{
+  "instance_id": 76,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 64",
+    "[FINAL SCORE]: 58",
+    "[FINAL SCORE]: 66"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "西侧、中北、东侧及南部的主要热点位置可以对应，但高概率区域范围更小，色标也不同。",
+  "figures": [
+    {
+      "expected": "pred_results/mineral_prospectivity.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q076\\pred_results\\mineral_prospectivity.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\mineral_prospectivity_gold.png",
+      "samples": [
+        64,
+        58,
+        66
+      ],
+      "score": 62.666666666666664,
+      "pred_sha256": "b9ae076b16d1f521ec0fe36548556c40f4cc3a3ddc2e85cf809fa45f874bccb0",
+      "ref_sha256": "532afc2f9947d8f0b3a54a061b795b64e508a1f29fd099ff57937b096d2c57e6"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    64,
+    58,
+    66
+  ],
+  "score": 62.666666666666664
+}

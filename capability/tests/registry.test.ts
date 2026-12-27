@@ -6,17 +6,16 @@ import os from "node:os";
 import path from "node:path";
 import {
   createCapability,
-  loaders,
-  metadata,
   resolve_policy,
   SandboxFileAccess,
 } from "../index.js";
+import { allDescriptors, descriptor } from "../lp.js";
 import quoteReference from "../sandbox/tests/quote-reference.json" with { type: "json" };
 import { quoteArg } from "../sandbox/sandbox-windows-acl/src/spawn_plugin.js";
-test("static capability registry retains public names and schemas", () => {
-  for (const name of Object.keys(metadata)) {
-    const capability = createCapability(name);
-    assert.equal(capability.name, name);
+test("LP capability registry retains public names and schemas", () => {
+  for (const item of allDescriptors()) {
+    const capability = createCapability(item.id);
+    assert.equal(capability.name, item.id);
     assert.equal(typeof capability.load, "function");
   }
   assert.equal(createCapability("tools.read").schemas[0].name, "read");
@@ -30,7 +29,14 @@ test("static capability registry retains public names and schemas", () => {
     "ask_user_question",
   );
   assert.throws(() => createCapability("missing"));
-  assert(Object.keys(loaders).includes("model.gemini_model"));
+  assert.equal(descriptor("model.gemini_model").id, "model.gemini_model");
+  assert.equal(
+    descriptor("context_scheduler").id,
+    "context_scheduler.linope_scheduler",
+  );
+  assert.equal(descriptor("context.sliding_window").library, true);
+  assert(!allDescriptors().some((item) => item.id === "sandbox.sandbox"));
+  assert(allDescriptors().some((item) => item.id === "tools.write"));
   for (const [input, expected] of quoteReference)
     assert.equal(quoteArg(input), expected);
 });

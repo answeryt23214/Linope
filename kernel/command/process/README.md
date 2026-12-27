@@ -1,66 +1,27 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../../docs/capability-typescript-migration.md).
-
-# process
+# Processes and prompt files
 
 English | [中文](README.cn.md)
 
-Process commands open a capability and talk to processes that are already in this window. The resource record is [`kernel/process`](../../process/README.md). The plugin loop is [`kernel/process/process_runtime`](../../process/process_runtime/README.md).
+`process start <capability>` launches the declared command and waits for authentication and readiness. Use `--count` for multiple instances, `--change topic=value` for settings, `--max-runtime-seconds` for a deadline and `--once` to close after a business call. Configure model providers with `model use`.
 
-Commands return structured values and errors to the host adapter. The kernel does not copy stderr into a user interface or interpret output bytes.
-
-## Contract
-
-`process.rs` accepts:
+Use `process list` to find the logical PID. These examples assume PID 6.
 
 ```text
-linope process start <capability> [--change topic=value] [--count count] [--share resource kind] [--with kind=identity] [--once] [--ping]
-linope process list
-linope process show <pid> [address]
-linope process trace <pid>
+process list
+load tool 6 forever -- 1 identity.md
+load tool 6 fe -- 2 rules.md
+load tool 6 for 30m -- 3 temporary.txt
+load tool 6 with model -- Hello
+process show 6
+load tool 6 forever -- replacement.json !
+process stop 6
 ```
 
-Inside a living window the same words run against that window. Outside it, `list`, `show`, and `trace` read the saved ledger, activity trail, and journal.
+`load tool <pid> -- <body>` sends a request. The default and `no model` return the process output. `with model` forwards it to the configured model and accepts an optional history selector. The model selects a PID from `process_list` or a startup result. The kernel removes `pid` and `with_model` before delivery. A mixed batch pairs private results with placeholders by call ID. A fully private batch ends without further inference. `ask <pid> -- <task>` requires exactly one other live business process as sender. `ping <pid>` checks readiness. `list`, `show` and `trace` accept an optional `process` prefix.
 
-### Start
+## File lifetime
 
-`start.rs` asks the capability for its profile, opens one resource record per pid, returns process identity facts, and stays in the launching process. It does not detach and it does not enter the `process_runtime` request loop by itself.
-
-| Flag | Meaning |
-|---|---|
-| `--change topic=value` | Forwarded to `capability_profile`. `space` is also copied onto the memory claim. On a model start, `permission` is `read-only`, `workspace-write`, or `danger-full-access`, and `capabilities` is the tool list that may be offered. The rule is [`kernel/process`](../../process/README.md). |
-| `--count` | How many copies to open. Omitted means one. |
-| `--share <kind>` | Kinds this launch shares. A kind that is only allowed to be shared stays exclusive until it is named. Naming one kind does not share the others. |
-| `--with kind=identity` | Claims an extra kind the profile did not already claim. A kind the profile already has stays as the profile wrote it. |
-| `--once` | Closes the record and returns after one `load` has been handed over. |
-| `--ping` | After open, asks each living process and waits for `pong`. No answer closes the record and the command fails. |
-| `--cwd` | Working directory for the room. |
-| `--env-file` | Env file for this start. The window's remembered file is used when this is omitted. |
-| `--max-runtime-seconds` | Host execution limit for this launch. |
-
-A capability with no usable profile stops before the process is created. `--share` of a kind the contract refuses, including a name that is not a resource, fails the start.
-
-Without `--once` the command stays until the process exits or the window stops.
-
-### Lines in the window
-
-`listen.rs` reads lines after start. None of these lines are written into the resource ledger.
-
-| Line | Result |
-|---|---|
-| `load <kind> <pid> -- <body>` | Sent to the adapter that process already opened. `message` walks a model that has memory through [`kernel/scheduler`](../../scheduler/README.md). `tool` is a tool load. |
-| `load message <pid> <address> -- <question>` | The text at that address is placed on the model's first page, then the question is stored and the turn runs. An address is `message/0`, `message/0-3`, or `chat/message/0`. A bad address is refused before the question is stored. `show <pid>` lists every visible row. |
-| `load message <pid> forever -- <path>` | Copies a `.txt`, `.md`, or `.json` file into `system` and does not ask the model. `fe` is the same as `forever`. `for 30s`, `for 2h`, `for 3days`, and `for 1w` drop the file on the next `show` or question after the term, and emit `memory.expired`. Without a term the body is a question, even when it is an existing path. |
-| `ask <pid> -- <task>` | Hands one task to that process. The sender's memory is not attached. A peer with memory runs its own page turn, so the task and the answer are stored in the peer's memory. A peer with no memory receives the task text. The result is written back into the sender's memory. Both sides are recorded as `with`, then return to `sleeping`. Exactly one other living process must exist to act as the sender. |
-| `ping <pid>` | Asks that process. `pong` must carry the same sequence and pid. Silence, a wrong sequence, or a different pid is no answer. |
-| `list` | Returns process identity, activity, and record status facts. |
-| `show <pid> [address]` | Returns the process page. When the process has memory, the page includes the memory contents for that address. |
-| `trace <pid>` | Returns that process's activity rows. |
-
-`load message` to a process with memory always runs a page turn. The window does not need to be able to launch another process for that. `process start` is offered on the page only when it can. `load message` to the process itself records activity `self` while the call runs, then `sleeping` when it returns. What a person said, model output, tool output, and a handed-back task result are written into that process's memory when it has one. When a turn ends, the rows it brought back are written in order, and then the final answer. Those bodies are not written to the process ledger. A tool load sends its body unchanged.
-
-After the window closes, `show` reads the saved ledger. The dialogue body was kept in the memory entity, not in the ledger file.
-
-## Known Limitations and Deferred Work
-
-- **`ping` in the window requires a pid** — `ping` with no pid is a usage error. Startup `--ping` asks every process this start opened.
-- **A task handoff needs exactly one sender** — `ask` succeeds only when exactly one other living process can act as the sender.
+- `forever` and `fe` last for the current instance. `for` takes a positive integer with a time unit, such as `30s`, `30m`, `2h`, `3d` or `1w`. The aliases `sec`, `min` and full singular and plural names also work.
+- An administrator can import sandbox-readable workspace `.md`, `.txt` and `.json` files. The target needs read and append access to private system memory. Protected paths, credentials and links are rejected.
+- Imports capture file contents at load time. New files append by default. Positions start at 1. Reloading a path updates its content and lifetime. A trailing ` !` replaces dynamic files while retaining the default prompt and history.
+- Imports return metadata and create no user message or inference. The default prompt precedes dynamic files, history and current input. The first read, inspection or turn after expiry removes the file and emits one `memory.expired` event. In-flight inference retains its context.

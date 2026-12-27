@@ -1,0 +1,49 @@
+{
+  "id": "rec_c6297ed23f4d7ea7",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "params": null,
+    "error": {
+      "code": -32000,
+      "message": "Kernel control data is not available through a workspace file grant",
+      "data": {
+        "_links": {
+          "catalog": {
+            "method": "capability.list",
+            "params": {}
+          }
+        },
+        "message": "Kernel control data is not available through a workspace file grant"
+      }
+    },
+    "kernel_epoch": "e0e4b080675f4d3906c86628b9feb01f",
+    "pid": 1,
+    "instance_id": "e0e4b080675f4d3906c86628b9feb01f-1",
+    "task_id": "1",
+    "request_id": "req_dbc435691abfd0d7",
+    "producer": {
+      "kind": "plugin",
+      "capability": "tools.write",
+      "instance_id": "e0e4b080675f4d3906c86628b9feb01f-1",
+      "pid": 1,
+      "request_id": "req_dbc435691abfd0d7",
+      "revision": "d9a80972667b93049cf5f966c194a3459c334ef5",
+      "policy": "allow"
+    },
+    "revision": "d9a80972667b93049cf5f966c194a3459c334ef5"
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "tools.write",
+    "instance_id": "e0e4b080675f4d3906c86628b9feb01f-1",
+    "pid": 1,
+    "request_id": "req_dbc435691abfd0d7",
+    "revision": "d9a80972667b93049cf5f966c194a3459c334ef5",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "d9a80972667b93049cf5f966c194a3459c334ef5",
+  "relative": "e0e4b080675f4d3906c86628b9feb01f-1/req_dbc435691abfd0d7/rec_c6297ed23f4d7ea7.json"
+}

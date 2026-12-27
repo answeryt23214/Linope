@@ -1,4 +1,4 @@
-use super::parser::*;
+use super::grammar::parser::*;
 use serde_json::json;
 fn words(text: &str) -> Vec<String> {
     tokenize(text).unwrap()
@@ -56,5 +56,74 @@ fn duration_aliases_and_invalid_markers_are_checked() {
     }
     for raw in ["0s", "-1m", "3", "seconds", "1.5h", "9999999999999999999w"] {
         assert!(duration_seconds(raw).is_err());
+    }
+}
+
+#[test]
+fn commands_accept_one_wire_format_at_a_time() {
+    use super::grammar::dispatch::parse;
+    let line = parse(&json!({"text":"linope load tool 73 with model -- 你好 -- world"})).unwrap();
+    assert_eq!(
+        line,
+        parse(&json!({"argv":["load","tool","73","with","model","--","你好 -- world"]})).unwrap()
+    );
+    assert!(parse(&json!({"text":"list","argv":["help"]})).is_err());
+}
+
+#[test]
+fn prompt_file_grammar_does_not_fall_through_to_inference() {
+    use super::process::listen::{Payload, parse_load};
+    let load = parse_load(
+        "tool",
+        "3",
+        &["for", "2h", "--", "1 \"folder with spaces/file.md\" !"],
+    )
+    .unwrap();
+    let Payload::Prompt(file) = load.payload else {
+        panic!()
+    };
+    assert_eq!(file.place, Some(1));
+    assert_eq!(file.seconds, Some(7200));
+    assert_eq!(file.path, "folder with spaces/file.md");
+    assert!(file.replace);
+    for value in [
+        "for 0s",
+        "for 30",
+        "forever extra",
+        "for",
+        "times 2",
+        "once",
+        "with model for 2q",
+    ] {
+        let mut parts: Vec<_> = value.split_whitespace().collect();
+        parts.extend(["--", "test.md"]);
+        assert!(parse_load("tool", "3", &parts).is_err());
+    }
+    assert!(parse_load("tool", "3", &["fe", "--", "0 a.md"]).is_err());
+    assert!(parse_load("tool", "3", &["fe", "--", ""]).is_err());
+}
+
+#[test]
+fn inference_flag_and_history_are_independent() {
+    use super::process::listen::{Payload, parse_load};
+    for (args, flag, scope) in [
+        (vec![], false, ""),
+        (vec!["no", "model"], false, ""),
+        (vec!["with", "model"], true, ""),
+        (vec!["with", "model", "chat/message"], true, "chat/message"),
+    ] {
+        let mut argv = args;
+        argv.extend(["--", r#"{"file_path":"a -- b"}"#]);
+        let Payload::Message {
+            with_model,
+            selector,
+            body,
+            ..
+        } = parse_load("tool", "8", &argv).unwrap().payload
+        else {
+            panic!()
+        };
+        assert_eq!((with_model, selector.as_str()), (flag, scope));
+        assert_eq!(body["file_path"], "a -- b");
     }
 }

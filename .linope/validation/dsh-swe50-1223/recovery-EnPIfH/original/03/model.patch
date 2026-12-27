@@ -1,0 +1,32 @@
+diff --git a/lib/ansible/executor/play_iterator.py b/lib/ansible/executor/play_iterator.py
+index f5431a3de0..2399835815 100644
+--- a/lib/ansible/executor/play_iterator.py
++++ b/lib/ansible/executor/play_iterator.py
+@@ -256,6 +256,21 @@ class PlayIterator(metaclass=MetaPlayIterator):
+ 
+         return self._host_states[host.name].copy()
+ 
++    def set_state_for_host(self, hostname: str, state: HostState) -> None:
++        if not isinstance(state, HostState):
++            raise TypeError('state must be a HostState')
++        self._host_states[hostname] = state
++
++    def set_run_state_for_host(self, hostname: str, state: IteratingStates) -> None:
++        if not isinstance(state, IteratingStates):
++            raise TypeError('state must be an IteratingStates')
++        self._host_states[hostname].run_state = state
++
++    def set_fail_state_for_host(self, hostname: str, state: FailedStates) -> None:
++        if not isinstance(state, FailedStates):
++            raise TypeError('state must be a FailedStates')
++        self._host_states[hostname].fail_state = state
++
+     def cache_block_tasks(self, block):
+         # now a noop, we've changed the way we do caching and finding of
+         # original task entries, but just in case any 3rd party strategies
+@@ -587,4 +602,4 @@ class PlayIterator(metaclass=MetaPlayIterator):
+         return state
+ 
+     def add_tasks(self, host, task_list):
+-        self._host_states[host.name] = self._insert_tasks_into_state(self.get_host_state(host), task_list)
++        self.set_state_for_host(host.name, self._insert_tasks_into_state(self.get_host_state(host), task_list))

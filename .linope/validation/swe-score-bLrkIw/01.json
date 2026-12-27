@@ -1,0 +1,9 @@
+{
+  "index": 0,
+  "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+  "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+  "repo": "NodeBB/NodeBB",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+  "final": "Implemented optional score-range filtering for `sortedSetsCardSum(keys, min, max)` across all database adapters:\n\n- **MongoDB**: Added inclusive `score` bounds (`$gte` / `$lte`) to the count query, treating omitted, `null`, `-inf`, and `+inf` appropriately.\n- **PostgreSQL**: Replaced the two-step count with a single filtered `COUNT(*)` query supporting min/max bounds.\n- **Redis**: Batched `zcount` calls when bounds are provided, falling back to batched `zcard` calls otherwise.\n- **Types**: Updated `sortedSetsCardSum` declaration to accept optional `min` and `max` parameters and single or multiple keys.\n\nNo tests were run because `node_modules` is not present in the workspace.",
+  "source": "01.json"
+}

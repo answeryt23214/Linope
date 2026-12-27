@@ -70,9 +70,14 @@ export function assemble_compressed_transcript(
     if (flipped !== last && !force) role = flipped;
     else merge = true;
   }
+  const sources = [...head, ...tail].flatMap((row) => {
+    const source = row.sources ?? row.depends_on ?? row.producer;
+    return source === undefined ? [] : [source];
+  });
   const metadata = {
       [SUMMARY_METADATA_KEY]: true,
       [SUMMARY_HAS_USER_KEY]: o.has_user_turn,
+      ...(sources.length ? { sources } : {}),
     },
     result = cleanHead;
   if (!merge)

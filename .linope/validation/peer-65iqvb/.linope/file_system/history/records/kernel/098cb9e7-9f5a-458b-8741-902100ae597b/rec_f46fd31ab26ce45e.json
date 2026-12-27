@@ -1,0 +1,37 @@
+{
+  "id": "rec_f46fd31ab26ce45e",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "command.execute",
+    "params": {
+      "argv": [
+        "process",
+        "start",
+        "context_scheduler.linope_scheduler"
+      ],
+      "deadline_ms": 1797866964239,
+      "request_id": "098cb9e7-9f5a-458b-8741-902100ae597b"
+    },
+    "kernel_epoch": "6cfc6b59040d133120b57561ae5246a1",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "098cb9e7-9f5a-458b-8741-902100ae597b",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "098cb9e7-9f5a-458b-8741-902100ae597b",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "098cb9e7-9f5a-458b-8741-902100ae597b",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/098cb9e7-9f5a-458b-8741-902100ae597b/rec_f46fd31ab26ce45e.json"
+}

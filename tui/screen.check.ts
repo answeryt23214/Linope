@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 
-import { initialUiState, reduceViewEvent } from './state.ts'
+import { cancellationTargets, initialUiState, reduceViewEvent } from './state.ts'
+import { commandQueue, isInvocation } from './commands.ts'
 import {
   applyScroll,
   displayWidth,
@@ -292,4 +293,96 @@ const wrappedBold = wrapText(`\x1b[1m${'中'.repeat(10)}\x1b[22m`, 4)
 assert.equal(stripAnsi(wrappedBold.join('')), '中'.repeat(10))
 assert.ok(wrappedBold.every(line => displayWidth(line) <= 4))
 
+const snapshot = {
+  epoch: 'k1', workspace: 'workspace', seq: 10,
+  processes: [{ pid: 20, instance_id: 'p1', ready: true, capability: 'context_scheduler' }],
+  running: [
+    { request_id: 'A', pid: 20, text: '相同问题', task_id: 't1', pc: 'wait_tool' },
+    { request_id: 'B', pid: 20, text: '相同问题', state: 'waiting' },
+    { request_id: 'stale', pid: 20, instance_id: 'p0' }
+  ],
+  history: { '20': { items: [{ kind: 'user', content: '之前' }, { kind: 'model', content: '已答' }] } }
+}
+let session = reduceViewEvent(initialUiState(''), { kind: 'kernel.snapshot', data: snapshot })
+assert.deepEqual(session.turns.map(t => t.text), ['之前', '已答', '相同问题', '相同问题'])
+assert.equal(session.running.get('A')?.task_id, 't1')
+assert.deepEqual(cancellationTargets(session, ''), [])
+assert.deepEqual(cancellationTargets(session, 'A'), ['A'])
+assert.deepEqual(cancellationTargets(session, 'stale'), [])
+assert.deepEqual(cancellationTargets(session, 'all'), ['A', 'B'])
+const receive = (kind: string, request_id: string, data: Record<string, unknown>, seq: number) => {
+  session = reduceViewEvent(session, { kind, request_id, data, seq })
+}
+receive('model.delta', 'A', { text: '过时' }, 10)
+receive('turn.started', 'A', { text: '相同问题' }, 11)
+receive('process.progress', 'B', { text: 'tool · dispatch-1' }, 12)
+receive('capability.notice', 'A', { kind: 'agent.progress', text: '旧进度' }, 13)
+receive('model.delta', 'B', { text: '乙' }, 14)
+receive('model.reasoning.delta', 'A', { text: '思考' }, 15)
+receive('model.delta', 'A', { text: '甲' }, 16)
+for (let i = 0; i < 2; i++) {
+  session = reduceViewEvent(session, { kind: 'kernel.snapshot', data: { ...snapshot, seq: 16 } })
+}
+assert.deepEqual(session.turns.map(t => t.requestId), [undefined, undefined, 'A', 'A', 'A', 'B', 'B', 'B'])
+assert.equal(session.turns[3].text, '旧进度')
+assert.equal(session.turns[4].reasoning, '思考')
+assert.equal(session.turns[4].text, '甲')
+assert.match(session.turns[6].text, /tool.*dispatch-1/)
+assert.equal(session.turns[7].text, '乙')
+assert.ok(session.turns.every(t => t.source === '20'))
+receive('command.failed', 'B', { error: 'Cancelled' }, 17)
+receive('action.failed', 'B', { error: 'Cancelled' }, 18)
+receive('model.delta', 'B', { text: '迟到' }, 19)
+assert.equal(session.status, 'running')
+assert.deepEqual(cancellationTargets(session, ''), ['A'])
+assert.deepEqual(session.turns.filter(t => t.stream).map(t => t.requestId), ['A'])
+receive('command.completed', 'A', { result: '答甲' }, 20)
+receive('turn.completed', 'A', { result: '答甲' }, 21)
+assert.equal(session.status, 'ready')
+assert.equal(session.turns.filter(t => t.text === '答甲').length, 1)
+assert.equal(session.turns.filter(t => t.role === 'error').length, 1)
+assert.equal(session.turns.at(-1)?.requestId, 'B')
+session = reduceViewEvent(session, {
+  kind: 'kernel.snapshot', data: { ...snapshot, seq: 22, running: [{ request_id: 'M', text: '独立' }] }
+})
+assert.deepEqual(session.turns.map(t => t.text), ['之前', '已答', '独立'])
+assert.deepEqual(cancellationTargets(session, ''), ['M'])
+session = reduceViewEvent(session, {
+  kind: 'kernel.snapshot', data: { ...snapshot, seq: 0, epoch: 'k2', running: [], history: {} }
+})
+assert.deepEqual(session.turns, [])
+assert.deepEqual(cancellationTargets(session, 'all'), [])
+
+assert.equal(isInvocation('load env test.env'), false)
+assert.equal(isInvocation('load tool 20 with model -- hello'), true)
+const dispatch = commandQueue()
+const order: string[] = []
+let release!: () => void
+const barrier = new Promise<void>(resolve => { release = resolve })
+const management = dispatch('process start demo', async () => { order.push('start'); await barrier })
+const queued = dispatch('model use demo', async () => order.push('model'))
+await dispatch('ask 20 -- hi', async () => order.push('ask'))
+assert.deepEqual(order, ['ask', 'start'])
+release()
+await Promise.all([management, queued])
+assert.deepEqual(order, ['ask', 'start', 'model'])
+
 console.log('tui screen checks passed')
+
+for (const capability of ['context_scheduler', 'context_scheduler.linope_scheduler']) {
+  const open = reduceViewEvent(initialUiState(), { kind: 'process.started', pid: 88, data: { capability } })
+  const query = reduceViewEvent(open, { kind: 'command.completed', pid: 88, request_id: 'query',
+    data: { result: [{ role: 'user', content: 'history' }] } })
+  const stream = reduceViewEvent(query, { kind: 'model.delta', pid: 88, request_id: 'auto', data: { text: '中间内容' } })
+  const done = reduceViewEvent(stream, { kind: 'command.completed', pid: 88, request_id: 'auto',
+    data: { result: { type: 'model_turn', blocks: [{ type: 'text', text: '最终回答' }] } } })
+  assert.deepEqual(done.turns.filter(t => t.role === 'assistant').map(t => t.text), ['最终回答'])
+  assert.equal(query.turns.at(-1)?.role, 'system')
+  assert.match(query.turns.at(-1)!.text, /上下文查询结果[\s\S]+history/)
+}
+
+{
+  const source = await import('node:fs').then((fs) => fs.readFileSync(new URL('./main.ts', import.meta.url), 'utf8'))
+  assert.match(source, /log runtime/)
+  assert.match(source, /context.search/)
+}

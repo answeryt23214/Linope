@@ -1,0 +1,8 @@
+{
+  "index": 2,
+  "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+  "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+  "final": "Implemented public host-state accessors on `PlayIterator`:\n\n- Added `set_state_for_host(hostname, state)` with `HostState` validation.\n- Added `set_run_state_for_host(hostname, run_state)` with `IteratingStates` validation.\n- Added `set_fail_state_for_host(hostname, fail_state)` with `FailedStates` validation.\n- Updated `add_tasks`, task iteration, and failure handling to use the new public methods.\n- Updated strategy code to use the public setters instead of directly mutating `_host_states`.\n- Imported `AnsibleAssertionError` for validation failures."
+}

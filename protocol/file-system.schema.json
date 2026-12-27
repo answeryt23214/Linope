@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linope.local/protocol/file-system.schema.json",
+  "title": "Linope JSON-RPC and archive message",
+  "type": "object",
+  "required": ["jsonrpc"],
+  "properties": {
+    "jsonrpc": { "const": "2.0" },
+    "id": { "type": ["string", "number", "null"] },
+    "method": { "type": "string" },
+    "params": {},
+    "result": {},
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "integer" },
+        "message": { "type": "string" }
+      }
+    },
+    "kernel_epoch": { "type": "string" },
+    "pid": { "type": "integer" },
+    "instance_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "request_id": { "type": "string" }
+  },
+  "description": "Protocol 2. One UTF-8 JSON object per file, written atomically. transport is file_system. The first call is hello. There is no fixed message size limit."
+}

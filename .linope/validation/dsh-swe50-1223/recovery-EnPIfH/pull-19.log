@@ -1,0 +1,49 @@
+instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010: Pulling from scaleapi/swe-bench_pro-v2
+fe1b4cf86231: Pulling fs layer
+37b8aa3df31a: Pulling fs layer
+8c92ac4d6485: Pulling fs layer
+b8dac1f5d872: Pulling fs layer
+29be88a49f42: Pulling fs layer
+a7d77034dc24: Pulling fs layer
+8ef3aa9413e2: Pulling fs layer
+d5947c87c709: Pulling fs layer
+bef0c5f85bee: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4866bb45f2e4: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+10b556545144: Pulling fs layer
+5b125fbc3a69: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+21fa01d07b86: Pulling fs layer
+4f4fb700ef54: Already exists
+3198b25aa7fa: Download complete
+bef0c5f85bee: Download complete
+29be88a49f42: Download complete
+fe1b4cf86231: Download complete
+8c92ac4d6485: Download complete
+37b8aa3df31a: Download complete
+d5947c87c709: Download complete
+21fa01d07b86: Download complete
+10b556545144: Download complete
+5b125fbc3a69: Download complete
+5b125fbc3a69: Pull complete
+a7d77034dc24: Download complete
+4866bb45f2e4: Download complete
+b8dac1f5d872: Download complete
+b8dac1f5d872: Pull complete
+fe1b4cf86231: Pull complete
+d5947c87c709: Pull complete
+4866bb45f2e4: Pull complete
+21fa01d07b86: Pull complete
+29be88a49f42: Pull complete
+37b8aa3df31a: Pull complete
+8c92ac4d6485: Pull complete
+10b556545144: Pull complete
+bef0c5f85bee: Pull complete
+8ef3aa9413e2: Download complete
+8ef3aa9413e2: Pull complete
+4f4fb700ef54: Pull complete
+a7d77034dc24: Pull complete
+Digest: sha256:f83d664b6eac4170e76fbd436219e572424541489dc2a9d97a64a35d83c1004e
+Status: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010
+ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010

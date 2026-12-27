@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-8df94dfb-6724-42bc-b531-99cd08a09023",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Created the standalone program and test predictions:\n\n- `pred_protein_stability.py` — parses the PUCCI PDB structures to recover wild-type chain sequences, constructs mutated sequences, extracts sequence/structure/mutation features, applies out-of-fold target encoding, and trains an ensemble neural network (with a small gradient-boosting blend) to predict `deltaTm`.\n- `pred_results/pucci-proteins_test_pred.csv` — 147 prediction rows with the single column `deltaTm`.\n\nVerified the output CSV has shape `(147, 1)`, column name `deltaTm`, and no missing values.",
+  "instance_id": 78,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

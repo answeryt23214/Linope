@@ -1,0 +1,8 @@
+{
+  "index": 1,
+  "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+  "repo": "NodeBB/NodeBB",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "final": "已实现目录校验修复。\n\n### 修改内容\n`src/controllers/admin/uploads.js`\n\n- 在管理后台上传文件前，先以 `nconf.get('upload_path')` 为基准解析 `params.folder`。\n- 校验目标路径：\n  - 是否仍位于上传根目录内，以防止路径穿越。\n  - 目标路径是否存在，并且确实是一个目录。\n- 校验失败时：\n  - 删除已上传的临时文件。\n  - 立即返回 `[[error:invalid-path]]` 错误响应。\n- 新增 `isDirectory()` 辅助函数，用于安全判断目录是否存在。\n\n这样，当上传文件夹参数指向不存在的目录时，系统不会再尝试保存文件或自动创建目录，而是以一致的 `[[error:invalid-path]]` 错误拒绝请求。"
+}

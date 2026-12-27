@@ -1,0 +1,8 @@
+ config/flipt.schema.cue               |  9 ++++++
+ config/flipt.schema.json              | 27 +++++++++++++++++
+ internal/config/authentication.go     | 57 +++++++++++++++++++++++++++--------
+ internal/config/config_test.go        | 34 +++++++++++++++++++++
+ internal/config/testdata/advanced.yml |  8 +++++
+ rpc/flipt/auth/auth.pb.go             | 19 +++++++-----
+ rpc/flipt/auth/auth.proto             |  1 +
+ 7 files changed, 134 insertions(+), 21 deletions(-)

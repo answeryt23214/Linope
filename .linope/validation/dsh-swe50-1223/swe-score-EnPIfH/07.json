@@ -1,0 +1,24 @@
+{
+  "index": 6,
+  "instance_id": "instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+  "base_commit": "6d34eb88d95c02013d781a29dfffaaf2901cd81f",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 24
+  },
+  "calls": 24,
+  "solveMs": 57239,
+  "session": "session-54cc8fa7-1fb3-4ca5-bb53-81b87fcc1022",
+  "patchSource": "workspace",
+  "patchBytes": 7721,
+  "final": "Implemented both changes:\n\n- **Markup rendering**: Updated `DocCLI.tty_ify()` so `I(text)` renders as symmetric backticks (`` `text` ``), while `B`, `M`, `C`, `U`, `L`, `R`, horizontal rules, and unknown/no-markup text behave as specified.\n- **Role summaries**: Updated `RoleMixin._build_summary()` to accept `meta` as its third positional argument, resolve the description from `meta['galaxy_info']['description']`, and default to `'UNDOCUMENTED'` when metadata or `galaxy_info` is absent. Role listing now loads role metadata from `meta/main.yml` (and equivalent extensions).\n- Updated existing unit tests and the role output fixture. All `test/units/cli/test_doc.py` tests pass (24 passed)."
+}

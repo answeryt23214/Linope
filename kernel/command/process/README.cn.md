@@ -1,68 +1,27 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../../docs/capability-typescript-migration.md).
-
-# process
+# 进程与提示词文件
 
 [English](README.md) | 中文
 
-进程命令打开一个能力，并与已经在这个窗口里的进程对话。资源记录在 [`kernel/process`](../../process/README.cn.md)。插件循环在 [`kernel/process/process_runtime`](../../process/process_runtime/README.cn.md)。
+`process start <capability>` 按安装目录的能力声明启动子进程，等待认证与就绪。`--count` 可启动多份，`--change topic=value` 设置启动参数，`--max-runtime-seconds` 限制运行时长，`--once` 在一次业务调用结束后关闭进程。模型通过 `model use` 配置。
 
-命令把结构化值和错误交给宿主适配器。内核不把标准错误复制到用户界面，也不解释输出字节。
-
-## 契约
-
-`process.rs` 接受：
+用 `process list` 查当前逻辑 PID。以下示例假设目标进程为 6。
 
 ```text
-linope process start <capability> [--change topic=value] [--count count] [--share resource kind] [--with kind=identity] [--once] [--ping]
-linope process list
-linope process show <pid> [address]
-linope process trace <pid>
+process list
+load tool 6 forever -- 1 identity.md
+load tool 6 fe -- 2 rules.md
+load tool 6 for 30m -- 3 temporary.txt
+load tool 6 with model -- Hello
+process show 6
+load tool 6 forever -- replacement.json !
+process stop 6
 ```
 
-在显式 `KernelRuntime` 里，同样的词针对该运行时运行。没有运行时
-时，`list`、`show` 和 `trace` 读取已保存的账本、活动轨迹和日志。
+`load tool <pid> -- <正文>` 发送普通请求。省略标记或指定 `no model` 时直接返回。`with model` 将结果交给已配置的模型，后面可以附带历史选择器，例如 `with model chat/message`。模型通过 `process_list` 或启动结果获知 PID。插件调用必须传 `pid` 和 `with_model`，内核移除这两个字段后再投递正文。混合调用时，模型只收到允许回传的结果和其余调用的占位文字。全部不回传时直接结束。`ask <pid> -- <任务>` 需要恰好一个其他活跃业务进程作为发送方。`ping <pid>` 查询就绪状态。`list`、`show`、`trace` 可省略 `process` 前缀。
 
-### 启动
+## 文件生命周期
 
-`start.rs` 向能力要它的画像，为每个 pid 打开一份资源记录，返回进程身份事实，并留在启动它的进程里。它不脱离，也不会自己进入 `process_runtime` 的请求循环。
-
-| 标志 | 含义 |
-|---|---|
-| `--change topic=value` | 转给非模型 capability 的 `capability_profile`。模型参数通过 `model use` 安装。`space` 也会抄到记忆声明上。规则在 [`kernel/process`](../../process/README.cn.md)。 |
-| `--count` | 打开几份副本。省略表示一份。 |
-| `--share <kind>` | 这次启动共享的种类。只是被允许共享的种类，在被点名之前仍是独占。点名一个种类不会共享其他种类。 |
-| `--with kind=identity` | 声明画像尚未声明的额外种类。画像已经有的种类保持画像所写的内容。 |
-| `--once` | 一次 `load` 交出去之后关闭记录并返回。 |
-| `--ping` | 打开之后询问每个活着的进程，并等待 `pong`。没有回答就关闭记录，命令失败。 |
-| `--cwd` | 传给 sandbox policy 的工作目录提示；未指定时使用启动 Linope 的 cwd。 |
-| `--env-file` | 这次启动的环境文件。省略时使用运行时记住的文件。 |
-| `--max-runtime-seconds` | 这次启动的宿主执行上限。 |
-
-没有可用画像的能力在进程创建之前停止。契约拒绝的 `--share` 种类，包括不是资源的名字，会使启动失败。
-
-没有 `--once` 时，命令一直留到进程退出或运行时关闭。
-
-### 运行时请求
-
-`listen.rs` 在启动之后读行。这些行都不写入资源账本。
-
-| 行 | 结果 |
-|---|---|
-| `load <kind> <pid> -- <body>` | 发给该进程已经打开的适配器。`tool` 是一次工具加载；模型使用 `model run`，不使用模型 pid。 |
-| `load tool <pid> with model <地址> -- <问题>` | 该地址上的原文先被读取，然后问题记入记忆。对话进程把提示词和问题装好，交给模型核。地址是 `message/0`、`message/0-3` 或 `chat/message/0`。地址不对时，问题不会写入记忆。`show <pid>` 列出这个进程能看见的全部行。 |
-| `load tool <pid> forever -- <路径>` | 把一个 `.md`、`.txt` 或 `.json` 文件抄进 system 记忆，不问模型。`fe` 与 `forever` 相同。`for 30s`、`for 2h`、`for 3days`、`for 1w` 在到期后的下一次 `show` 或提问时拿掉，并发出 `memory.expired`。没写 `with model` 时，正文交给这个进程自己的 `load`。 |
-| `load <kind> <pid> -- <n> <file>` | `.txt`、`.md` 或 `.json` 文件被抄进 `system`，不发给模型。副本序号从 1 开始。同一路径更新那一份。没有序号时，新文件放到最后，已有路径留在原处。没有记忆的进程拒绝该文件。 |
-| `ask <pid> -- <task>` | 把一个任务交给该进程。发送方的记忆不附上。对端有记忆时，走它自己的页面回合，因此任务和回答写入对端的记忆。对端没有记忆时，收到的是任务原文。结果写回发送方的记忆。双方记为 `with`，然后回到 `sleeping`。必须恰好还有一个活着的进程充当发送方。 |
-| `ping <pid>` | 询问该进程。`pong` 必须带相同的序号和 pid。沉默、错误序号或不同 pid 都是没有回答。 |
-| `list` | 打印运行时里的进程 `pid`、活动和记录状态。 |
-| `show <pid> [address]` | 打印进程页。进程有记忆时，页面包含该地址的记忆内容。 |
-| `trace <pid>` | 打印该进程的活动行。 |
-
-有记忆的进程收到 `load tool ... with model` 时，由对话进程把记忆里的提示词和这次问题装成正文，再交给模型核。人说的话、模型输出、工具输出，以及交回来的任务结果，在该进程有记忆时写入那份记忆。没写 `with model` 的 `load tool` 把正文原样交给那个进程。
-
-运行时关闭之后，`show` 读取已保存的账本。对话正文留在记忆实体里，不在账本文件里。
-
-## 已知限制与暂缓事项
-
-- **运行时里的 `ping` 需要 pid** — 没有 pid 的 `ping` 是用法错误。启动时的 `--ping` 询问这次启动打开的每一个进程。
-- **任务移交需要恰好一个发送方** — 只有恰好还有一个活着的进程可以充当发送方时，`ask` 才成功。
+- `forever` 和 `fe` 持续到当前实例结束。`for` 接受正整数及秒、分、时、天、周单位，例如 `30s`、`30m`、`2h`、`3d`、`1w`，也支持 `sec`、`min` 和完整英文单复数。
+- 管理员只能加载沙箱允许读取的工作区 `.md`、`.txt` 和 `.json`。目标须有私有 system 记忆的读取和追加权限。受保护路径、凭据文件和链接不可用。
+- 文件内容按加载时的快照保存。新文件默认追加，位置从 1 开始。同一路径更新内容和有效期。末尾的 ` !` 替换全部动态文件，保留默认提示词和历史消息。
+- 加载只返回元数据，无模型调用和额外用户消息。默认提示词排在动态文件之前，后面依次为历史和当前输入。到期后的下一次读取、查看或新对话会移除文件并发送一次 `memory.expired`。已经开始的推理继续使用原上下文。

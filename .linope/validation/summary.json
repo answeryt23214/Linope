@@ -1,0 +1,135 @@
+[
+  {
+    "i": 0,
+    "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+    "model": "deepseek-flash",
+    "base": "kernel/target/tmp/linope-qa-O8Zfaw/.linope/file_system/history/",
+    "rounds": 11,
+    "markers": 0,
+    "commands": 0,
+    "calls": 18,
+    "paired": 18,
+    "dispatched": 13,
+    "unmatched": 0,
+    "failures": [],
+    "errors": [
+      {
+        "round": 3,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 4,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 5,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 7,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 7,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      }
+    ],
+    "diff": true,
+    "fences": true,
+    "applies": false,
+    "git": "error: corrupt patch at line 31",
+    "score": 0
+  },
+  {
+    "i": 1,
+    "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+    "model": "deepseek-flash",
+    "base": "kernel/target/tmp/linope-qa-4fkjhy/.linope/file_system/history/",
+    "rounds": 21,
+    "markers": 0,
+    "commands": 0,
+    "calls": 40,
+    "paired": 40,
+    "dispatched": 34,
+    "unmatched": 0,
+    "failures": [],
+    "errors": [
+      {
+        "round": 2,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 2,
+        "name": "grep",
+        "error": "Missing parameter: pid"
+      },
+      {
+        "round": 3,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 4,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 4,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 11,
+        "name": "read",
+        "error": "系统找不到指定的文件。 (os error 2)"
+      },
+      {
+        "round": 12,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 12,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      }
+    ],
+    "diff": true,
+    "fences": true,
+    "applies": true,
+    "git": "",
+    "score": 0
+  },
+  {
+    "i": 2,
+    "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+    "model": "deepseek-flash",
+    "base": "kernel/target/tmp/linope-qa-7P5WHO/.linope/file_system/history/",
+    "rounds": 4,
+    "markers": 0,
+    "commands": 0,
+    "calls": 6,
+    "paired": 6,
+    "dispatched": 2,
+    "unmatched": 0,
+    "failures": [],
+    "errors": [
+      {
+        "round": 3,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      }
+    ],
+    "diff": true,
+    "fences": true,
+    "applies": false,
+    "git": "error: corrupt patch at line 26",
+    "score": 0
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-31e4a141-314a-44a9-b467-c6d507709315",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Created:\n- `pred_compound_filter.py`\n- `pred_results/compound_filter_results.txt`\n\nThe script filters out PAINS/Brenk substructures and compounds with Tanimoto similarity ≥ 0.5 to any active training compound (Morgan fingerprint, radius 2, 2048 bits). It retained **1,345** SMILES from `hits.csv`.",
+  "instance_id": 16,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

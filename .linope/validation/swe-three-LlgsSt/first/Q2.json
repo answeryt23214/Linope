@@ -1,0 +1,15 @@
+{
+  "index": 1,
+  "sub": "Q2",
+  "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+  "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "repo": "NodeBB/NodeBB",
+  "request_id": "f173ff34-bcdf-42f1-ab27-cd5a0b068496",
+  "pid": 4,
+  "sent": 20092.326,
+  "intervalMs": 1008.305,
+  "returned": 103889.911,
+  "solveMs": 83797.585,
+  "answerLength": 534,
+  "final": "Implemented the target-directory validation for the admin file upload endpoint in `Q2/src/controllers/admin/uploads.js`.\n\nChanges:\n- Resolve the requested folder against `nconf.get('upload_path')`.\n- Reject path traversal and non-existent paths with `[[error:invalid-path]]`.\n- Verify the resolved path is actually a directory before saving.\n- Ensure the temporary uploaded file is still deleted on validation failure.\n\nThis preserves existing valid uploads while rejecting uploads to missing or invalid directories before processing."
+}

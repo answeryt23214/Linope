@@ -1,0 +1,159 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-180ab1c2fdb643b0a5348bc484a5f4fc\\.linope/file_system\\index\\catalog.json",
+  "next_order": 6,
+  "requests": [
+    {
+      "pid": 2,
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+      "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+      "task_ids": [
+        "2"
+      ],
+      "request_id": "req_63340941e698f15c",
+      "status": "completed",
+      "archive": "1423293b96c0217dbff75820d140e2398df0cdc5",
+      "caller": {
+        "pid": 1,
+        "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+        "task_id": "1",
+        "request_id": "req_A1"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 4,
+      "started_at": "2026-12-23T17:00:31.477936+00:00",
+      "dispatched_at": "2026-12-23T17:00:31.477941+00:00",
+      "finished_at": "2026-12-23T17:00:31.478095+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 0,
+      "output_record_id": "rec_90831e99e6f4fe1b",
+      "root_request_id": "req_A1",
+      "reply_status": "received",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 1,
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+      "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_A1",
+      "status": "completed",
+      "archive": "1423293b96c0217dbff75820d140e2398df0cdc5",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 2,
+          "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+          "task_id": "2",
+          "request_id": "req_63340941e698f15c"
+        }
+      ],
+      "order": 5,
+      "started_at": "2026-12-23T17:00:31.477546+00:00",
+      "dispatched_at": "2026-12-23T17:00:31.477933+00:00",
+      "finished_at": "2026-12-23T17:00:31.478353+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 0,
+      "input_record_id": "rec_843a857f76784189",
+      "root_request_id": "req_A1",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_843a857f76784189",
+      "pid": 1,
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+      "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+      "request_id": "req_A1",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "alpha",
+      "producer_kind": "plugin",
+      "revision": "1423293b96c0217dbff75820d140e2398df0cdc5",
+      "status": "committed",
+      "relative": "batch_f902063683d49172/00000000/rec_843a857f76784189.json",
+      "order": 1,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "beta",
+          "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+          "pid": 2,
+          "request_id": "req_A1",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_90831e99e6f4fe1b",
+      "pid": 2,
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+      "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+      "request_id": "req_63340941e698f15c",
+      "task_id": "2",
+      "method": "",
+      "role": "result",
+      "capability": "beta",
+      "producer_kind": "plugin",
+      "revision": "1423293b96c0217dbff75820d140e2398df0cdc5",
+      "status": "committed",
+      "relative": "batch_f902063683d49172/00000001/rec_90831e99e6f4fe1b.json",
+      "order": 2,
+      "depends_on": []
+    },
+    {
+      "id": "rec_eb8e6d4e767fef21",
+      "pid": 1,
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+      "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+      "request_id": "req_63340941e698f15c",
+      "task_id": "1",
+      "method": "",
+      "role": "result",
+      "capability": "beta",
+      "producer_kind": "plugin",
+      "revision": "1423293b96c0217dbff75820d140e2398df0cdc5",
+      "status": "committed",
+      "relative": "batch_f902063683d49172/00000002/rec_eb8e6d4e767fef21.json",
+      "order": 3,
+      "depends_on": []
+    },
+    {
+      "id": "rec_46c3e88b254316ea",
+      "pid": 1,
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+      "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+      "request_id": "req_A1",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "alpha",
+      "producer_kind": "plugin",
+      "revision": "02aafc565e1210811b5a335c9f175696acc70846",
+      "status": "committed",
+      "relative": "batch_b76e312d069fa71f/00000000/rec_46c3e88b254316ea.json",
+      "order": 6,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "beta",
+          "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+          "pid": 2,
+          "request_id": "req_A1",
+          "policy": "allow"
+        }
+      ]
+    }
+  ]
+}

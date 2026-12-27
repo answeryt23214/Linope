@@ -1,0 +1,59 @@
+{
+  "id": "rec_2eae6e3858fae94c",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "retry",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "context_limit": 0,
+        "selector": "",
+        "with_model": false
+      },
+      "params": "same",
+      "request_id": "retry",
+      "target": "2f6d16734fad70995ac41abf8ce6b8c8-1"
+    },
+    "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "retry",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "retry",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "test",
+        "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+        "pid": 1,
+        "request_id": "retry",
+        "policy": "allow"
+      }
+    ]
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "retry",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "test",
+      "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+      "pid": 1,
+      "request_id": "retry",
+      "policy": "allow"
+    }
+  ],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_b0ad6f364a2fac89/00000001/rec_2eae6e3858fae94c.json"
+}

@@ -1,0 +1,35 @@
+{
+  "instance_id": 31,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 48",
+    "[FINAL SCORE]: 50",
+    "[FINAL SCORE]: 45"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "高频主峰可辨，但频率尺度、次峰相对高度及各峰之间的谷值差异明显。",
+  "figures": [
+    {
+      "expected": "pred_results/phonon_dos.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q031\\pred_results\\phonon_dos.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\phonon_dos_gold.png",
+      "samples": [
+        48,
+        50,
+        45
+      ],
+      "score": 47.666666666666664,
+      "pred_sha256": "2ab5cd54fb410eb836f2ab5e54fd66c4705a11f2eb81998b9d93c9854aa2b19b",
+      "ref_sha256": "727c204721f1b83ad7441d3289ced261fdbcda7c9f2d72cf640fb4fd75eb4d64"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    48,
+    50,
+    45
+  ],
+  "score": 47.666666666666664
+}

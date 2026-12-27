@@ -4,9 +4,9 @@
 
 English | [中文](README.cn.md)
 
-Tools are capability plugins. A process loads one plugin. `load` accepts kind `tool` and a mapping body. `capability_profile` is what [`kernel/process`](../../kernel/process/README.md) asks for at start.
+Tools are capability plugins. A process loads one plugin. `load` accepts kind `tool` and a mapping body. Declare static resource requests only in the source LP's `resources` array. Use an empty array when no resources are needed.
 
-The directories below group the plugins. Which tools a model may be offered, and the sandbox mode each tool process receives, is decided by the name after `tools.` in [`kernel/process`](../../kernel/process/README.md). `tools.read` is a read tool because its name is `read`.
+The kernel reads the LP and applies the existing policy. Tools use the granted handles and operations. For example, `tools.read` requests only `read` on `workspace`. Tool bindings and sandbox restrictions still apply.
 
 | Directory | Role |
 |---|---|

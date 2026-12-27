@@ -1,0 +1,38 @@
+{
+  "county": "Hamilton County, Tennessee (FIPS 47065)",
+  "block_groups": 278,
+  "bus_service_area_name": "0 - 10",
+  "county_land_area_km2": 1490.82,
+  "service_area_km2": 101.46,
+  "service_area_share_of_county_pct": 6.81,
+  "people_per_km2_in_service_area": 801.7,
+  "county_people_per_km2": 251.0,
+  "totals": {
+    "population": 374183.0,
+    "poverty_hh": 18135.0,
+    "novehicle_hh": 2218.0
+  },
+  "inside_service_area": {
+    "population": 81343.5,
+    "poverty_hh": 6938.3,
+    "novehicle_hh": 676.5
+  },
+  "pct_inside_service_area": {
+    "population": 21.7,
+    "poverty_hh": 38.3,
+    "novehicle_hh": 30.5
+  },
+  "block_groups_touched_by_service_area": 130,
+  "block_groups_fully_inside_service_area": 17,
+  "block_groups_partially_inside_service_area": 99,
+  "block_groups_minor_overlap_only": 14,
+  "block_groups_fully_outside_service_area": 148,
+  "high_need_block_groups": 56,
+  "high_need_block_groups_unserved": 18,
+  "high_need_unserved_population": 20051.0,
+  "high_need_unserved_poverty_hh": 1549.0,
+  "high_need_unserved_novehicle_hh": 423.0,
+  "median_pop_density": 595.5,
+  "median_poverty_rate_per_1000": 36.6,
+  "median_novehicle_rate_per_1000": 0.0
+}

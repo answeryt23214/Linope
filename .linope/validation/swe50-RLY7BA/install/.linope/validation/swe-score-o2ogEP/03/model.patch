@@ -1,0 +1,46 @@
+diff --git a/lib/ansible/executor/play_iterator.py b/lib/ansible/executor/play_iterator.py
+index f5431a3de0..e5c6c17c5a 100644
+--- a/lib/ansible/executor/play_iterator.py
++++ b/lib/ansible/executor/play_iterator.py
+@@ -24,6 +24,7 @@ import fnmatch
+ from enum import IntEnum, IntFlag
+ 
+ from ansible import constants as C
++from ansible.errors import AnsibleError
+ from ansible.module_utils.parsing.convert_bool import boolean
+ from ansible.playbook.block import Block
+ from ansible.playbook.task import Task
+@@ -256,6 +257,27 @@ class PlayIterator(metaclass=MetaPlayIterator):
+ 
+         return self._host_states[host.name].copy()
+ 
++    def set_state_for_host(self, hostname: str, state: HostState) -> None:
++        if not isinstance(hostname, str):
++            raise AnsibleError("Expected a string for hostname, got %s" % type(hostname))
++        if not isinstance(state, HostState):
++            raise AnsibleError("Expected a HostState object, got %s" % type(state))
++        self._host_states[hostname] = state
++
++    def set_run_state_for_host(self, hostname: str, run_state: IteratingStates) -> None:
++        if not isinstance(hostname, str):
++            raise AnsibleError("Expected a string for hostname, got %s" % type(hostname))
++        if not isinstance(run_state, IteratingStates):
++            raise AnsibleError("Expected an IteratingStates object, got %s" % type(run_state))
++        self._host_states[hostname].run_state = run_state
++
++    def set_fail_state_for_host(self, hostname: str, fail_state: FailedStates) -> None:
++        if not isinstance(hostname, str):
++            raise AnsibleError("Expected a string for hostname, got %s" % type(hostname))
++        if not isinstance(fail_state, FailedStates):
++            raise AnsibleError("Expected a FailedStates object, got %s" % type(fail_state))
++        self._host_states[hostname].fail_state = fail_state
++
+     def cache_block_tasks(self, block):
+         # now a noop, we've changed the way we do caching and finding of
+         # original task entries, but just in case any 3rd party strategies
+@@ -587,4 +609,4 @@ class PlayIterator(metaclass=MetaPlayIterator):
+         return state
+ 
+     def add_tasks(self, host, task_list):
+-        self._host_states[host.name] = self._insert_tasks_into_state(self.get_host_state(host), task_list)
++        self.set_state_for_host(host.name, self._insert_tasks_into_state(self.get_host_state(host), task_list))

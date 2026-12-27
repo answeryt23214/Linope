@@ -1,0 +1,35 @@
+{
+  "instance_id": 83,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 80",
+    "[FINAL SCORE]: 78",
+    "[FINAL SCORE]: 83"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "街区边界、温度范围、湖区东侧高温区相近。老年人口另分图展示，未用相同的蓝色轮廓高亮。",
+  "figures": [
+    {
+      "expected": "pred_results/interpolated_urban_heat.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q083\\pred_results\\interpolated_urban_heat.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\interpolated_urban_heat_gold.png",
+      "samples": [
+        80,
+        78,
+        83
+      ],
+      "score": 80.33333333333333,
+      "pred_sha256": "6de1bb49af836448195ac74a3afffbba24cc181c8441957813862bdbc27ff582",
+      "ref_sha256": "2631a74abbb53642fc5bbc41b4891fcf57ed09c8661c614c549a4d23c63f6966"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    80,
+    78,
+    83
+  ],
+  "score": 80.33333333333333
+}

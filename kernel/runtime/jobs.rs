@@ -1,0 +1,491 @@
+use crate::command::grammar::parser::usage;
+use crate::runtime::{KernelRuntime, Reply};
+use crate::{Result, file_system::message::FileMessage};
+use serde_json::{Value, json};
+
+use std::time::Instant;
+
+use crate::file_system::message::payload_bytes;
+
+pub(crate) fn preview(v: &Value) -> Value {
+    if let Some(text) = v.as_str() {
+        if text.len() <= 4096 {
+            return v.clone();
+        }
+        return Value::String(format!("{}…", text.chars().take(1024).collect::<String>()));
+    }
+    if v["type"] == "model_turn" {
+        let text: String = v["blocks"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|b| b["type"] == "text")
+            .filter_map(|b| b["text"].as_str())
+            .flat_map(str::chars)
+            .take(4096)
+            .collect();
+        return json!({"type":"model_turn","finish_reason":v["finish_reason"],"blocks":[{"type":"text","text":text}]});
+    }
+    if v.get("tool_results").is_some() || payload_bytes(v) > 16384 {
+        return json!({"omitted":true});
+    }
+    v.clone()
+}
+
+pub(crate) fn replay(result: &Result<Value>) -> Result<Value> {
+    match result {
+        Ok(v) if v.get("tool_results").is_some() || payload_bytes(v) > 4096 => {
+            Ok(json!({"completed":true,"omitted":true}))
+        }
+        _ => result.clone(),
+    }
+}
+
+impl KernelRuntime {
+    pub(crate) fn command_event(&mut self, reply: &Reply, pid: Option<i64>, value: &Result<Value>) {
+        let (kind, data) = match value {
+            Ok(v) => ("command.completed", json!({"result":preview(v)})),
+            Err(error) => ("command.failed", json!({"error":error.message})),
+        };
+        self.sessions
+            .publish_context(kind, "kernel", pid, "", &reply.id, data);
+    }
+    pub(crate) fn answer_rpc(
+        &mut self,
+        reply: Reply,
+        pid: Option<i64>,
+        value: Result<Value>,
+    ) -> Result<()> {
+        if reply.caller.role == "model_tool" {
+            if let Some(root) = self.roots.remove(&reply.id) {
+                self.record_tool_result(&root, &reply.id, value);
+            }
+            return Ok(());
+        }
+        if reply.caller.role == "admin" {
+            self.continuations.remove(&reply.id);
+            self.command_event(&reply, pid, &value);
+        } else if let Some((_, result)) = self.reviews.submissions.get_mut(&reply.id) {
+            self.roots.remove(&reply.id);
+            *result = Some(replay(&value));
+        }
+        if !self
+            .sessions
+            .sessions
+            .contains_key(&reply.caller.connection_id)
+        {
+            return Ok(());
+        }
+        let msg = match value {
+            Ok(v) => FileMessage::success(reply.rpc, v),
+            Err(error) => FileMessage::failure(reply.rpc, -32000, error.message),
+        };
+        let _ = self.transport.post(&reply.caller.connection_id, msg);
+        Ok(())
+    }
+
+    pub(crate) fn advance_jobs(&mut self) -> Result<()> {
+        let mut dead = vec![];
+        for (id, child) in &mut self.children {
+            if child.try_wait()?.is_some()
+                || self
+                    .config
+                    .get(id)
+                    .and_then(|c| c.expires)
+                    .is_some_and(|t| t <= Instant::now())
+            {
+                dead.push(id.clone());
+            }
+        }
+        for id in dead {
+            self.stop(&self.administrator(), &json!({"instance_id":id}))?;
+        }
+        self.advance_reviews()?;
+        for s in std::mem::take(&mut self.startups) {
+            let mut all = s.ids.iter();
+            let ready = all
+                .clone()
+                .all(|id| self.instances.get(id).is_some_and(|p| p.ready));
+            let value = if self.broker.is_cancelled(&s.reply.id) {
+                Err(usage("Cancelled"))
+            } else if all.any(|id| !self.instances.contains_key(id))
+                || (!ready && s.since.elapsed().as_secs() > 20)
+            {
+                let missing = s
+                    .ids
+                    .iter()
+                    .filter(|id| self.instances.get(*id).is_none_or(|p| !p.ready))
+                    .map(|id| {
+                        self.instances
+                            .get(id)
+                            .map_or(id.as_str(), |p| p.capability.as_str())
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                Err(usage(format!(
+                    "Capability exited or did not become ready: {missing}"
+                )))
+            } else if !ready {
+                self.startups.push(s);
+                continue;
+            } else if s.model {
+                self.install_card(&s.ids[0])
+            } else if let Err(error) = self.bind_started_tool(&s.reply.caller, &s.ids[0]) {
+                Err(error)
+            } else {
+                let rows: Vec<_> = s
+                    .ids
+                    .iter()
+                    .map(|id| {
+                        let i = &self.instances[id];
+                        json!({"pid":i.pid,"capability":i.capability,"instance_id":id})
+                    })
+                    .collect();
+                Ok(json!({"processes":rows}))
+            };
+            if value.is_err() {
+                for id in &s.ids {
+                    let _ = self.stop(&self.administrator(), &json!({"instance_id":id}));
+                }
+            }
+            self.answer_rpc(s.reply, None, value)?;
+        }
+        self.advance_pending()?;
+        let mut done = Vec::new();
+        for (id, job) in &self.models {
+            let error = if self.broker.is_cancelled(id) {
+                "Cancelled"
+            } else if !self.instances.contains_key(&job.target) {
+                "Model provider exited"
+            } else {
+                continue;
+            };
+            if self.drive.withdraw(id) {
+                done.push((id.clone(), Err(usage(error))));
+            }
+        }
+        let limit = self.capacity(&self.provider);
+        done.extend(
+            self.drive
+                .step_limited(limit)
+                .into_iter()
+                .map(|c| (c.request_id, c.result)),
+        );
+        for (id, mut value) in done {
+            self.roots.remove(&id);
+            let Some(job) = self.models.remove(&id) else {
+                continue;
+            };
+            if self.broker.cancelled.remove(&id) {
+                value = Err(usage("Cancelled"));
+            }
+            self.broker.owners.remove(&id);
+            if let Some(exec) = &job.owner {
+                self.set_task_state(exec, "answer");
+            }
+            if !job.answered {
+                if self.continuations.contains_key(&job.reply.id) {
+                    self.accept_model_turn(&job.reply.id, value)?;
+                } else {
+                    self.answer_rpc(job.reply, None, value)?;
+                }
+            }
+        }
+        self.resume_ready_turns()
+    }
+}
+
+// Review requests use the existing authenticated session. Only the request that
+// needs a decision waits. No plugin code runs inside the kernel.
+use crate::{
+    command::grammar::dispatch::Command,
+    process::declaration::ProcessDeclaration,
+    resource::policy::{RangePolicy, RangeResource, ensure_within},
+};
+use std::collections::{BTreeMap, VecDeque};
+pub(crate) enum Resume {
+    Start(Command),
+    Launch(Value),
+    Update(Option<String>, RangePolicy, Option<String>),
+    Renew(String),
+    Target { handle: String, target: String },
+}
+struct ReviewJob {
+    reply: Option<Reply>,
+    action: Resume,
+    version: u64,
+    pending: VecDeque<(String, Vec<RangeResource>)>,
+    approved: BTreeMap<String, RangePolicy>,
+    since: Instant,
+}
+#[derive(Default)]
+pub(crate) struct Reviews {
+    pub submissions: BTreeMap<String, ([u8; 32], Option<Result<Value>>)>,
+    pub claims: BTreeMap<String, ProcessDeclaration>,
+    queue: VecDeque<ReviewJob>,
+    active: Option<(String, String, ReviewJob)>,
+    pub approved: BTreeMap<String, RangePolicy>,
+    pub last_change: Option<String>,
+    pub retry_after: Option<Instant>,
+}
+
+impl KernelRuntime {
+    pub(crate) fn suspend_provider(&mut self) -> Result<()> {
+        self.policies.sandbox_available = false;
+        self.reviews.last_change = None;
+        self.reviews.retry_after = Some(Instant::now() + std::time::Duration::from_secs(1));
+        if let Some((_, _, job)) = self.reviews.active.take() {
+            self.reviews.queue.push_front(job)
+        }
+        while let Some(job) = self.reviews.queue.pop_front() {
+            if let Some(reply) = job.reply {
+                self.answer_rpc(reply, None, Err(usage("Policy provider exited")))?;
+            }
+        }
+        self.invalidate_provider_grants()
+    }
+
+    pub(crate) fn queue_review(
+        &mut self,
+        reply: Option<Reply>,
+        action: Resume,
+        pending: Vec<(String, Vec<RangeResource>)>,
+    ) {
+        let deferred = reply.is_some();
+        self.reviews.queue.push_back(ReviewJob {
+            reply,
+            action,
+            // A first launch waits in this same queue for the initial handshake.
+            version: self.policies.version.max(1),
+            pending: pending.into(),
+            approved: Default::default(),
+            since: Instant::now(),
+        });
+        self.defer_reply = deferred;
+    }
+
+    pub(crate) fn advance_reviews(&mut self) -> Result<()> {
+        if let Some(at) = self.reviews.retry_after
+            && Instant::now() >= at
+            && !self.stopping
+            && !self.instances.values().any(|i| i.bootstrap)
+        {
+            self.reviews.retry_after = Some(Instant::now() + std::time::Duration::from_secs(5));
+            if let Some(provider) = self.policies.provider.clone() {
+                let _ = self.launch_declared(&provider.id, Default::default(), true);
+            }
+        }
+        if self
+            .reviews
+            .active
+            .as_ref()
+            .is_some_and(|(_, _, j)| j.since.elapsed().as_secs() > 15)
+        {
+            let (_, _, job) = self.reviews.active.take().unwrap();
+            self.fail_review(job, "Policy review timeout")?;
+        }
+        if self.reviews.active.is_some() {
+            return Ok(());
+        }
+        if self.policies.version == 0
+            && self.instances.values().any(|i| i.bootstrap)
+            && self
+                .reviews
+                .queue
+                .front()
+                .is_some_and(|job| job.since.elapsed().as_secs() <= 15)
+        {
+            return Ok(());
+        }
+        while let Some(job) = self.reviews.queue.pop_front() {
+            if job.version != self.policies.version
+                || job.since.elapsed().as_secs() > 15
+                || !self.policies.sandbox_available
+            {
+                self.fail_review(job, "Expired policy review")?;
+                continue;
+            }
+            let Some(provider) = self.instances.values().find(|i| i.bootstrap && i.ready) else {
+                self.fail_review(job, "Provider unavailable")?;
+                continue;
+            };
+            let (cap, request) = job.pending.front().unwrap();
+            let subject = review_subject(&job, cap);
+            let mode = match &job.action {
+                Resume::Update(mode, _, _) => mode,
+                _ => &self.policies.mode,
+            };
+            let id = crate::runtime::rid();
+            let change = match &job.action {
+                Resume::Update(_, _, change) => change.as_deref(),
+                _ => None,
+            };
+            let body = json!({"change_id":change,"subject":subject,"request":request,"mode":mode,"base_version":job.version,
+                "workspace":self.workspace,"ceiling":self.policies.ceiling});
+            let msg = FileMessage::request(
+                json!(id),
+                "resolve",
+                json!({"call_id":id,"task_id":id,"method":"resolve","params":body}),
+            );
+            if self.transport.post(&provider.connection_id, msg).is_err() {
+                self.fail_review(job, "Policy delivery failed")?;
+                continue;
+            }
+            self.reviews.active = Some((id, provider.connection_id.clone(), job));
+            break;
+        }
+        Ok(())
+    }
+    fn fail_review(&mut self, job: ReviewJob, reason: &str) -> Result<()> {
+        self.note_diagnostic(
+            "warn",
+            "kernel",
+            "policy.denied",
+            json!({"version":job.version,"reason":reason}),
+        );
+        if let Some(reply) = job.reply {
+            self.answer_rpc(reply, None, Err(usage(reason)))?;
+        }
+        Ok(())
+    }
+    pub(crate) fn accept_review(
+        &mut self,
+        connection: &str,
+        message: &FileMessage,
+    ) -> Result<bool> {
+        let Some((id, owner, _)) = &self.reviews.active else {
+            return Ok(false);
+        };
+        if connection != owner || message.id.as_ref().and_then(Value::as_str) != Some(id) {
+            return Ok(false);
+        }
+        let (_, _, mut job) = self.reviews.active.take().unwrap();
+        let (cap, requested) = job.pending.pop_front().unwrap();
+        let raw = message.result.as_ref().unwrap_or(&Value::Null);
+        let checked = (|| -> Result<RangePolicy> {
+            if message.error.is_some()
+                || job.version != self.policies.version
+                || raw["base_version"] != job.version
+                || raw["subject"] != review_subject(&job, &cap)
+                || job.since.elapsed().as_secs() > 15
+            {
+                return Err(usage("Invalid or outdated policy response"));
+            }
+            let policy: RangePolicy = serde_json::from_value(raw.clone())?;
+            if policy.resources.len() != requested.len() {
+                return Err(usage("Incomplete policy response"));
+            }
+            for (row, request) in policy.resources.iter().zip(&requested) {
+                if row.kind != request.kind
+                    || row.alias != request.alias
+                    || row.share && !request.share
+                    || row
+                        .operations
+                        .iter()
+                        .any(|op| !request.operations.contains(op))
+                {
+                    return Err(usage("Provider exceeded requested permissions"));
+                }
+            }
+            ensure_within(&policy, &self.policies.ceiling)?;
+            for (row, wanted) in policy.resources.iter().zip(&requested) {
+                for key in ["targets", "tools", "paths", "names"] {
+                    if let Some(allow) = wanted.constraints.get(key).and_then(Value::as_array)
+                        && !row
+                            .constraints
+                            .get(key)
+                            .and_then(Value::as_array)
+                            .is_some_and(|values| values.iter().all(|v| allow.contains(v)))
+                    {
+                        return Err(usage("Provider dropped or expanded a requested constraint"));
+                    }
+                }
+            }
+            if let Resume::Update(_, limit, _) = &job.action {
+                ensure_within(&policy, limit)?;
+            }
+            Ok(policy)
+        })();
+        let decision = match checked {
+            Ok(policy) => policy,
+            Err(err) => {
+                self.fail_review(job, &err.message)?;
+                return Ok(true);
+            }
+        };
+        job.approved.insert(cap, decision);
+        if !job.pending.is_empty() {
+            self.reviews.queue.push_front(job);
+            return Ok(true);
+        }
+        if let Some(reply) = &job.reply
+            && !matches!(reply.caller.role.as_str(), "admin" | "model_tool")
+            && !self
+                .instances
+                .get(&reply.caller.instance_id)
+                .is_some_and(|i| i.connection_id == reply.caller.connection_id)
+        {
+            return Ok(true);
+        }
+        if let Some(reply) = &job.reply
+            && self.broker.is_cancelled(&reply.id)
+        {
+            self.answer_rpc(reply.clone(), None, Err(usage("Cancelled")))?;
+            return Ok(true);
+        }
+        self.reviews.approved = job.approved;
+        self.defer_reply = false;
+        let result = match job.action {
+            Resume::Start(command) => self.invoke(job.reply.as_ref().unwrap(), &command),
+            Resume::Launch(params) => self.launch_process(&params),
+            Resume::Update(mode, limit, change) => self
+                .commit_policy(raw, mode, change.is_some())
+                .map(|version| {
+                    self.reviews.last_change = change;
+                    self.policies.requested = Some(limit);
+                    json!({"version":version})
+                }),
+            Resume::Renew(id) => self.renew_instance(&id),
+            Resume::Target { handle, target } => self.bind_target(
+                &job.reply.as_ref().unwrap().caller,
+                &handle,
+                &target,
+                &requested,
+            ),
+        };
+        self.reviews.approved.clear();
+        if let Err(err) = &result {
+            self.note_diagnostic(
+                "warn",
+                "kernel",
+                "policy.denied",
+                json!({"version":job.version,"reason":err.message}),
+            );
+        }
+        if let Some(reply) = job.reply
+            && !self.defer_reply
+        {
+            self.answer_rpc(reply, None, result)?;
+        }
+        self.defer_reply = false;
+        Ok(true)
+    }
+}
+fn review_subject(job: &ReviewJob, cap: &str) -> Value {
+    if cap.is_empty() {
+        return Value::Null;
+    }
+    let mut subject = json!({"capability":cap});
+    if let Resume::Target { .. } = &job.action
+        && let Some(r) = &job.reply
+    {
+        subject["instance_id"] = json!(r.caller.instance_id);
+    }
+    if let Resume::Renew(id) = &job.action {
+        subject["instance_id"] = json!(id);
+    }
+    if let Some(reply) = &job.reply {
+        subject["caller"] = json!(reply.caller.instance_id);
+    }
+    subject
+}

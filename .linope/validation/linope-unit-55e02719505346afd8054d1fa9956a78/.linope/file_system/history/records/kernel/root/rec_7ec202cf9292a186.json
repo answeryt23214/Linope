@@ -1,0 +1,58 @@
+{
+  "id": "rec_7ec202cf9292a186",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "root",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "selector": "",
+        "with_model": false
+      },
+      "params": "same",
+      "request_id": "root",
+      "target": "de38c6d222bf5dff9ce25d8d1dd79b9b-1"
+    },
+    "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "root",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "root",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "caller",
+        "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+        "pid": 1,
+        "request_id": "root",
+        "policy": "allow"
+      }
+    ]
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "root",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "caller",
+      "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+      "pid": 1,
+      "request_id": "root",
+      "policy": "allow"
+    }
+  ],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/root/rec_7ec202cf9292a186.json"
+}

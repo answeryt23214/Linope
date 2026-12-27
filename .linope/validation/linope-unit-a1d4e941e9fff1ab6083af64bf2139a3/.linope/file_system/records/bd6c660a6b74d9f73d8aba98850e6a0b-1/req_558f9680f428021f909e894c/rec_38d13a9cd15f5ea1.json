@@ -1,0 +1,37 @@
+{
+  "id": "rec_38d13a9cd15f5ea1",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_558f9680f428021f909e894c",
+    "params": null,
+    "error": {
+      "code": -32000,
+      "message": "Cancelled"
+    },
+    "kernel_epoch": "bd6c660a6b74d9f73d8aba98850e6a0b",
+    "request_id": "req_558f9680f428021f909e894c",
+    "producer": {
+      "kind": "model",
+      "capability": "provider",
+      "instance_id": "bd6c660a6b74d9f73d8aba98850e6a0b-1",
+      "pid": 1,
+      "request_id": "req_558f9680f428021f909e894c",
+      "revision": "7c4ef2dea0e7d8d06d4562f2fe3c2fe9d176c8b7",
+      "policy": "allow"
+    },
+    "revision": "7c4ef2dea0e7d8d06d4562f2fe3c2fe9d176c8b7"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "provider",
+    "instance_id": "bd6c660a6b74d9f73d8aba98850e6a0b-1",
+    "pid": 1,
+    "request_id": "req_558f9680f428021f909e894c",
+    "revision": "7c4ef2dea0e7d8d06d4562f2fe3c2fe9d176c8b7",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "7c4ef2dea0e7d8d06d4562f2fe3c2fe9d176c8b7",
+  "relative": "bd6c660a6b74d9f73d8aba98850e6a0b-1/req_558f9680f428021f909e894c/rec_38d13a9cd15f5ea1.json"
+}

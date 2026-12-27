@@ -1,0 +1,35 @@
+{
+  "instance_id": 98,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 98",
+    "[FINAL SCORE]: 96",
+    "[FINAL SCORE]: 97"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "七类链配对的顺序、总数与各来源占比高度吻合，肿瘤与血液的图例颜色互换。",
+  "figures": [
+    {
+      "expected": "./pred_results/3k_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q098\\pred_results\\3k_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scirpy_3k_gold.png",
+      "samples": [
+        98,
+        96,
+        97
+      ],
+      "score": 97.0,
+      "pred_sha256": "35a8f51fe45aa91f0060a4208ef8bb0bae4f341776b6a1e7396ddf7ff7aa38e8",
+      "ref_sha256": "4798f79196498467fe69dd2c686bec1a69449cf3b0a645f33198ff2a50ac8180"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    98,
+    96,
+    97
+  ],
+  "score": 97.0
+}

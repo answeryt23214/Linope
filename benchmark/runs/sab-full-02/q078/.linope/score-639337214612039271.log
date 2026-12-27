@@ -1,0 +1,29 @@
+Loading PDB structures (sequences, geometry, SASA) ...
+  parsed 87 structures
+  train=1300 dev=163 test=147
+
+=== final model (fit on train + dev) ===
+    sequences recovered: 1362/1463 (fit), test: 147/147
+    trained seed 0
+    trained seed 1
+    trained seed 2
+    trained seed 3
+    trained seed 4
+    trained seed 5
+    trained seed 6
+    trained seed 7
+
+Saved 147 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q078\.linope\eval-n522n3qz\pred_results\pucci-proteins_test_pred.csv
+count    147.000000
+mean      -2.230621
+std        4.062395
+min      -14.001107
+25%       -4.524931
+50%       -1.568671
+75%        0.124606
+max       11.647907
+{
+  "instance_id": 78,
+  "success": 0,
+  "detail": "MAE: 66.18776421449623"
+}

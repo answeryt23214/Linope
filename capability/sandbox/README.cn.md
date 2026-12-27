@@ -1,24 +1,32 @@
-> Current contract: Node.js 24, static TypeScript exports, explicit dependencies. Kernel and UI remain disconnected. See [capability API](../README.md).
-
-# sandbox/ — 进程沙箱能力家族
+# 进程隔离与外部策略
 
 [English](README.md) | 中文
 
-本家族拥有运行时文件访问策略，并把同一份策略应用到文件工具和外部进程执行。默认 scope 是 `host`：启动 Linope 的 cwd 只是相对路径和命令启动目录提示，不是安全边界。Docker 这类隔离环境不登记到 `confine`。
+内核为每个实例维护独立的上下文、句柄和租约。LP 的 `resources` 是申请上限。插件在 LP 里声明 `trusted` 会被拒绝。只有管理员配置的提供者能通过专用连接回答审核请求。
 
-| 目录 | 职责 | 状态 |
-|---|---|---|
-| [`sandbox/`](sandbox/README.cn.md) | 三种模式、confine 契约、升级用词 | 已改为 Linope 插件 |
-| [`sandbox-local/`](sandbox-local/README.cn.md) | 本地平台禁闭后端 | 已改为 Linope 插件 |
-| [`sandbox-policy/`](sandbox-policy/README.cn.md) | 按会话解析策略 | 已改为 Linope 插件 |
-| [`sandbox-windows-acl/`](sandbox-windows-acl/README.cn.md) | Windows ACL 后端 | 已改为 Linope 插件 |
+## 启用方式
 
-模式：`read-only` / `workspace-write` / `danger-full-access`。范围：`host` / `workspace`。
+默认不配置策略提供者。内核可以独立启动，进程只使用私有上下文和未共享的私有记忆。独立运行时，管理员可以通过 `policy.install` 在启动实例前指定授权范围。管理员也可用 `process.launch` 显式指定 `authority: "admin"` 注册独立授权的进程，必须遵守管理员上限，仅适用于无宿主启动命令的注册请求。
 
-`capability/sandbox/access.ts` 是文件工具使用的策略入口；`gate.ts` 返回策略、根集合、临时目录和敏感路径规则。kernel 只传递策略，不再因为用户从主目录或盘符根启动而拒绝建立房间。
+如需外部审核，先构建插件。管理员审核发布包后，用 `Get-FileHash plugins/sandbox.policy.lp -Algorithm SHA256` 获取摘要。在工作区 `.linope/sandbox.json` 中设置以下内容，换成实际的 64 位十六进制摘要。
 
-## 已知限制与暂缓事项
+```json
+{
+  "provider": { "id": "sandbox.policy", "sha256": "<已审核发布包的摘要>" },
+  "mode": "workspace-write"
+}
+```
 
-- **Docker 工作区是另一份契约** — [`workspace/`](../workspace/README.cn.md) 不登记到 `confine`。
-- **host scope 是高权限模式** — 它允许访问当前主机的驱动器根；应由上层交互明确展示。`danger-full-access` 仍表示跳过外部命令包装，不能把后端不可用静默降级为该模式。
-- **`tool` 和 `sandbox` 实体在打开时只是已加载标记** — 平台包装器稍后才运行，来自 [`kernel/environment`](../../kernel/environment/README.cn.md) 的 `confine`。
+提供者名称可换。可选的 `ceiling` 包含 `id`、`version` 和 `resources`。应由管理员保护工作区配置、安装目录和共享依赖。重新构建后需重新核实摘要。提供者配置在内核启动时读取，首次启动 LP 进程时按需引导。
+
+## 授权和撤销
+
+- `process_policy.ts` 通过 `resolve` 统一审核初次申请、具体目标和复审。模式、敏感路径和允许操作来自 `sandbox.policy.lp` 的私有配置。可用 `profiles.subjects` 按实例、能力名或 `*` 限制资源。未配置该字段时使用全局模板。默认模板不会审查第三方程序的代码，运行不受信任的插件前应配置上限和主体规则。
+- 进程申请 `stop` 时可以指定实例。尚未指定实例的 `id: "*"` 句柄不能直接终止进程。通过 `resource.request` 提交句柄、`operation: "stop"` 和目标 `instance_id`，审核后读取新句柄。重启后的目标需重新授权。
+- 调用方有模型和工具权限时，适配器只处理本轮完整的单条写入命令。启动需要针对 `tools.write` 的 `process.start` 权限。调用需要 `tool.call`、匹配的工具和明确的 `constraints.paths`。内核在出队和落盘前复核。上下文调度器通过 LP 申请 `memory.read` 和 `memory.append`，未获批准时内核不写入对话记忆。
+- 管理员用 `policy.show` 查看版本，向 `policy.install` 提交当前 `base_version` 和模式或范围。当前提供者可用 `policy.changed` 请求复核。无效或过期更新不会替换有效策略。生效时旧授权失效，内核重新审核存活实例，再通知进程刷新 `resource.list`。
+- 提供者掉线时立即暂停它发放的授权，自动重启、复审。独立授权与私有记忆继续有效。恢复不会重放先前的写入或终止请求。运行时变更在当前内核内生效，重启内核前应把需保留的限制写入管理员配置。
+
+## 边界
+
+内核只控制经由内核访问的资源。原生程序直接访问宿主文件、网络或进程仍需要操作系统隔离。`sandbox-local/` 和 `sandbox-windows-acl/` 负责平台执行限制。无法表示已批准的范围时拒绝执行，不回退到无约束运行。已经完成的写入无法通过撤权撤回。

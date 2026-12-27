@@ -58,11 +58,38 @@ declare module "virtual:capability-desktops" {
 
   export const desktops: Record<string, ComponentType<CapabilityDesktopProps>>;
   export const loops: Record<string, string>;
-  export const introductions: Record<string, { summary: string; detail: string }>;
+  export const introductions: Record<
+    string,
+    { summary: string; detail: string }
+  >;
 }
 
+interface KernelEvent {
+  kind: string;
+  seq?: number;
+  pid?: number;
+  request_id?: string;
+  turn_id?: string;
+  instance_id?: string;
+  task_id?: string;
+  data: Record<string, unknown>;
+}
 interface LinopeDesktopApi {
   desktop: { presented(): void };
   files: { pathFor(file: File): string; open(path: string): Promise<string> };
+  kernel?: {
+    connect(): Promise<unknown>;
+    call(method: string, params?: unknown): Promise<unknown>;
+    openLogs?(): Promise<unknown>;
+    subscribe(listener: (event: KernelEvent) => void): () => void;
+  };
 }
-interface Window { linopeDesktop?: LinopeDesktopApi }
+interface LinopeLogsApi {
+  query(params?: Record<string, unknown>): Promise<unknown>;
+  detail(params?: Record<string, unknown>): Promise<unknown>;
+  status(): Promise<unknown>;
+}
+interface Window {
+  linopeDesktop?: LinopeDesktopApi;
+  linopeLogs?: LinopeLogsApi;
+}

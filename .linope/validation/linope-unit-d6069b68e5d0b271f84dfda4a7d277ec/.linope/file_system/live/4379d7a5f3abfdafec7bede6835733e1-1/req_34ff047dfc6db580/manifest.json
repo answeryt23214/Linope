@@ -1,0 +1,41 @@
+{
+  "pid": 1,
+  "instance_id": "4379d7a5f3abfdafec7bede6835733e1-1",
+  "kernel_epoch": "4379d7a5f3abfdafec7bede6835733e1",
+  "task_ids": [
+    "1"
+  ],
+  "request_id": "req_34ff047dfc6db580",
+  "status": "completed",
+  "caller": {
+    "pid": 0,
+    "instance_id": "kernel",
+    "task_id": "0",
+    "request_id": "hold"
+  },
+  "input": {
+    "method": "tool",
+    "options": {
+      "committed_history": false,
+      "selector": "",
+      "with_model": false
+    },
+    "params": "same",
+    "request_id": "hold",
+    "target": "4379d7a5f3abfdafec7bede6835733e1-1"
+  },
+  "reads": [],
+  "calls": [],
+  "output": {
+    "ok": true
+  },
+  "started_at": "2026-12-21T12:52:03.843258+00:00",
+  "dispatched_at": "2026-12-21T12:52:03.843262+00:00",
+  "finished_at": "2026-12-21T12:52:03.843403+00:00",
+  "wait_ms": 0,
+  "rtt_ms": 0,
+  "duration_ms": 0,
+  "root_request_id": "hold",
+  "reply_status": "received",
+  "business_status": "ok"
+}

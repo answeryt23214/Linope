@@ -1,0 +1,43 @@
+
+> @linope/capability@0.1.2 build
+> node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-resources.mjs && node scripts/pack-lp.mjs
+
+Published 38 LP plugins into C:\Users\86182\Desktop\Linope\plugins
+context_scheduler.linope_scheduler c8071165720c
+model.anthropic_model 32d7bba197dc
+model.gemini_model 38f70da4a35c
+model.openai_chat_model ed9ce81ade47
+model.openai_response_model 2a3e65ebb38f
+sandbox.policy 495b6aa4d0b5
+tools.run_code 441b5f864187
+tools.edit 35752d432a7b
+tools.file_ops 6c030f87a145
+tools.glob 4472e8996d5d
+tools.grep f747726b7f42
+tools.list_dir bfc85f08e34b
+tools.read af0ce4fd72ec
+tools.read_image d1921c5e3666
+tools.str_replace_editor 258a03cfb618
+tools.write 9bba52ad172c
+tools.ask_user 86564cd90abc
+tools.bash 0960ba737c3a
+tools.bash_persistent 83d2ca1a8950
+tools.pwsh b1543ec6498b
+terminal.service 1137a8bd19ed
+tools.terminal_close_session 14f41d041935
+tools.terminal_desktop 0f0f92c6ae69
+tools.terminal_list 4218851f2225
+tools.terminal_open 842cf4a91312
+tools.terminal_read_session bce1c7704875
+tools.terminal_send c029685b0193
+tools.terminal_signal 9b89010507e3
+tools.brave_free 28c589649732
+tools.ddgs 2bd6d7b071e5
+tools.deepseek 159c0dd71b1f
+tools.exa dc60d72769e9
+tools.firecrawl 17522b91d3c9
+tools.keenable 15f185ad6482
+tools.parallel 44cf593289ec
+tools.searxng cc2e4b0d6432
+tools.tavily bcc698f7fbd9
+tools.mcp_tool_manager 013641c97de6

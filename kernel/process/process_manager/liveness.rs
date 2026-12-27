@@ -14,7 +14,13 @@ pub fn reap_dead(book: &mut ProcessResourceBook) -> Result<()> {
     let dead: Vec<_> = book
         .records
         .values()
-        .filter(|r| r.status == RecordStatus::Ready && !process_matches(r.pid, &r.started))
+        // An epoch-bound record uses a logical PID. Only the runtime's Child
+        // handle can determine when that host process has exited.
+        .filter(|r| {
+            r.kernel_epoch.is_empty()
+                && r.status == RecordStatus::Ready
+                && !process_matches(r.pid, &r.started)
+        })
         .map(|r| r.pid)
         .collect();
     for pid in dead {

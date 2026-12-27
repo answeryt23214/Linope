@@ -1,0 +1,29 @@
+{
+  "id": "rec_ce9303c2f0c55e48",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 66,
+    "params": null,
+    "result": 66,
+    "kernel_epoch": "1e1d5062f1ba658580b9229a56d718c2",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "66",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "66",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "66",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_91453665e37d8c97/00000066/rec_ce9303c2f0c55e48.json"
+}

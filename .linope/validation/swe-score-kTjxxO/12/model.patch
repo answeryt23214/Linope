@@ -1,0 +1,103 @@
+diff --git a/src/components/views/auth/InteractiveAuthEntryComponents.tsx b/src/components/views/auth/InteractiveAuthEntryComponents.tsx
+index 78fcdf7c2e..75d682352f 100644
+--- a/src/components/views/auth/InteractiveAuthEntryComponents.tsx
++++ b/src/components/views/auth/InteractiveAuthEntryComponents.tsx
+@@ -185,6 +185,88 @@ export class PasswordAuthEntry extends React.Component<IAuthEntryProps, IPasswor
+     }
+ }
+ 
++interface IRegistrationTokenAuthEntryState {
++    registrationToken: string;
++}
++
++export class RegistrationTokenAuthEntry extends React.Component<IAuthEntryProps, IRegistrationTokenAuthEntryState> {
++    public static LOGIN_TYPE = AuthType.RegistrationToken;
++    public static UNSTABLE_LOGIN_TYPE = AuthType.UnstableRegistrationToken;
++
++    public constructor(props: IAuthEntryProps) {
++        super(props);
++
++        this.state = {
++            registrationToken: "",
++        };
++    }
++
++    public componentDidMount(): void {
++        this.props.onPhaseChange(DEFAULT_PHASE);
++    }
++
++    private onSubmit = (e: React.SyntheticEvent): void => {
++        e.preventDefault();
++        if (this.props.busy || !this.state.registrationToken) return;
++
++        this.props.submitAuthDict({
++            type: this.props.loginType,
++            token: this.state.registrationToken,
++        });
++    };
++
++    private onRegistrationTokenChange = (ev: ChangeEvent<HTMLInputElement>): void => {
++        this.setState({
++            registrationToken: ev.target.value,
++        });
++    };
++
++    public render(): JSX.Element {
++        const registrationTokenBoxClass = classNames({
++            error: this.props.errorText,
++        });
++
++        let submitButtonOrSpinner;
++        if (this.props.busy) {
++            submitButtonOrSpinner = <Spinner />;
++        } else {
++            submitButtonOrSpinner = (
++                <AccessibleButton onClick={this.onSubmit} kind="primary" disabled={!this.state.registrationToken}>
++                    {_t("Continue")}
++                </AccessibleButton>
++            );
++        }
++
++        let errorSection;
++        if (this.props.errorText) {
++            errorSection = (
++                <div className="error" role="alert">
++                    {this.props.errorText}
++                </div>
++            );
++        }
++
++        return (
++            <div>
++                <p>{_t("Enter the registration token you were given by your homeserver administrator.")}</p>
++                <form onSubmit={this.onSubmit} className="mx_InteractiveAuthEntryComponents_registrationTokenSection">
++                    <Field
++                        className={registrationTokenBoxClass}
++                        type="text"
++                        name="registrationTokenField"
++                        label={_t("Registration token")}
++                        autoFocus={true}
++                        value={this.state.registrationToken}
++                        onChange={this.onRegistrationTokenChange}
++                    />
++                    {errorSection}
++                    <div className="mx_button_row">{submitButtonOrSpinner}</div>
++                </form>
++            </div>
++        );
++    }
++}
++
+ /* eslint-disable camelcase */
+ interface IRecaptchaAuthEntryProps extends IAuthEntryProps {
+     stageParams?: {
+@@ -908,6 +990,9 @@ export default function getEntryComponentForLoginType(loginType: AuthType): ISta
+     switch (loginType) {
+         case AuthType.Password:
+             return PasswordAuthEntry;
++        case AuthType.RegistrationToken:
++        case AuthType.UnstableRegistrationToken:
++            return RegistrationTokenAuthEntry;
+         case AuthType.Recaptcha:
+             return RecaptchaAuthEntry;
+         case AuthType.Email:

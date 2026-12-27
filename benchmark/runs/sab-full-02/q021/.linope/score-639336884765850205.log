@@ -1,0 +1,12 @@
+grid: 14854 x 12875 cells @ 50 m (191.2 M cells)
+rasterised 27662 road geometries -> 1315250 road cells
+rasterised 1 deforestation geometries -> 31513844 deforested cells
+buffer area (5.5 km around roads): 165,124.73 km^2
+deforested area inside buffer:     78,412.74 km^2
+percentage_deforestation:          47.486976 %
+wrote C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q021\.linope\eval-1n7lz0h4\pred_results\deforestation_rate.csv
+{
+  "instance_id": 21,
+  "success": 0,
+  "detail": "MAE: 98.07560708539641"
+}

@@ -1,0 +1,20 @@
+{
+  "grid_size": 84,
+  "cell_size": 0.25,
+  "origin": [
+    -10.5,
+    -10.5
+  ],
+  "max_range": 8.82,
+  "range_shape": [
+    134,
+    81
+  ],
+  "pose_layout": "x_y_yaw",
+  "grid_axis_convention": "array[row, col] uses row=floor((y-origin_y)/cell_size), col=floor((x-origin_x)/cell_size)",
+  "range_noise": "correlated within each scan; moving clutter creates transient short returns",
+  "output_shape": [
+    84,
+    84
+  ]
+}

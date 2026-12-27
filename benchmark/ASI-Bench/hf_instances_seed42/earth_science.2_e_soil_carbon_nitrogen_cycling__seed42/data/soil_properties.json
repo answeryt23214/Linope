@@ -1,0 +1,25 @@
+{
+  "clay_fraction": 0.4017,
+  "theta_field_capacity": 0.3004,
+  "theta_wilting_point": 0.0902,
+  "theta_initial": 0.1953,
+  "initial_soc_kgCm2": 21.5006,
+  "initial_son_kgNm2": 1.7917,
+  "pool_names": [
+    "Metabolic Litter",
+    "Structural Litter",
+    "Active SOM",
+    "Slow SOM",
+    "Passive SOM"
+  ],
+  "pool_cn_ratios": [
+    15.0,
+    40.0,
+    8.0,
+    12.0,
+    10.0
+  ],
+  "q10": 2.515,
+  "pH": 5.55,
+  "bulk_density_gcm3": 1.347
+}

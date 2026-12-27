@@ -1,0 +1,8 @@
+Implemented optional score-range filtering for `sortedSetsCardSum(keys, min, max)` across all database adapters:
+
+- **MongoDB**: Added inclusive `score` bounds (`$gte` / `$lte`) to the count query, treating omitted, `null`, `-inf`, and `+inf` appropriately.
+- **PostgreSQL**: Replaced the two-step count with a single filtered `COUNT(*)` query supporting min/max bounds.
+- **Redis**: Batched `zcount` calls when bounds are provided, falling back to batched `zcard` calls otherwise.
+- **Types**: Updated `sortedSetsCardSum` declaration to accept optional `min` and `max` parameters and single or multiple keys.
+
+No tests were run because `node_modules` is not present in the workspace.

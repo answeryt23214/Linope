@@ -1,3 +1,7 @@
+import {
+  canonical_path,
+  writable_roots,
+} from "../../sandbox/src/roots_plugin.js";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
@@ -121,13 +125,10 @@ export class LocalSandbox {
   }
   async confine(argv: string[], policy: JsonObject): Promise<ConfinedArgv> {
     const mode = require_confined_mode(String(policy.mode || ""));
-    if (policy.scope === "host" && mode === "workspace-write")
-      return {
-        argv: [...argv],
-        enforcement: "host",
-        denial_signatures: DENIAL_SIGNATURES.runner_command,
-        runner_failure_rules: [],
-      };
+    const roots = await writable_roots(policy);
+    policy = { ...policy, writable_roots: roots };
+    if (mode === "workspace-write" && !roots.length)
+      throw new SandboxUnavailableError(mode, "No approved writable roots");
     if (this.options.runner_command)
       return {
         argv: [
@@ -150,6 +151,19 @@ export class LocalSandbox {
     }
     const runner = this.selected;
     if (runner === "unavailable") throw new SandboxUnavailableError(mode);
+    if (runner === "windows-acl" && mode === "workspace-write") {
+      const workspace = policy.workspace_root ?? policy.cwd;
+      if (
+        typeof workspace !== "string" ||
+        roots.length !== 1 ||
+        roots[0] !== (await canonical_path(workspace))
+      ) {
+        throw new SandboxUnavailableError(
+          mode,
+          "Windows ACL requires exactly the approved workspace",
+        );
+      }
+    }
     let prefix: string[];
     if (runner === "bwrap") prefix = ["bwrap", ...bwrap_profile_args(policy)];
     else if (runner === "landlock")

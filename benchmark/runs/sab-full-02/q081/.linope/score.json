@@ -1,0 +1,35 @@
+{
+  "instance_id": 81,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 76",
+    "[FINAL SCORE]: 68",
+    "[FINAL SCORE]: 77"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "参考所列的六个标记基因、计数和类别均有对应子图，表达热点相近。多了其他基因图，低表达区域不明显。",
+  "figures": [
+    {
+      "expected": "pred_results/umap.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q081\\pred_results\\umap.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\umap_gold.png",
+      "samples": [
+        76,
+        68,
+        77
+      ],
+      "score": 73.66666666666667,
+      "pred_sha256": "420509cda61263a71471e4fa889d1a2886974222124917e3680162a8fb0f9ed8",
+      "ref_sha256": "7954f25f70c415d354b6bf196828366bc742b0cf55ecccfefd029aa05a61e355"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    76,
+    68,
+    77
+  ],
+  "score": 73.66666666666667
+}

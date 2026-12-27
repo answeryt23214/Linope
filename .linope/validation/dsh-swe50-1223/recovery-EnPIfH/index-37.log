@@ -1,0 +1,63 @@
+{
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-UOKqDP',
+  revision: '66f92766bba642462d4bbe5479e83f91f9211862',
+  replay: false
+}
+{
+  index: 37,
+  instance_id: 'instance_protonmail__webclients-09fcf0dbdb87fa4f4a27700800ee4a3caed8b413'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+Traceback (most recent call last):
+  File "<string>", line 73, in run
+RuntimeError: env: ‘/opt/linope/dist/node’: No such file or directory
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 84, in <module>
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<string>", line 79, in run
+  File "C:\Users\86182\Desktop\Linope\.linope\harbor-python\Lib\site-packages\harbor\environments\docker\docker.py", line 1439, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\86182\Desktop\Linope\.linope\harbor-python\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 326, in download_file
+    await self._copy_out(service, source_path, staged)
+  File "C:\Users\86182\Desktop\Linope\.linope\harbor-python\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 342, in _copy_out
+    await self._download_via_engine_cp(source_path, target, service)
+  File "C:\Users\86182\Desktop\Linope\.linope\harbor-python\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 309, in _download_via_engine_cp
+    await self._engine_cp(f"{container}:{container_path}", str(target_path))
+  File "C:\Users\86182\Desktop\Linope\.linope\harbor-python\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 300, in _engine_cp
+    raise RuntimeError(
+RuntimeError: Engine cp failed ('649fd0b84587:/tmp/dsh-events.jsonl' -> 'C:\\Users\\86182\\AppData\\Local\\Temp\\harbor-download-2m0vgju1\\file'): Error response from daemon: Could not find the file /tmp/dsh-events.jsonl in container 649fd0b84587
+
+{
+  index: 37,
+  instance_id: 'instance_protonmail__webclients-09fcf0dbdb87fa4f4a27700800ee4a3caed8b413',
+  base_commit: '41f29d1c8dad68d693d2e3e10e5c65b6fb780142',
+  repo: 'protonmail/webclients',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-09fcf0dbdb87fa4f4a27700800ee4a3caed8b413',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 65432
+}
+{
+  total: 1,
+  passed: 0,
+  failed: 0,
+  errors: 1,
+  accuracy: null,
+  solveMs: 0,
+  totalMs: 66214,
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-UOKqDP'
+}

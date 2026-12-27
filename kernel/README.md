@@ -1,16 +1,14 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../docs/capability-typescript-migration.md).
-
 # kernel/ — process, resource, and command core
 
 English | [中文](README.cn.md)
 
 The kernel starts capability processes, binds their resource records, and accepts the `linope` commands that talk to those processes. Model cards, tool plugins, and prompt text live in [`capability/`](../capability/README.md).
 
-The native Rust kernel now provides `linope-kernel server` and one-shot commands in the existing source directories. The Python kernel has been removed. See [architecture, directory results and validation](../docs/kernel-rust-migration.cn.md).
+The native CLI, TUI and Electron use the same authenticated local channel and `command.execute` endpoint. `linope-kernel serve` runs the workspace kernel. The `status` and `stop` commands only contact an existing service.
 
 | Directory | Role |
 |---|---|
-| [`process/`](process/README.md) | One operating-system pid, one resource record |
+| [`process/`](process/README.md) | Resource records bound to the logical PID, epoch and instance |
 | [`command/`](command/README.md) | The `linope` command entry |
 | [`resource/`](resource/README.md) | Resource kinds, leases, and handles |
 | [`scheduler/`](scheduler/README.md) | Model turns, memory admission, and request routing |

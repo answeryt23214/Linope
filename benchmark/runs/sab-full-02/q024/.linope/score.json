@@ -1,0 +1,35 @@
+{
+  "instance_id": 24,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 74",
+    "[FINAL SCORE]: 67",
+    "[FINAL SCORE]: 73"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "R 峰及心率变化相近，心率均值约 86。单次心搏叠图和心率直方图由局部波形与峰值图替代。",
+  "figures": [
+    {
+      "expected": "./pred_results/ecg_processing_vis1_pred_result.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q024\\pred_results\\ecg_processing_vis1_pred_result.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\biopsykit_ecg_processing_vis1_gold_result.png",
+      "samples": [
+        74,
+        67,
+        73
+      ],
+      "score": 71.33333333333333,
+      "pred_sha256": "e4e947b8b78cb86dfaec86abeda2c4320e71c4d7698fc56c8d134b48d583f2cd",
+      "ref_sha256": "e3a3217af94b52fb423ee7ce3faba47615d8eecf7152d15d7cb309f3d24baeb9"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    74,
+    67,
+    73
+  ],
+  "score": 71.33333333333333
+}

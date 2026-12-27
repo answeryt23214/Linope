@@ -1,0 +1,28 @@
+training images : 40   features: 80
+test images     : 10
+human counter disagreement (mean |c1-c2|): 6.83 cells
+leave-one-out CV on the training split:
+  ridge MAE =  3.517 cells   RMSE =  4.494 cells
+  gb    MAE =  4.724 cells   RMSE =  6.561 cells
+  et    MAE =  3.839 cells   RMSE =  5.615 cells
+  blend MAE =  3.236 cells   RMSE =  4.438 cells
+
+test predictions:
+                           file name  series  count
+     CPvalid1_48_40x_Tiles_p1583DAPI      48   17.9
+     CPvalid1_48_40x_Tiles_p1394DAPI      48   18.8
+    CPvalid1_340_40x_Tiles_p1365DAPI     340   11.5
+    CPvalid1_340_40x_Tiles_p1175DAPI     340   18.6
+CPvalid1_Anillin_40x_Tiles_p1286DAPI Anillin   39.8
+CPvalid1_Anillin_40x_Tiles_p1069DAPI Anillin   38.9
+   CPvalid1_mad2_40x_Tiles_p1072DAPI    mad2  146.4
+   CPvalid1_mad2_40x_Tiles_p0907DAPI    mad2  169.5
+CPvalid1_nodsRNA_40x_Tiles_p1745DAPI nodsRNA  147.1
+CPvalid1_nodsRNA_40x_Tiles_p1730DAPI nodsRNA  154.4
+
+wrote 10 rows x 1 column ('count') to pred_results\cell-count_pred.csv
+{
+  "instance_id": 11,
+  "success": 1,
+  "detail": "MAE: 3.0699999999999994"
+}

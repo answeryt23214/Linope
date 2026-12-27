@@ -1,0 +1,35 @@
+{
+  "instance_id": 57,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 92",
+    "[FINAL SCORE]: 87",
+    "[FINAL SCORE]: 95"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "调整行列方向及类别顺序后，35 个单元格人数均一致。",
+  "figures": [
+    {
+      "expected": "pred_results/indiv_table.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q057\\pred_results\\indiv_table.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\indiv_table_gold.png",
+      "samples": [
+        92,
+        87,
+        95
+      ],
+      "score": 91.33333333333333,
+      "pred_sha256": "85ca41e3623af4f5f409225b71f941ef9adab45fd94c65936fcfbc49b38810b3",
+      "ref_sha256": "5f0da36fa1fef5159eef56d20e34b7afcec423af0c35be08e0256edf7341fcd9"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    92,
+    87,
+    95
+  ],
+  "score": 91.33333333333333
+}

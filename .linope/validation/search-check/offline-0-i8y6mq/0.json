@@ -1,0 +1,87 @@
+{
+  "i": 0,
+  "k": 0,
+  "name": "grep",
+  "body": {
+    "pattern": "sortedSetsCardSum"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 305740,
+  "result": {
+    "success": true,
+    "path": ".",
+    "matches": {
+      "types/database/zset.d.ts": [
+        {
+          "line": 227,
+          "text": "  sortedSetsCardSum(keys: string[]): Promise<number>"
+        }
+      ],
+      "test/database/sorted.js": [
+        {
+          "line": 584,
+          "text": "\tdescribe('sortedSetsCardSum()', () => {"
+        },
+        {
+          "line": 586,
+          "text": "\t\t\tdb.sortedSetsCardSum(['sortedSetTest1', 'sortedSetTest2', 'doesnotexist'], function (err, sum) {"
+        },
+        {
+          "line": 595,
+          "text": "\t\t\tdb.sortedSetsCardSum(undefined, function (err, counts) {"
+        },
+        {
+          "line": 604,
+          "text": "\t\t\tdb.sortedSetsCardSum([], function (err, counts) {"
+        },
+        {
+          "line": 613,
+          "text": "\t\t\tdb.sortedSetsCardSum('sortedSetTest1', function (err, sum) {"
+        }
+      ],
+      "src/topics/tags.js": [
+        {
+          "line": 210,
+          "text": "\t\t\tcount = await db.sortedSetsCardSum("
+        }
+      ],
+      "src/database/postgres/sorted.js": [
+        {
+          "line": 224,
+          "text": "\tmodule.sortedSetsCardSum = async function (keys) {"
+        }
+      ],
+      "src/database/redis/sorted.js": [
+        {
+          "line": 119,
+          "text": "\tmodule.sortedSetsCardSum = async function (keys) {"
+        }
+      ],
+      "src/database/mongo/sorted.js": [
+        {
+          "line": 180,
+          "text": "\tmodule.sortedSetsCardSum = async function (keys) {"
+        }
+      ],
+      "src/controllers/accounts/helpers.js": [
+        {
+          "line": 192,
+          "text": "\t\tposts: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:pids`)),"
+        },
+        {
+          "line": 195,
+          "text": "\t\ttopics: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:tids`)),"
+        }
+      ],
+      "src/controllers/accounts/posts.js": [
+        {
+          "line": 257,
+          "text": "\treturn await db.sortedSetsCardSum(sets);"
+        }
+      ]
+    },
+    "count": 13,
+    "truncated": false
+  }
+}

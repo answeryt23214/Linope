@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-f2fecd88-160f-4b58-a035-6df63542003e",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Implemented and ran the standalone DTI model.\n\n- **Program:** `pred_davis_dti.py`\n- **Output:** `pred_results/davis_dti_repurposing.txt` — 77 unique antiviral drug names, one per line, ordered from strongest to weakest predicted binding affinity (highest to lowest predicted pKd).\n\nThe model combines:\n- Drug features from SMILES character n-grams, a Morgan-style substructure fingerprint, and molecular descriptors.\n- Target features from protein-sequence TF-IDF n-grams.\n- An inductive SVD latent-factor model blended with an additive drug–target ridge model.\n\nTop reported candidates include Grazoprevir, Methisazone, Baloxavir, Indinavir, Podophyllotoxin, Imunovir, Darunavir, Glecaprevir, Taribavirin, and Ribavirin.",
+  "instance_id": 12,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

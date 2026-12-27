@@ -1,0 +1,40 @@
+{
+  "pid": 2,
+  "instance_id": "b1d75acbde655c108d7e8ce4c47fda43-2",
+  "kernel_epoch": "b1d75acbde655c108d7e8ce4c47fda43",
+  "task_ids": [
+    "2"
+  ],
+  "request_id": "req_17fe834b915d9143",
+  "status": "completed",
+  "caller": {
+    "pid": 1,
+    "instance_id": "b1d75acbde655c108d7e8ce4c47fda43-1",
+    "task_id": "1",
+    "request_id": "req_clock"
+  },
+  "input": {
+    "method": "tool",
+    "params": {
+      "text": "ping"
+    },
+    "request_id": "req_clock",
+    "target": "b1d75acbde655c108d7e8ce4c47fda43-2"
+  },
+  "reads": [],
+  "calls": [],
+  "output": {
+    "error": "读取失败",
+    "ok": false
+  },
+  "started_at": "2026-12-23T17:00:31.594081+00:00",
+  "dispatched_at": "2026-12-23T17:00:31.594086+00:00",
+  "finished_at": "2026-12-23T17:00:31.594181+00:00",
+  "wait_ms": 0,
+  "rtt_ms": 0,
+  "duration_ms": 0,
+  "output_record_id": "rec_7f1f1e56d046786d",
+  "root_request_id": "req_clock",
+  "reply_status": "received",
+  "business_status": "failed"
+}

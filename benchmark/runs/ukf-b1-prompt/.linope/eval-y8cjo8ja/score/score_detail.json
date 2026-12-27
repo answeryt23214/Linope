@@ -1,0 +1,229 @@
+{
+  "source_result": "harbor",
+  "task_id": "robotics.ukf_bearing_only_tracking",
+  "instance_id": "robotics.ukf_bearing_only_tracking__seed31415",
+  "prompt_level": "b1",
+  "attempt": 1,
+  "hard_gates_passed": true,
+  "soft_gate_failures": 0,
+  "gate_results": [
+    {
+      "scorer_name": "file_match",
+      "score": 1.0,
+      "max_score": 1.0,
+      "passed": true,
+      "details": {
+        "checks": [
+          {
+            "passed": true,
+            "file": "analysis.py"
+          },
+          {
+            "passed": true,
+            "file": "state_history.npy",
+            "actual_shape": [
+              253,
+              4
+            ],
+            "actual_dtype": "float64",
+            "expected_shape": [
+              253,
+              4
+            ],
+            "expected_dtype": "float64"
+          },
+          {
+            "passed": true,
+            "file": "covariance_history.npy",
+            "actual_shape": [
+              253,
+              4,
+              4
+            ],
+            "actual_dtype": "float64",
+            "expected_shape": [
+              253,
+              4,
+              4
+            ],
+            "expected_dtype": "float64"
+          },
+          {
+            "passed": true,
+            "file": "measurement_outlier_prob.npy",
+            "actual_shape": [
+              252
+            ],
+            "actual_dtype": "float64",
+            "expected_shape": [
+              252
+            ],
+            "expected_dtype": "float64"
+          },
+          {
+            "passed": true,
+            "check": "no_nan_inf"
+          },
+          {
+            "passed": true,
+            "check": "no_nan_inf"
+          },
+          {
+            "passed": true,
+            "check": "no_nan_inf"
+          },
+          {
+            "passed": true,
+            "check": "value_range"
+          }
+        ],
+        "scoring_mode": "all_or_nothing"
+      },
+      "message": "",
+      "severity": "hard"
+    },
+    {
+      "scorer_name": "code_analysis",
+      "score": 1.0,
+      "max_score": 1.0,
+      "passed": true,
+      "details": {
+        "checks": [
+          {
+            "pattern": "wrap|mod2pi|angle|pi|2\\s*\\*\\s*np\\.pi",
+            "count": 12,
+            "passed": true
+          },
+          {
+            "pattern": "sigma|unscented|ukf|UT",
+            "count": 3,
+            "passed": true
+          },
+          {
+            "pattern": "cholesky|eigval|psd|positive",
+            "count": 6,
+            "passed": true
+          },
+          {
+            "pattern": "outlier|reject|gate|innovation|NIS",
+            "count": 12,
+            "passed": true
+          }
+        ],
+        "scoring_mode": "all_or_nothing"
+      },
+      "message": "",
+      "severity": "soft"
+    }
+  ],
+  "score_results": [
+    {
+      "scorer_name": "custom",
+      "score": 68.37756669788057,
+      "max_score": 100.0,
+      "passed": true,
+      "details": {
+        "total_earned": 68.3776,
+        "total_available": 100.0,
+        "per_category": {
+          "wrap_update": {
+            "n_passed": 98,
+            "n_total": 183,
+            "pass_rate": 0.535519,
+            "mean_element_score": 0.567882,
+            "scoring_mode": "continuous",
+            "earned": 19.8759,
+            "available": 35.0,
+            "threshold_m": 4.0,
+            "target": "hidden_simulator_truth",
+            "combined_error_max": 14.342149426919935,
+            "combined_error_mean": 5.324372008612508,
+            "combined_error_median": 3.6913871123535786,
+            "reference_agreement_error_mean": 5.324372008612508,
+            "pred_truth_error_mean": 5.324372008612508,
+            "reference_truth_error_mean": 0.0,
+            "position_error_mean_m": 5.017377444857333,
+            "velocity_error_mean_mps": 0.6139891275103533,
+            "error_cap_m": 12.0
+          },
+          "early_normal": {
+            "n_passed": 0,
+            "n_total": 0,
+            "pass_rate": 0.0,
+            "mean_element_score": 0.0,
+            "scoring_mode": "pass_rate",
+            "earned": 0.0,
+            "available": 0.0,
+            "threshold_m": 1.25,
+            "target": "hidden_simulator_truth",
+            "combined_error_max": 0.0,
+            "combined_error_mean": 0.0,
+            "combined_error_median": 0.0,
+            "reference_agreement_error_mean": 0.0,
+            "pred_truth_error_mean": 0.0,
+            "reference_truth_error_mean": 0.0,
+            "position_error_mean_m": 0.0,
+            "velocity_error_mean_mps": 0.0
+          },
+          "late_normal": {
+            "n_passed": 4,
+            "n_total": 20,
+            "pass_rate": 0.2,
+            "mean_element_score": 0.725034,
+            "scoring_mode": "continuous",
+            "earned": 43.502,
+            "available": 60.0,
+            "threshold_m": 4.0,
+            "target": "hidden_simulator_truth",
+            "combined_error_max": 7.124109101768791,
+            "combined_error_mean": 5.49932175839444,
+            "combined_error_median": 5.831062416305286,
+            "reference_agreement_error_mean": 5.49932175839444,
+            "pred_truth_error_mean": 5.49932175839444,
+            "reference_truth_error_mean": 0.0,
+            "position_error_mean_m": 5.361965374028735,
+            "velocity_error_mean_mps": 0.27471276873141187,
+            "error_cap_m": 20.0
+          }
+        },
+        "covariance": {
+          "applied": false,
+          "earned": 0.0,
+          "available": 0.0
+        },
+        "outlier_detection": {
+          "factor": 0.999933,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "brier": 0.00010000000000000005,
+          "tp": 34,
+          "fp": 0,
+          "fn": 0,
+          "n_outliers": 34,
+          "earned": 4.9997,
+          "available": 5.0
+        },
+        "n_timesteps": 253
+      },
+      "message": "UKF tracking: 68.38/100.0 (scaled 68.38/100.0)",
+      "severity": null
+    }
+  ],
+  "evaluation_status": "completed",
+  "final_score": 68.37756669788057,
+  "max_score": 100.0,
+  "score_divisor": 1.0,
+  "scorer_internal_error": false,
+  "schema_version": 1,
+  "benchmark": "ASI-Bench",
+  "repo": "seed31415",
+  "official": false,
+  "artifact_sha256": "a6bb1eaf67b55ba306eeeeb636f0a3ea56f36244eeef60bf64e78704401dcd5a",
+  "task_bundle_sha256": "770cc0610c6bc67fd7b9226bada7a0e5c36401705a6c278895e35cc14510ddf2",
+  "task_bundle_revision": "a0945096b683db2d3f09e20cae44aabf462218be",
+  "provenance": {
+    "framework_version": "0.3.0",
+    "python_version": "3.13.2"
+  }
+}

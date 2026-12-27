@@ -1,0 +1,23 @@
+{
+  "formatVersion": 3,
+  "records": [
+    {
+      "scope": "ec1bb275087b3ebaf289afb039476aebfbeb006e845e057cf3ff2b7796dc4ce6",
+      "attachmentId": "sha256:55fda870a40951d70a19a5d2e25264bd4321b39591ee9318db4819342929984f",
+      "variantId": "sha256:dbff6975a751ef6a04760c1fdec140e95283d62abe043473b0e5c9c8e0fb87ba",
+      "fileId": "file-api-129d76a7-b8b6-48ab-8c96-cb92c97d9ebf",
+      "bytes": 26534,
+      "createdAt": 1798114357000,
+      "expiresAt": 1798719157000
+    },
+    {
+      "scope": "ec1bb275087b3ebaf289afb039476aebfbeb006e845e057cf3ff2b7796dc4ce6",
+      "attachmentId": "sha256:86eed0319f59158e0b09a8292cce465d896293053402c622b7616e2657124758",
+      "variantId": "sha256:c34d3a9a56c028651e805aafc901e40676095f7379d6a60828eecba0b1a6be76",
+      "fileId": "file-api-0bea4ecd-6e06-431a-9533-51579e94648f",
+      "bytes": 37352,
+      "createdAt": 1798114404000,
+      "expiresAt": 1798719204000
+    }
+  ]
+}

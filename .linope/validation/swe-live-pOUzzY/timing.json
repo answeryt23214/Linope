@@ -1,0 +1,11 @@
+[
+  {
+    "n": 4,
+    "repo": "ansible/ansible",
+    "base": "db2d5b09eff918e981c9e10787a5f2c500d1784f",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-M0RKdJ\\db2d5b09eff918e981c9e10787a5f2c500d1784f",
+    "imageMs": 720,
+    "error": "Error [ERR_STREAM_PREMATURE_CLOSE]: Premature close",
+    "totalMs": 3948
+  }
+]

@@ -1,0 +1,30 @@
+instance_flipt-io__flipt-f36bd61fb1cee4669de1f00e59da462bfeae8765: Pulling from scaleapi/swe-bench_pro-v2
+c6052d9879cf: Pulling fs layer
+72598515217e: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+e6b3966877d4: Pulling fs layer
+ebededf34f19: Pulling fs layer
+b6e52a9313fe: Pulling fs layer
+9454325cb9ed: Pulling fs layer
+4a06d4b21379: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+d40bd81b8bba: Download complete
+b6e52a9313fe: Download complete
+e6b3966877d4: Download complete
+9454325cb9ed: Download complete
+9454325cb9ed: Pull complete
+e6b3966877d4: Pull complete
+4a06d4b21379: Download complete
+c6052d9879cf: Download complete
+c6052d9879cf: Pull complete
+b6e52a9313fe: Pull complete
+4a06d4b21379: Pull complete
+ebededf34f19: Download complete
+72598515217e: Download complete
+72598515217e: Pull complete
+4f4fb700ef54: Pull complete
+ebededf34f19: Pull complete
+Digest: sha256:0ca138469b653773088fafc4a135a800cfecf804ec8b8b3f7572edbeb7dc9af3
+Status: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-f36bd61fb1cee4669de1f00e59da462bfeae8765
+ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-f36bd61fb1cee4669de1f00e59da462bfeae8765

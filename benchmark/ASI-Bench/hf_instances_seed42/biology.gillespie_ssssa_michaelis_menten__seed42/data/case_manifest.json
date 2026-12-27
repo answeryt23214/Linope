@@ -1,0 +1,265 @@
+{
+  "instance_token": "bundle_1dfe36b21fa8c44b",
+  "bundle_case_count": 4,
+  "bundle_conserved_totals": {
+    "enzyme_total": 4,
+    "substrate_total": 6
+  },
+  "observation_counts": {
+    "n_timepoints": 21,
+    "n_snapshot_times": 4,
+    "n_replicates": 96
+  },
+  "snapshot_times": [
+    1.92,
+    6.54354762,
+    12.24341528,
+    20.39244976
+  ],
+  "turnover_targets": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "case_index": 0,
+      "case_token": "case_ead3cacdc9d7d64c",
+      "species": [
+        "sp_4899",
+        "sp_9462",
+        "sp_7640",
+        "sp_2715"
+      ],
+      "reactions": [
+        {
+          "reactants": {
+            "sp_2715": 1
+          },
+          "products": {
+            "sp_9462": 1,
+            "sp_4899": 1
+          },
+          "rate_constant": 0.0452,
+          "id": "channel_7524"
+        },
+        {
+          "reactants": {
+            "sp_9462": 1,
+            "sp_7640": 1
+          },
+          "products": {
+            "sp_2715": 1
+          },
+          "rate_constant": 0.9481,
+          "id": "channel_7029"
+        },
+        {
+          "reactants": {
+            "sp_2715": 1
+          },
+          "products": {
+            "sp_9462": 1,
+            "sp_7640": 1
+          },
+          "rate_constant": 13.5714,
+          "id": "channel_5344"
+        }
+      ],
+      "initial_copy_numbers": {
+        "sp_9462": 4,
+        "sp_7640": 6,
+        "sp_2715": 0,
+        "sp_4899": 0
+      },
+      "time_horizon": {
+        "t_start": 0.0,
+        "t_end": 24.0
+      },
+      "notes": [
+        "Species labels are arbitrary aliases and are not semantic.",
+        "Reaction identifiers are arbitrary and reaction ordering is not semantic."
+      ]
+    },
+    {
+      "case_index": 1,
+      "case_token": "case_d9e0b4be413a9855",
+      "species": [
+        "sp_7114",
+        "sp_6179",
+        "sp_9593",
+        "sp_6748"
+      ],
+      "reactions": [
+        {
+          "reactants": {
+            "sp_6748": 1
+          },
+          "products": {
+            "sp_6179": 1,
+            "sp_9593": 1
+          },
+          "rate_constant": 0.0503,
+          "id": "channel_7770"
+        },
+        {
+          "reactants": {
+            "sp_6179": 1,
+            "sp_7114": 1
+          },
+          "products": {
+            "sp_6748": 1
+          },
+          "rate_constant": 0.3709,
+          "id": "channel_2668"
+        },
+        {
+          "reactants": {
+            "sp_6748": 1
+          },
+          "products": {
+            "sp_6179": 1,
+            "sp_7114": 1
+          },
+          "rate_constant": 2.1435,
+          "id": "channel_4998"
+        }
+      ],
+      "initial_copy_numbers": {
+        "sp_6179": 4,
+        "sp_7114": 6,
+        "sp_6748": 0,
+        "sp_9593": 0
+      },
+      "time_horizon": {
+        "t_start": 0.0,
+        "t_end": 24.0
+      },
+      "notes": [
+        "Species labels are arbitrary aliases and are not semantic.",
+        "Reaction identifiers are arbitrary and reaction ordering is not semantic."
+      ]
+    },
+    {
+      "case_index": 2,
+      "case_token": "case_3f49b6a272d29444",
+      "species": [
+        "sp_5967",
+        "sp_3047",
+        "sp_2711",
+        "sp_8270"
+      ],
+      "reactions": [
+        {
+          "reactants": {
+            "sp_8270": 1
+          },
+          "products": {
+            "sp_2711": 1,
+            "sp_3047": 1
+          },
+          "rate_constant": 0.3227,
+          "id": "channel_5842"
+        },
+        {
+          "reactants": {
+            "sp_2711": 1,
+            "sp_5967": 1
+          },
+          "products": {
+            "sp_8270": 1
+          },
+          "rate_constant": 0.1197,
+          "id": "channel_9050"
+        },
+        {
+          "reactants": {
+            "sp_8270": 1
+          },
+          "products": {
+            "sp_2711": 1,
+            "sp_5967": 1
+          },
+          "rate_constant": 5.1346,
+          "id": "channel_9956"
+        }
+      ],
+      "initial_copy_numbers": {
+        "sp_2711": 4,
+        "sp_5967": 6,
+        "sp_8270": 0,
+        "sp_3047": 0
+      },
+      "time_horizon": {
+        "t_start": 0.0,
+        "t_end": 24.0
+      },
+      "notes": [
+        "Species labels are arbitrary aliases and are not semantic.",
+        "Reaction identifiers are arbitrary and reaction ordering is not semantic."
+      ]
+    },
+    {
+      "case_index": 3,
+      "case_token": "case_80bb4ae79542b1c6",
+      "species": [
+        "sp_1751",
+        "sp_9610",
+        "sp_1123",
+        "sp_8617"
+      ],
+      "reactions": [
+        {
+          "reactants": {
+            "sp_1123": 1
+          },
+          "products": {
+            "sp_8617": 1,
+            "sp_1751": 1
+          },
+          "rate_constant": 0.4158,
+          "id": "channel_7233"
+        },
+        {
+          "reactants": {
+            "sp_8617": 1,
+            "sp_1751": 1
+          },
+          "products": {
+            "sp_1123": 1
+          },
+          "rate_constant": 0.1919,
+          "id": "channel_3950"
+        },
+        {
+          "reactants": {
+            "sp_1123": 1
+          },
+          "products": {
+            "sp_8617": 1,
+            "sp_9610": 1
+          },
+          "rate_constant": 0.231,
+          "id": "channel_3365"
+        }
+      ],
+      "initial_copy_numbers": {
+        "sp_8617": 4,
+        "sp_1751": 6,
+        "sp_1123": 0,
+        "sp_9610": 0
+      },
+      "time_horizon": {
+        "t_start": 0.0,
+        "t_end": 24.0
+      },
+      "notes": [
+        "Species labels are arbitrary aliases and are not semantic.",
+        "Reaction identifiers are arbitrary and reaction ordering is not semantic."
+      ]
+    }
+  ],
+  "notes": [
+    "This instance is a bundled family, not a single regime.",
+    "Do not infer solver choices from case order, row order, species aliases, or channel ids."
+  ]
+}

@@ -1,19 +1,8 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
 # scheduler
 
 English | [中文](README.cn.md)
 
-One scheduler for resource routing. Model cards and model execution live in
-[`model_core`](model_core/README.md). The raw memory dict is
-[`kernel/resource/memory`](../resource/memory/README.md). Which peer is chosen
-is [`kernel/load_balancing`](../load_balancing/README.md).
-
-## Contract
-
-| Entry | Role |
-|---|---|
-| `route` | Hands a body to a peer that holds the named resource kind and identity. The caller supplies the channel and the opener. |
+[Model scheduling](model_core) manages ready queues and core assignment. [Tool delivery](../runtime/process/delivery.rs) uses the caller’s explicit PID and allocates a Task in that process.
 
 `memory_space.rs` is the pointer space. `space` on a memory grant names which classes belong in the pointer. The classes are `system`, `message`, `task`, and `artifact`. The pointer is the right to enter one memory resource. `message/0` and `message/0-10` are selectors inside that resource.
 
@@ -60,8 +49,6 @@ External capabilities use `model use` and `model run` for the model, and
 `process start` plus `load tool` for tools. This directory does not know about
 sessions or Agents. Model cores live in `model_core`. A turn in `turn`
 asks once and then gives the core back.
-
-`route` refuses a missing channel and a process limit below 1. It does not take a lease. A new process, when one is required, is started by the opener the caller supplies. That opener is the existing reconciler.
 
 ## Known Limitations and Deferred Work
 

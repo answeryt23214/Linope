@@ -1,0 +1,91 @@
+{
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "scriptStart": "2026-12-22T18:46:08.907Z",
+  "firstSubmitToLastAnswerMs": 186001.124,
+  "includingKernelAndSourceMs": 205090.663,
+  "throughLastVerifierMs": 309048,
+  "scoring": "benchmark/test/swe-bench-pro.ts --replay, full workspace changes against each cached base commit. No --recount.",
+  "runs": [
+    {
+      "name": "first",
+      "epoch": "48a39ef23970471562a4ec5d2ae2fe01",
+      "cores": 1,
+      "solveMs": 101542.382,
+      "includingSetupMs": 120496.484,
+      "scoreFolder": "swe-score-4V2dTr",
+      "scoreStarted": "2026-12-23T02:49:39.5809551+08:00",
+      "scoreEnded": "2026-12-23T02:51:17.9552524+08:00",
+      "scoreScriptMs": 98375,
+      "startToGradeIncludingGapsMs": 308913.116,
+      "jobs": [
+        {
+          "q": "Q1",
+          "repo": "NodeBB/NodeBB",
+          "pid": 3,
+          "submitOffsetMs": 0,
+          "intervalMs": null,
+          "solveMs": 75822.195,
+          "modelAssignments": 13,
+          "applied": true,
+          "passed": true,
+          "testsPassed": 278,
+          "verifyMs": 46980
+        },
+        {
+          "q": "Q2",
+          "repo": "NodeBB/NodeBB",
+          "pid": 4,
+          "submitOffsetMs": 1008.305,
+          "intervalMs": 1008.305,
+          "solveMs": 83797.585,
+          "modelAssignments": 15,
+          "applied": true,
+          "passed": true,
+          "testsPassed": 35,
+          "verifyMs": 12022
+        },
+        {
+          "q": "Q3",
+          "repo": "ansible/ansible",
+          "pid": 5,
+          "submitOffsetMs": 2011.597,
+          "intervalMs": 1003.292,
+          "solveMs": 99530.785,
+          "modelAssignments": 17,
+          "applied": true,
+          "passed": true,
+          "testsPassed": 8,
+          "verifyMs": 38787
+        }
+      ]
+    },
+    {
+      "name": "repeat",
+      "epoch": "ca081617792fae511afc195861ee6c9a",
+      "cores": 1,
+      "solveMs": 78118.461,
+      "includingSetupMs": 84457.373,
+      "scoreFolder": "swe-score-XhntOx",
+      "scoreStarted": "2026-12-23T02:50:16.7030110+08:00",
+      "scoreEnded": "2026-12-23T02:51:02.3520323+08:00",
+      "scoreScriptMs": 45649,
+      "startToGradeIncludingGapsMs": 172812.529,
+      "jobs": [
+        {
+          "q": "Q1",
+          "repo": "NodeBB/NodeBB",
+          "pid": 3,
+          "submitOffsetMs": 0,
+          "intervalMs": null,
+          "solveMs": 78118.461,
+          "modelAssignments": 26,
+          "applied": true,
+          "passed": true,
+          "testsPassed": 278,
+          "verifyMs": 45031
+        }
+      ]
+    }
+  ]
+}

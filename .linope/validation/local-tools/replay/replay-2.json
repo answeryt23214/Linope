@@ -1,0 +1,112 @@
+{
+  "data": [
+    {
+      "round": 1,
+      "ms": 39,
+      "results": [
+        {
+          "name": "process_list",
+          "args": {},
+          "elapsedMs": 39,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "ms": 222,
+      "results": [
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.read"
+          },
+          "elapsedMs": 189,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.grep"
+          },
+          "elapsedMs": 200,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.list_dir"
+          },
+          "elapsedMs": 222,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "ms": 94,
+      "results": [
+        {
+          "name": "ping",
+          "args": {},
+          "elapsedMs": 52,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "ping",
+          "args": {},
+          "elapsedMs": 73,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "ping",
+          "args": {},
+          "elapsedMs": 94,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "ms": 105,
+      "results": [
+        {
+          "name": "read",
+          "args": {
+            "file_path": "lib/ansible/executor/play_iterator.py"
+          },
+          "elapsedMs": 105,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "ms": 1656,
+      "results": [
+        {
+          "name": "grep",
+          "args": {
+            "include": "*.py",
+            "path": ".",
+            "pattern": "set_(run|fail|state)_?state_for_host|set_state_for_host|set_run_state_for_host|set_fail_state_for_host"
+          },
+          "elapsedMs": 1656,
+          "expectedError": null,
+          "count": 0,
+          "expected": 0,
+          "match": true
+        }
+      ]
+    }
+  ],
+  "total": 2116
+}

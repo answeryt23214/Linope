@@ -1,0 +1,118 @@
+ELK MOVEMENT ANALYSIS - SOUTHWESTERN ALBERTA 2009
+==================================================================
+
+Raw GPS fixes: 150191
+Clean unique fixes: 150191; DOP <= 20: 149781; elevation 500-3000 m: 133299
+Elk individuals: 68; study areas: 7
+Date range: 2009-01-01 00:00:19 to 2009-12-31 23:25:48
+Study-area fix counts: {'Carbondale': 104214, 'Crowsnest': 18260, 'Whaleback': 15025, 'Waterton': 6012, 'Porcupine Hills': 2268, 'Unknown': 2155, 'Beauvais': 1847}
+
+MOVEMENT METRICS
+Valid consecutive steps (0.5-12 h): 147048
+Median step length: 0.141 km; 95th pct: 1.158 km
+Median speed: 0.060 km/h; median |turning angle|: 82.1 deg
+
+HOME RANGES (2D KDE, Gaussian kernel)
+Population KDE bandwidth: 2.00 km
+Population 95% HR: 2705.0 km2; 50% core: 394.9 km2
+Individual 95% HR median: 150.4 km2 (range 17.1-530.5)
+Individual 50% core median: 30.4 km2
+Individual median core proportion: 22.1%
+
+HOME RANGE BY INDIVIDUAL
+  id  n_fixes            area  centroid_x  centroid_y  median_elev  bandwidth_km  area95_km2  area50_km2  core_pct
+E015      147      Carbondale      -48.02      -25.58          NaN          0.80       17.13        3.96     23.13
+E017      374      Carbondale        7.78       -1.35      1439.13          0.80       28.48        6.63     23.29
+E073      576       Whaleback        5.44       42.12      1518.30          0.80       28.54        6.49     22.75
+E070      566       Whaleback        5.19       42.28      1537.79          0.80       40.79        7.43     18.22
+E090      325      Carbondale        6.99       -3.18      1500.27          0.80       43.59       12.27     28.14
+E009      372      Carbondale       11.47        5.43      1340.41          0.80       46.96        9.83     20.93
+E080      461 Porcupine Hills       25.51       28.53      1469.00          0.80       49.09       10.51     21.40
+E085      114        Waterton       34.99      -42.57      1323.00          0.80       50.19       13.58     27.05
+E023      371        Beauvais       15.02       -3.89      1265.30          0.80       54.06       13.52     25.01
+E044     1509        Waterton       35.62      -43.50      1310.30          0.80       60.40       18.51     30.65
+E066      549      Carbondale       10.25        3.64      1374.50          0.82       61.82       14.16     22.91
+E004      369      Carbondale       10.82        4.07      1374.11          0.93       70.09       13.74     19.60
+E038      370       Whaleback        9.71       42.01      1471.74          0.80       71.18       15.87     22.30
+E040      361       Whaleback       13.41       46.05      1434.58          0.80       71.58       14.25     19.90
+E079      695      Carbondale        7.24       -4.80      1467.09          0.80       71.97       17.70     24.59
+E018      656      Carbondale       11.61        4.36      1341.15          0.80       75.23       12.79     17.00
+E021     1476        Beauvais       21.68       -7.57      1304.66          0.80       84.93       22.22     26.16
+E083     1807 Porcupine Hills       34.46      -40.63      1353.00          0.80       89.03       21.01     23.60
+E016      382      Carbondale       10.94        6.01      1334.43          0.80       89.10       13.12     14.72
+E065     2420       Crowsnest      -17.74       13.97      1472.99          0.80       89.37       21.73     24.32
+E113     2935       Crowsnest      -23.73       12.78      1556.92          0.80       93.74       18.69     19.94
+E091     2526        Waterton       61.81      -57.17          NaN          0.80      102.05       23.51     23.04
+E063     1748      Carbondale        7.74       -0.74      1400.37          0.94      103.47       22.87     22.11
+E057     2557      Carbondale       10.16        2.70      1369.98          0.80      107.61       22.51     20.92
+E087     3180       Crowsnest      -18.18       16.17          NaN          0.91      114.60       24.15     21.07
+E051     2076      Carbondale        6.66       -2.29      1470.56          0.80      124.18       21.61     17.41
+E081     4214      Carbondale       32.17      -39.41      1527.48          0.80      126.92       28.42     22.39
+E111     3025      Carbondale       -7.99        2.69      1666.87          0.80      127.24       22.09     17.36
+E060     3947      Carbondale        7.13        2.34      1409.13          0.86      131.32       30.09     22.92
+E086     1623       Crowsnest      -16.36       13.95      1429.00          1.16      137.54       24.40     17.74
+E092     1863        Waterton       38.31      -43.97          NaN          0.92      138.06       30.64     22.20
+E067     2882      Carbondale        4.51        4.59      1392.42          0.80      145.39       27.17     18.69
+E077     2735      Carbondale       12.15       -3.11      1379.93          0.80      148.63       36.20     24.35
+E108     2114       Crowsnest      -25.06        5.95      1506.38          1.19      150.21       28.81     19.18
+E098     3186      Carbondale       -2.81       -2.29      1532.32          0.80      150.63       32.87     21.82
+E104     1527      Carbondale       -9.70        2.46      1685.42          0.80      153.15       31.67     20.68
+E096     2979       Crowsnest      -21.11        2.82      1564.85          1.01      153.74       29.88     19.43
+E094     3109       Whaleback      -11.72       39.98      1773.36          0.80      156.82       31.16     19.87
+E107     3134      Carbondale        5.11       -5.19      1455.18          0.99      158.32       41.86     26.44
+E103     2787      Carbondale        0.52       -5.20      1466.66          1.13      158.33       36.10     22.80
+E109     3009       Crowsnest      -23.39       13.34      1477.46          1.34      167.52       40.97     24.46
+E100     3141      Carbondale       -5.75       -8.03      1553.28          1.22      169.58       37.62     22.19
+E001     1464      Carbondale       -3.97        2.38      1510.39          0.88      173.99       38.90     22.36
+E102     2688      Carbondale      -12.63       -4.33      1730.91          0.94      177.11       26.56     15.00
+E082     4138      Carbondale        0.81        3.11      1603.45          0.80      189.16       39.76     21.02
+E074     2017      Carbondale       -0.70        0.75          NaN          0.89      193.69       42.50     21.94
+E005     1408      Carbondale        0.03       -5.44      1541.28          1.43      194.43       48.50     24.95
+E075     3938      Carbondale        3.25       -0.25          NaN          1.05      199.61       52.92     26.51
+E095     2977      Carbondale        2.89       -4.54      1534.99          0.80      205.66       32.75     15.92
+E052     3724      Carbondale        0.63       -2.18      1461.31          1.28      206.15       57.65     27.97
+E097     2739      Carbondale      -15.73       12.63      1521.80          1.10      209.06       42.52     20.34
+E003     1483      Carbondale       -2.57        1.74      1574.58          0.98      214.31       53.72     25.07
+E055     3991      Carbondale       -5.07       -3.64      1518.45          1.30      216.43       43.32     20.01
+E101     2395       Whaleback       12.43       57.10      1462.34          0.80      219.88       52.11     23.70
+E053     3238      Carbondale       -0.69       -1.74      1568.03          1.06      223.22       42.22     18.91
+E099     2205      Carbondale       -7.99       -6.72      1580.82          1.52      240.88       52.33     21.73
+E093     2861       Whaleback       -4.29       46.70      1566.86          0.80      276.19       45.92     16.63
+E105     1555       Whaleback        0.26       48.97      1808.26          1.44      303.72       66.37     21.85
+E059     3585      Carbondale        0.78       -4.94      1493.32          1.78      313.92       86.47     27.55
+E056      567      Carbondale        1.26       -5.92      1526.71          2.27      314.97       70.95     22.53
+E061     3259      Carbondale        0.98       -8.78      1548.21          1.48      314.98       73.76     23.42
+E078     3405      Carbondale        0.66       -3.80      1570.05          1.33      316.21       53.03     16.77
+E062     3552      Carbondale        0.61       -6.92      1584.72          2.17      354.70       77.42     21.83
+E114     3232       Whaleback      -21.06       32.42      1801.73          2.07      388.14      101.98     26.28
+E054     3669      Carbondale        7.81       -0.65      1399.53          2.02      389.63       99.59     25.56
+E110     3111      Carbondale       -9.97      -22.39      1589.25          2.34      426.60       83.90     19.67
+E076     3452      Carbondale       -2.63       -4.50      1599.78          2.27      525.21      118.92     22.64
+E106     4931      Carbondale       -7.66      -22.33      1489.73          1.97      530.48      114.29     21.55
+
+SPATIAL CLUSTERS (KMeans, sample=30000, k=7, silhouette=0.529)
+Clusters: 7; silhouette scores by k: {4: 0.49, 5: 0.522, 6: 0.519, 7: 0.529, 8: 0.46, 9: 0.462, 10: 0.478}
+cluster  sample_points  pct_sample  centroid_x  centroid_y  radius95_km  n_elk dominant_area  dominant_area_pct  median_elev
+     C1          10918       36.39        8.02        0.61        10.16     45    Carbondale              95.64      1375.47
+     C2           7157       23.86      -10.33       -4.20        10.40     34    Carbondale              98.21      1674.30
+     C3           4255       14.18      -21.98       14.07        12.04     14     Crowsnest              83.57      1516.38
+     C4           2453        8.18       35.71      -42.67        31.20      6      Waterton              48.27      1422.00
+     C5           2250        7.50      -10.82      -21.89        35.77     10    Carbondale              87.51      1707.36
+     C6           1540        5.13       11.35       45.12        20.97     10     Whaleback              94.09      1490.81
+     C7           1427        4.76      -17.84       39.95        14.79      4     Whaleback             100.00      1823.97
+
+ELEVATION SELECTION (use / availability; availability = 0.5 km cells)
+Chi-square: 202.2, dof=6, p=6.38e-41
+1000-1200 m: used=676 (0.005), avail=56 (0.009), ratio=0.54
+1200-1400 m: used=37597 (0.282), avail=1436 (0.241), ratio=1.17
+1400-1600 m: used=47886 (0.359), avail=2081 (0.350), ratio=1.03
+1600-1800 m: used=31417 (0.236), avail=1365 (0.229), ratio=1.03
+1800-2000 m: used=13087 (0.098), avail=809 (0.136), ratio=0.72
+2000-2200 m: used=2376 (0.018), avail=181 (0.030), ratio=0.59
+2200-2400 m: used=239 (0.002), avail=24 (0.004), ratio=0.44
+
+MEDIAN ELEVATION BY SEASON
+Winter: n=29243, median=1410 m
+Spring: n=38327, median=1398 m
+Summer: n=36661, median=1666 m
+Fall: n=29068, median=1621 m

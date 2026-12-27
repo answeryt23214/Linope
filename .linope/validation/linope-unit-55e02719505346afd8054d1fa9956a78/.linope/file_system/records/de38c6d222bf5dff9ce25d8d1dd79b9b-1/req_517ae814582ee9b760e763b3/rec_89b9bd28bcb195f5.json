@@ -1,0 +1,63 @@
+{
+  "id": "rec_89b9bd28bcb195f5",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "origin": "req_0357ea86147c4bb8",
+      "params": {
+        "file_path": "a.txt"
+      },
+      "request_id": "req_517ae814582ee9b760e763b3",
+      "target": "de38c6d222bf5dff9ce25d8d1dd79b9b-2"
+    },
+    "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+    "pid": 1,
+    "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+    "request_id": "req_517ae814582ee9b760e763b3",
+    "producer": {
+      "kind": "plugin",
+      "capability": "caller",
+      "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+      "pid": 1,
+      "request_id": "req_517ae814582ee9b760e763b3",
+      "revision": "3db53fdc43683960bd5a45894d0a5fbeee1e48f5",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "reader",
+        "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-2",
+        "pid": 2,
+        "request_id": "req_517ae814582ee9b760e763b3",
+        "policy": "allow"
+      }
+    ],
+    "revision": "3db53fdc43683960bd5a45894d0a5fbeee1e48f5"
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "caller",
+    "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+    "pid": 1,
+    "request_id": "req_517ae814582ee9b760e763b3",
+    "revision": "3db53fdc43683960bd5a45894d0a5fbeee1e48f5",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "reader",
+      "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-2",
+      "pid": 2,
+      "request_id": "req_517ae814582ee9b760e763b3",
+      "policy": "allow"
+    }
+  ],
+  "status": "committed",
+  "revision": "3db53fdc43683960bd5a45894d0a5fbeee1e48f5",
+  "relative": "de38c6d222bf5dff9ce25d8d1dd79b9b-1/req_517ae814582ee9b760e763b3/rec_89b9bd28bcb195f5.json"
+}

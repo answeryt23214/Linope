@@ -1,0 +1,16 @@
+{
+  "id": 97,
+  "start": "2026-12-24T20:10:56.841541+08:00",
+  "program": "pred_formation_energy_prediction.py",
+  "evaluator": "eval_formation_energy_prediction.py",
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\sab97\\Scripts\\python.exe",
+  "mode": "official DGL in isolated virtual environment",
+  "log": "score-639337110568416768.log",
+  "sha256": "7715a11c63e0e7d265ec0e432bdcb981a07c7204f244ed5adce69b967345ebcf",
+  "program_returncode": 1,
+  "program_s": 20.859,
+  "status": "score_error",
+  "error": "Command '['C:\\\\Users\\\\86182\\\\Desktop\\\\Linope\\\\benchmark\\\\.venv\\\\sab97\\\\Scripts\\\\python.exe', '-I', '-u', 'pred_formation_energy_prediction.py']' returned non-zero exit status 1.",
+  "end": "2026-12-24T20:11:17.703813+08:00",
+  "score_s": 20.862
+}

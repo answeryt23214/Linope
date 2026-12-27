@@ -1,0 +1,2 @@
+ scanner/redhatbase.go | 137 +++++++++++++++++++++++++++-----------------------
+ 1 file changed, 73 insertions(+), 64 deletions(-)

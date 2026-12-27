@@ -1,0 +1,767 @@
+{
+  "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+  "options": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash"
+  },
+  "prompt_hash": "6a1354ddeda2c4da0d71b26ebe014924b9c4b7a0759b6f7ff6fbf19b46524c0a",
+  "system_hash": "d4a720790d8628c3822fae662e825a77bb5a7d2d7ba534dc9f70d1a5fe550a5c",
+  "initial_tools_hash": "dd668a245e1df67ad4339ca15669b0f1ea703de94d413e0bb5c3167c6401f8ca",
+  "timing": {
+    "startUtc": "2026-12-22T18:35:12.168Z",
+    "started": "2026-12-22T18:35:18.992Z",
+    "ended": "2026-12-22T18:36:34.013Z",
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com",
+    "rc": 1,
+    "setupMs": 6824,
+    "scriptMs": 75021,
+    "includingSetupMs": 81845,
+    "requestId": "52c1d9e1-6ea0-47f1-b1b7-b858a14261c6",
+    "pid": "3",
+    "submitted": "2026-12-22T18:35:19.936Z",
+    "returned": "2026-12-22T18:36:21.535Z",
+    "solveMs": 61598,
+    "answerReceived": true,
+    "afterPredictionMs": 12466,
+    "throughScoringMs": 74250
+  },
+  "measurement": {
+    "kernel_ms": 61595.501,
+    "pre_model_ms": 14.249,
+    "model_ms": 49982.356,
+    "provider_ms": 49857.002,
+    "between_models_ms": 11598.896,
+    "non_model_ms": 11613.145,
+    "plugin_union_ms": 10760.235,
+    "plugin_dispatch_union_ms": 10813.163,
+    "plugin_sum_ms": 13761.789
+  },
+  "counts": {
+    "model_rounds": 23,
+    "tool_rounds": 22,
+    "tool_calls": 46,
+    "plugin_rounds": 14,
+    "plugin_calls": 30,
+    "kernel_calls": 16,
+    "by_tool": {
+      "process_list": 1,
+      "process_start": 6,
+      "bash": 1,
+      "list_dir": 1,
+      "pwsh": 3,
+      "grep": 11,
+      "read": 13,
+      "process_show": 9,
+      "edit": 1
+    },
+    "input_tokens": 412559,
+    "output_tokens": 9811
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "started_at": "2026-12-22T18:35:19.954472+00:00",
+      "finished_at": "2026-12-22T18:35:21.593957+00:00",
+      "model_ms": 1639.485,
+      "provider_ms": 1638.551,
+      "gap_after_model_ms": 2.58,
+      "input_tokens": 1851,
+      "output_tokens": 43,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_00f95494c43b33d4c3562ba8",
+      "tools": [
+        {
+          "ordinal": 1,
+          "name": "process_list",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "started_at": "2026-12-22T18:35:21.596537+00:00",
+      "finished_at": "2026-12-22T18:35:23.586218+00:00",
+      "model_ms": 1989.681,
+      "provider_ms": 1982.941,
+      "gap_after_model_ms": 273.944,
+      "input_tokens": 1960,
+      "output_tokens": 343,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_fce366aed63a723cf3e2c915",
+      "tools": [
+        {
+          "ordinal": 2,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.bash"
+        },
+        {
+          "ordinal": 3,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.grep"
+        },
+        {
+          "ordinal": 4,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.read"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "started_at": "2026-12-22T18:35:23.860162+00:00",
+      "finished_at": "2026-12-22T18:35:25.009852+00:00",
+      "model_ms": 1149.69,
+      "provider_ms": 1145.228,
+      "gap_after_model_ms": 381.179,
+      "input_tokens": 3353,
+      "output_tokens": 177,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_f74f2bd13fb84e12f73d59c1",
+      "tools": [
+        {
+          "ordinal": 5,
+          "name": "bash",
+          "kind": "plugin",
+          "outcome": "exit 1",
+          "plugin_ms": 378.936,
+          "dispatch_ms": 380.622,
+          "detail": "pwd && ls -la"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "started_at": "2026-12-22T18:35:25.391031+00:00",
+      "finished_at": "2026-12-22T18:35:26.614335+00:00",
+      "model_ms": 1223.304,
+      "provider_ms": 1218.455,
+      "gap_after_model_ms": 263.199,
+      "input_tokens": 4054,
+      "output_tokens": 161,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_ddeb587b86ae943c35bd136b",
+      "tools": [
+        {
+          "ordinal": 6,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.pwsh"
+        },
+        {
+          "ordinal": 7,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.list_dir"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "started_at": "2026-12-22T18:35:26.877534+00:00",
+      "finished_at": "2026-12-22T18:35:27.857576+00:00",
+      "model_ms": 980.042,
+      "provider_ms": 975.187,
+      "gap_after_model_ms": 1659.425,
+      "input_tokens": 4826,
+      "output_tokens": 157,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_8494dfb3613d09c775cc3cfb",
+      "tools": [
+        {
+          "ordinal": 8,
+          "name": "list_dir",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 5.557,
+          "dispatch_ms": 7.683,
+          "detail": ""
+        },
+        {
+          "ordinal": 9,
+          "name": "pwsh",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 1654.921,
+          "dispatch_ms": 1656.498,
+          "detail": "Get-Location; Get-ChildItem | Select-Object Name,Mode | Format-Table -AutoSize"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "started_at": "2026-12-22T18:35:29.517001+00:00",
+      "finished_at": "2026-12-22T18:35:30.612965+00:00",
+      "model_ms": 1095.964,
+      "provider_ms": 1091.354,
+      "gap_after_model_ms": 1587.479,
+      "input_tokens": 5778,
+      "output_tokens": 193,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_b67d4decfd7e63ae7b94b37c",
+      "tools": [
+        {
+          "ordinal": 10,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 635.264,
+          "dispatch_ms": 638.76,
+          "detail": "src/controllers/admin"
+        },
+        {
+          "ordinal": 11,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 1572.943,
+          "dispatch_ms": 1576.264,
+          "detail": "src"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "started_at": "2026-12-22T18:35:32.200444+00:00",
+      "finished_at": "2026-12-22T18:35:33.419316+00:00",
+      "model_ms": 1218.872,
+      "provider_ms": 1213.727,
+      "gap_after_model_ms": 484.485,
+      "input_tokens": 6307,
+      "output_tokens": 263,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_5b7a41b9b0f1fc65a47e1d64",
+      "tools": [
+        {
+          "ordinal": 12,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 464.79,
+          "dispatch_ms": 470.601,
+          "detail": "src/controllers/admin/uploads.js"
+        },
+        {
+          "ordinal": 13,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 455.784,
+          "dispatch_ms": 461.557,
+          "detail": "src/user/uploads.js"
+        },
+        {
+          "ordinal": 14,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 448.251,
+          "dispatch_ms": 453.181,
+          "detail": "src/file.js"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "started_at": "2026-12-22T18:35:33.903801+00:00",
+      "finished_at": "2026-12-22T18:35:35.369351+00:00",
+      "model_ms": 1465.55,
+      "provider_ms": 1460.192,
+      "gap_after_model_ms": 0.899,
+      "input_tokens": 6951,
+      "output_tokens": 299,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_a4efd0883c254b06936d4004",
+      "tools": [
+        {
+          "ordinal": 15,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/c0a37557183a4a4759c79ca9"
+        },
+        {
+          "ordinal": 16,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/9b3111fa3978bce5db9c8984"
+        },
+        {
+          "ordinal": 17,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/309b3d14531bfef7c9c7e60e"
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "started_at": "2026-12-22T18:35:35.370250+00:00",
+      "finished_at": "2026-12-22T18:35:37.761367+00:00",
+      "model_ms": 2391.117,
+      "provider_ms": 2385.762,
+      "gap_after_model_ms": 272.363,
+      "input_tokens": 12529,
+      "output_tokens": 504,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_cb5c75fecacfd21b690839b2",
+      "tools": [
+        {
+          "ordinal": 18,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 17.594,
+          "dispatch_ms": 20.813,
+          "detail": "src/controllers/admin/uploads.js"
+        },
+        {
+          "ordinal": 19,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 258.08,
+          "dispatch_ms": 260.993,
+          "detail": "test"
+        },
+        {
+          "ordinal": 20,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 200.102,
+          "dispatch_ms": 203.837,
+          "detail": "src/routes"
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "started_at": "2026-12-22T18:35:38.033730+00:00",
+      "finished_at": "2026-12-22T18:35:39.812051+00:00",
+      "model_ms": 1778.321,
+      "provider_ms": 1773.15,
+      "gap_after_model_ms": 252.396,
+      "input_tokens": 14113,
+      "output_tokens": 324,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_b5cb9466ecc12b55ae8bc318",
+      "tools": [
+        {
+          "ordinal": 21,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/6b5688c2b6b747b3a11f1c32"
+        },
+        {
+          "ordinal": 22,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 11.568,
+          "dispatch_ms": 14.798,
+          "detail": "src/routes/admin.js"
+        },
+        {
+          "ordinal": 23,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 237.227,
+          "dispatch_ms": 241.631,
+          "detail": "test"
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "started_at": "2026-12-22T18:35:40.064447+00:00",
+      "finished_at": "2026-12-22T18:35:41.467885+00:00",
+      "model_ms": 1403.438,
+      "provider_ms": 1397.655,
+      "gap_after_model_ms": 874.838,
+      "input_tokens": 17590,
+      "output_tokens": 222,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_3d3813606a46085a6c135654",
+      "tools": [
+        {
+          "ordinal": 24,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 9.187,
+          "dispatch_ms": 12.604,
+          "detail": "test/uploads.js"
+        },
+        {
+          "ordinal": 25,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 860.37,
+          "dispatch_ms": 863.248,
+          "detail": "src"
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "started_at": "2026-12-22T18:35:42.342723+00:00",
+      "finished_at": "2026-12-22T18:35:45.276387+00:00",
+      "model_ms": 2933.664,
+      "provider_ms": 2927.845,
+      "gap_after_model_ms": 1146.004,
+      "input_tokens": 19605,
+      "output_tokens": 745,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_9cf114c5f2bafef072d67e70",
+      "tools": [
+        {
+          "ordinal": 26,
+          "name": "pwsh",
+          "kind": "plugin",
+          "outcome": "exit 1",
+          "plugin_ms": 1142.659,
+          "dispatch_ms": 1144.902,
+          "detail": "git log -5 --oneline; git status --short"
+        },
+        {
+          "ordinal": 27,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 940.547,
+          "dispatch_ms": 944.611,
+          "detail": "src"
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "started_at": "2026-12-22T18:35:46.422391+00:00",
+      "finished_at": "2026-12-22T18:35:48.144389+00:00",
+      "model_ms": 1721.998,
+      "provider_ms": 1716.717,
+      "gap_after_model_ms": 879.615,
+      "input_tokens": 20684,
+      "output_tokens": 242,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_57c77129433987066cec3a4f",
+      "tools": [
+        {
+          "ordinal": 28,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 9.92,
+          "dispatch_ms": 13.376,
+          "detail": "src/controllers/uploads.js"
+        },
+        {
+          "ordinal": 29,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 865.385,
+          "dispatch_ms": 868.736,
+          "detail": "src"
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "started_at": "2026-12-22T18:35:49.024004+00:00",
+      "finished_at": "2026-12-22T18:35:50.779665+00:00",
+      "model_ms": 1755.661,
+      "provider_ms": 1750.15,
+      "gap_after_model_ms": 0.699,
+      "input_tokens": 21162,
+      "output_tokens": 219,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_45e1ceb5237f7f52bb2ee898",
+      "tools": [
+        {
+          "ordinal": 30,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "error",
+          "detail": "result/023a75fba6c2aee858ed2345"
+        },
+        {
+          "ordinal": 31,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "error",
+          "detail": "result/6ce3a869ad3ff2dfda314f63"
+        }
+      ]
+    },
+    {
+      "round": 15,
+      "started_at": "2026-12-22T18:35:50.780364+00:00",
+      "finished_at": "2026-12-22T18:35:52.011937+00:00",
+      "model_ms": 1231.573,
+      "provider_ms": 1225.113,
+      "gap_after_model_ms": 0.88,
+      "input_tokens": 21423,
+      "output_tokens": 184,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_6e89a19b74656ffd8a1cd95b",
+      "tools": [
+        {
+          "ordinal": 32,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/023a75fba6c2aee858ed2345"
+        },
+        {
+          "ordinal": 33,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/6ce3a869ad3ff2dfda314f63"
+        }
+      ]
+    },
+    {
+      "round": 16,
+      "started_at": "2026-12-22T18:35:52.012817+00:00",
+      "finished_at": "2026-12-22T18:35:55.346685+00:00",
+      "model_ms": 3333.868,
+      "provider_ms": 3328.173,
+      "gap_after_model_ms": 30.295,
+      "input_tokens": 25415,
+      "output_tokens": 832,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_ab48a6bab0e682f340629942",
+      "tools": [
+        {
+          "ordinal": 34,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 18.077,
+          "dispatch_ms": 21.454,
+          "detail": "test/file.js"
+        },
+        {
+          "ordinal": 35,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 13.161,
+          "dispatch_ms": 16.479,
+          "detail": "src/middleware/assert.js"
+        },
+        {
+          "ordinal": 36,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 8.305,
+          "dispatch_ms": 11.636,
+          "detail": "src/api/files.js"
+        }
+      ]
+    },
+    {
+      "round": 17,
+      "started_at": "2026-12-22T18:35:55.376980+00:00",
+      "finished_at": "2026-12-22T18:35:56.461944+00:00",
+      "model_ms": 1084.964,
+      "provider_ms": 1079.681,
+      "gap_after_model_ms": 0.782,
+      "input_tokens": 27339,
+      "output_tokens": 95,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_327208a194c0c77aa9635e9b",
+      "tools": [
+        {
+          "ordinal": 37,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/6f15551a1b0292f053d48dc4"
+        }
+      ]
+    },
+    {
+      "round": 18,
+      "started_at": "2026-12-22T18:35:56.462726+00:00",
+      "finished_at": "2026-12-22T18:36:01.308945+00:00",
+      "model_ms": 4846.219,
+      "provider_ms": 4840.395,
+      "gap_after_model_ms": 935.897,
+      "input_tokens": 28698,
+      "output_tokens": 1352,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_368822c5757a519558374aac",
+      "tools": [
+        {
+          "ordinal": 38,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 284.936,
+          "dispatch_ms": 288.66,
+          "detail": "src/user"
+        },
+        {
+          "ordinal": 39,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 14.174,
+          "dispatch_ms": 19.455,
+          "detail": "src/image.js"
+        },
+        {
+          "ordinal": 40,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 908.662,
+          "dispatch_ms": 912.965,
+          "detail": "src"
+        }
+      ]
+    },
+    {
+      "round": 19,
+      "started_at": "2026-12-22T18:36:02.244842+00:00",
+      "finished_at": "2026-12-22T18:36:04.070206+00:00",
+      "model_ms": 1825.364,
+      "provider_ms": 1819.029,
+      "gap_after_model_ms": 858.878,
+      "input_tokens": 31441,
+      "output_tokens": 307,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_e2e4b97f5254b898e6b132bd",
+      "tools": [
+        {
+          "ordinal": 41,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 9.214,
+          "dispatch_ms": 12.482,
+          "detail": "test/mocks/databasemock.js"
+        },
+        {
+          "ordinal": 42,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 844.91,
+          "dispatch_ms": 847.736,
+          "detail": "src"
+        }
+      ]
+    },
+    {
+      "round": 20,
+      "started_at": "2026-12-22T18:36:04.929084+00:00",
+      "finished_at": "2026-12-22T18:36:09.614832+00:00",
+      "model_ms": 4685.748,
+      "provider_ms": 4679.566,
+      "gap_after_model_ms": 181.124,
+      "input_tokens": 32636,
+      "output_tokens": 967,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_657e976fef7cbab76e1b9f4a",
+      "tools": [
+        {
+          "ordinal": 43,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.edit"
+        }
+      ]
+    },
+    {
+      "round": 21,
+      "started_at": "2026-12-22T18:36:09.795956+00:00",
+      "finished_at": "2026-12-22T18:36:11.771701+00:00",
+      "model_ms": 1975.745,
+      "provider_ms": 1968.878,
+      "gap_after_model_ms": 373.836,
+      "input_tokens": 34140,
+      "output_tokens": 370,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_7c095546db5a08911e9315a4",
+      "tools": [
+        {
+          "ordinal": 44,
+          "name": "edit",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 357.363,
+          "dispatch_ms": 367.79,
+          "detail": "src/controllers/admin/uploads.js"
+        }
+      ]
+    },
+    {
+      "round": 22,
+      "started_at": "2026-12-22T18:36:12.145537+00:00",
+      "finished_at": "2026-12-22T18:36:17.129474+00:00",
+      "model_ms": 4983.937,
+      "provider_ms": 4977.46,
+      "gap_after_model_ms": 1137.517,
+      "input_tokens": 34549,
+      "output_tokens": 1162,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_e6cfcdc4b983e50dcea2ee51",
+      "tools": [
+        {
+          "ordinal": 45,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 7.492,
+          "dispatch_ms": 11.106,
+          "detail": "src/controllers/admin/uploads.js"
+        },
+        {
+          "ordinal": 46,
+          "name": "pwsh",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 1126.41,
+          "dispatch_ms": 1128.322,
+          "detail": "node --check src/controllers/admin/uploads.js; if (Test-Path node_modules) { Write-Output 'node_modules present' } else { Write-Output 'node_modules m"
+        }
+      ]
+    },
+    {
+      "round": 23,
+      "started_at": "2026-12-22T18:36:18.266991+00:00",
+      "finished_at": "2026-12-22T18:36:21.535142+00:00",
+      "model_ms": 3268.151,
+      "provider_ms": 3261.793,
+      "gap_after_model_ms": 0.582,
+      "input_tokens": 36155,
+      "output_tokens": 650,
+      "finish_reason": "stop",
+      "model_request_id": "req_b045ef31aa4c65302978b76d",
+      "tools": []
+    }
+  ]
+}

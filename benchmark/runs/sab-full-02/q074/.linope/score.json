@@ -1,0 +1,35 @@
+{
+  "instance_id": 74,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 88",
+    "[FINAL SCORE]: 82",
+    "[FINAL SCORE]: 89"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "三个年份的冰川轮廓、退缩方向和 0–300 色标吻合，随机模拟下局部边界、显示范围有差异。",
+  "figures": [
+    {
+      "expected": "pred_results/oggm_plotting_glacier_area_and_thickness_change_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q074\\pred_results\\oggm_plotting_glacier_area_and_thickness_change_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\oggm_plotting_glacier_area_and_thickness_change_gold.png",
+      "samples": [
+        88,
+        82,
+        89
+      ],
+      "score": 86.33333333333333,
+      "pred_sha256": "92432e1e75ce8e24ead037a67c700e58bcf59875940e260999bce2400e591684",
+      "ref_sha256": "8da5637c1beec6179448e014091f8d1d34317f18a669ea9b48769d2581bd4e94"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    88,
+    82,
+    89
+  ],
+  "score": 86.33333333333333
+}

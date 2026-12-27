@@ -30,3 +30,7 @@ dist/
 
 # Temporary migration verification outputs
 .migration-work/
+
+# Built LP packages and extract cache
+plugins/
+.lp-cache/

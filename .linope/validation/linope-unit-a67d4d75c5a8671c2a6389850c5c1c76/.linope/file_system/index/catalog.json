@@ -1,0 +1,132 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-a67d4d75c5a8671c2a6389850c5c1c76\\.linope/file_system\\index\\catalog.json",
+  "next_order": 5,
+  "requests": [
+    {
+      "pid": 1,
+      "instance_id": "b421ae198a036bea0db1fa1ccc0262f1-1",
+      "kernel_epoch": "b421ae198a036bea0db1fa1ccc0262f1",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_612bd98e39eb4d46",
+      "status": "cancelled",
+      "archive": "pending",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "req_af089cff2a8d1b09fb978567"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 4,
+      "started_at": "2026-12-23T17:00:32.354361+00:00",
+      "dispatched_at": "2026-12-23T17:00:32.354396+00:00",
+      "finished_at": "2026-12-23T17:00:32.355432+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 1,
+      "duration_ms": 1,
+      "root_request_id": "turn",
+      "reply_status": "received",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "b421ae198a036bea0db1fa1ccc0262f1",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "req_af089cff2a8d1b09fb978567",
+      "status": "cancelled",
+      "archive": "pending",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 1,
+          "instance_id": "b421ae198a036bea0db1fa1ccc0262f1-1",
+          "task_id": "1",
+          "request_id": "req_612bd98e39eb4d46"
+        }
+      ],
+      "order": 5,
+      "started_at": "2026-12-23T17:00:32.352102+00:00",
+      "dispatched_at": "2026-12-23T17:00:32.352384+00:00",
+      "finished_at": "2026-12-23T17:00:32.356555+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 4,
+      "duration_ms": 4,
+      "input_record_id": "rec_9590db1232773a82",
+      "root_request_id": "turn",
+      "reply_status": "received",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_9aafa5c6ebafab36",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "b421ae198a036bea0db1fa1ccc0262f1",
+      "request_id": "turn",
+      "task_id": "",
+      "method": "model.run",
+      "role": "request",
+      "capability": "b421ae198a036bea0db1fa1ccc0262f1-1",
+      "producer_kind": "model",
+      "revision": "",
+      "status": "pending",
+      "relative": "batch_448a8f8a796a8bae/00000000/rec_9aafa5c6ebafab36.json",
+      "order": 1,
+      "depends_on": []
+    },
+    {
+      "id": "rec_9590db1232773a82",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "b421ae198a036bea0db1fa1ccc0262f1",
+      "request_id": "req_af089cff2a8d1b09fb978567",
+      "task_id": "",
+      "method": "model",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "",
+      "status": "pending",
+      "relative": "batch_448a8f8a796a8bae/00000001/rec_9590db1232773a82.json",
+      "order": 2,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "provider",
+          "instance_id": "b421ae198a036bea0db1fa1ccc0262f1-1",
+          "pid": 1,
+          "request_id": "req_af089cff2a8d1b09fb978567",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_bc94f54a04658ee4",
+      "pid": 1,
+      "instance_id": "b421ae198a036bea0db1fa1ccc0262f1-1",
+      "kernel_epoch": "b421ae198a036bea0db1fa1ccc0262f1",
+      "request_id": "req_af089cff2a8d1b09fb978567",
+      "task_id": "",
+      "method": "",
+      "role": "error",
+      "capability": "provider",
+      "producer_kind": "model",
+      "revision": "",
+      "status": "pending",
+      "relative": "batch_448a8f8a796a8bae/00000002/rec_bc94f54a04658ee4.json",
+      "order": 3,
+      "depends_on": []
+    }
+  ]
+}

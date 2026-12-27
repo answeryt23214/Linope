@@ -1,0 +1,52 @@
+{
+  "16": {
+    "program": "pred_compound_filter.py",
+    "program_hash": "3bd19cd9865b597e19be7ad2b75bb8d194e61b992fd904ac73390667cc16bde7",
+    "answer_hash": "17e37dd9498665748118d83af4002da0b72a9aa2abb036949448e616da9029a5",
+    "events_hash": "91792a5b72dd9d51053f82c75fcd5cc7ea5346998ce0f2c0dce782640f4bf3fd",
+    "old_log": "score-639337193408537643.log",
+    "old_log_hash": "09cd805ddd6b4ad30f3c8801099b819fba3d5c1db6ea5153b04f113638cd1d5d",
+    "old_eval": "eval-1sea6lkg",
+    "evaluator_hash": "216935482b08427dc5c713f4c4b0a83f46eb637846c7f847cfab44cf270bf873"
+  },
+  "18": {
+    "program": "pred_DILI_models_ECFP_RF.py",
+    "program_hash": "f52d9d42718d57c3b9ec9f5a4a4d808e48f14c2b78987933167e9a63669880b9",
+    "answer_hash": "907ad37f85b0fa25823ff799c2b2b5035d1579a27e33664c05c80a248ccc2056",
+    "events_hash": "0da2dce852dbfc3f4978fcfe9c2338546c332ef8e33718fcffa01ece5b44f141",
+    "old_log": "score-639337200074233037.log",
+    "old_log_hash": "c315ac1ecf70974dbad6dc040751f1bcc913ccafda4a1924aa4f14726774b1c7",
+    "old_eval": "eval-cmeamf0l",
+    "evaluator_hash": "dde640c8f94430eaa7b2ba2cb3b3d1be4bc4726ac98f73d69c1ef3ffaeebd03e"
+  },
+  "21": {
+    "program": "pred_deforestation.py",
+    "program_hash": "2aacc244c43934c76ac405aa361203df41b9aed647234b2205c4ba40aa874052",
+    "answer_hash": "66cd2495928ddc6f514365cede8d9b81ac2577e34401099cfda2b36cdca0f29c",
+    "events_hash": "1dd09e24dc3a9ac00736bf62fea1eb357856c5691a30e68ff3205601476f6a20",
+    "old_log": "score-639337209411527221.log",
+    "old_log_hash": "39d3f4dbdb3956c02ffe3f34383df3d7f027728d1eebdfab385300490fe8df70",
+    "old_eval": "eval-dp_z8mh9",
+    "evaluator_hash": "c1b2ca7c15c1f2b4ba3520e9d89e35a5656a1c98e63cfac58f63221b46f49819"
+  },
+  "95": {
+    "program": "pred_synthetic_feasibility_modeling.py",
+    "program_hash": "5b275fd03ddab697caffcb3474663d58c7e60fbc16db54e57a4ab292c7f92d9c",
+    "answer_hash": "e32a5b578adf14b05a84ca3ff334212602204733be856651788d12108afa5026",
+    "events_hash": "5255ecdc65a1ff4c5a38dd400df979b7c98e416a9e137326ab849f0f50aa1531",
+    "old_log": "score-639337551783326581.log",
+    "old_log_hash": "6c13365f8ffd5e9b7efd9fa3f553f825fa2af7151609e9ede03945d458f06117",
+    "old_eval": "eval-unv2vc6u",
+    "evaluator_hash": "35e0c5ef3a92fa58b9d6ee6100652f2ea4f1057bbfaab725af5dd175cbaab34f"
+  },
+  "97": {
+    "program": "pred_formation_energy_prediction.py",
+    "program_hash": "8a17ff0b134a3095d0094a0dda310315dc6b7d683508032972bc09d671e2c9c5",
+    "answer_hash": "6ded09b4f0aff1b32dae93985a1a074c97f15a546f628f0211fa4ee2ff7a97f6",
+    "events_hash": "d22a327d2d89254e85f3d12266164868e854e577504f4f017c7a8b7d7c71857b",
+    "old_log": "score-639337565856020718.log",
+    "old_log_hash": "77e6385b7b3949db20e8993382ea9c0526f5a3141040d2c805a6e660b3d8d265",
+    "old_eval": "eval-69v3_c5f",
+    "evaluator_hash": "aee98aa394bf52b805ae26b3b72cf2829a92f2a219048d7caf0121d84ed78776"
+  }
+}

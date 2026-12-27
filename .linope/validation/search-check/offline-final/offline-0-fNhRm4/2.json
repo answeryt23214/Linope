@@ -1,0 +1,23 @@
+{
+  "i": 0,
+  "k": 2,
+  "name": "glob",
+  "body": {
+    "pattern": "src/database/*/sorted.js"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 17705,
+  "result": {
+    "success": true,
+    "path": ".",
+    "files": [
+      "src/database/mongo/sorted.js",
+      "src/database/postgres/sorted.js",
+      "src/database/redis/sorted.js"
+    ],
+    "count": 3,
+    "total": 3,
+    "truncated": false
+  }
+}

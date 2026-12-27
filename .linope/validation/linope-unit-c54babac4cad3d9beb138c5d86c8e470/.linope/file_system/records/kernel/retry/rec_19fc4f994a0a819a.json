@@ -1,0 +1,61 @@
+{
+  "id": "rec_19fc4f994a0a819a",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "retry",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "selector": "",
+        "with_model": false
+      },
+      "params": "same",
+      "request_id": "retry",
+      "target": "eb8eec04f030020daab557f8ac899ee4-1"
+    },
+    "kernel_epoch": "eb8eec04f030020daab557f8ac899ee4",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "retry",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "retry",
+      "revision": "de7f2ebaa9a9906c0955c2012239fca09eb37b77",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "test",
+        "instance_id": "eb8eec04f030020daab557f8ac899ee4-1",
+        "pid": 1,
+        "request_id": "retry",
+        "policy": "allow"
+      }
+    ],
+    "revision": "de7f2ebaa9a9906c0955c2012239fca09eb37b77"
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "retry",
+    "revision": "de7f2ebaa9a9906c0955c2012239fca09eb37b77",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "test",
+      "instance_id": "eb8eec04f030020daab557f8ac899ee4-1",
+      "pid": 1,
+      "request_id": "retry",
+      "policy": "allow"
+    }
+  ],
+  "status": "committed",
+  "revision": "de7f2ebaa9a9906c0955c2012239fca09eb37b77",
+  "relative": "kernel/retry/rec_19fc4f994a0a819a.json"
+}

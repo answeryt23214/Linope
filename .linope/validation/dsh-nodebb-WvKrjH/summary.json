@@ -1,0 +1,45 @@
+{
+  "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "results": [
+    {
+      "index": 0,
+      "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+      "repo": "NodeBB/NodeBB",
+      "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+      "model": "deepseek-flash",
+      "version": "0.3.0-rc.4",
+      "toolCounts": {
+        "pwsh": 3,
+        "grep": 2,
+        "read": 8,
+        "apply_patch": 1
+      },
+      "calls": 14,
+      "official": {
+        "reward": 0,
+        "applies": false,
+        "failToPass": {
+          "total": 1,
+          "passed": 0,
+          "missing": [
+            "test/database/sorted.js | Test database | Sorted Set methods | sortedSetsCardSum() | should work with min/max"
+          ]
+        },
+        "passToPass": {
+          "total": 277,
+          "passed": 277,
+          "missing": []
+        }
+      },
+      "correct": false,
+      "generationMs": 45012,
+      "verificationMs": 46743,
+      "elapsedMs": 91755
+    }
+  ]
+}

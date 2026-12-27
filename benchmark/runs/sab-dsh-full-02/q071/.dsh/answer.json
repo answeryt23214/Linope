@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-48907f26-56c2-4712-8746-9df2c36e4e62",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Created and ran the standalone script `pred_train_thingseeg2_linear.py`.\n\n- **Model:** Ridge regression with mean-centered features mapping flattened Subject 01 EEG (17 channels × 200 time points) to Subject 03 EEG, using chunked normal equations.\n- **Training data:** `benchmark/datasets/thingseeg2/train/sub01.npy` and `sub03.npy`\n- **Test input:** `benchmark/datasets/thingseeg2/test/sub01.npy`\n- **Output:** `pred_results/linear_sub01tosub03_pred.npy`\n  - Shape: `(17, 200, 200)` (channels × test trials × time points)\n  - Dtype: `float64`\n  - All values finite\n  - Summary: mean `-1.97e-06`, std `3.09e-06`",
+  "instance_id": 71,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

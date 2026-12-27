@@ -1,0 +1,27 @@
+[
+  {
+    "case_id": "case_00",
+    "ci_init_pa": 6.17306046525,
+    "forcing_index": 12
+  },
+  {
+    "case_id": "case_01",
+    "ci_init_pa": 18.51918139575,
+    "forcing_index": 12
+  },
+  {
+    "case_id": "case_02",
+    "ci_init_pa": 33.951832558875005,
+    "forcing_index": 12
+  },
+  {
+    "case_id": "case_03",
+    "ci_init_pa": 55.55754418725,
+    "forcing_index": 12
+  },
+  {
+    "case_id": "case_04",
+    "ci_init_pa": 67.90366511775001,
+    "forcing_index": 12
+  }
+]

@@ -1,0 +1,7 @@
+Validation AUC (base models): 0.9089
+Saved predictions to pred_results\aai_preds.csv
+{
+  "instance_id": 15,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': True}"
+}

@@ -11,6 +11,7 @@ pub struct ResourceContract {
     pub name: String,
     pub required_identity_keys: Vec<String>,
     pub allow_shared: bool,
+    pub operations: Vec<String>,
     pub open: Option<Open>,
     pub close: Option<Close>,
 }
@@ -20,9 +21,14 @@ impl ResourceContract {
             name: name.into(),
             required_identity_keys: keys.iter().map(|s| (*s).into()).collect(),
             allow_shared: true,
+            operations: Vec::new(),
             open: None,
             close: None,
         }
+    }
+    pub fn with_operations(mut self, operations: &[&str]) -> Self {
+        self.operations = operations.iter().map(|item| (*item).into()).collect();
+        self
     }
 }
 
@@ -34,13 +40,26 @@ impl Default for ResourceRegistry {
         let mut registry = Self {
             contracts: BTreeMap::new(),
         };
-        for (name, key) in [
-            ("memory", "scope"),
-            ("tool", "id"),
-            ("sandbox", "root"),
-            ("network", "channel"),
+        for (name, key, operations) in [
+            (
+                "memory",
+                "scope",
+                &["read", "append", "update", "delete"][..],
+            ),
+            ("tool", "id", &["discover", "call"][..]),
+            ("sandbox", "root", &["resolve"][..]),
+            ("network", "channel", &["send", "receive", "subscribe"][..]),
+            (
+                "file",
+                "root",
+                &["read", "write", "list", "stat", "mkdir"][..],
+            ),
+            ("secret", "name", &["resolve"][..]),
+            ("model", "id", &["discover", "call"][..]),
+            ("process", "id", &["view", "start", "stop"][..]),
+            ("terminal", "id", &["open", "read", "send", "close"][..]),
         ] {
-            let mut contract = ResourceContract::new(name, &[key]);
+            let mut contract = ResourceContract::new(name, &[key]).with_operations(operations);
             if name == "memory" {
                 contract.open = Some(Arc::new(|identity| {
                     Ok(super::memory::state::open_state(identity))
@@ -100,6 +119,15 @@ impl ResourceRegistry {
             return Err(KernelError::value(format!(
                 "{} cannot be shared",
                 contract.name
+            )));
+        }
+        Ok(())
+    }
+    pub fn validate_operation(&self, kind: &str, operation: &str) -> Result<()> {
+        let contract = self.require(kind)?;
+        if operation.is_empty() || !contract.operations.iter().any(|item| item == operation) {
+            return Err(KernelError::permission(format!(
+                "Operation is not declared for {kind}: {operation}"
             )));
         }
         Ok(())

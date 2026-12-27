@@ -1,0 +1,177 @@
+diff --git a/scanner/redhatbase.go b/scanner/redhatbase.go
+index e63878e..21e3399 100644
+--- a/scanner/redhatbase.go
++++ b/scanner/redhatbase.go
+@@ -577,44 +577,26 @@ func (o *redhatBase) parseInstalledPackages(stdout string) (models.Packages, mod
+ func (o *redhatBase) parseInstalledPackagesLine(line string) (*models.Package, *models.SrcPackage, error) {
+ 	switch fields := strings.Fields(line); len(fields) {
+ 	case 6, 7:
+-		sp, err := func() (*models.SrcPackage, error) {
+-			switch fields[5] {
+-			case "(none)":
+-				return nil, nil
+-			default:
+-				n, v, r, err := splitFileName(fields[5])
+-				if err != nil {
+-					return nil, xerrors.Errorf("Failed to parse source rpm file. err: %w", err)
+-				}
+-				return &models.SrcPackage{
+-					Name: n,
+-					Version: func() string {
+-						switch fields[1] {
+-						case "0", "(none)":
+-							return fmt.Sprintf("%s-%s", v, r)
+-						default:
+-							return fmt.Sprintf("%s:%s-%s", fields[1], v, r)
+-						}
+-					}(),
++		var sp *models.SrcPackage
++		var srcVer string
++		if fields[5] != "(none)" {
++			n, v, r, err := splitFileName(fields[5])
++			if err != nil {
++				o.warns = append(o.warns, xerrors.Errorf("Failed to parse sourcepkg. err: %w", xerrors.Errorf("Failed to parse source rpm file. err: %w", err)))
++			} else {
++				srcVer = v
++				sp = &models.SrcPackage{
++					Name:        n,
++					Version:     formatSrcVersion(fields[1], v, r),
+ 					Arch:        "src",
+ 					BinaryNames: []string{fields[0]},
+-				}, nil
++				}
+ 			}
+-		}()
+-		if err != nil {
+-			return nil, nil, xerrors.Errorf("Failed to parse sourcepkg. err: %w", err)
+ 		}
+ 
+ 		return &models.Package{
+-			Name: fields[0],
+-			Version: func() string {
+-				switch fields[1] {
+-				case "0", "(none)":
+-					return fields[2]
+-				default:
+-					return fmt.Sprintf("%s:%s", fields[1], fields[2])
+-				}
+-			}(),
++			Name:    fields[0],
++			Version: formatBinaryVersion(fields[1], fields[2], srcVer),
+ 			Release: fields[3],
+ 			Arch:    fields[4],
+ 			ModularityLabel: func() string {
+@@ -632,44 +614,26 @@ func (o *redhatBase) parseInstalledPackagesLine(line string) (*models.Package, *
+ func (o *redhatBase) parseInstalledPackagesLineFromRepoquery(line string) (*models.Package, *models.SrcPackage, error) {
+ 	switch fields := strings.Fields(line); len(fields) {
+ 	case 7:
+-		sp, err := func() (*models.SrcPackage, error) {
+-			switch fields[5] {
+-			case "(none)":
+-				return nil, nil
+-			default:
+-				n, v, r, err := splitFileName(fields[5])
+-				if err != nil {
+-					return nil, xerrors.Errorf("Failed to parse source rpm file. err: %w", err)
+-				}
+-				return &models.SrcPackage{
+-					Name: n,
+-					Version: func() string {
+-						switch fields[1] {
+-						case "0", "(none)":
+-							return fmt.Sprintf("%s-%s", v, r)
+-						default:
+-							return fmt.Sprintf("%s:%s-%s", fields[1], v, r)
+-						}
+-					}(),
++		var sp *models.SrcPackage
++		var srcVer string
++		if fields[5] != "(none)" {
++			n, v, r, err := splitFileName(fields[5])
++			if err != nil {
++				o.warns = append(o.warns, xerrors.Errorf("Failed to parse sourcepkg. err: %w", xerrors.Errorf("Failed to parse source rpm file. err: %w", err)))
++			} else {
++				srcVer = v
++				sp = &models.SrcPackage{
++					Name:        n,
++					Version:     formatSrcVersion(fields[1], v, r),
+ 					Arch:        "src",
+ 					BinaryNames: []string{fields[0]},
+-				}, nil
++				}
+ 			}
+-		}()
+-		if err != nil {
+-			return nil, nil, xerrors.Errorf("Failed to parse sourcepkg. err: %w", err)
+ 		}
+ 
+ 		return &models.Package{
+-			Name: fields[0],
+-			Version: func() string {
+-				switch fields[1] {
+-				case "0", "(none)":
+-					return fields[2]
+-				default:
+-					return fmt.Sprintf("%s:%s", fields[1], fields[2])
+-				}
+-			}(),
++			Name:    fields[0],
++			Version: formatBinaryVersion(fields[1], fields[2], srcVer),
+ 			Release: fields[3],
+ 			Arch:    fields[4],
+ 			Repository: func() string {
+@@ -708,9 +672,54 @@ func splitFileName(filename string) (name, ver, rel string, err error) {
+ 	ver = filename[verIndex+1 : relIndex]
+ 
+ 	name = filename[:verIndex]
++	if epochIndex := strings.Index(name, ":"); epochIndex != -1 {
++		ver = fmt.Sprintf("%s:%s", name[:epochIndex], ver)
++		name = name[epochIndex+1:]
++	}
+ 	return name, ver, rel, nil
+ }
+ 
++func normalizeEpoch(epoch string) string {
++	switch epoch {
++	case "", "0", "(none)":
++		return ""
++	default:
++		return epoch
++	}
++}
++
++func splitEpochVersion(ver string) (epoch, version string) {
++	if i := strings.Index(ver, ":"); i != -1 {
++		return ver[:i], ver[i+1:]
++	}
++	return "", ver
++}
++
++func formatBinaryVersion(fieldsEpoch, fieldsVer, srcVer string) string {
++	epoch := normalizeEpoch(fieldsEpoch)
++	if epoch == "" {
++		if srcEpoch, _ := splitEpochVersion(srcVer); srcEpoch != "" {
++			epoch = normalizeEpoch(srcEpoch)
++		}
++	}
++	if epoch == "" {
++		return fieldsVer
++	}
++	return fmt.Sprintf("%s:%s", epoch, fieldsVer)
++}
++
++func formatSrcVersion(fieldsEpoch, fileVer, fileRel string) string {
++	epoch := normalizeEpoch(fieldsEpoch)
++	fileEpoch, ver := splitEpochVersion(fileVer)
++	if epoch == "" {
++		epoch = normalizeEpoch(fileEpoch)
++	}
++	if epoch == "" {
++		return fmt.Sprintf("%s-%s", ver, fileRel)
++	}
++	return fmt.Sprintf("%s:%s-%s", epoch, ver, fileRel)
++}
++
+ func (o *redhatBase) parseRpmQfLine(line string) (pkg *models.Package, ignored bool, err error) {
+ 	for _, suffix := range []string{
+ 		"Permission denied",

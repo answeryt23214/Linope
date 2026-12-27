@@ -50,26 +50,54 @@ fn journal_preserves_lines_and_activity_reuse_drops_only_target_pid() {
 }
 
 #[test]
-fn offline_log_filters_a_pid_and_reports_missing_journals() {
+fn workspace_log_filters_a_pid_and_reports_missing_journals() {
     let folder = crate::test_support::Temp::new();
-    let mut runtime = crate::command::runtime::KernelRuntime::new(
-        folder.0.clone(),
-        folder.0.clone(),
-        std::sync::Arc::new(crate::command::events::NullEventSink),
-    )
-    .unwrap();
+    let read = |pid| crate::trace::journal::read(&folder.0, pid);
+    assert_eq!(read(None).unwrap_err().code, "FileNotFoundError");
+    let journal = Journal::new(journal_path(&folder.0));
+    for value in [
+        json!({"kind":"line","text":"list"}),
+        json!({"kind":"model","pid":7,"instance_id":"old-7","text":"previous"}),
+        json!({"kind":"model","pid":7,"instance_id":"current-7","text":"A"}),
+        json!({"kind":"model","pid":8,"text":"B"}),
+    ] {
+        journal.append(value.as_object().unwrap().clone()).unwrap();
+    }
+    assert_eq!(read(None).unwrap().as_array().unwrap().len(), 4);
+    let rows = read(Some((7, "current-7"))).unwrap();
+    assert_eq!(rows.as_array().unwrap().len(), 1);
+    assert_eq!(rows[0]["text"], "A");
     assert_eq!(
-        runtime.execute("log").unwrap_err().code,
-        "FileNotFoundError"
+        read(Some((9, "current-9"))).unwrap_err().code,
+        "LookupError"
     );
-    runtime.journal(json!({"kind":"line","text":"list"}));
-    runtime.journal(json!({"kind":"model","pid":7,"text":"A"}));
-    runtime.journal(json!({"kind":"model","pid":8,"text":"B"}));
-    assert_eq!(runtime.execute("log").unwrap().as_array().unwrap().len(), 3);
-    assert_eq!(
-        runtime.execute("log 7").unwrap().as_array().unwrap().len(),
-        1
+}
+
+#[test]
+fn diagnostic_volumes_rotate_without_rewriting_closed_files() {
+    let folder = crate::test_support::Temp::new();
+    let root = folder.0.join(".linope/file_system");
+    let log = crate::trace::journal::DiagnosticLog::open_with_limit(&root, "epoch1", 400).unwrap();
+    for i in 0..40 {
+        log.record(
+            "debug",
+            "kernel",
+            "tick",
+            serde_json::json!({"n": i}).as_object().unwrap().clone(),
+        );
+    }
+    let volumes = log.volumes().unwrap();
+    assert!(volumes.len() >= 3);
+    let first = std::fs::read_to_string(&volumes[0]).unwrap();
+    log.record(
+        "error",
+        "kernel",
+        "after",
+        serde_json::json!({}).as_object().unwrap().clone(),
     );
-    assert_eq!(runtime.execute("log 9").unwrap_err().code, "LookupError");
-    assert!(runtime.execute("log nope").is_err());
+    assert_eq!(std::fs::read_to_string(&volumes[0]).unwrap(), first);
+    let (rows, _, damaged, missing) =
+        crate::trace::journal::read_range(&volumes[0], 0, 10_000, 50).unwrap();
+    assert!(!rows.is_empty());
+    assert!(!damaged && !missing);
 }

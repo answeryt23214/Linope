@@ -1,0 +1,26 @@
+{
+  "i": 1,
+  "k": 5,
+  "name": "grep",
+  "body": {
+    "path": "src/controllers/admin/uploads.js",
+    "pattern": "invalid-path"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 184,
+  "result": {
+    "success": true,
+    "path": "src/controllers/admin/uploads.js",
+    "matches": {
+      "uploads.js": [
+        {
+          "line": 21,
+          "text": "\t\treturn next(new Error('[[error:invalid-path]]'));"
+        }
+      ]
+    },
+    "count": 1,
+    "truncated": false
+  }
+}

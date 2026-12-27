@@ -1,0 +1,38 @@
+{
+  "id": "rec_c9f5fee7a08c7ed5",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "history",
+    "method": "tool",
+    "params": {
+      "text": "private"
+    },
+    "kernel_epoch": "f5152346bafb4f159235af4c6df880a1",
+    "pid": 1,
+    "instance_id": "f5152346bafb4f159235af4c6df880a1-1",
+    "request_id": "history",
+    "producer": {
+      "kind": "plugin",
+      "capability": "alpha",
+      "instance_id": "f5152346bafb4f159235af4c6df880a1-1",
+      "pid": 1,
+      "request_id": "history",
+      "revision": "2873a83cd491ab8e3a05a4ce786d83a823c6ac9a",
+      "policy": "allow"
+    },
+    "revision": "2873a83cd491ab8e3a05a4ce786d83a823c6ac9a"
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "alpha",
+    "instance_id": "f5152346bafb4f159235af4c6df880a1-1",
+    "pid": 1,
+    "request_id": "history",
+    "revision": "2873a83cd491ab8e3a05a4ce786d83a823c6ac9a",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "2873a83cd491ab8e3a05a4ce786d83a823c6ac9a",
+  "relative": "batch_3d10e1dbd462340e/00000000/rec_c9f5fee7a08c7ed5.json"
+}

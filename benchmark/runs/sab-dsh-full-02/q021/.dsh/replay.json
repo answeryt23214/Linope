@@ -1,0 +1,73 @@
+{
+  "id": 21,
+  "attempt": 1,
+  "start": "2026-12-25T03:07:36.741007+08:00",
+  "program": "pred_deforestation.py",
+  "sha256": "2aacc244c43934c76ac405aa361203df41b9aed647234b2205c4ba40aa874052",
+  "answer_sha256": "66cd2495928ddc6f514365cede8d9b81ac2577e34401099cfda2b36cdca0f29c",
+  "environment": {
+    "python": "3.13.2",
+    "packages": {
+      "duckdb": "2.0.1"
+    }
+  },
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "settings": {
+    "HOME": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\spatial-home",
+    "USERPROFILE": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\spatial-home",
+    "HOMEDRIVE": "C:",
+    "HOMEPATH": "\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\spatial-home"
+  },
+  "eval_folder": "eval-retry1",
+  "log": "score-639337360561591936.log",
+  "evaluator": "eval_deforestation.py",
+  "eval_script_sha256": "c1b2ca7c15c1f2b4ba3520e9d89e35a5656a1c98e63cfac58f63221b46f49819",
+  "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff",
+  "pid": 17892,
+  "program_returncode": 0,
+  "program_s": 337.908,
+  "status": "scored",
+  "success": 0,
+  "end": "2026-12-25T03:13:16.360265+08:00",
+  "score_s": 339.619,
+  "metrics": {
+    "submitted_number": 47.5138371252,
+    "reference_fraction": 0.47930037874074766,
+    "relative_error": 98.13164944712075,
+    "threshold": 0.05,
+    "diagnostic_only_relative_error_after_unit_conversion": 0.008683505528792615
+  },
+  "reason_zh": "DuckDB 空间扩展已加载。程序写入百分数 47.513837，参考文件写入小数 0.479300（47.9300%）。官方脚本直接比较原值，超过 5% 的相对误差上限。仅作诊断，若统一单位，相对误差为 0.8684%。未改动提交值或判分。",
+  "output_sha256": {
+    "deforestation_rate.csv": "37f250735c3c90fdb1f732d5f4c28a5d2f5e4b5b3748625d57ca8a90c57f3a39"
+  },
+  "previous_timing": {
+    "id": "21",
+    "status": "score_error",
+    "success": "",
+    "start": "2026-12-24T14:55:41.1527221+08:00",
+    "end": "2026-12-24T15:40:06.0836037+08:00",
+    "answer_s": "2663.201",
+    "score_s": "1.722",
+    "total_s": "2664.931",
+    "workspace": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-full-02\\q021"
+  },
+  "current_timing": {
+    "id": "21",
+    "status": "scored",
+    "success": "0",
+    "start": "2026-12-24T14:55:41.1527221+08:00",
+    "end": "2026-12-25T03:13:16.360265+08:00",
+    "answer_s": "2663.201",
+    "score_s": "339.619",
+    "total_s": "3002.828",
+    "workspace": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-full-02\\q021"
+  },
+  "previous_log": "score-639337209411527221.log",
+  "previous_eval": "eval-dp_z8mh9",
+  "original_submission": true,
+  "score_log_sha256": "6f7e132f054f26602b3fbcd7780a8963a9aae364f5588d2584c7632e00934f26",
+  "score_sha256": "161c166cee1c345c39ae75d8f702de6144cc5152bd6851d3cdcbdd4ea143143e",
+  "timing_note": "Start and answer_s refer to the original submission. End and score_s refer to the completed replay. Total excludes the superseded score and idle interval."
+}

@@ -1,0 +1,719 @@
+{
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe50-RLY7BA\\install\\.linope\\validation\\swe-score-o2ogEP',
+  revision: '66f92766bba642462d4bbe5479e83f91f9211862',
+  replay: false
+}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 681B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:24-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/rust:1.94-slim-bookworm
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [kernel 1/4] FROM docker.io/library/rust:1.94-slim-bookworm@sha256:cf9dd0ec73e75f827fe59123fff9dc65af1a1c8363c3c31ee8d7f8ad0b6a5fb2
+#6 resolve docker.io/library/rust:1.94-slim-bookworm@sha256:cf9dd0ec73e75f827fe59123fff9dc65af1a1c8363c3c31ee8d7f8ad0b6a5fb2 0.1s done
+#6 DONE 0.1s
+
+#7 [runtime  1/10] FROM docker.io/library/node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#7 resolve docker.io/library/node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 6.89MB 2.4s done
+#5 DONE 2.5s
+
+#8 [runtime  2/10] WORKDIR /opt/linope
+#8 CACHED
+
+#9 [kernel 2/4] WORKDIR /src
+#9 CACHED
+
+#10 [kernel 3/4] COPY kernel/ ./
+#10 ...
+
+#11 [runtime  3/10] COPY capability/package*.json ./capability/
+#11 DONE 0.8s
+
+#10 [kernel 3/4] COPY kernel/ ./
+#10 DONE 0.8s
+
+#12 [kernel 4/4] RUN cargo build --locked --release --bin linope-kernel
+#12 1.272     Updating crates.io index
+#12 ...
+
+#13 [runtime  4/10] RUN cd capability && npm ci --omit=dev --ignore-scripts --no-audit --no-fund && mv node_modules ..
+#13 4.077 npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+#13 5.445 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+#13 ...
+
+#12 [kernel 4/4] RUN cargo build --locked --release --bin linope-kernel
+#12 12.61  Downloading crates ...
+#12 13.95   Downloaded cfg_aliases v0.2.2
+#12 13.98   Downloaded block-buffer v0.10.4
+#12 14.13   Downloaded potential_utf v0.1.6
+#12 14.22   Downloaded ascii v1.1.0
+#12 14.23   Downloaded autocfg v1.5.1
+#12 14.36   Downloaded bitflags v2.13.2
+#12 14.51   Downloaded idna_adapter v1.2.2
+#12 14.51   Downloaded rand_chacha v0.3.1
+#12 14.75   Downloaded chunked_transfer v1.5.0
+#12 14.75   Downloaded ctrlc v3.5.4
+#12 14.76   Downloaded crypto-common v0.1.7
+#12 14.78   Downloaded httpdate v1.0.3
+#12 14.79   Downloaded version_check v0.9.5
+#12 14.81   Downloaded itoa v1.0.19
+#12 14.81   Downloaded cfg-if v1.0.5
+#12 14.84   Downloaded percent-encoding v2.3.2
+#12 14.85   Downloaded form_urlencoded v1.2.3
+#12 14.85   Downloaded yoke-derive v0.8.4
+#12 14.89   Downloaded cpufeatures v0.2.17
+#12 14.93   Downloaded generic-array v0.14.7
+#12 14.94   Downloaded utf8_iter v1.1.0
+#12 14.95   Downloaded zerofrom v0.1.8
+#12 14.95   Downloaded subtle v2.6.1
+#12 14.96   Downloaded stable_deref_trait v1.2.1
+#12 15.06   Downloaded quote v1.0.47
+#12 15.08   Downloaded utf_types v1.0.0
+#12 15.08   Downloaded tinystr v0.8.5
+#12 15.10   Downloaded zerovec-derive v0.11.7
+#12 15.11   Downloaded writeable v0.6.4
+#12 15.12   Downloaded shlex v1.3.0
+#12 15.13   Downloaded rand_core v0.6.4
+#12 15.13   Downloaded zerofrom-derive v0.1.8
+#12 15.14   Downloaded digest v0.10.7
+#12 15.15   Downloaded synstructure v0.14.0
+#12 15.16   Downloaded displaydoc v0.2.7
+#12 15.17   Downloaded ppv-lite86 v0.2.21
+#12 15.17   Downloaded litemap v0.8.3
+#12 15.26   Downloaded iana-time-zone v0.1.65
+#12 15.27   Downloaded sha2 v0.10.9
+#12 15.29   Downloaded yoke v0.8.4
+#12 15.29   Downloaded zmij v1.0.23
+#12 15.30   Downloaded proc-macro2 v1.0.107
+#12 15.31   Downloaded hmac v0.12.1
+#12 15.32   Downloaded getrandom v0.2.17
+#12 15.37   Downloaded log v0.4.35
+#12 15.38   Downloaded serde_derive v1.0.230
+#12 15.39   Downloaded smallvec v1.16.6
+#12 15.40   Downloaded icu_provider v2.4.0
+#12 15.41   Downloaded serde_core v1.0.230
+#12 15.42   Downloaded num-traits v0.2.19
+#12 15.45   Downloaded unicode-ident v1.0.27
+#12 15.51   Downloaded tiny_http v0.12.0
+#12 15.53   Downloaded icu_locale_core v2.4.0
+#12 15.57   Downloaded icu_normalizer_data v2.4.0
+#12 15.59   Downloaded serde v1.0.230
+#12 15.62   Downloaded zerotrie v0.2.5
+#12 15.64   Downloaded typenum v1.20.1
+#12 15.65   Downloaded memchr v2.8.4
+#12 15.68   Downloaded icu_collections v2.4.0
+#12 15.70   Downloaded url v2.5.9
+#12 15.71   Downloaded rand v0.8.8
+#12 15.98   Downloaded zerovec v0.11.9
+#12 16.00   Downloaded icu_properties v2.4.0
+#12 16.02   Downloaded idna v1.1.0
+#12 16.05   Downloaded serde_json v1.0.157
+#12 16.09   Downloaded icu_properties_data v2.4.0
+#12 16.15   Downloaded chrono v0.4.45
+#12 16.19   Downloaded syn v3.0.10
+#12 16.23   Downloaded zerocopy v0.8.66
+#12 16.34   Downloaded nix v0.32.0
+#12 16.38   Downloaded icu_normalizer v2.4.0
+#12 16.41   Downloaded libc v0.2.191
+#12 16.99    Compiling proc-macro2 v1.0.107
+#12 16.99    Compiling unicode-ident v1.0.27
+#12 16.99    Compiling quote v1.0.47
+#12 16.99    Compiling stable_deref_trait v1.2.1
+#12 16.99    Compiling version_check v0.9.5
+#12 16.99    Compiling libc v0.2.191
+#12 17.00    Compiling utf_types v1.0.0
+#12 17.00    Compiling cfg-if v1.0.5
+#12 17.01    Compiling litemap v0.8.3
+#12 17.01    Compiling writeable v0.6.4
+#12 17.01    Compiling icu_properties_data v2.4.0
+#12 17.02    Compiling typenum v1.20.1
+#12 17.03    Compiling icu_normalizer_data v2.4.0
+#12 17.03    Compiling zerocopy v0.8.66
+#12 17.03    Compiling serde_core v1.0.230
+#12 17.03    Compiling smallvec v1.16.6
+#12 17.40    Compiling autocfg v1.5.1
+#12 17.41    Compiling cfg_aliases v0.2.2
+#12 17.52    Compiling nix v0.32.0
+#12 17.60    Compiling serde v1.0.230
+#12 17.82    Compiling subtle v2.6.1
+#12 17.97    Compiling generic-array v0.14.7
+#12 18.00    Compiling utf8_iter v1.1.0
+#12 18.02    Compiling zmij v1.0.23
+#12 18.12    Compiling bitflags v2.13.2
+#12 18.16    Compiling percent-encoding v2.3.2
+#12 18.34    Compiling serde_json v1.0.157
+#12 18.35    Compiling chunked_transfer v1.5.0
+#12 18.38    Compiling log v0.4.35
+#12 18.49    Compiling num-traits v0.2.19
+#12 18.54    Compiling form_urlencoded v1.2.3
+#12 18.55    Compiling itoa v1.0.19
+#12 18.58    Compiling memchr v2.8.4
+#12 18.66    Compiling cpufeatures v0.2.17
+#12 18.82    Compiling ascii v1.1.0
+#12 18.91    Compiling httpdate v1.0.3
+#12 18.93    Compiling iana-time-zone v0.1.65
+#12 18.95    Compiling shlex v1.3.0
+#12 19.79    Compiling tiny_http v0.12.0
+#12 20.53    Compiling syn v3.0.10
+#12 20.93    Compiling block-buffer v0.10.4
+#12 20.93    Compiling crypto-common v0.1.7
+#12 21.30    Compiling digest v0.10.7
+#12 22.02    Compiling sha2 v0.10.9
+#12 22.02    Compiling hmac v0.12.1
+#12 23.50    Compiling getrandom v0.2.17
+#12 23.75    Compiling rand_core v0.6.4
+#12 24.81    Compiling ctrlc v3.5.4
+#12 25.83    Compiling synstructure v0.14.0
+#12 26.29    Compiling zerovec-derive v0.11.7
+#12 26.29    Compiling displaydoc v0.2.7
+#12 26.29    Compiling serde_derive v1.0.230
+#12 26.51    Compiling zerofrom-derive v0.1.8
+#12 26.51    Compiling yoke-derive v0.8.4
+#12 27.80    Compiling zerofrom v0.1.8
+#12 27.95    Compiling yoke v0.8.4
+#12 28.50    Compiling zerovec v0.11.9
+#12 28.57    Compiling zerotrie v0.2.5
+#12 28.58    Compiling ppv-lite86 v0.2.21
+#12 29.27    Compiling rand_chacha v0.3.1
+#12 29.71    Compiling rand v0.8.8
+#12 30.00    Compiling tinystr v0.8.5
+#12 30.00    Compiling potential_utf v0.1.6
+#12 30.14    Compiling icu_collections v2.4.0
+#12 30.31    Compiling icu_locale_core v2.4.0
+#12 32.52    Compiling icu_provider v2.4.0
+#12 32.76    Compiling chrono v0.4.45
+#12 ...
+
+#13 [runtime  4/10] RUN cd capability && npm ci --omit=dev --ignore-scripts --no-audit --no-fund && mv node_modules ..
+#13 33.07 
+#13 33.07 added 332 packages in 32s
+#13 33.07 npm notice
+#13 33.07 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#13 33.07 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#13 33.07 npm notice To update run: npm install -g npm@12.2.3
+#13 33.07 npm notice
+#13 DONE 34.1s
+
+#12 [kernel 4/4] RUN cargo build --locked --release --bin linope-kernel
+#12 33.09    Compiling icu_properties v2.4.0
+#12 33.09    Compiling icu_normalizer v2.4.0
+#12 35.23    Compiling idna_adapter v1.2.2
+#12 35.36    Compiling idna v1.1.0
+#12 36.05    Compiling url v2.5.9
+#12 37.09    Compiling linope-kernel v0.1.2 (/src)
+#12 65.29     Finished `release` profile [optimized] target(s) in 1m 04s
+#12 DONE 66.3s
+
+#14 [runtime  5/10] COPY --from=kernel /src/target/release/linope-kernel ./dist/
+#14 DONE 0.6s
+
+#15 [runtime  6/10] COPY plugins/ ./plugins/
+#15 DONE 0.4s
+
+#16 [runtime  7/10] COPY scripts/kernel-service.mjs ./scripts/
+#16 DONE 0.2s
+
+#17 [runtime  8/10] COPY capability/dist/ ./capability/dist/
+#17 DONE 0.3s
+
+#18 [runtime  9/10] COPY package.json ./
+#18 DONE 0.3s
+
+#19 [runtime 10/10] RUN cp /usr/local/bin/node dist/node && tar -czf /runtime.tar.gz -C /opt linope
+#19 DONE 26.9s
+
+#20 [stage-2 1/1] COPY --from=runtime /runtime.tar.gz /
+#20 DONE 0.3s
+
+#21 exporting to client directory
+#21 copying files 5.77MB 0.1s
+#21 copying files 146.61MB 2.9s done
+#21 DONE 2.9s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x2vzz7ydvy5nmq5sm67asshyf
+{
+  index: 0,
+  instance_id: 'instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 34927, patchSource: 'workspace', patchBytes: 3532 }
+{
+  index: 0,
+  instance_id: 'instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan',
+  base_commit: '6ecc791db9bfbb2a22e113e4630071da87ce3c1e',
+  repo: 'NodeBB/NodeBB',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 34927,
+  patchSource: 'workspace',
+  patchBytes: 3532,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 1, passed: 1, missing: [] },
+    passToPass: { total: 277, passed: 277, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 42043,
+  elapsedMs: 116403
+}
+{
+  index: 1,
+  instance_id: 'instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+Traceback (most recent call last):
+  File "<string>", line 83, in <module>
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<string>", line 73, in run
+RuntimeError: file:///opt/linope/run.mjs:42
+    throw Error(String(error)+"\n"+logs.slice(-1000));
+          ^
+
+Error: Error: ENOENT: no such file or directory, open '/app/.linope/access.key'
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /opt/linope/dist/linope-kernel)
+
+    at file:///opt/linope/run.mjs:42:11
+
+Node.js v24.24.0
+
+{
+  index: 1,
+  instance_id: 'instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e',
+  base_commit: '61d17c95e573f91ab5c65d25218451e9afd07d77',
+  repo: 'NodeBB/NodeBB',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 44214
+}
+{
+  index: 2,
+  instance_id: 'instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 28885, patchSource: 'workspace', patchBytes: 2437 }
+{
+  index: 2,
+  instance_id: 'instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad',
+  base_commit: 'd7fbb209b403e782c6e2b7883a106e6dca15b330',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 28885,
+  patchSource: 'workspace',
+  patchBytes: 2437,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 1, passed: 1, missing: [] },
+    passToPass: { total: 7, passed: 7, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 33305,
+  elapsedMs: 101017
+}
+{
+  index: 3,
+  instance_id: 'instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 98462, patchSource: 'workspace', patchBytes: 5423 }
+{
+  index: 3,
+  instance_id: 'instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a',
+  base_commit: 'db2d5b09eff918e981c9e10787a5f2c500d1784f',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 98462,
+  patchSource: 'workspace',
+  patchBytes: 5423,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 33, passed: 33, missing: [] },
+    passToPass: { total: 8, passed: 8, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 279944,
+  elapsedMs: 436571
+}
+{
+  index: 4,
+  instance_id: 'instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5'
+}
+WARN `--no-project` was provided, but no project was found
+error: Failed to update Windows PE resources: C:\Users\86182\AppData\Local\Temp\.tmpcZLE7Y\uv-trampoline-11216.exe
+  Caused by: 系统无法打开指定的设备或文件。 (os error -2147024786)
+{
+  index: 4,
+  instance_id: 'instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  base_commit: '43300e22798e4c9bd8ec2e321d28c5e8d2018aeb',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 2',
+  elapsedMs: 747
+}
+{
+  index: 5,
+  instance_id: 'instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 198547, patchSource: 'workspace', patchBytes: 11769 }
+{
+  index: 5,
+  instance_id: 'instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59',
+  base_commit: '375d3889de9f437bc120ade623c170198629375d',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 198547,
+  patchSource: 'workspace',
+  patchBytes: 11769,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 8, passed: 8, missing: [] },
+    passToPass: { total: 66, passed: 66, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 51083,
+  elapsedMs: 289410
+}
+{
+  index: 6,
+  instance_id: 'instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 70289, patchSource: 'workspace', patchBytes: 4905 }
+{
+  index: 6,
+  instance_id: 'instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2',
+  base_commit: '6d34eb88d95c02013d781a29dfffaaf2901cd81f',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 70289,
+  patchSource: 'workspace',
+  patchBytes: 4905,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 3, passed: 3, missing: [] },
+    passToPass: { total: 17, passed: 17, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 54543,
+  elapsedMs: 166488
+}
+{
+  index: 7,
+  instance_id: 'instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5'
+}
+WARN `--no-project` was provided, but no project was found
+error: Failed to update Windows PE resources: C:\Users\86182\AppData\Local\Temp\.tmpnpmECF\uv-trampoline-49588.exe
+  Caused by: 系统无法打开指定的设备或文件。 (os error -2147024786)
+{
+  index: 7,
+  instance_id: 'instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  base_commit: 'fc8197e32675dd0343939f107b5f017993e36f62',
+  repo: 'ansible/ansible',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 2',
+  elapsedMs: 1324
+}
+{
+  index: 8,
+  instance_id: 'instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+Traceback (most recent call last):
+  File "<string>", line 83, in <module>
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<string>", line 73, in run
+RuntimeError: file:///opt/linope/run.mjs:42
+    throw Error(String(error)+"\n"+logs.slice(-1000));
+          ^
+
+Error: Error: ENOENT: no such file or directory, open '/app/.linope/access.key'
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /opt/linope/dist/linope-kernel)
+
+    at file:///opt/linope/run.mjs:42:11
+
+Node.js v24.24.0
+
+{
+  index: 8,
+  instance_id: 'instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan',
+  base_commit: '4f32727829c1087e9d3d9955785d8a6255457c7d',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 59289
+}
+{
+  index: 9,
+  instance_id: 'instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+Traceback (most recent call last):
+  File "<string>", line 83, in <module>
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<string>", line 73, in run
+RuntimeError: file:///opt/linope/run.mjs:42
+    throw Error(String(error)+"\n"+logs.slice(-1000));
+          ^
+
+Error: Error: ENOENT: no such file or directory, open '/app/.linope/access.key'
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /opt/linope/dist/linope-kernel)
+
+    at file:///opt/linope/run.mjs:42:11
+
+Node.js v24.24.0
+
+{
+  index: 9,
+  instance_id: 'instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan',
+  base_commit: '29f9ccfb633dd2bac9082fff9016b90945a77b53',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 151972
+}
+{
+  index: 10,
+  instance_id: 'instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+Traceback (most recent call last):
+  File "<string>", line 83, in <module>
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<string>", line 73, in run
+RuntimeError: file:///opt/linope/run.mjs:42
+    throw Error(String(error)+"\n"+logs.slice(-1000));
+          ^
+
+Error: Error: ENOENT: no such file or directory, open '/app/.linope/access.key'
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /opt/linope/dist/linope-kernel)
+
+    at file:///opt/linope/run.mjs:42:11
+
+Node.js v24.24.0
+
+{
+  index: 10,
+  instance_id: 'instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan',
+  base_commit: '6bc4523cf7c2c48bdf76b7a22e12e078f2c53f7f',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 134179
+}
+{
+  index: 11,
+  instance_id: 'instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+Traceback (most recent call last):
+  File "<string>", line 83, in <module>
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<string>", line 73, in run
+RuntimeError: file:///opt/linope/run.mjs:42
+    throw Error(String(error)+"\n"+logs.slice(-1000));
+          ^
+
+Error: Error: ENOENT: no such file or directory, open '/app/.linope/access.key'
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /opt/linope/dist/linope-kernel)
+/opt/linope/dist/linope-kernel: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /opt/linope/dist/linope-kernel)
+
+    at file:///opt/linope/run.mjs:42:11
+
+Node.js v24.24.0
+
+{
+  index: 11,
+  instance_id: 'instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan',
+  base_commit: '29c193210fc5297f0839f02eddea36aa63977516',
+  repo: 'element-hq/element-web',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 144060
+}
+{
+  index: 12,
+  instance_id: 'instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446'
+}
+WARN `--no-project` was provided, but no project was found
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 109445, patchSource: 'workspace', patchBytes: 12967 }
+{
+  index: 12,
+  instance_id: 'instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446',
+  base_commit: '3ddd2d16f10a3a0c55c135bdcfa0d1a0307929f4',
+  repo: 'flipt-io/flipt',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446',
+  model: 'deepseek-flash',
+  card: 'model.openai_chat_model',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  pid: 3,
+  solveMs: 109445,
+  patchSource: 'workspace',
+  patchBytes: 12967,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 2, passed: 2, missing: [] },
+    passToPass: { total: 0, passed: 0, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 37350,
+  elapsedMs: 254318
+}
+{
+  index: 13,
+  instance_id: 'instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63'
+}
+WARN `--no-project` was provided, but no project was found

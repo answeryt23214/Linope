@@ -1,0 +1,35 @@
+{
+  "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "accuracy": 0,
+  "results": [
+    {
+      "index": 2,
+      "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+      "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+      "repo": "ansible/ansible",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+      "official": {
+        "reward": 0,
+        "applies": false,
+        "failToPass": {
+          "total": 1,
+          "passed": 0,
+          "missing": [
+            "test/units/executor/test_play_iterator.py::TestPlayIterator::test_play_iterator_add_tasks"
+          ]
+        },
+        "passToPass": {
+          "total": 7,
+          "passed": 7,
+          "missing": []
+        }
+      },
+      "correct": false,
+      "elapsedMs": 93671
+    }
+  ]
+}

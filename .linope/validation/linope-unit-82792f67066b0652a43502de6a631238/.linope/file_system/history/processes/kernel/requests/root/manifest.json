@@ -1,0 +1,50 @@
+{
+  "business_status": "failed",
+  "caller": null,
+  "calls": [
+    {
+      "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+      "pid": 1,
+      "request_id": "req_722b3b47b5b31a08",
+      "task_id": "1"
+    }
+  ],
+  "dispatched_at": "2026-12-23T17:00:36.493406+00:00",
+  "duration_ms": 5,
+  "finished_at": "2026-12-23T17:00:36.497991+00:00",
+  "input": {
+    "method": "tool",
+    "options": {
+      "committed_history": false,
+      "context_limit": 0,
+      "selector": "",
+      "with_model": false
+    },
+    "params": "same",
+    "request_id": "root",
+    "target": "2f6d16734fad70995ac41abf8ce6b8c8-1"
+  },
+  "input_record_id": "rec_ace86ed0f84a3729",
+  "instance_id": "kernel",
+  "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+  "output": {
+    "completed": false,
+    "error": "拒绝访问。 (os error 5)",
+    "request_id": "root"
+  },
+  "output_record_id": null,
+  "pid": 0,
+  "reads": [],
+  "reply_status": "error",
+  "request_id": "root",
+  "reused": false,
+  "root_request_id": "root",
+  "rtt_ms": 4,
+  "started_at": "2026-12-23T17:00:36.492665+00:00",
+  "status": "failed",
+  "task_ids": [
+    "0"
+  ],
+  "user_wait_ended": false,
+  "wait_ms": 0
+}

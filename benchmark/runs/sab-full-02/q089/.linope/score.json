@@ -1,0 +1,35 @@
+{
+  "instance_id": 89,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 54",
+    "[FINAL SCORE]: 56",
+    "[FINAL SCORE]: 51"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "市界和四叉树形式吻合，但空值率图的分区、色阶和主要高值区域与参考图差异较大。",
+  "figures": [
+    {
+      "expected": "pred_results/trees_count_vis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q089\\pred_results\\trees_count_vis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\trees_count_vis_gold.png",
+      "samples": [
+        54,
+        56,
+        51
+      ],
+      "score": 53.666666666666664,
+      "pred_sha256": "55d733c5562be2361ddebaafd437b535c40418d59cf8759f89c6b27bfa77311a",
+      "ref_sha256": "d3f3d7d769298cefeb8b0a855bfd700470e4ae3c10a232a1bf556299c7350573"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    54,
+    56,
+    51
+  ],
+  "score": 53.666666666666664
+}

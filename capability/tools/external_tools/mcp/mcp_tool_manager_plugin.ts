@@ -1,6 +1,6 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { readJson } from "../../../data.js";
+import { privateConfig } from "../../../lp.js";
 import {
   object,
   type JsonObject,
@@ -8,14 +8,10 @@ import {
   type ToolSchema,
 } from "../../../types.js";
 export async function hub_url(): Promise<string> {
-  try {
-    return String(
-      (await readJson(new URL("./hub.json", import.meta.url))).url ||
-        "http://127.0.0.1:3000/mcp",
-    );
-  } catch {
-    return "http://127.0.0.1:3000/mcp";
-  }
+  const url = privateConfig("tools.mcp_tool_manager").url;
+  if (typeof url !== "string" || !url)
+    throw new Error("MCP default URL is missing from the plugin package");
+  return url;
 }
 export async function discover_tools(
   params: JsonObject = {},

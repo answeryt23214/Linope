@@ -1,0 +1,35 @@
+{
+  "instance_id": 25,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 62",
+    "[FINAL SCORE]: 53",
+    "[FINAL SCORE]: 62"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "第二阶段庞加莱图的点云及 SD1、SD2 接近。缺少 RR 分布直方图，功率谱峰形和频带呈现有差异。",
+  "figures": [
+    {
+      "expected": "./pred_results/ecg_processing_vis2_pred_result.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q025\\pred_results\\ecg_processing_vis2_pred_result.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\biopsykit_ecg_processing_vis2_gold_result.png",
+      "samples": [
+        62,
+        53,
+        62
+      ],
+      "score": 59.0,
+      "pred_sha256": "7bb9dd1d434b52624381324f8819cdcf976d573b0a6c36716a6ba913e7c9cf32",
+      "ref_sha256": "4d0b5d6ab406c8953e24d478dddfa3d9b55c6d213a8f22a30cb16fe1497b5c7a"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    62,
+    53,
+    62
+  ],
+  "score": 59.0
+}

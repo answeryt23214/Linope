@@ -1,0 +1,29 @@
+{
+  "id": "rec_31f9dffa4a44f793",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "params": null,
+    "result": 13,
+    "kernel_epoch": "1e1d5062f1ba658580b9229a56d718c2",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "13",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "13",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "13",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_91453665e37d8c97/00000013/rec_31f9dffa4a44f793.json"
+}

@@ -1,0 +1,35 @@
+{
+  "instance_id": 6,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 80",
+    "[FINAL SCORE]: 75",
+    "[FINAL SCORE]: 82"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "抑制值直方图和 TanimotoCombo 散点分布可对应。散点横纵轴互换，多出两个分量图。",
+  "figures": [
+    {
+      "expected": "pred_results/dkpes_molecular_analysis_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q006\\pred_results\\dkpes_molecular_analysis_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dkpes_molecular_analysis_gold.png",
+      "samples": [
+        80,
+        75,
+        82
+      ],
+      "score": 79.0,
+      "pred_sha256": "d5f9afbf63dbb4021256717a5ec735ead54e91db5a1b5a3480bc34e8c34f48c3",
+      "ref_sha256": "47a166d3ad95e108e70da1615a76e2ce907d0d8fd547c374c35ea246fff59249"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    80,
+    75,
+    82
+  ],
+  "score": 79.0
+}

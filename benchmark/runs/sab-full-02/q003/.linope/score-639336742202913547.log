@@ -1,0 +1,56 @@
+train: benchmark\datasets\crystalline_compound\compound_elastic_properties_train.csv  (944, 8)
+test : benchmark\datasets\crystalline_compound\compound_elastic_properties_test.csv  (232, 8)
+physics offset available on test split: True
+
+=== descriptors-only model (no elastic inputs) ===
+
+[descriptors-only]  (53 features)
+   n_est=500   max_features=sqrt  min_leaf=1  ->  CV MAE=  17.2179  RMSE=  25.7307  R2= 0.875202
+   n_est=500   max_features=sqrt  min_leaf=2  ->  CV MAE=  17.5710  RMSE=  26.0702  R2= 0.871887
+   BEST: n_est=500 max_features=sqrt min_samples_leaf=1
+   OOF metrics: MAE=17.21793  RMSE=25.73071  R2=0.87520214  max_abs_err=309.96830
+
+=== full-feature model ===
+
+[full-feature]  (57 features)
+   n_est=500   max_features=sqrt  min_leaf=1  ->  CV MAE=   0.0061  RMSE=   0.0392  R2= 1.000000
+   n_est=500   max_features=sqrt  min_leaf=2  ->  CV MAE=   0.0058  RMSE=   0.0386  R2= 1.000000
+   BEST: n_est=500 max_features=sqrt min_samples_leaf=2
+   OOF metrics: MAE=0.00582  RMSE=0.03856  R2=0.99999972  max_abs_err=0.61911
+
+Top 12 feature importances:
+comp_electronegativity_mean    0.0814
+poisson_ratio                  0.0687
+comp_covalent_radius_mean      0.0543
+comp_electronegativity_std     0.0419
+comp_electronegativity_range   0.0357
+comp_electronegativity_min     0.0312
+comp_group_mean                0.0296
+volume_per_atom                0.0271
+comp_group_range               0.0270
+comp_covalent_radius_max       0.0239
+k_from_G_poisson               0.0231
+cell_c                         0.0227
+
+wrote 232 predictions -> pred_results\compound_bulk_modulus.csv
+material_id      K_VRH
+    mp-3532  63.604746
+  mp-569103  40.592508
+    mp-6908  54.620962
+   mp-11227  91.675000
+     mp-568  88.850720
+   mp-20847 106.700042
+  mp-567871 185.360626
+  mp-570001 105.967243
+    mp-2105 144.950148
+    mp-1641  71.653054
+prediction summary: min=7.512  mean=137.329  max=385.205
+train target   : min=6.476  mean=135.573  max=435.661
+descriptors-only CV R2 = 0.8752, MAE = 17.218 GPa; full-feature CV R2 = 1.000000, MAE = 0.00582 GPa
+elapsed 18.9 s
+0.033619643097767216
+{
+  "instance_id": 3,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': True}"
+}

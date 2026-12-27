@@ -1,0 +1,29 @@
+[1/5] Loading data
+  train: (32901, 3)  dev: (4113, 3)  test: (4108, 3)
+  positives in train: 1146, dev: 141
+[2/5] Featurising molecules
+  computing RDKit features for 41122 molecules ...
+  [warn] 7 SMILES could not be fully parsed (zero padding used)
+  features: fp=(41122, 4096) maccs=(41122, 167) desc=(41122, 217) (489.2s)
+  feature matrix: (37014, 4480) (train+dev), (4108, 4480) (test)
+[3/5] TF-IDF features from SMILES
+  tf-idf matrix: (37014, 51541)
+[4/5] Training 5-fold ensemble
+  fold 1/5: val AUC  lgbm_a=0.8226  lgbm_b=0.8210  ngram_lr=0.8018  mlp=0.8145  (224s)
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 106, in <module>
+    result = (science if args.suite == "sab" else asi)(workspace)
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 63, in science
+    subprocess.run([sys.executable, "-I", program], cwd=replay, env=env, check=True, timeout=900)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 558, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1240, in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1276, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1605, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\python\\Scripts\\python.exe', '-I', 'pred_drug_property_model.py']' timed out after 899.9999930999984 seconds

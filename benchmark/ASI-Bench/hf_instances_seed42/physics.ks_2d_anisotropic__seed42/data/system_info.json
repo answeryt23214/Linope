@@ -1,0 +1,19 @@
+{
+  "domain_length_x": 64.0,
+  "domain_length_y": 20.0,
+  "grid_size_x": 96,
+  "grid_size_y": 96,
+  "dx": 0.6666666666666666,
+  "dy": 0.20833333333333334,
+  "observation_time": 14.0,
+  "prediction_horizon": 20.0,
+  "target_time": 34.0,
+  "n_obs_snapshots": 17,
+  "system_coefficient_1": 1.0,
+  "system_coefficient_2": 0.2,
+  "system_coefficient_3": 0.55,
+  "system_coefficient_4": 1.0,
+  "system_coefficient_5": 0.8,
+  "system_coefficient_6": 0.4,
+  "system_coefficient_7": 0.05
+}

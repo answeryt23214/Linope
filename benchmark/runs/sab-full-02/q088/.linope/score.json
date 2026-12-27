@@ -1,0 +1,35 @@
+{
+  "instance_id": 88,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 92",
+    "[FINAL SCORE]: 87",
+    "[FINAL SCORE]: 92"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "纽约各区边界、事故点分布与两处大点的相对位置对应，符号尺度及颜色不同。",
+  "figures": [
+    {
+      "expected": "pred_results/collisions_map_vis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q088\\pred_results\\collisions_map_vis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\collisions_map_vis_gold.png",
+      "samples": [
+        92,
+        87,
+        92
+      ],
+      "score": 90.33333333333333,
+      "pred_sha256": "cb3604557e20d986fe202530e1c8f7e311894b635442e89c5e800df8d9314a8e",
+      "ref_sha256": "bfe9512ab2212bb3ab1c93eb6914c3707ea025a89e10c3fdf50490470f167575"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    92,
+    87,
+    92
+  ],
+  "score": 90.33333333333333
+}

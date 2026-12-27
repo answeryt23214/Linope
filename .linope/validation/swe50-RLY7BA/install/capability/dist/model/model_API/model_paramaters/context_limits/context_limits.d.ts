@@ -1,0 +1,14 @@
+import { context_limit } from "../../../catalog.js";
+import type { JsonObject } from "../../../../types.js";
+export declare const MINIMUM_CONTEXT_LENGTH = 64000, CONTEXT_PROBE_TIERS: number[];
+export declare const resolve_default_context_length: typeof context_limit;
+export declare const get_next_context_probe_tier: (current: number) => number | null;
+export declare function parse_context_limit_from_error(message: string): number | null;
+export declare function resolve_lower_context_limit_from_error(message: string, current: number): number | null;
+export declare function is_output_cap_error(message: string): boolean;
+export declare function parse_available_output_tokens_from_error(message: string): number | null;
+export declare function recover_missing_context_length(_error: unknown, request: JsonObject): Promise<null>;
+export declare function recover_context_probe_tier(_error: unknown, request: JsonObject): JsonObject | null;
+export declare function recover_lower_context_from_error(error: unknown, request: JsonObject): JsonObject | null;
+export declare function recover_output_token_cap(error: unknown, request: JsonObject): JsonObject | null;
+export declare function recover_request(error: unknown, request: JsonObject): Promise<JsonObject | null>;

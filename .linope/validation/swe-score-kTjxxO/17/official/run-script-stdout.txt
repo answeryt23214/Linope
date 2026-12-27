@@ -1,0 +1,30 @@
+Running selected tests: TestImport TestImport_Export TestImport_InvalidVersion TestImport_Namespaces TestImport_CreateNamespace TestExport_Metadata
+testing: warning: no tests to run
+PASS
+ok  	go.flipt.io/flipt/build/testing/integration/readonly	0.005s [no tests to run]
+=== RUN   TestImport
+=== RUN   TestImport/import_with_attachment
+=== RUN   TestImport/import_without_attachment
+--- PASS: TestImport (0.00s)
+    --- PASS: TestImport/import_with_attachment (0.00s)
+    --- PASS: TestImport/import_without_attachment (0.00s)
+=== RUN   TestImport_Export
+--- PASS: TestImport_Export (0.00s)
+=== RUN   TestImport_InvalidVersion
+--- PASS: TestImport_InvalidVersion (0.00s)
+=== RUN   TestImport_Namespaces
+=== RUN   TestImport_Namespaces/import_with_namespace
+=== RUN   TestImport_Namespaces/import_without_doc_namespace
+=== RUN   TestImport_Namespaces/import_without_cli_namespace
+=== RUN   TestImport_Namespaces/import_with_different_namespaces
+--- PASS: TestImport_Namespaces (0.00s)
+    --- PASS: TestImport_Namespaces/import_with_namespace (0.00s)
+    --- PASS: TestImport_Namespaces/import_without_doc_namespace (0.00s)
+    --- PASS: TestImport_Namespaces/import_without_cli_namespace (0.00s)
+    --- PASS: TestImport_Namespaces/import_with_different_namespaces (0.00s)
+=== RUN   TestImport_CreateNamespace
+--- PASS: TestImport_CreateNamespace (0.00s)
+=== RUN   TestExport_Metadata
+--- PASS: TestExport_Metadata (0.00s)
+PASS
+ok  	go.flipt.io/flipt/internal/ext	0.006s

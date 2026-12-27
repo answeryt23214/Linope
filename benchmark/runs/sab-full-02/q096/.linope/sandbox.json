@@ -1,0 +1,4 @@
+{
+  "provider": { "id": "sandbox.policy", "sha256": "4c7e80bc8dbbe54ab941aa56102f973833d2d2a49377b4866d973f7fc0fe0dbb" },
+  "mode": "workspace-write"
+}

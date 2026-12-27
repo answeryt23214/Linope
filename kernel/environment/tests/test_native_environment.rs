@@ -28,7 +28,7 @@ fn file_door_enforces_roots_missing_tails_secrets_and_read_only_packages() {
     let workspace = temp.0.join("workspace");
     let package = workspace.join("package");
     std::fs::create_dir_all(&package).unwrap();
-    let policy = json!({"mode":"workspace-write","scope":"workspace","cwd":workspace,"roots":[workspace],"writable_roots":[workspace],"temp_root":std::env::temp_dir()});
+    let policy = json!({"blocked_names":["id_rsa",".env"],"blocked_prefixes":[".env."],"blocked_parts":[".git"],"blocked_suffixes":[".pem"],"mode":"workspace-write","scope":"workspace","cwd":workspace,"roots":[workspace],"writable_roots":[workspace],"temp_root":std::env::temp_dir()});
     let view =
         FilesystemView::from_policy(policy, &[package.to_string_lossy().into()], 77).unwrap();
     let door = FileDoor { filesystem: &view };

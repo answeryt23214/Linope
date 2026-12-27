@@ -1,0 +1,68 @@
+{
+  "id": "rec_f01378487afcff92",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_6e3ec0e0a88c4026bbad5bd8",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "context_limit": 0,
+        "selector": "",
+        "with_model": false
+      },
+      "params": {
+        "command": "echo ok"
+      },
+      "request_id": "req_6e3ec0e0a88c4026bbad5bd8",
+      "target": "86ee7781bc688e3ffed5bea77d3ead76-4"
+    },
+    "kernel_epoch": "86ee7781bc688e3ffed5bea77d3ead76",
+    "pid": 1,
+    "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-1",
+    "request_id": "req_6e3ec0e0a88c4026bbad5bd8",
+    "producer": {
+      "kind": "model",
+      "capability": "assembler",
+      "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-1",
+      "pid": 1,
+      "request_id": "req_6e3ec0e0a88c4026bbad5bd8",
+      "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "tools.bash_persistent",
+        "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-4",
+        "pid": 4,
+        "request_id": "req_6e3ec0e0a88c4026bbad5bd8",
+        "policy": "allow"
+      }
+    ],
+    "revision": "cefbdf2be527658f63a1e7956617af922e360c26"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "assembler",
+    "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-1",
+    "pid": 1,
+    "request_id": "req_6e3ec0e0a88c4026bbad5bd8",
+    "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "tools.bash_persistent",
+      "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-4",
+      "pid": 4,
+      "request_id": "req_6e3ec0e0a88c4026bbad5bd8",
+      "policy": "allow"
+    }
+  ],
+  "status": "committed",
+  "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+  "relative": "batch_f6ec20f6d4e12672/00000003/rec_f01378487afcff92.json"
+}

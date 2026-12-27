@@ -1,0 +1,23 @@
+{
+  "task_id": "math.homotopy_poly_roots",
+  "instance_id": "math.homotopy_poly_roots__cluster_epsilon0.00_d110_d27_difficulty_typemixed_n_deficien_3bd522ec",
+  "prompt_level": "b1",
+  "parameters": {
+    "d1": 10,
+    "d2": 7,
+    "difficulty_type": "mixed",
+    "n_deficient_directions": 2,
+    "cluster_epsilon": 0.0,
+    "seed": 892434247,
+    "enforce_pathological_instance": true,
+    "pathology_max_trials": 466,
+    "pathology_seed_step": 56331904,
+    "match_tol": 1e-09,
+    "residual_pass_tol": 2e-09,
+    "real_tol": 1e-12,
+    "singular_sigma_min_tol": 1e-11,
+    "coeff_scale": 0.8,
+    "n_paths": 70
+  },
+  "agent_name": "debug_emit_pred_from_ref"
+}

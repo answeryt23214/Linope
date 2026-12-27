@@ -1,0 +1,112 @@
+{
+  "i": 2,
+  "k": 0,
+  "name": "grep",
+  "body": {
+    "path": "lib/ansible",
+    "pattern": "_host_states|insert_tasks"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 3829,
+  "result": {
+    "success": true,
+    "path": "lib/ansible",
+    "matches": {
+      "plugins/strategy/__init__.py": [
+        {
+          "line": 135,
+          "text": "        prev_host_states = iterator._host_states.copy()"
+        },
+        {
+          "line": 148,
+          "text": "                prev_host_state = prev_host_states[host.name]"
+        },
+        {
+          "line": 160,
+          "text": "                    iterator._host_states[host.name] = prev_host_state"
+        },
+        {
+          "line": 1165,
+          "text": "                    iterator._host_states[host.name].fail_state = FailedStates.NONE"
+        },
+        {
+          "line": 1174,
+          "text": "                        iterator._host_states[host.name].run_state = IteratingStates.COMPLETE"
+        },
+        {
+          "line": 1183,
+          "text": "                        iterator._host_states[host.name].run_state = IteratingStates.COMPLETE"
+        },
+        {
+          "line": 1193,
+          "text": "                iterator._host_states[target_host.name].run_state = IteratingStates.COMPLETE"
+        }
+      ],
+      "executor/play_iterator.py": [
+        {
+          "line": 217,
+          "text": "        self._host_states = {}"
+        },
+        {
+          "line": 222,
+          "text": "            self._host_states[host.name] = HostState(blocks=self._blocks)"
+        },
+        {
+          "line": 239,
+          "text": "                    self._host_states[host.name].did_start_at_task = True"
+        },
+        {
+          "line": 240,
+          "text": "                    self._host_states[host.name].run_state = IteratingStates.SETUP"
+        },
+        {
+          "line": 254,
+          "text": "        if host.name not in self._host_states:"
+        },
+        {
+          "line": 255,
+          "text": "            self._host_states[host.name] = HostState(blocks=[])"
+        },
+        {
+          "line": 257,
+          "text": "        return self._host_states[host.name].copy()"
+        },
+        {
+          "line": 278,
+          "text": "            self._host_states[host.name] = s"
+        },
+        {
+          "line": 496,
+          "text": "        self._host_states[host.name] = s"
+        },
+        {
+          "line": 500,
+          "text": "        return dict((host, True) for (host, state) in self._host_states.items() if self._check_failed_state(state))"
+        },
+        {
+          "line": 555,
+          "text": "    def _insert_tasks_into_state(self, state, task_list):"
+        },
+        {
+          "line": 562,
+          "text": "                state.tasks_child_state = self._insert_tasks_into_state(state.tasks_child_state, task_list)"
+        },
+        {
+          "line": 571,
+          "text": "                state.rescue_child_state = self._insert_tasks_into_state(state.rescue_child_state, task_list)"
+        },
+        {
+          "line": 580,
+          "text": "                state.always_child_state = self._insert_tasks_into_state(state.always_child_state, task_list)"
+        },
+        {
+          "line": 590,
+          "text": "        self._host_states[host.name] = self._insert_tasks_into_state(self.get_host_state(host), task_list)"
+        }
+      ]
+    },
+    "count": 22,
+    "truncated": false
+  }
+}

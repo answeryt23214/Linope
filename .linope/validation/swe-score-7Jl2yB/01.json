@@ -1,0 +1,8 @@
+{
+  "index": 0,
+  "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+  "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+  "repo": "NodeBB/NodeBB",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+  "final": "Implemented `min`/`max` score-range support for `sortedSetsCardSum` across all database adapters:\n\n- **MongoDB** (`src/database/mongo/sorted.js`)\n  - Adds inclusive `$gte` / `$lte` score filtering to the existing single count query.\n  - Keeps total-count behavior when `min`/`max` are omitted or `-inf`/`+inf`.\n\n- **PostgreSQL** (`src/database/postgres/sorted.js`)\n  - Replaces the per-set counting path with a single filtered `COUNT(*)` query across all keys.\n  - Applies inclusive range bounds using `z.\"score\" >= $min` and `<= $max`.\n\n- **Redis** (`src/database/redis/sorted.js`)\n  - Uses batched `zcount` when score bounds are provided, and keeps batched `zcard` for unfiltered counts.\n\n- **Types** (`types/database/zset.d.ts`)\n  - Updated `sortedSetsCardSum` signature with optional `min` and `max` parameters.\n\nMultiple keys and single-key string inputs remain supported, and filtering is applied across all specified sorted sets."
+}

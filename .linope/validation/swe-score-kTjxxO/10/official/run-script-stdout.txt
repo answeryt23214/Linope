@@ -1,0 +1,285 @@
+Running selected tests: test/components/views/elements/QRCode-test.ts test/components/views/location/LiveDurationDropdown-test.ts test/components/views/messages/MessageActionBar-test.ts test/components/views/settings/discovery/EmailAddresses-test.ts test/components/views/dialogs/ForwardDialog-test.ts test/components/structures/auth/Registration-test.ts test/audio/Playback-test.ts test/components/views/audio_messages/RecordingPlayback-test.ts test/components/views/beacon/BeaconListItem-test.ts test/voice-broadcast/utils/setUpVoiceBroadcastPreRecording-test.ts test/components/views/settings/tabs/user/SessionManagerTab-test.ts test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.tsx test/components/structures/ThreadView-test.ts test/events/forward/getForwardableEvent-test.ts test/voice-broadcast/stores/VoiceBroadcastPreRecordingStore-test.ts test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.ts
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+(node:2513) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS test/components/views/settings/tabs/user/SessionManagerTab-test.tsx (22.958 s)
+  <SessionManagerTab />
+    ✓ renders spinner while devices load (95 ms)
+    ✓ removes spinner when device fetch fails (34 ms)
+    ✓ removes spinner when device fetch fails (8 ms)
+    ✓ does not fail when checking device verification fails (34 ms)
+    ✓ sets device verification status correctly (45 ms)
+    ✓ extends device with client information when available (45 ms)
+    ✓ renders devices without available client information without error (33 ms)
+    ✓ does not render other sessions section when user has only one device (17 ms)
+    ✓ renders other sessions section when user has more than one device (31 ms)
+    ✓ goes to filtered list from security recommendations (42 ms)
+    ✓ lets you change the pusher state (39 ms)
+    ✓ lets you change the local notification settings state (38 ms)
+    ✓ updates the UI when another session changes the local notifications (27 ms)
+    current session section
+      ✓ disables current session context menu while devices are loading (25 ms)
+      ✓ disables current session context menu when there is no current device (9 ms)
+      ✓ renders current session section with an unverified session (28 ms)
+      ✓ opens encryption setup dialog when verifiying current session (26 ms)
+      ✓ renders current session section with a verified session (22 ms)
+    device detail expansion
+      ✓ renders no devices expanded by default (32 ms)
+      ✓ toggles device expansion on click (53 ms)
+    Device verification
+      ✓ does not render device verification cta when current session is not verified (36 ms)
+      ✓ renders device verification cta on other sessions when current session is verified (34 ms)
+      ✓ refreshes devices after verifying other device (52 ms)
+    Sign out
+      ✓ Signs out of current device (17 ms)
+      ✓ Signs out of current device from kebab menu (34 ms)
+      ✓ does not render sign out other devices option when only one device (15 ms)
+      ✓ signs out of all other devices from current session context menu (170 ms)
+      other devices
+        ✓ deletes a device when interactive auth is not required (168 ms)
+        ✓ deletes a device when interactive auth is not required (134 ms)
+        ✓ deletes a device when interactive auth is required (381 ms)
+        ✓ clears loading state when device deletion is cancelled during interactive auth (290 ms)
+        ✓ deletes multiple devices (177 ms)
+    Rename sessions
+      ✓ renames current session (52 ms)
+      ✓ renames other session (55 ms)
+      ✓ does not rename session or refresh devices is session name is unchanged (33 ms)
+      ✓ saves an empty session display name successfully (42 ms)
+      ✓ displays an error when session display name fails to save (37 ms)
+    Multiple selection
+      ✓ toggles session selection (36 ms)
+      ✓ cancel button clears selection (38 ms)
+      ✓ changing the filter clears selection (38 ms)
+      toggling select all
+        ✓ selects all sessions when there is not existing selection (28 ms)
+        ✓ selects all sessions when some sessions are already selected (32 ms)
+        ✓ deselects all sessions when all sessions are selected (27 ms)
+        ✓ selects only sessions that are part of the active filter (147 ms)
+    QR code login
+      ✓ does not render qr code login section when disabled (22 ms)
+      ✓ renders qr code login section when enabled (21 ms)
+      ✓ enters qr code login section when show QR code button clicked (23 ms)
+
+PASS test/components/views/messages/MessageActionBar-test.tsx
+  <MessageActionBar />
+    ✓ kills event listeners on unmount (9 ms)
+    ✓ does not show context menu when right-clicking (49 ms)
+    ✓ does not show context menu when right-clicking (10 ms)
+    ✓ does not show context menu when right-clicking (4 ms)
+    ✓ does not show context menu when right-clicking (6 ms)
+    ✓ does not show context menu when right-clicking (6 ms)
+    ✓ does shows context menu when right-clicking options (10 ms)
+    decryption
+      ✓ decrypts event if needed (4 ms)
+      ✓ updates component on decrypted event (17 ms)
+    status
+      ✓ updates component when event status changes (8 ms)
+    redaction
+      ○ skipped updates component on before redaction event
+    options button
+      ✓ renders options menu (4 ms)
+      ✓ opens message context menu on click (13 ms)
+    reply button
+      ✓ renders reply button on own actionable event (5 ms)
+      ✓ renders reply button on others actionable event (3 ms)
+      ✓ does not render reply button on non-actionable event (2 ms)
+      ✓ does not render reply button when user cannot send messaged (3 ms)
+      ✓ dispatches reply event on click (5 ms)
+    react button
+      ✓ renders react button on own actionable event (3 ms)
+      ✓ renders react button on others actionable event (4 ms)
+      ✓ does not render react button on non-actionable event (3 ms)
+      ✓ does not render react button when user cannot react (2 ms)
+      ✓ opens reaction picker on click (61 ms)
+    cancel button
+      ✓ renders cancel button for an event with a cancelable status (4 ms)
+      ✓ renders cancel button for an event with a pending edit (4 ms)
+      ✓ renders cancel button for an event with a pending redaction (3 ms)
+      ✓ renders cancel and retry button for an event with NOT_SENT status (7 ms)
+      ✎ todo unsends event on cancel click
+      ✎ todo retrys event on retry click
+    thread button
+      when threads feature is not enabled
+        ✓ does not render thread button when threads does not have server support (4 ms)
+        ✓ renders thread button when threads has server support (5 ms)
+        ✓ opens user settings on click (5 ms)
+      when threads feature is enabled
+        ✓ renders thread button on own actionable event (4 ms)
+        ✓ does not render thread button for a beacon_info event (4 ms)
+        ✓ opens thread on click (5 ms)
+        ✓ opens parent thread for a thread reply message (5 ms)
+    favourite button
+      when favourite_messages feature is enabled
+        ✓ renders favourite button on own actionable event (5 ms)
+        ✓ renders favourite button on other actionable events (5 ms)
+        ✓ does not render Favourite button on non-actionable event (2 ms)
+        ✓ remembers favourited state of multiple events, and handles the localStorage of the events accordingly (16 ms)
+      when favourite_messages feature is disabled
+        ✓ does not render (4 ms)
+
+PASS test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.tsx
+  SendWysiwygComposer
+    ✓ Should render WysiwygComposer when isRichTextEnabled is at true (405 ms)
+    ✓ Should render PlainTextComposer when isRichTextEnabled is at false (5 ms)
+    Should focus when receiving an Action.FocusSendMessageComposer action
+      ✓ Should focus when receiving an Action.FocusSendMessageComposer action (217 ms)
+      ✓ Should focus and clear when receiving an Action.ClearAndFocusSendMessageComposer (44 ms)
+      ✓ Should focus when receiving a reply_to_event action (22 ms)
+      ✓ Should not focus when disabled (13 ms)
+      ✓ Should focus when receiving an Action.FocusSendMessageComposer action (11 ms)
+      ✓ Should focus and clear when receiving an Action.ClearAndFocusSendMessageComposer (24 ms)
+      ✓ Should focus when receiving a reply_to_event action (11 ms)
+      ✓ Should not focus when disabled (12 ms)
+    Placeholder when { isRichTextEnabled: true }
+      ✓ Should not has placeholder (20 ms)
+      ✓ Should has placeholder (20 ms)
+      ✓ Should display or not placeholder when editor content change (47 ms)
+    Placeholder when { isRichTextEnabled: false }
+      ✓ Should not has placeholder (11 ms)
+      ✓ Should has placeholder (13 ms)
+      ✓ Should display or not placeholder when editor content change (36 ms)
+    Emoji when { isRichTextEnabled: true }
+      ✓ Should add an emoji in an empty composer (28 ms)
+      ✓ Should add an emoji in the middle of a word (43 ms)
+      ✓ Should leave selection untouched when anchor or focus is missing (27 ms)
+
+PASS test/components/views/dialogs/ForwardDialog-test.tsx
+  ForwardDialog
+    ✓ shows a preview with us as the sender (94 ms)
+    ✓ filters the rooms (55 ms)
+    ✓ tracks message sending progress across multiple rooms (211 ms)
+    ✓ can render replies (50 ms)
+    ✓ disables buttons for rooms without send permissions (45 ms)
+    Location events
+      ✓ converts legacy location events to pin drop shares (58 ms)
+      ✓ removes personal information from static self location shares (50 ms)
+      ✓ forwards beacon location as a pin drop event (51 ms)
+      ✓ forwards pin drop event (51 ms)
+
+PASS test/components/views/beacon/BeaconListItem-test.tsx
+  <BeaconListItem />
+    ✓ renders null when beacon is not live (5 ms)
+    ✓ renders null when beacon has no location (2 ms)
+    when a beacon is live and has locations
+      ✓ renders beacon info (22 ms)
+      non-self beacons
+        ✓ uses beacon description as beacon name (6 ms)
+        ✓ uses beacon owner mxid as beacon name for a beacon without description (6 ms)
+        ✓ renders location icon (10 ms)
+      self locations
+        ✓ renders beacon owner avatar (8 ms)
+        ✓ uses beacon owner name as beacon name (6 ms)
+      on location updates
+        ✓ updates last updated time on location updated (8 ms)
+      interactions
+        ✓ does not call onClick handler when clicking share button (6 ms)
+        ✓ calls onClick handler when clicking outside of share buttons (6 ms)
+
+PASS test/components/views/audio_messages/RecordingPlayback-test.tsx
+  <RecordingPlayback />
+    ✓ renders recording playback (26 ms)
+    ✓ disables play button while playback is decoding (16 ms)
+    ✓ enables play button when playback is finished decoding (10 ms)
+    ✓ displays error when playback decoding fails (8 ms)
+    ✓ displays pre-prepared playback with correct playback phase (7 ms)
+    ✓ toggles playback on play pause button click (7 ms)
+    Composer Layout
+      ✓ should have a waveform, no seek bar, and clock (21 ms)
+    Timeline Layout
+      ✓ should have a waveform, a seek bar, and clock (20 ms)
+      ✓ should be the default (15 ms)
+
+PASS test/audio/Playback-test.ts
+  Playback
+    ✓ initialises correctly (2 ms)
+    ✓ toggles playback on from stopped state (1 ms)
+    ✓ toggles playback to paused from playing state (1 ms)
+    ✓ stop playbacks
+    prepare()
+      ✓ decodes audio data when not greater than 5mb (2 ms)
+      ✓ tries to decode ogg when decodeAudioData fails (1 ms)
+      ✓ does not try to re-decode audio
+
+PASS test/components/structures/ThreadView-test.tsx
+  ThreadView
+    ✓ sends a message with the correct fallback (235 ms)
+    ✓ sends a message with the correct fallback (172 ms)
+    ✓ sets the correct thread in the room view store (103 ms)
+
+PASS test/voice-broadcast/stores/VoiceBroadcastPreRecordingStore-test.ts
+  VoiceBroadcastPreRecordingStore
+    ✓ getCurrent() should return null
+    ✓ clearCurrent() should work
+    when setting a current recording
+      ✓ getCurrent() should return the recording
+      ✓ should emit a changed event with the recording
+      and calling destroy()
+        ✓ should remove all listeners
+        ✓ should deregister from the pre-recordings
+      and cancelling the pre-recording
+        ✓ should clear the current recording (1 ms)
+        ✓ should emit a changed event with null
+      and setting the same pre-recording again
+        ✓ should not emit a changed event
+      and setting another pre-recording
+        ✓ should deregister from the current pre-recording
+        ✓ getCurrent() should return the new recording
+        ✓ should emit a changed event with the new recording
+
+PASS test/components/structures/auth/Registration-test.tsx
+  Registration
+    ✓ should show server picker (35 ms)
+    ✓ should show form when custom URLs disabled (24 ms)
+    ✓ should show SSO options if those are available (21 ms)
+    ✓ should handle serverConfig updates correctly (47 ms)
+
+PASS test/voice-broadcast/utils/setUpVoiceBroadcastPreRecording-test.ts
+  setUpVoiceBroadcastPreRecording
+    when the preconditions fail
+      ✓ should return null (5 ms)
+    when the preconditions pass
+      and there is no user id
+        ✓ should return null (2 ms)
+      and there is no room member
+        ✓ should return null (2 ms)
+      and there is a room member and listening to another broadcast
+        ✓ should pause the current playback and create a voice broadcast pre-recording (4 ms)
+
+PASS test/events/forward/getForwardableEvent-test.ts
+  getForwardableEvent()
+    ✓ returns the event for a room message (2 ms)
+    ✓ returns null for a poll start event
+    beacons
+      ✓ returns null for a beacon that is not live (1 ms)
+      ✓ returns null for a live beacon that does not have a location
+      ✓ returns the latest location event for a live beacon with location (1 ms)
+
+PASS test/components/views/location/LiveDurationDropdown-test.tsx
+  <LiveDurationDropdown />
+    ✓ renders timeout as selected option (51 ms)
+    ✓ renders non-default timeout as selected option (4 ms)
+    ✓ renders a dropdown option for a non-default timeout value (7 ms)
+    ✓ updates value on option selection (6 ms)
+
+PASS test/components/views/settings/discovery/EmailAddresses-test.tsx
+  <EmailAddress/>
+    ✓ should track props.email.bound changes (9 ms)
+
+PASS test/components/views/elements/QRCode-test.tsx
+  <QRCode />
+    ✓ renders a QR with defaults (139 ms)
+    ✓ renders a QR with high error correction level (127 ms)
+
+Test Suites: 15 passed, 15 total
+Tests:       1 skipped, 2 todo, 175 passed, 178 total
+Snapshots:   8 passed, 8 total
+Time:        37.206 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

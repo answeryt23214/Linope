@@ -1,0 +1,27 @@
+{
+  "index": 25,
+  "instance_id": "instance_gravitational__teleport-c1b1c6a1541c478d7777a48fca993cc8206c73b9",
+  "base_commit": "b37b02cd6203f1e32d471acfcec8a7675c0a8664",
+  "repo": "gravitational/teleport",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-c1b1c6a1541c478d7777a48fca993cc8206c73b9",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 9,
+    "read": 9,
+    "grep": 1,
+    "apply_patch": 1
+  },
+  "calls": 20,
+  "solveMs": 70171,
+  "session": "session-7d52afd4-3a53-42be-b394-8648dff855cf",
+  "patchSource": "workspace",
+  "patchBytes": 2903,
+  "final": "Implemented the legacy unpacked session playback support:\n\n- Added exported `UnpackChecker` interface in `lib/events/auditlog.go`.\n- Added `LegacyHandler.IsUnpacked`, returning `true` when the session index exists, `false` on not found, and propagating other errors.\n- Updated `LegacyHandler.Download` to delegate directly to its underlying handler.\n- Updated `AuditLog.downloadSession` to query `UnpackChecker` first, skip tarball download with a debug message when already unpacked, and propagate query errors.\n- Added `MemoryUploader.Reset` to clear both uploads and stored session objects under lock.\n\nVerified with `go test ./lib/events/ -run 'TestAuditLog' -count=1`."
+}

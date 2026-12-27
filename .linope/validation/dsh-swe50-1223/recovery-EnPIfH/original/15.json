@@ -1,0 +1,28 @@
+{
+  "index": 14,
+  "instance_id": "instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6",
+  "base_commit": "25a5f278e1116ca22f86d86b4a5259ca05ef2623",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 23,
+    "read": 10,
+    "write": 1,
+    "edit": 7,
+    "job_output": 2
+  },
+  "calls": 43,
+  "solveMs": 555450,
+  "session": "session-fc5adc9e-7946-4775-9cfd-a7881f7116ae",
+  "patchSource": "workspace",
+  "patchBytes": 5964,
+  "final": "Implemented the audit webhook panic fix.\n\nChanges:\n- Added `internal/server/audit/template/leveled_logger.go`:\n  - Exported `LeveledLogger` struct and `NewLeveledLogger(*zap.Logger) retryablehttp.LeveledLogger`.\n  - Implements `Debug`, `Info`, `Warn`, and `Error` with level gating and ordered structured key-value fields.\n- Updated `NewWebhookClient` to accept `maxBackoffDuration time.Duration`, construct its own retry client, attach the leveled logger adapter, and honor the supplied backoff.\n- Updated `NewWebhookTemplate` to use `NewLeveledLogger` while preserving template parsing and `RetryWaitMax` behavior.\n- Updated `internal/cmd/grpc.go` to use a default `15s` max backoff when unset and pass the duration directly to the direct-URL webhook client.\n- Updated the existing webhook client test for the new constructor signature.\n\nValidation: `go test ./internal/server/audit/... ./internal/cmd/...` passes."
+}

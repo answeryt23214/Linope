@@ -1,0 +1,188 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-82792f67066b0652a43502de6a631238\\.linope/file_system\\index\\catalog.json",
+  "next_order": 6,
+  "requests": [
+    {
+      "pid": 1,
+      "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+      "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_722b3b47b5b31a08",
+      "status": "failed",
+      "archive": "pending",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "root"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 3,
+      "started_at": "2026-12-23T17:00:36.493411+00:00",
+      "dispatched_at": "2026-12-23T17:00:36.493416+00:00",
+      "finished_at": "2026-12-23T17:00:36.497666+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 4,
+      "duration_ms": 4,
+      "root_request_id": "root",
+      "reply_status": "error",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "root",
+      "status": "failed",
+      "archive": "pending",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 1,
+          "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+          "task_id": "1",
+          "request_id": "req_722b3b47b5b31a08"
+        }
+      ],
+      "order": 4,
+      "started_at": "2026-12-23T17:00:36.492665+00:00",
+      "dispatched_at": "2026-12-23T17:00:36.493406+00:00",
+      "finished_at": "2026-12-23T17:00:36.497991+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 4,
+      "duration_ms": 5,
+      "input_record_id": "rec_ace86ed0f84a3729",
+      "root_request_id": "root",
+      "reply_status": "error",
+      "business_status": "failed",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 1,
+      "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+      "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_e54edb4d5d08e4f2",
+      "status": "completed",
+      "archive": "pending",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "retry"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 5,
+      "started_at": "2026-12-23T17:00:36.499371+00:00",
+      "dispatched_at": "2026-12-23T17:00:36.499375+00:00",
+      "finished_at": "2026-12-23T17:00:36.596823+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 97,
+      "duration_ms": 97,
+      "root_request_id": "retry",
+      "reply_status": "received",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "retry",
+      "status": "completed",
+      "archive": "pending",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 1,
+          "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+          "task_id": "1",
+          "request_id": "req_e54edb4d5d08e4f2"
+        }
+      ],
+      "order": 6,
+      "started_at": "2026-12-23T17:00:36.498659+00:00",
+      "dispatched_at": "2026-12-23T17:00:36.499365+00:00",
+      "finished_at": "2026-12-23T17:00:36.597197+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 97,
+      "duration_ms": 98,
+      "input_record_id": "rec_2eae6e3858fae94c",
+      "root_request_id": "retry",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_ace86ed0f84a3729",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+      "request_id": "root",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "",
+      "status": "pending",
+      "relative": "batch_b0ad6f364a2fac89/00000000/rec_ace86ed0f84a3729.json",
+      "order": 1,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "test",
+          "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+          "pid": 1,
+          "request_id": "root",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_2eae6e3858fae94c",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+      "request_id": "retry",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "",
+      "status": "pending",
+      "relative": "batch_b0ad6f364a2fac89/00000001/rec_2eae6e3858fae94c.json",
+      "order": 2,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "test",
+          "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+          "pid": 1,
+          "request_id": "retry",
+          "policy": "allow"
+        }
+      ]
+    }
+  ]
+}

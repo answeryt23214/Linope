@@ -1,0 +1,34 @@
+Loaded 298 training molecules and 39 test molecules.
+Trained 8 full-data GCN models.
+Trained 5 fold-validation GCN models.
+Ensemble test predictions: n=39, mean=-0.0797, std=0.7408, min=-1.7295, max=1.2278
+Saved predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q051\.dsh\eval-yorwij01\pred_results\brain_blood_qsar.csv
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 181, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 175, in main
+    result = score_science(work, row, meta)
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 81, in score_science
+    passed, detail = runpy.run_path(str(row["evaluator"]))["eval"]()
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\ScienceAgentBench\benchmark\eval_programs\eval_brain_blood_qsar.py", line 9, in eval
+    metric = balanced_accuracy_score(gold, pred)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\sklearn\metrics\_classification.py", line 2930, in balanced_accuracy_score
+    C = confusion_matrix(y_true, y_pred, sample_weight=sample_weight)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\sklearn\metrics\_classification.py", line 549, in confusion_matrix
+    y_type, unique_labels, y_true, y_pred, sample_weight = _check_targets(
+                                                           ~~~~~~~~~~~~~~^
+        y_true, y_pred, sample_weight, xp=np, device="cpu"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\sklearn\metrics\_classification.py", line 152, in _check_targets
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Classification metrics can't handle a mix of binary and continuous targets

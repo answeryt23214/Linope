@@ -1,0 +1,43 @@
+{
+  "train_r2": 0.8251596840285969,
+  "shap_base_value": 0.09401096471646092,
+  "n_samples": 403,
+  "n_generated_features": 87,
+  "cv_r2": 0.3680341714833232,
+  "cv_mae": 0.23801352869578438,
+  "cv_selected_r2": 0.37537303203875816,
+  "cv_selected_mae": 0.23438572616846493,
+  "n_selected": 20,
+  "n_dropped_constant": 3,
+  "dropped_constant_features": [
+    "n_f_electrons_min",
+    "stoich_fraction_range",
+    "stoich_fraction_std"
+  ],
+  "n_skipped_collinear": 4,
+  "max_corr_guard": 0.99,
+  "max_shap_rank_used": 24,
+  "importance_share_selected": 0.6130268440541641,
+  "selected_features": [
+    "melting_point_max",
+    "melting_point_avg",
+    "atomic_number_min",
+    "melting_point_min",
+    "atomic_radius_range",
+    "density_max",
+    "melting_point_std",
+    "boiling_point_max",
+    "atomic_radius_min",
+    "n_d_electrons_avg",
+    "period_min",
+    "covalent_radius_max",
+    "thermal_conductivity_max",
+    "electron_affinity_avg",
+    "density_min",
+    "density_std",
+    "boiling_point_avg",
+    "atomic_mass_avg",
+    "first_ionization_energy_max",
+    "n_d_electrons_std"
+  ]
+}

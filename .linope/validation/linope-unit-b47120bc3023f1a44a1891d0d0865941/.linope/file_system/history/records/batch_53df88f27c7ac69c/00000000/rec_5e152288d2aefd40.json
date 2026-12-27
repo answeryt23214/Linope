@@ -1,0 +1,32 @@
+{
+  "id": "rec_5e152288d2aefd40",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "rec_one",
+    "params": null,
+    "result": {
+      "body_ref": "90756819d011a59a81c77727c952e20e631f521d280bcd41569a54a453c76269"
+    },
+    "kernel_epoch": "c0dffdd85a39c0e38a5f718c1bdf2047",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "rec_one",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "rec_one",
+      "policy": "allow"
+    },
+    "body_ref": "90756819d011a59a81c77727c952e20e631f521d280bcd41569a54a453c76269"
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "rec_one",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_53df88f27c7ac69c/00000000/rec_5e152288d2aefd40.json"
+}

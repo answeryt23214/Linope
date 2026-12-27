@@ -34,6 +34,7 @@ import {
   promptText,
   type LoadedLoop,
 } from "@/desktop/setting/loaded-loops";
+import { PolicyRanges } from "@/desktop/setting/PolicyRanges";
 import { useDesktopState } from "@/desktop/link/useDesktopState";
 import { occupiedTokens, type ModelPlugin, type UiProcess, type UiTask } from "@/desktop/link/state";
 import { activityTaskStore } from "@/desktop/activity/task-store";
@@ -53,13 +54,14 @@ type Edge = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 
 type ResizeStart = (edge: Edge, event: ReactPointerEvent<HTMLElement>) => void;
 
-type PageId = "model" | "context" | "memory" | "desktop";
+type PageId = "model" | "context" | "memory" | "desktop" | "logs";
 
 const pages: { id: PageId; label: string }[] = [
   { id: "model", label: "模型" },
   { id: "context", label: "上下文" },
   { id: "memory", label: "记忆" },
   { id: "desktop", label: "桌面" },
+  { id: "logs", label: "运行日志" },
 ];
 
 const edges: Edge[] = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
@@ -232,6 +234,7 @@ function SettingsNav({ lines, processes, tasks }: { lines: string[]; processes: 
         {page === "context" ? <ContextPage lines={lines} processes={processes} tasks={tasks} /> : null}
         {page === "memory" ? <MemoryPage /> : null}
         {page === "desktop" ? <DesktopPage /> : null}
+        {page === "logs" ? <LogsPage /> : null}
       </div>
     </>
   );
@@ -381,6 +384,8 @@ function ModelPage() {
         />
       ) : null}
       {section === null ? (
+        <>
+        <PolicyRanges />
         <button
           className="cursor-pointer border-0"
           disabled={!session.canSend}
@@ -402,6 +407,7 @@ function ModelPage() {
         >
           应用模型配置
         </button>
+        </>
       ) : null}
     </div>
   );
@@ -1511,6 +1517,25 @@ function promptFileNotice(result: "saved" | "local" | "failed", restored: boolea
 
 async function stagePrompt(_capability: string, _text: string | null): Promise<"saved" | "local" | "failed"> {
   return "local";
+}
+
+function LogsPage() {
+  return (
+    <div className="flex flex-col gap-3">
+      <h2 style={{ margin: 0, fontSize: 15, fontWeight: 600, lineHeight: "20px" }}>运行日志</h2>
+      <p style={{ margin: 0, fontSize: 13, lineHeight: "18px" }}>
+        在独立窗口中查看请求耗时、诊断事件和归档引用。
+      </p>
+      <button
+        type="button"
+        onClick={() => {
+          void window.linopeDesktop?.kernel?.openLogs?.();
+        }}
+      >
+        打开运行日志
+      </button>
+    </div>
+  );
 }
 
 function DesktopPage() {

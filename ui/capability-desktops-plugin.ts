@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, type Dirent } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 
 const VIRTUAL_ID = "virtual:capability-desktops";
@@ -26,11 +27,27 @@ function findDesktops(directory: string, found: string[] = []): string[] {
   return found;
 }
 
+function lpFiles(directory: string): string[] {
+  try {
+    return readdirSync(directory)
+      .filter((name) => name.endsWith(".lp"))
+      .map((name) => path.join(directory, name));
+  } catch {
+    return [];
+  }
+}
+
+function publishedDescriptors(): string[] {
+  const plugins = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "plugins");
+  return lpFiles(plugins);
+}
+
 function capabilityManifest(desktopFile: string): string {
   const directory = path.dirname(desktopFile);
   const candidates = [
-    path.join(directory, "linope.json"),
-    path.join(directory, "..", "linope.json"),
+    ...lpFiles(directory),
+    ...lpFiles(path.join(directory, "..")),
+    ...publishedDescriptors(),
   ];
   return candidates.find((file) => existsSync(file) && readCapabilityName(file)) ?? "";
 }
@@ -40,10 +57,35 @@ function capabilityName(desktopFile: string): string {
   return manifest ? readCapabilityName(manifest) : "";
 }
 
+function readLpDescriptor(file: string): {
+  desktop?: { capability?: unknown };
+  id?: unknown;
+} {
+  const buffer = readFileSync(file);
+  if (buffer.length < 32 || buffer.subarray(0, 4).toString() !== "LP01")
+    throw new Error("LP identifier is missing");
+  const count = buffer.readUInt32LE(8);
+  const directoryOffset = Number(buffer.readBigUInt64LE(12));
+  for (let i = 0; i < count; i += 1) {
+    const base = directoryOffset + i * 24;
+    const type = buffer.readUInt16LE(base);
+    const offset = Number(buffer.readBigUInt64LE(base + 4));
+    const length = Number(buffer.readBigUInt64LE(base + 12));
+    if (type === 1)
+      return JSON.parse(buffer.subarray(offset, offset + length).toString("utf8")) as {
+        desktop?: { capability?: unknown };
+        id?: unknown;
+      };
+  }
+  throw new Error("LP descriptor is missing");
+}
+
 function readCapabilityName(file: string): string {
   try {
-    const parsed = JSON.parse(readFileSync(file, "utf8")) as { name?: unknown };
-    return typeof parsed.name === "string" ? parsed.name.trim() : "";
+    const parsed = readLpDescriptor(file);
+    if (typeof parsed.desktop?.capability === "string")
+      return parsed.desktop.capability.trim();
+    return "";
   } catch {
     return "";
   }
@@ -119,7 +161,7 @@ function capabilityDesktops(capabilityRoot: string): Plugin {
       server.watcher.add(capabilityRoot);
       const reload = (file: string) => {
         const base = path.basename(file);
-        if (base !== "desktop.tsx" && base !== "linope.json" && base !== "introduction.md") return;
+        if (base !== "desktop.tsx" && !base.endsWith(".lp") && base !== "introduction.md") return;
         const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
         if (!mod) return;
         server.moduleGraph.invalidateModule(mod);

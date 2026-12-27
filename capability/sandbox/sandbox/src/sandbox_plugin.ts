@@ -1,11 +1,9 @@
-import { object, type JsonObject } from "../../../types.js";
 import {
   resolve_policy,
   READ_ONLY,
   WORKSPACE_WRITE,
   DANGER_FULL_ACCESS,
   SANDBOX_MODES,
-  type FilePolicy,
 } from "../../access.js";
 export {
   resolve_policy,
@@ -14,7 +12,7 @@ export {
   DANGER_FULL_ACCESS,
   SANDBOX_MODES,
 };
-export const CONFINED_MODES = [READ_ONLY, WORKSPACE_WRITE],
+export const CONFINED_MODES: readonly string[] = [READ_ONLY, WORKSPACE_WRITE],
   ENFORCEMENT_FULL = "full",
   ENFORCEMENT_PARTIAL = "partial",
   SANDBOX_UNAVAILABLE = "SANDBOX_UNAVAILABLE";
@@ -58,34 +56,6 @@ export function confined_argv(
 ): ConfinedArgv {
   return { argv: [...argv], ...o };
 }
-export async function execution_policy(
-  mode: string,
-  workspace_root: string,
-  session_id?: string,
-  o: JsonObject = {},
-): Promise<FilePolicy & JsonObject> {
-  const policy = await resolve_policy({
-    mode,
-    scope: o.scope || "host",
-    cwd: o.cwd || workspace_root || process.cwd(),
-  });
-  return { ...policy, workspace_root, session_id };
-}
-export async function load(
-  kind: string,
-  body: unknown,
-  params: JsonObject = {},
-) {
-  if (kind !== "sandbox") throw new Error(`Unsupported resource kind: ${kind}`);
-  const row = object(body);
-  return execution_policy(
-    String(row.mode || ""),
-    String(row.workspace_root || params.workspace_root || ""),
-    typeof row.session_id === "string" ? row.session_id : undefined,
-    { ...params, ...row },
-  );
-}
-
 export const PLUGIN_NAME = "sandbox_provider";
 
 export const PLUGIN_VERSION = "1.0";

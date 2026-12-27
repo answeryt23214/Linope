@@ -71,7 +71,7 @@ export default function FileDesktop({ call, cwd = "" }: { call?: CapabilityCalle
   async function openDir(next: string) {
     const payload = await invoke({
       body: { path: next },
-      capability: "tools.list_dir",
+      capability: "tools.find",
       kind: "tool",
     });
     const listed = String(payload.path || next);
@@ -111,7 +111,7 @@ export default function FileDesktop({ call, cwd = "" }: { call?: CapabilityCalle
       return;
     }
     let cancel = false;
-    invoke({ body: { path: root }, capability: "tools.list_dir", kind: "tool" })
+    invoke({ body: { path: root }, capability: "tools.find", kind: "tool" })
       .then((payload) => {
         if (cancel) return;
         const listed = String(payload.path || root);

@@ -1,0 +1,53 @@
+{
+  "business_status": "ok",
+  "caller": null,
+  "calls": [
+    {
+      "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+      "pid": 1,
+      "request_id": "req_5660370d4871c871",
+      "task_id": "1"
+    }
+  ],
+  "dispatched_at": "2026-12-23T17:00:34.843308+00:00",
+  "duration_ms": 1,
+  "finished_at": "2026-12-23T17:00:34.844339+00:00",
+  "input": {
+    "method": "model",
+    "options": null,
+    "params": "question",
+    "request_id": "req_5087ec55b2cf4ee0a45f7042",
+    "target": "ed0dc98654a04e80caf2e71248baa2d1-1"
+  },
+  "input_record_id": "rec_96850ce9e0d090ec",
+  "instance_id": "kernel",
+  "kernel_epoch": "ed0dc98654a04e80caf2e71248baa2d1",
+  "output": {
+    "completed": true,
+    "request_id": "req_5087ec55b2cf4ee0a45f7042",
+    "result": {
+      "blocks": [
+        {
+          "text": "answer",
+          "type": "text"
+        }
+      ],
+      "type": "model_turn"
+    }
+  },
+  "output_record_id": "rec_e551b160229713b7",
+  "pid": 0,
+  "reads": [],
+  "reply_status": "received",
+  "request_id": "req_5087ec55b2cf4ee0a45f7042",
+  "reused": false,
+  "root_request_id": "turn",
+  "rtt_ms": 1,
+  "started_at": "2026-12-23T17:00:34.843079+00:00",
+  "status": "completed",
+  "task_ids": [
+    "0"
+  ],
+  "user_wait_ended": false,
+  "wait_ms": 0
+}

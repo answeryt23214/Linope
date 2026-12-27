@@ -1,0 +1,22 @@
+Matplotlib created a temporary cache directory at C:\Users\86182\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{a3c13363-400f-4e8d-8f78-cdbf80adba68}\Temp\matplotlib-bifo5_1i because there was an issue with resolving the home directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[info] 4079 rows read from benchmark\datasets\papyrus_vis\A2AR_LIGANDS.tsv
+[info] using activity column 'pchembl_value'
+[info] 3807 rows with valid SMILES and activity value
+[info] 3807 Morgan fingerprints (radius=2, 2048 bits)
+[t-SNE] Computing 91 nearest neighbors...
+[t-SNE] Indexed 3807 samples in 0.029s...
+[t-SNE] Computed neighbors for 3807 samples in 0.100s...
+[t-SNE] Computed conditional probabilities for sample 1000 / 3807
+[t-SNE] Computed conditional probabilities for sample 2000 / 3807
+[t-SNE] Computed conditional probabilities for sample 3000 / 3807
+[t-SNE] Computed conditional probabilities for sample 3807 / 3807
+[t-SNE] Mean sigma: 0.248839
+[t-SNE] KL divergence after 250 iterations with early exaggeration: 69.432686
+[t-SNE] KL divergence after 1500 iterations: 0.605819
+[info] 2D projection computed (tsne)
+[info] figure saved to pred_results\drugex_vis_pred.png
+
+=== Summary ===
+compounds plotted : 3807
+activity range    : 4.00 - 11.00 (mean 6.86)
+output file       : C:\Users\86182\.codex\visualizations\2026\12\24\01a2a7e1-fcd7-75c0-93e5-54dc34d7873d\sab-full-02\q017\pred_results\drugex_vis_pred.png

@@ -1,0 +1,18 @@
+Split MC: n=173, labels={'vMost-DILI-Concern': 173}
+Split LC: n=260, labels={'vLess-DILI-Concern': 259, 'vMost-DILI-Concern': 1}
+Split NC: n=227, labels={'vNo-DILI-Concern': 226, 'vLess-DILI-Concern': 1}
+Split sider: n=263, labels={'sider_inactive': 262, 'vNo-DILI-Concern': 1}
+[MCNC] training rows=400 (positive=174, negative=226), features=2048
+[MCNC] best params={'svm__C': 10.0, 'svm__gamma': 'scale'} cv roc_auc=0.8234
+[MCNC] saved 55 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q019\.linope\eval-q_tavk4u\pred_results\MCNC_SVM.csv
+[MCLCNC] training rows=660 (positive=434, negative=226), features=2048
+[MCLCNC] best params={'svm__C': 10.0, 'svm__gamma': 0.001} cv roc_auc=0.7835
+[MCLCNC] saved 55 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q019\.linope\eval-q_tavk4u\pred_results\MCLCNC_SVM.csv
+[all] training rows=923 (positive=434, negative=489), features=2048
+[all] best params={'svm__C': 1.0, 'svm__gamma': 'scale'} cv roc_auc=0.7358
+[all] saved 55 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q019\.linope\eval-q_tavk4u\pred_results\all_SVM.csv
+{
+  "instance_id": 19,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': np.True_}"
+}

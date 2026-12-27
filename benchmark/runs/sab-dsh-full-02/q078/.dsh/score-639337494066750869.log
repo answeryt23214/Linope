@@ -1,0 +1,28 @@
+Dataset directory: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q078\.dsh\eval-wbcs457p\benchmark\datasets\pucci
+Loaded splits: train=1300, dev=163, test=147
+Parsed 87 PDB structures
+Feature extraction complete (335 raw features) in 11.3s
+Built design matrices: train=(1463, 384), test=(147, 384)
+Top 20 features: ddG_over_dH, ddTm_est_raw, ddTm_est, ddG, int_ddg_dens8, int2_ddG_T, int2_ddG_dens8, ddG_times_tm, int_ddg_rsa, ddG_over_Tm, ddH, te_spw6_mean, te_possim_tight_mean, te_pdbpos_mean, te_pdbpos_raw, te_posw2_mean, te_possim_loose_mean, int2_ddG_rsa, te_pdbwt_raw, te_pdbpos_dev
+  [K=50] seed=0 best_ep=84 inner_val_rmse=2.3670
+  [K=50] seed=1 best_ep=44 inner_val_rmse=2.5201
+  [K=50] seed=2 best_ep=18 inner_val_rmse=2.7958
+  [K=50] seed=3 best_ep=24 inner_val_rmse=2.6210
+  [K=50] seed=4 best_ep=24 inner_val_rmse=2.2398
+  [K=50] seed=5 best_ep=30 inner_val_rmse=2.5443
+  [K=50] seed=6 best_ep=117 inner_val_rmse=2.4028
+Finished subset K=50 (7 seeds) at 85.8s
+  [K=80] seed=100 best_ep=20 inner_val_rmse=2.2340
+  [K=80] seed=101 best_ep=53 inner_val_rmse=2.4744
+  [K=80] seed=102 best_ep=55 inner_val_rmse=2.7065
+  [K=80] seed=103 best_ep=11 inner_val_rmse=2.3898
+  [K=80] seed=104 best_ep=26 inner_val_rmse=2.9632
+Finished subset K=80 (5 seeds) at 115.0s
+Saved 147 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q078\.dsh\eval-wbcs457p\pred_results\pucci-proteins_test_pred.csv
+Prediction stats: mean=-2.460, std=4.212, min=-16.045, max=10.747
+Total runtime: 118.6s
+{
+  "instance_id": 78,
+  "success": 0,
+  "detail": "MAE: 66.4166831843393"
+}

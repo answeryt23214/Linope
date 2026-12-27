@@ -1,0 +1,60 @@
+{
+  "i": 0,
+  "k": 4,
+  "name": "grep",
+  "body": {
+    "path": "src",
+    "pattern": "sortedSetsCardSum"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 3229,
+  "result": {
+    "success": true,
+    "path": "src",
+    "matches": {
+      "topics/tags.js": [
+        {
+          "line": 210,
+          "text": "\t\t\tcount = await db.sortedSetsCardSum("
+        }
+      ],
+      "database/postgres/sorted.js": [
+        {
+          "line": 224,
+          "text": "\tmodule.sortedSetsCardSum = async function (keys) {"
+        }
+      ],
+      "database/redis/sorted.js": [
+        {
+          "line": 119,
+          "text": "\tmodule.sortedSetsCardSum = async function (keys) {"
+        }
+      ],
+      "database/mongo/sorted.js": [
+        {
+          "line": 180,
+          "text": "\tmodule.sortedSetsCardSum = async function (keys) {"
+        }
+      ],
+      "controllers/accounts/helpers.js": [
+        {
+          "line": 192,
+          "text": "\t\tposts: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:pids`)),"
+        },
+        {
+          "line": 195,
+          "text": "\t\ttopics: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:tids`)),"
+        }
+      ],
+      "controllers/accounts/posts.js": [
+        {
+          "line": 257,
+          "text": "\treturn await db.sortedSetsCardSum(sets);"
+        }
+      ]
+    },
+    "count": 7,
+    "truncated": false
+  }
+}

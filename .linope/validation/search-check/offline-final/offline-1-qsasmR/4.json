@@ -1,0 +1,38 @@
+{
+  "i": 1,
+  "k": 4,
+  "name": "glob",
+  "body": {
+    "path": ".",
+    "pattern": "src/**/*upload*.js"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 18477,
+  "result": {
+    "success": true,
+    "path": ".",
+    "files": [
+      "src/controllers/accounts/uploads.js",
+      "src/controllers/admin/uploads.js",
+      "src/controllers/uploads.js",
+      "src/middleware/uploads.js",
+      "src/posts/uploads.js",
+      "src/socket.io/uploads.js",
+      "src/upgrades/1.1.1/upload_privileges.js",
+      "src/upgrades/1.12.1/post_upload_sizes.js",
+      "src/upgrades/1.19.3/fix_user_uploads_zset.js",
+      "src/upgrades/1.19.3/rename_post_upload_hashes.js",
+      "src/upgrades/1.5.0/remove_relative_uploaded_profile_cover.js",
+      "src/upgrades/1.7.4/global_upload_privilege.js",
+      "src/upgrades/1.9.0/refresh_post_upload_associations.js",
+      "src/upgrades/3.8.0/user-upload-folders.js",
+      "src/user/jobs/export-uploads.js",
+      "src/user/uploads.js",
+      "src/messaging/uploads.js"
+    ],
+    "count": 17,
+    "total": 17,
+    "truncated": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "instance_id": 10,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 78",
+    "[FINAL SCORE]: 71",
+    "[FINAL SCORE]: 81"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "区界和西侧、西南部、内部边界处的覆盖缺口相符，另绘了到站距离及统计图。",
+  "figures": [
+    {
+      "expected": "pred_results/Fire_Service_Analysis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q010\\pred_results\\Fire_Service_Analysis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\Fire_Service_Analysis_gold.png",
+      "samples": [
+        78,
+        71,
+        81
+      ],
+      "score": 76.66666666666667,
+      "pred_sha256": "3d50c75fb0de792ef3d623203440eb9e68ec594e3a577b36292d57574da35c89",
+      "ref_sha256": "41820b042c6d063edc4680f12b4b29905e531a8a76aa642e007aab87644a103c"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    78,
+    71,
+    81
+  ],
+  "score": 76.66666666666667
+}

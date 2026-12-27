@@ -1,0 +1,75 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-f22479e1ca81fbe762817a1e5e36fc2e\\.linope/file_system\\index\\catalog.json",
+  "next_order": 2,
+  "requests": [
+    {
+      "pid": 1,
+      "instance_id": "reader",
+      "kernel_epoch": "4483ee68c9507b498c3056a88caf4799",
+      "task_ids": [
+        "task"
+      ],
+      "request_id": "chat_a",
+      "status": "completed",
+      "archive": "29d0a7503104d0d9c2b90d52480619036939b373",
+      "reads": [
+        {
+          "resource_id": "chat_a",
+          "real_record_id": "message/0",
+          "version": 1,
+          "address": "message/0",
+          "pid": 1,
+          "instance_id": "reader",
+          "task_id": "task",
+          "request_id": "chat_a"
+        }
+      ],
+      "calls": [],
+      "order": 1,
+      "started_at": "2026-12-23T17:00:31.434125+00:00",
+      "finished_at": "2026-12-23T17:00:31.434154+00:00",
+      "wait_ms": 0,
+      "duration_ms": 0,
+      "root_request_id": "chat_a",
+      "reply_status": "none",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 1,
+      "instance_id": "reader",
+      "kernel_epoch": "4483ee68c9507b498c3056a88caf4799",
+      "task_ids": [
+        "task"
+      ],
+      "request_id": "chat_b",
+      "status": "completed",
+      "archive": "29d0a7503104d0d9c2b90d52480619036939b373",
+      "reads": [
+        {
+          "resource_id": "chat_b",
+          "real_record_id": "message/0",
+          "version": 1,
+          "address": "message/0",
+          "pid": 1,
+          "instance_id": "reader",
+          "task_id": "task",
+          "request_id": "chat_b"
+        }
+      ],
+      "calls": [],
+      "order": 2,
+      "started_at": "2026-12-23T17:00:31.434214+00:00",
+      "finished_at": "2026-12-23T17:00:31.434231+00:00",
+      "wait_ms": 0,
+      "duration_ms": 0,
+      "root_request_id": "chat_b",
+      "reply_status": "none",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": []
+}

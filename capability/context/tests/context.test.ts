@@ -196,6 +196,12 @@ test("prune gate requires measurable reclaim and deterministic passes validate r
     run_deterministic_pipeline(messages, { passes: [(m) => m.slice(1)] }),
     [{ content: "new" }],
   );
+  const sourced = run_deterministic_pipeline(
+    [{ role: "tool", content: "body", depends_on: [{ capability: "tools.read" }] }],
+    { passes: [(rows) => rows.map((row) => ({ role: row.role, content: "short" }))] },
+  );
+  assert.deepEqual(sourced[0]?.sources, [{ capability: "tools.read" }]);
+  assert.equal(sourced[0]?.content, "short");
   assert.throws(() =>
     run_deterministic_pipeline(messages, {
       passes: [() => null as unknown as Message[]],

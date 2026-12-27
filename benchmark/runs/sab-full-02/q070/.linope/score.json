@@ -1,0 +1,35 @@
+{
+  "instance_id": 70,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 60",
+    "[FINAL SCORE]: 55",
+    "[FINAL SCORE]: 54"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "细胞类型与聚类点图形式相符，但每类展示 5 个标记而非参考的 3 个，标记基因、树的分支及表达量色标差异较大。",
+  "figures": [
+    {
+      "expected": "pred_results/hca_cell_type_de.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q070\\pred_results\\hca_cell_type_de.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\hca_cell_type_de_gold.png",
+      "samples": [
+        60,
+        55,
+        54
+      ],
+      "score": 56.333333333333336,
+      "pred_sha256": "a279b5fcb512d42acc405668b339669e69c7c7a4ee314571bcbf454b0d82b5ce",
+      "ref_sha256": "00ca4b48b30ee998543f7933b2caffbe1fcc783e81dba7388d1cc9937e24a8e8"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    60,
+    55,
+    54
+  ],
+  "score": 56.333333333333336
+}

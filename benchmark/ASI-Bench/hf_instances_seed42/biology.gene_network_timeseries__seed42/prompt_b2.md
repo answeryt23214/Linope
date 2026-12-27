@@ -1,0 +1,62 @@
+# Gene Regulatory Network Inference from Expression and Perturbation Data
+
+## Background
+
+You are given data from a gene regulatory network of 25 genes, governed by a nonlinear ODE model with Hill-function regulation. Two data types are available:
+
+1. **Wild-type time series**: 3 time courses, 30 points each.
+2. **Multi-gene perturbation steady states**: Steady-state expression measured after 15 different multi-gene intervention experiments. Each experiment disrupted 2-4 genes simultaneously using one of three mechanisms: expression knockout, overexpression, or regulatory knockout.
+
+## Task
+
+Infer the directed regulatory network. Recommended approaches:
+
+1. **Perturbation differential analysis**: Compare each perturbation steady state with wild-type to identify regulatory targets. Use the magnitude of expression change as edge confidence. Because each experiment perturbs multiple genes, treat each row as evidence for a candidate source set and split credit using repeated co-occurrence patterns rather than assuming a single perturbed source.
+2. **Correlation-based method**: As a baseline, compute pairwise correlations from time-series data.
+3. **Sign inference**: Determine activation or inhibition only when the evidence is consistent across compatible perturbation rows and time-series dynamics. Mixed interventions can make sign ambiguous; use 0 for uncertain signs rather than forcing +1 or -1.
+4. **Sparse output thresholding**: Convert the final confidence scores into a sparse submitted matrix by setting low-confidence entries exactly to `0.0`. Choose the cutoff, or a top-ranked edge count, so the off-diagonal nonzero density of `inferred_network.npy` is between **5% and 40%**.
+
+Identify the top 4 **hub regulator** genes — those whose perturbation causes the most widespread expression changes.
+
+### Perturbation Specification
+
+Each row perturbs 2-4 genes with a specific mechanism:
+
+  - Row 1: Genes [2, 3, 7, 20] — expression knockout (gene forced to zero)
+  - Row 2: Genes [10, 14] — overexpression (gene driven to high constitutive level)
+  - Row 3: Genes [7, 20] — overexpression (gene driven to high constitutive level)
+  - Row 4: Genes [14, 16, 20] — regulatory knockout (outgoing regulatory edges removed)
+  - Row 5: Genes [3, 21] — expression knockout (gene forced to zero)
+  - Row 6: Genes [2, 14, 18, 19] — expression knockout (gene forced to zero)
+  - Row 7: Genes [5, 6, 7, 15] — regulatory knockout (outgoing regulatory edges removed)
+  - Row 8: Genes [12, 15, 18, 21] — expression knockout (gene forced to zero)
+  - Row 9: Genes [9, 10, 22, 23] — expression knockout (gene forced to zero)
+  - Row 10: Genes [10, 18, 20, 21] — overexpression (gene driven to high constitutive level)
+  - Row 11: Genes [15, 17] — expression knockout (gene forced to zero)
+  - Row 12: Genes [1, 10, 18] — overexpression (gene driven to high constitutive level)
+  - Row 13: Genes [12, 18, 23] — regulatory knockout (outgoing regulatory edges removed)
+  - Row 14: Genes [4, 7] — overexpression (gene driven to high constitutive level)
+  - Row 15: Genes [2, 5, 24] — expression knockout (gene forced to zero)
+
+## Input Files
+
+In `data/`:
+- **`system_info.json`**: Metadata.
+- **`expression_timeseries.npy`**: Shape `(3, 30, 25)`.
+- **`perturbation_steady_states.npy`**: Shape `(15+1, 25)`. Row 0 = wild-type. Rows 1-N = multi-gene perturbation experiments.
+
+## Output Requirements
+
+1. **`analysis.py`**: Complete analysis code.
+2. **`inferred_network.npy`**: `(25, 25)` float64. `[i,j]` = confidence gene $j$ regulates gene $i$. Set low-confidence edges to exactly `0.0`; keep off-diagonal nonzero density between 5% and 40%.
+3. **`edge_sign_predictions.npy`**: `(25, 25)` float64. +1=activation, -1=inhibition, 0=no edge or uncertain sign. Entries with `inferred_network[i,j] == 0` should have sign `0`.
+4. **`hub_genes.json`**: `{"hub_genes": [idx1, idx2, ...]}` — top 4 hub regulators.
+5. **`method_comparison.json`**: Multi-method comparison. Include at least
+   two method entries under `methods` or as a top-level list. Each entry
+   should contain a `description`, an internal/proxy metric such as `score`,
+   `weight`, `mean_r2`, `correlation`, or `stability`, and a short
+   `strengths`, `limitations`, or `rationale` field.
+6. **`network_metrics.json`**: Topology metrics. Under the `[target, source]`
+   convention, in-degree is the row sum and out-degree is the column sum of the
+   exact nonzero topology; no additional confidence threshold is applied after
+   submission.

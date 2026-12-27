@@ -1,0 +1,31 @@
+diff --git a/src/controllers/admin/uploads.js b/src/controllers/admin/uploads.js
+index 7b8f0d0..0000000 100644
+--- a/src/controllers/admin/uploads.js
++++ b/src/controllers/admin/uploads.js
+@@ -198,6 +198,10 @@ uploadsController.uploadFile = async function (req, res, next) {
+ 	}
+ 
+ 	try {
++		const uploadPath = path.join(nconf.get('upload_path'), params.folder);
++		if (!uploadPath.startsWith(nconf.get('upload_path')) || !await file.exists(uploadPath)) {
++			throw new Error('[[error:invalid-path]]');
++		}
+ 		const data = await file.saveFileToLocal(uploadedFile.name, params.folder, uploadedFile.path);
+ 		res.json([{ url: data.url }]);
+ 	} catch (err) {
+diff --git a/src/file.js b/src/file.js
+index 6c2b2f0..0000000 100644
+--- a/src/file.js
++++ b/src/file.js
+@@ -24,6 +24,11 @@ file.saveFileToLocal = async function (filename, folder, tempPath) {
+ 	if (!uploadPath.startsWith(nconf.get('upload_path'))) {
+ 		throw new Error('[[error:invalid-path]]');
+ 	}
++	const targetDir = path.dirname(uploadPath);
++	if (!await file.exists(targetDir)) {
++		throw new Error('[[error:invalid-path]]');
++	}
++
+ 
+ 	winston.verbose(`Saving file ${filename} to : ${uploadPath}`);
+ 	await mkdirp(path.dirname(uploadPath));

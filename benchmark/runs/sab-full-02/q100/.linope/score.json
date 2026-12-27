@@ -1,0 +1,35 @@
+{
+  "instance_id": 100,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 75",
+    "[FINAL SCORE]: 69",
+    "[FINAL SCORE]: 75"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "组织轮廓与两个计数指标的空间低值区吻合。缺少组织背景图，预测分为 8 簇，参考为 10 簇。",
+  "figures": [
+    {
+      "expected": "./pred_results/spatial_2_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q100\\pred_results\\spatial_2_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scanpy_spatial_2_gold.png",
+      "samples": [
+        75,
+        69,
+        75
+      ],
+      "score": 73.0,
+      "pred_sha256": "fe05ed079a8628d3828638753b86eb50173b241ae231308f4b4e108f3ba8aff3",
+      "ref_sha256": "7af5b17c46d935d699f7a74c251a48d15abdfa963dc31f84e592bed87d47e323"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    75,
+    69,
+    75
+  ],
+  "score": 73.0
+}

@@ -1,0 +1,20 @@
+fetch failed
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 106, in <module>
+    result = (science if args.suite == "sab" else asi)(workspace)
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 54, in science
+    submit(work, f'{row["task_inst"]}\n\nDataset: {data.as_posix()}/\n{row["dataset_folder_tree"]}'
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 f'\nSave a standalone Python program as {program} in the workspace root.')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 30, in submit
+    reply = subprocess.check_output([*cli, "load", "tool", pid, "with", "model", "--", prompt])
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 474, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', WindowsPath('C:/Users/86182/Desktop/Linope/tui/bin.js'), '--workspace', WindowsPath('C:/Users/86182/Desktop/Linope/benchmark/runs/sab-full-01/q002'), 'load', 'tool', '3', 'with', 'model', '--', 'Generate features for the given diffusion data based on material composition and use the SHAP feature selection approach to select 20 features. Save the selected features as a CSV file "mat_diffusion_features.csv" to the folder "pred_results/". \n\nDataset: benchmark/datasets/mat_diffusion/\n|-- mat_diffusion/\n|---- diffusion_data_nofeatures_new.xlsx\nSave a standalone Python program as pred_mat_feature_select.py in the workspace root.']' returned non-zero exit status 2.

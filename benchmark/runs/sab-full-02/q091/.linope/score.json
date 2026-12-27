@@ -1,0 +1,35 @@
+{
+  "instance_id": 91,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 86",
+    "[FINAL SCORE]: 79",
+    "[FINAL SCORE]: 88"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "三个 64×9 热图顺序正确，主要高值列、斜带和局部热点对应。配色与坐标标签不同。",
+  "figures": [
+    {
+      "expected": "pred_results/patterns_conscientiousness.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q091\\pred_results\\patterns_conscientiousness.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\patterns_conscientiousness_gold.png",
+      "samples": [
+        86,
+        79,
+        88
+      ],
+      "score": 84.33333333333333,
+      "pred_sha256": "2d4c0c84a83f3288d4977bfaff56910b6f9ba68bb973e3511e0c7c715f221c6e",
+      "ref_sha256": "84e0271a1aa2dfe5312d5c57d6e4fda0b9b724a17e16918d7bd248bf107ae71f"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    86,
+    79,
+    88
+  ],
+  "score": 84.33333333333333
+}

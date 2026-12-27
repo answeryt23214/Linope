@@ -1,0 +1,83 @@
+[
+  {
+    "n": 4,
+    "repo": "ansible/ansible",
+    "base": "db2d5b09eff918e981c9e10787a5f2c500d1784f",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-LiYwmK\\db2d5b09eff918e981c9e10787a5f2c500d1784f",
+    "imageMs": 743,
+    "setupMs": 26948,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-AKtBU3",
+    "solveMs": 208055,
+    "verifyMs": 247000,
+    "scriptMs": 631736,
+    "correct": true,
+    "patchBytes": 5392,
+    "applies": true,
+    "totalMs": 659041
+  },
+  {
+    "n": 6,
+    "repo": "ansible/ansible",
+    "base": "375d3889de9f437bc120ade623c170198629375d",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-QWCQ95\\375d3889de9f437bc120ade623c170198629375d",
+    "newImageId": "sha256:9a68267f4ca0c9b7978feab149035ba8f293104a8924c6cd1edcebea57cb87cd",
+    "imageMs": 88838,
+    "setupMs": 96986,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-EJjETR",
+    "correct": null,
+    "error": "Error: terminated",
+    "totalMs": 277746
+  },
+  {
+    "n": 5,
+    "repo": "ansible/ansible",
+    "base": "43300e22798e4c9bd8ec2e321d28c5e8d2018aeb",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-wkLwuR\\43300e22798e4c9bd8ec2e321d28c5e8d2018aeb",
+    "newImageId": "sha256:66c7e3ad421e165696392e8e6d4491a822b97b3c431cc71a0bf7fbaafbb60118",
+    "imageMs": 78383,
+    "setupMs": 86780,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-T00Lhl",
+    "correct": null,
+    "error": "Error: terminated",
+    "totalMs": 277803
+  },
+  {
+    "n": 8,
+    "repo": "ansible/ansible",
+    "base": "fc8197e32675dd0343939f107b5f017993e36f62",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-fZEhW6\\fc8197e32675dd0343939f107b5f017993e36f62",
+    "newImageId": "sha256:8fc310e538030df9d9a0c45278146ac8620a6a439a7e248aa184383364e84462",
+    "imageMs": 90932,
+    "setupMs": 101370,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-5H34Vv",
+    "correct": false,
+    "applies": false,
+    "totalMs": 244685
+  },
+  {
+    "n": 7,
+    "repo": "ansible/ansible",
+    "base": "6d34eb88d95c02013d781a29dfffaaf2901cd81f",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-QYC4Dj\\6d34eb88d95c02013d781a29dfffaaf2901cd81f",
+    "newImageId": "sha256:7a9a8fd8d8a648dfa7e4e9b91fc7c6a86160df259aae7f1a7a0231344d227487",
+    "imageMs": 130725,
+    "setupMs": 139962,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-hEVWnC",
+    "correct": false,
+    "applies": false,
+    "totalMs": 390510
+  },
+  {
+    "n": 10,
+    "repo": "element-hq/element-web",
+    "base": "29f9ccfb633dd2bac9082fff9016b90945a77b53",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-Xdgl6w\\29f9ccfb633dd2bac9082fff9016b90945a77b53",
+    "newImageId": "sha256:321aba556aa0cfe3236987016708c35080df91797da17c3c3bc197ea8c75636c",
+    "imageMs": 165512,
+    "setupMs": 173696,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-fIvfIg",
+    "correct": false,
+    "applies": false,
+    "totalMs": 260451
+  }
+]

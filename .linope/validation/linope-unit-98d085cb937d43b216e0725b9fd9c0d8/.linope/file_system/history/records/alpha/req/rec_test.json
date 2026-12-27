@@ -1,0 +1,25 @@
+{
+  "id": "rec_test",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "r1",
+    "method": "context.read",
+    "params": {
+      "selector": "message/0-1"
+    },
+    "instance_id": "alpha",
+    "request_id": "req"
+  },
+  "producer": {
+    "kind": "kernel",
+    "capability": "kernel",
+    "instance_id": "alpha",
+    "pid": 1,
+    "request_id": "req",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "alpha/req/rec_test.json"
+}

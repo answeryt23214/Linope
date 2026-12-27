@@ -1,0 +1,58 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-63af3fe29778514680c0c8cca1b7ce87\\.linope/file_system\\index\\catalog.json",
+  "next_order": 3,
+  "requests": [
+    {
+      "pid": 1,
+      "instance_id": "reader",
+      "kernel_epoch": "e22f08c11d50e37efd1ccdf0c81266b3",
+      "task_ids": [
+        "task"
+      ],
+      "request_id": "result",
+      "status": "completed",
+      "archive": "0318a8afa9bfbe6fe46aae30fb4f955c21ba19e3",
+      "reads": [],
+      "calls": [],
+      "order": 3,
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_0",
+      "pid": 1,
+      "instance_id": "reader",
+      "kernel_epoch": "e22f08c11d50e37efd1ccdf0c81266b3",
+      "request_id": "result",
+      "task_id": "task",
+      "method": "",
+      "role": "result",
+      "capability": "",
+      "producer_kind": "",
+      "revision": "0318a8afa9bfbe6fe46aae30fb4f955c21ba19e3",
+      "status": "committed",
+      "relative": "batch_a0fe5d714f1838eb/00000000/rec_0.json",
+      "order": 1,
+      "depends_on": []
+    },
+    {
+      "id": "rec_1",
+      "pid": 1,
+      "instance_id": "reader",
+      "kernel_epoch": "e22f08c11d50e37efd1ccdf0c81266b3",
+      "request_id": "result",
+      "task_id": "task",
+      "method": "",
+      "role": "result",
+      "capability": "",
+      "producer_kind": "",
+      "revision": "0318a8afa9bfbe6fe46aae30fb4f955c21ba19e3",
+      "status": "committed",
+      "relative": "batch_a0fe5d714f1838eb/00000001/rec_1.json",
+      "order": 2,
+      "depends_on": []
+    }
+  ]
+}

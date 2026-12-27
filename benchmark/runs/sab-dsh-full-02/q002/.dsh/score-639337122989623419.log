@@ -1,0 +1,63 @@
+Matplotlib created a temporary cache directory at C:\Users\86182\AppData\Local\Temp\matplotlib-qiqdqawr because there was an issue with resolving the home directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Generated 91 composition-based features for 403 samples.
+CV R2 (gradient_boosting): 0.2050
+CV R2 (random_forest): 0.2534
+Using model for SHAP explanation: random_forest (CV R2 = 0.2534)
+
+SHAP feature ranking (top 25):
+                        mean_abs_shap  rank
+melting_point_max            0.031449     1
+melting_point_mean           0.027253     2
+melting_point_min            0.019850     3
+atomic_radius_mismatch       0.017176     4
+boiling_point_max            0.016415     5
+melting_point_std            0.014308     6
+specific_heat_range          0.014245     7
+specific_heat_std            0.014066     8
+specific_heat_mad            0.013664     9
+atomic_radius_mad            0.013500    10
+density_max                  0.013009    11
+atomic_radius_std            0.012483    12
+atomic_number_min            0.012050    13
+atomic_radius_range          0.011963    14
+specific_heat_mean           0.010753    15
+specific_heat_max            0.010638    16
+atomic_mass_min              0.010396    17
+melting_point_range          0.009142    18
+melting_point_mad            0.008455    19
+atomic_radius_min            0.007214    20
+density_std                  0.006532    21
+boiling_point_mean           0.006146    22
+group_mean                   0.005980    23
+density_mean                 0.005785    24
+group_max                    0.005413    25
+
+Selected 20 features:
+ 1. melting_point_max
+ 2. melting_point_mean
+ 3. melting_point_min
+ 4. atomic_radius_mismatch
+ 5. boiling_point_max
+ 6. melting_point_std
+ 7. specific_heat_range
+ 8. specific_heat_std
+ 9. specific_heat_mad
+10. atomic_radius_mad
+11. density_max
+12. atomic_radius_std
+13. atomic_number_min
+14. atomic_radius_range
+15. specific_heat_mean
+16. specific_heat_max
+17. atomic_mass_min
+18. melting_point_range
+19. melting_point_mad
+20. atomic_radius_min
+
+Saved selected features to: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q002\.dsh\eval-juud4rt1\pred_results\mat_diffusion_features.csv
+Output shape: (403, 20)
+{
+  "instance_id": 2,
+  "success": 0,
+  "detail": "N/A"
+}

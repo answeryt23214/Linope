@@ -1,6 +1,6 @@
 //! Memory and local stores, including the existing on-disk JSON/JSONL format.
 use super::{
-    records::{MemoryRow, class_of},
+    records::{MemoryRow, TraceMeta, class_of},
     token_meter::estimate_tokens,
 };
 use crate::{KernelError, Result};
@@ -13,6 +13,16 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 pub type PageMap = BTreeMap<String, Vec<String>>;
+// Older JSONL files have no marker. New traced explicit writes must not
+// become a committed turn merely because they share a trace on reopen.
+#[derive(Serialize, Deserialize)]
+struct StoredRow<T> {
+    #[serde(flatten)]
+    row: T,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    turn: Option<bool>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PromptSection {
     pub name: String,
@@ -27,6 +37,14 @@ pub struct Append<'a> {
     pub content: &'a str,
     pub row_state: &'a str,
     pub when: &'a str,
+    pub trace: Option<TraceMeta>,
+}
+pub struct TurnWrite<'a> {
+    pub scope: &'a str,
+    pub question: &'a str,
+    pub answer: &'a str,
+    pub when: &'a str,
+    pub trace: TraceMeta,
 }
 pub struct SystemWrite<'a> {
     pub scope: &'a str,
@@ -39,10 +57,20 @@ pub struct SystemWrite<'a> {
 }
 pub trait MemoryStore: Send {
     fn name(&self) -> &str;
+    /// Commit both rows or neither. Replays return the original committed pair.
+    fn append_turn(&mut self, id: &str, turn: TurnWrite<'_>) -> Result<[MemoryRow; 2]>;
+    /// Infallible publication of derived, runtime-local mappings after commit.
+    fn publish_turn_pages(&mut self, id: &str, pages: BTreeMap<String, PageMap>);
     fn append(&mut self, resource_id: &str, request: Append<'_>) -> Result<MemoryRow>;
     fn write_system(&mut self, resource_id: &str, request: SystemWrite<'_>) -> Result<MemoryRow>;
     fn take_expired(&mut self, resource_id: &str) -> Vec<PromptSection>;
     fn row(&mut self, resource_id: &str, real: &str) -> Result<Option<MemoryRow>>;
+    fn historical(
+        &mut self,
+        resource_id: &str,
+        real: &str,
+        version: u64,
+    ) -> Result<Option<MemoryRow>>;
     fn rows_of(&mut self, resource_id: &str, class: &str) -> Result<Vec<MemoryRow>>;
     fn seq(&mut self, resource_id: &str) -> Result<u64>;
     fn system_text(&mut self, resource_id: &str) -> Result<String>;
@@ -51,10 +79,12 @@ pub trait MemoryStore: Send {
     fn drop_pages(&mut self, resource_id: &str) -> Result<()>;
 }
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 struct MemoryState {
     rows: BTreeMap<String, MemoryRow>,
+    turns: BTreeMap<(String, String), [String; 2]>,
     order: BTreeMap<String, Vec<String>>,
+    history: Vec<MemoryRow>,
     seq: u64,
     next: BTreeMap<String, u64>,
     prompts: Vec<PromptSection>,
@@ -71,6 +101,9 @@ impl MemoryState {
         replace: bool,
     ) -> MemoryRow {
         let marked = replace || self.rows.get("system").is_some_and(|row| row.state == "!");
+        if let Some(previous) = self.rows.get("system").cloned() {
+            self.history.push(previous);
+        }
         self.seq += 1;
         self.scope = scope.into();
         self.system = sections
@@ -90,6 +123,7 @@ impl MemoryState {
             state: if marked { "!" } else { "" }.into(),
             tokens: estimate_tokens(&self.system),
             version: self.seq,
+            trace: None,
         };
         self.rows.insert("system".into(), row.clone());
         let order = self.order.entry("system".into()).or_default();
@@ -118,6 +152,45 @@ pub struct InMemoryStore {
     pages: BTreeMap<(String, String), PageMap>,
 }
 impl MemoryStore for InMemoryStore {
+    fn append_turn(&mut self, id: &str, turn: TurnWrite<'_>) -> Result<[MemoryRow; 2]> {
+        let key = (
+            turn.trace.kernel_epoch.clone(),
+            turn.trace.request_id.clone(),
+        );
+        if let Some(state) = self.states.get(id)
+            && let Some(ids) = state.turns.get(&key)
+        {
+            return Ok(ids.clone().map(|real| state.rows[&real].clone()));
+        }
+        let mut append = |kind, content| {
+            self.append(
+                id,
+                Append {
+                    scope: turn.scope,
+                    kind,
+                    content,
+                    row_state: "",
+                    when: turn.when,
+                    trace: Some(turn.trace.clone()),
+                },
+            )
+        };
+        let rows = [
+            append("user", turn.question)?,
+            append("model", turn.answer)?,
+        ];
+        self.states
+            .get_mut(id)
+            .unwrap()
+            .turns
+            .insert(key, [rows[0].real.clone(), rows[1].real.clone()]);
+        Ok(rows)
+    }
+    fn publish_turn_pages(&mut self, id: &str, pages: BTreeMap<String, PageMap>) {
+        for (pid, page) in pages {
+            self.pages.insert((pid, id.into()), page);
+        }
+    }
     fn name(&self) -> &str {
         "memory"
     }
@@ -139,6 +212,7 @@ impl MemoryStore for InMemoryStore {
             state: request.row_state.into(),
             tokens: estimate_tokens(request.content),
             version: state.seq,
+            trace: request.trace.clone(),
         };
         state.rows.insert(real.clone(), row.clone());
         state.order.entry(class.into()).or_default().push(real);
@@ -158,7 +232,16 @@ impl MemoryStore for InMemoryStore {
         } else {
             state.prompts.clone()
         };
-        let previous = sections.iter().position(|item| item.name == name);
+        let previous = sections.iter().position(|item| {
+            #[cfg(windows)]
+            {
+                item.name.eq_ignore_ascii_case(name)
+            }
+            #[cfg(not(windows))]
+            {
+                item.name == name
+            }
+        });
         if let Some(index) = previous {
             sections.remove(index);
         }
@@ -194,6 +277,21 @@ impl MemoryStore for InMemoryStore {
             .get(resource_id)
             .and_then(|state| state.rows.get(real))
             .cloned())
+    }
+    fn historical(
+        &mut self,
+        resource_id: &str,
+        real: &str,
+        version: u64,
+    ) -> Result<Option<MemoryRow>> {
+        Ok(self.states.get(resource_id).and_then(|state| {
+            state
+                .history
+                .iter()
+                .rev()
+                .find(|row| row.real == real && row.version == version)
+                .cloned()
+        }))
     }
     fn rows_of(&mut self, resource_id: &str, class: &str) -> Result<Vec<MemoryRow>> {
         let Some(state) = self.states.get(resource_id) else {
@@ -282,6 +380,19 @@ impl LocalStore {
             &self.inner.states[resource_id].snapshot(),
         )
     }
+    fn save_page_snapshot(&self, id: &str) -> Result<()> {
+        let snapshot: BTreeMap<_, _> = self
+            .inner
+            .pages
+            .iter()
+            .filter(|((_, stored), _)| stored == id)
+            .map(|((pid, _), pages)| (pid, pages))
+            .collect();
+        replace_json(
+            &self.folder(id).join("pages.json"),
+            &serde_json::to_value(snapshot)?,
+        )
+    }
     fn ensure(&mut self, resource_id: &str) -> Result<()> {
         if self.loaded.contains(resource_id) {
             return Ok(());
@@ -310,11 +421,25 @@ impl LocalStore {
         }
         let rows = folder.join("rows.jsonl");
         if rows.is_file() {
+            let mut user: Option<String> = None;
             for line in fs::read_to_string(rows)?
                 .lines()
                 .filter(|line| !line.trim().is_empty())
             {
-                let mut row: MemoryRow = serde_json::from_str(line)?;
+                let StoredRow { mut row, turn }: StoredRow<MemoryRow> = serde_json::from_str(line)?;
+                let candidate = turn != Some(false) && row.class_name == "message";
+                if candidate
+                    && row.kind == "model"
+                    && let Some(real) = user.take()
+                    && let Some(trace) = &row.trace
+                    && state.rows[&real].trace == row.trace
+                {
+                    state.turns.insert(
+                        (trace.kernel_epoch.clone(), trace.request_id.clone()),
+                        [real, row.real.clone()],
+                    );
+                }
+                user = (candidate && row.kind == "user").then(|| row.real.clone());
                 row.version = row.seq;
                 state.seq = state.seq.max(row.seq);
                 if let Some(next) = state.next.get_mut(&row.class_name)
@@ -356,6 +481,7 @@ impl LocalStore {
                         .filter(|n| *n != 0)
                         .map_or_else(|| estimate_tokens(&state.system), |n| n as usize),
                     version: system_seq,
+                    trace: None,
                 },
             );
             state.order.insert("system".into(), vec!["system".into()]);
@@ -367,6 +493,60 @@ impl LocalStore {
     }
 }
 impl MemoryStore for LocalStore {
+    fn append_turn(&mut self, id: &str, turn: TurnWrite<'_>) -> Result<[MemoryRow; 2]> {
+        self.ensure(id)?;
+        let state = &self.inner.states[id];
+        let key = (
+            turn.trace.kernel_epoch.clone(),
+            turn.trace.request_id.clone(),
+        );
+        if state.turns.contains_key(&key) {
+            return self.inner.append_turn(id, turn);
+        }
+        // Publish both JSONL rows with a single rename. On reopen, ensure()
+        // derives sequence counters from the rows even after a stale snapshot.
+        let folder = self.folder(id);
+        fs::create_dir_all(&folder)?;
+        let path = folder.join("rows.jsonl");
+        let tmp = folder.join("rows.jsonl.tmp");
+        let mut file = fs::File::create(&tmp)?;
+        if path.try_exists()? {
+            std::io::copy(&mut fs::File::open(&path)?, &mut file)?;
+        }
+        let before = state.clone();
+        let rows = self.inner.append_turn(id, turn)?;
+        let write = (|| -> Result<()> {
+            for row in &rows {
+                serde_json::to_writer(
+                    &mut file,
+                    &StoredRow {
+                        row,
+                        turn: Some(true),
+                    },
+                )?;
+                writeln!(file)?;
+            }
+            file.sync_all()?;
+            drop(file);
+            fs::rename(&tmp, &path)?;
+            Ok(())
+        })();
+        if let Err(err) = write {
+            self.inner.states.insert(id.to_owned(), before);
+            let _ = fs::remove_file(tmp);
+            return Err(err);
+        }
+        Ok(rows)
+    }
+    fn publish_turn_pages(&mut self, id: &str, pages: BTreeMap<String, PageMap>) {
+        self.inner.publish_turn_pages(id, pages);
+        // pages.json is an inspection mirror, never a recovery/authority source.
+        // Replace all holders at once; invalidate a stale mirror on failure.
+        // Every replay or later page save retries the entire snapshot.
+        if self.save_page_snapshot(id).is_err() {
+            let _ = fs::remove_file(self.folder(id).join("pages.json"));
+        }
+    }
     fn name(&self) -> &str {
         "local"
     }
@@ -378,14 +558,22 @@ impl MemoryStore for LocalStore {
             .append(true)
             .create(true)
             .open(self.folder(id).join("rows.jsonl"))?;
-        writeln!(file, "{}", serde_json::to_string(&row)?)?;
+        let stored = StoredRow {
+            row: &row,
+            turn: row.trace.as_ref().map(|_| false),
+        };
+        writeln!(file, "{}", serde_json::to_string(&stored)?)?;
         self.save_state(id)?;
         Ok(row)
     }
     fn write_system(&mut self, id: &str, request: SystemWrite<'_>) -> Result<MemoryRow> {
         self.ensure(id)?;
+        let before = self.inner.states[id].clone();
         let row = self.inner.write_system(id, request)?;
-        self.save_state(id)?;
+        if let Err(error) = self.save_state(id) {
+            self.inner.states.insert(id.into(), before);
+            return Err(error);
+        }
         Ok(row)
     }
     fn take_expired(&mut self, id: &str) -> Vec<PromptSection> {
@@ -394,6 +582,10 @@ impl MemoryStore for LocalStore {
     fn row(&mut self, id: &str, real: &str) -> Result<Option<MemoryRow>> {
         self.ensure(id)?;
         self.inner.row(id, real)
+    }
+    fn historical(&mut self, id: &str, real: &str, version: u64) -> Result<Option<MemoryRow>> {
+        self.ensure(id)?;
+        self.inner.historical(id, real, version)
     }
     fn rows_of(&mut self, id: &str, class: &str) -> Result<Vec<MemoryRow>> {
         self.ensure(id)?;
@@ -405,27 +597,26 @@ impl MemoryStore for LocalStore {
     }
     fn system_text(&mut self, id: &str) -> Result<String> {
         self.ensure(id)?;
-        let old_seq = self.inner.seq(id)?;
+        let now = Utc::now();
+        if !self.inner.states[id]
+            .prompts
+            .iter()
+            .any(|p| expired_at(&p.until, now))
+        {
+            return Ok(self.inner.states[id].system.clone());
+        }
+        let before = self.inner.states[id].clone();
         let text = self.inner.system_text(id)?;
-        if self.inner.seq(id)? != old_seq {
-            self.save_state(id)?;
+        if let Err(error) = self.save_state(id) {
+            self.inner.states.insert(id.into(), before);
+            return Err(error);
         }
         Ok(text)
     }
     fn save_page(&mut self, pid: &str, id: &str, pages: PageMap) -> Result<()> {
         self.ensure(id)?;
         self.inner.save_page(pid, id, pages)?;
-        let snapshot: BTreeMap<_, _> = self
-            .inner
-            .pages
-            .iter()
-            .filter(|((_, stored), _)| stored == id)
-            .map(|((pid, _), pages)| (pid, pages))
-            .collect();
-        replace_json(
-            &self.folder(id).join("pages.json"),
-            &serde_json::to_value(snapshot)?,
-        )
+        self.save_page_snapshot(id)
     }
     fn load_page(&mut self, pid: &str, id: &str) -> Result<PageMap> {
         self.ensure(id)?;
@@ -516,6 +707,13 @@ pub fn write_backend_config(name: &str, path: &str, home: &Path) -> Result<PathB
     let target = home.join(".linope/memory-backend.json");
     replace_json(&target, &json!({"name":name,"path":path}))?;
     Ok(target)
+}
+pub fn use_backend(name: &str, path: &str, home: &Path) -> Result<()> {
+    if name == "local" {
+        std::fs::create_dir_all(home.join(path))?;
+    }
+    write_backend_config(name, path, home)?;
+    Ok(())
 }
 pub fn open_store(name: Option<&str>, path: &str, home: &Path) -> Result<Box<dyn MemoryStore>> {
     let (configured, location) = configured_backend(home)?;

@@ -1,0 +1,35 @@
+{
+  "instance_id": 99,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 70",
+    "[FINAL SCORE]: 72",
+    "[FINAL SCORE]: 72"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "三张 UMAP 对应指标与色标范围相近，嵌入方向不同，预测分为 11 簇，参考为 10 簇。",
+  "figures": [
+    {
+      "expected": "./pred_results/spatial_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q099\\pred_results\\spatial_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scanpy_spatial_gold.png",
+      "samples": [
+        70,
+        72,
+        72
+      ],
+      "score": 71.33333333333333,
+      "pred_sha256": "9d506022a3601dd24580fb6b6b4808e2a9258291459849c62f0ddef0981fae7e",
+      "ref_sha256": "e0dac75548b0c28c50c4f2ded7fcff99ef7e13f26c8c2072e2242290c8c8898e"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    70,
+    72,
+    72
+  ],
+  "score": 71.33333333333333
+}

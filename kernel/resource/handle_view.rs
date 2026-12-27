@@ -46,6 +46,7 @@ impl ResourceContext {
                                 .as_str()
                                 .ok_or_else(|| KernelError::value("Missing resource kind"))?
                                 .into(),
+                            alias: item["alias"].as_str().unwrap_or("").into(),
                             handle: item["handle"]
                                 .as_str()
                                 .ok_or_else(|| KernelError::value("Missing resource handle"))?
@@ -53,6 +54,15 @@ impl ResourceContext {
                             call_params: item["call_params"]
                                 .as_object()
                                 .cloned()
+                                .unwrap_or_default(),
+                            operations: item["operations"]
+                                .as_array()
+                                .map(|items| {
+                                    items
+                                        .iter()
+                                        .filter_map(|value| value.as_str().map(str::to_owned))
+                                        .collect()
+                                })
                                 .unwrap_or_default(),
                             ..Default::default()
                         })

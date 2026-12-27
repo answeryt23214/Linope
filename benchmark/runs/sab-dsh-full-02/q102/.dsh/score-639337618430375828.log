@@ -1,0 +1,12 @@
+Fold 1/5: validation RMSE = 0.1116
+Fold 2/5: validation RMSE = 0.1738
+Fold 3/5: validation RMSE = 0.1448
+Fold 4/5: validation RMSE = 0.1253
+Fold 5/5: validation RMSE = 0.1356
+Mean cross-validation RMSE: 0.1382
+Saved 2055 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q102\.dsh\eval-qssfve89\pred_results\ref_index_predictions_pred.csv
+{
+  "instance_id": 102,
+  "success": 1,
+  "detail": "MAE: 0.6931897537197079"
+}

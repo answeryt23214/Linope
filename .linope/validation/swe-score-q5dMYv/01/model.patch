@@ -1,0 +1,14 @@
+已完成修改：
+
+- `src/database/mongo/sorted.js`
+  - `sortedSetsCardSum(keys, min, max)` 支持可选的 `min` 和 `max`，并在一次查询中使用 `min ≤ score ≤ max` 条件进行过滤。
+- `src/database/postgres/sorted.js`
+  - 改为单次 SQL 查询统计多个有序集合在指定分数范围内的元素总数，支持 `min` 和 `max`。
+- `src/database/redis/sorted.js`
+  - 批量使用 `zcount` 按分数范围统计；未提供范围时，默认分别使用 `'-inf'` 和 `'+inf'`。
+- `src/controllers/accounts/helpers.js`
+  - 将 `best`、`controversial` 统计改为直接调用支持范围的 `sortedSetsCardSum`，避免逐个集合查询及额外归约。
+- `src/controllers/accounts/posts.js`
+  - 同样复用 `sortedSetsCardSum(sets, min, max)` 统计帖子数量。
+
+所有修改文件均通过 `node --check` 语法校验。

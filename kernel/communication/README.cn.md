@@ -1,36 +1,27 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
-# communication
+# 进程通信
 
 [English](README.md) | 中文
 
-本目录建造模型看到的页面，检查模型的回复，并写下该进程自己的笔记。谁可以进入一份记忆、可以读哪一段，在 [`kernel/scheduler`](../scheduler/README.cn.md)。原始行在 [`kernel/resource/memory`](../resource/memory/README.cn.md)。本目录不定义第二套准入规则。
+内核把请求交给目标实例已绑定的 `Channel`。同一进程的线程共享连接，按请求 ID 关联回复。模型工作线程与调度器通过内存队列传递请求和完成通知。
+
+```text
+用户问题 → 对话进程 → 线程取得授权记忆的版本 → 组装输入 → 模型
+              ↑                                        ↓
+              │                     原生工具调用 A、B、C（可并行）
+              │                                        ↓
+              └── 按发起顺序恢复原线程一次 ← 按调用 ID 配对结果
+                                        ↘ 后台归档记录、索引和 Git 版本
+```
+
+等待工具时释放模型核心。超长结果保存在对话进程，模型可用 [process_show](../hypermedia/README.cn.md) 补读。私有结果只交还调用方。完成事件只提供一份公开结果或预览。
 
 | 文件 | 职责 |
 |---|---|
-| `page.rs` | 一页模型页：记忆入口、它可以读的地址，以及它可以运行的命令 |
-| `channel.rs` | 本进程的笔记，以及调用方已经打开的通道上的 `deliver` / `publish` |
-| `address.rs` | 把记忆调用转发到 `kernel.scheduler.access` |
+| [identity.rs](identity.rs) 和 [session.rs](session.rs) | 身份校验、会话、问题与事件游标 |
+| [broker.rs](broker.rs) | 请求关联、取消与重复请求处理 |
+| [channel.rs](channel.rs) | 通道接口与进程记忆读写专用的 `MemoryChannel` |
+| [page.rs](page.rs) | 根据授权提供可执行操作的链接 |
+| [宿主连接](../runtime/host/transport.rs) | 仅在本机回环地址提供 JSON-RPC 连接，内核业务代码无需区分操作系统 |
+| [会话分发](../runtime/rpc/transport.rs) | 将已认证的连接绑定到会话，处理双向消息和断连 |
 
-## 契约
-
-这一页可以提供哪些命令行，由 [`page.rs`](page.rs) 按进程配置里点了名、并且带有 schema 的工具生成。内核执行模型写在这一页上的那一行。
-
-`MemoryChannel` 向本进程的记忆写入一行。`send` 通过 `remember` 记录。这些是进程自己的笔记。它们不是两个服务之间的传输。
-
-另一个服务只能通过调用方已经打开的通道到达。地址和主题是普通字符串。
-
-```python
-from kernel.communication.channel import deliver, publish
-
-deliver(channel, "1", {"kind": "user", "content": "hello", "state": "asked"}, "2")
-publish(channel, "weather", {"kind": "user", "content": "hello", "state": "asked"})
-```
-
-内核不打开端口，也不选择传输。已经到达这个窗口的话，作为 `load message` 交给该进程。进程有没有记忆，只说明它有没有一块记事本。转圈的是这个进程 task 的程序计数器。没有记忆的进程收到的是原话。
-
-行字段以及状态 `asked`、`continue`、`resulted`、`rejected` 和 `answered` 由 [`kernel/resource/memory`](../resource/memory/README.cn.md) 存储。进程是在睡还是在工作，在 [`kernel/trace`](../trace/README.cn.md)。
-
-## 已知限制与暂缓事项
-
-- **没有内建的远程传输** — `deliver` 和 `publish` 只在调用方传入的通道对象上发送。另一台机器没有回复，是调用方的超时。
+管理员通过工作区长期凭据进行双向质询认证。插件从标准输入接收一次性启动凭据。通信无需启动文件、会话目录或文件轮询。归档异常通过 `archive.failed` 报告。队列满、写入失败或异常退出时，历史可能缺失，已执行的工具不会因此重跑。

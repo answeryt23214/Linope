@@ -1,0 +1,12 @@
+Sampling rate: 100 Hz
+R-peaks detected (uncorrected/corrected): 431/432
+Mean NN: 692.436 ms | Mean HR: 86.651 bpm
+SDNN: 48.841 ms | RMSSD: 39.059 ms
+LF/HF: 1.0051 | SD1: 27.651 ms | SD2: 63.131 ms
+ApEn: 0.8484 | SampEn: 2.2933 | DFA alpha1/2: 1.0624/0.7435
+Saved 265 features to: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q034\.dsh\eval-_hjb9xva\pred_results\hrv_analysis_pred.csv
+{
+  "instance_id": 34,
+  "success": 0,
+  "detail": "57 / 91"
+}

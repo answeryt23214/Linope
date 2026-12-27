@@ -1,0 +1,35 @@
+{
+  "instance_id": 49,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 68",
+    "[FINAL SCORE]: 64",
+    "[FINAL SCORE]: 72"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "北大西洋正值中心和向欧洲延伸的负值带对应。地图投影和底图差异较大。",
+  "figures": [
+    {
+      "expected": "pred_results/EOF_standard.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q049\\pred_results\\EOF_standard.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EOF_standard_hgt_plot_gold.png",
+      "samples": [
+        68,
+        64,
+        72
+      ],
+      "score": 68.0,
+      "pred_sha256": "eaf61ebc91b10bb0b43fb155190a77182afcdff392801368fa114d8540fbd384",
+      "ref_sha256": "2de21c063083f130f7a3cdba83a16129d1a6c66d98912536c57b7cde1c524fc1"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    68,
+    64,
+    72
+  ],
+  "score": 68.0
+}

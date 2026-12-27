@@ -1,0 +1,35 @@
+{
+  "instance_id": 61,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 33",
+    "[FINAL SCORE]: 34",
+    "[FINAL SCORE]: 31"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "显示次数，参考用错误比例。各模型的漏报和误报构成、总错误排序不符。",
+  "figures": [
+    {
+      "expected": "pred_results/stackedbar_plain_prediction.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q061\\pred_results\\stackedbar_plain_prediction.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\stackedbar_plain_prediction_gold.png",
+      "samples": [
+        33,
+        34,
+        31
+      ],
+      "score": 32.666666666666664,
+      "pred_sha256": "6f8243618394c92f651f33486bd299d2651db53d350ddfc6fc06beb6e1288ee3",
+      "ref_sha256": "2fa84da5109f4eb284fca1c72151155ed4bca84c32cd4a56712d2c3446623bbb"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    33,
+    34,
+    31
+  ],
+  "score": 32.666666666666664
+}

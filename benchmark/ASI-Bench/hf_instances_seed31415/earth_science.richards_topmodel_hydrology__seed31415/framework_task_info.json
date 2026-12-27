@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "task_id": "task_425239a95834",
+  "prompt_level": "b2",
+  "expected_outputs": [
+    {
+      "name": "analysis.py",
+      "type": "code"
+    },
+    {
+      "name": "results/soil_moisture.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/water_table.csv",
+      "type": "data"
+    },
+    {
+      "name": "results/fluxes.csv",
+      "type": "data"
+    },
+    {
+      "name": "results/water_balance.png",
+      "type": "figure"
+    }
+  ],
+  "timeout_seconds": 10800,
+  "instance_id": "earth_science.richards_topmodel_hydrology__annual_precip_mm542.00_init_water_table_m3.41_n_days83_n_lay_2093a339",
+  "parameters": {
+    "soil_class": "clay",
+    "n_layers": 5,
+    "soil_depth_m": 2.8797,
+    "topo_index": 7.567,
+    "init_water_table_m": 3.4103,
+    "n_days": 83,
+    "annual_precip_mm": 542.0004,
+    "seed": 1610416701
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 3,
+  "task_id": "task_6446a8cde323",
+  "prompt_level": "b2",
+  "expected_outputs": [
+    {
+      "name": "analysis.py",
+      "type": "code"
+    },
+    {
+      "name": "results/components.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/distance_scan.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/total_interaction.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/decomposition_plot.png",
+      "type": "figure"
+    }
+  ],
+  "timeout_seconds": 10800,
+  "instance_id": "chemistry.sapt_water_dimer__R_OO2.95_basisjun-cc-pvdz_donor_tilt_deg15.00",
+  "parameters": {
+    "R_OO": 2.95,
+    "donor_tilt_deg": 15.0,
+    "basis": "jun-cc-pvdz"
+  }
+}

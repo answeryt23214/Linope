@@ -1,0 +1,21 @@
+RUN scheduler: memory
+RUN scheduler: env
+RUN scheduler: configure
+RUN scheduler: bad-card
+RUN scheduler: scheduler
+RUN scheduler: query-a
+RUN scheduler: query-b
+RUN scheduler: read-caller
+RUN scheduler: first
+RUN scheduler: second
+Held reads: {"processes":6,"tasks":[{"instance_id":"94ae499ab08ff7ddd57db079e376fb40-6","pc":"wait_tool","pid":6,"request_id":"first","state":"waiting","task_id":"6","text":"hold-first.txt"},{"instance_id":"94ae499ab08ff7ddd57db079e376fb40-6","pc":"wait_tool","pid":6,"request_id":"second","state":"waiting","task_id":"6.t1","text":"hold-second.txt"}],"readers":[5,7]}
+RUN scheduler: third
+RUN scheduler: discard
+RUN scheduler: keep
+RUN scheduler: again
+RUN scheduler: manual
+RUN scheduler: held
+RUN scheduler: queued
+RUN scheduler: skipped
+RUN scheduler: stop-manual
+PASS model rollback, isolated queries, scaling, pinned queue, cancellation and reclamation

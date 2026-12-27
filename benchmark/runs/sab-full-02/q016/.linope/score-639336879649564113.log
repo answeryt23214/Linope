@@ -1,0 +1,12 @@
+Active compounds used for similarity: 512
+Total hits                 : 3641
+Unparsable SMILES          : 0
+PAINS/Brenk hits           : 1436
+Too similar to actives     : 860
+Kept compounds             : 1345
+Written to                 : pred_results\compound_filter_results.txt
+{
+  "instance_id": 16,
+  "success": 1,
+  "detail": "overlap: 1.0"
+}

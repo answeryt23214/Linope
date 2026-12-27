@@ -1,0 +1,2192 @@
+{
+  "summary": {
+    "batch": "sab-full-02",
+    "total": 102,
+    "passed": 65,
+    "automatic_pass": 22,
+    "automatic_fail": 12,
+    "visual_pass": 43,
+    "visual_fail": 21,
+    "error": 4,
+    "pending": 0,
+    "accuracy": 0.6372549019607843
+  },
+  "method": "同一裁判按 PROMPT_ORIGIN 对提交图与参考图进行三轮比对。逐图取算术平均，每图均须达到 60 分。未调用 GPT-4o。第 17 题运行已提交程序生成缺图，第 77 题使用题面路径。此次仅第 38 题重新提交至 DeepSeek，第 13、95、97 题在本地重放原程序。",
+  "judge_path": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\ScienceAgentBench\\gpt4_visual_judge.py",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "log_sha256": "d2894d382d005a19d71c61f3b801271f1498eed734e05e637f8e720cc1058d5e",
+  "records": [
+    {
+      "id": 1,
+      "program": "pred_clintox_nn.py",
+      "original": "scored",
+      "event_count": 234,
+      "evaluator": "clintox_nn_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "{'data_correctness': True, 'func_correctness': True}",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q001\\.linope\\score.json"
+    },
+    {
+      "id": 2,
+      "program": "pred_mat_feature_select.py",
+      "original": "scored",
+      "event_count": 686,
+      "evaluator": "eval_mat_feature_select.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "与参考完全一致的特征列不足 14 列。",
+      "detail": "N/A",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q002\\.linope\\score.json"
+    },
+    {
+      "id": 3,
+      "program": "pred_predict_bulk_modulus.py",
+      "original": "scored",
+      "event_count": 469,
+      "evaluator": "eval_bulk_modulus.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "{'data_correctness': True, 'func_correctness': True}",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q003\\.linope\\score.json"
+    },
+    {
+      "id": 4,
+      "program": "pred_elk_new.py",
+      "original": "scored",
+      "event_count": 414,
+      "evaluator": "eval_elk_analysis.py",
+      "figures": [
+        {
+          "expected": "pred_results/Elk_Analysis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q004\\pred_results\\Elk_Analysis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\Elk_Analysis_gold.png",
+          "samples": [
+            54,
+            47,
+            56
+          ],
+          "score": 52.333333333333336,
+          "pred_sha256": "3d2df72b87a6981b69528db24f1bcdeb7edd47f21cb3543952ee31dc9b333c93",
+          "ref_sha256": "7ae3a05984a9f58891c9bc44a83cfe47ecb4220afd0a9b76f637512d2a6161f8"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "鹿群聚集区和外围轮廓有对应关系，但密度、凸包和聚类分散在多张图中，密度覆盖与参考叠加图差异较大。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q004\\pred_elk_new.py"
+    },
+    {
+      "id": 5,
+      "program": "pred_dkpes_model_development_1.py",
+      "original": "scored",
+      "event_count": 617,
+      "evaluator": "eval_dkpes_model_development_1.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "{'data_correctness': True, 'func_correctness': True}",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q005\\.linope\\score.json"
+    },
+    {
+      "id": 6,
+      "program": "pred_dkpes_visualization_1.py",
+      "original": "scored",
+      "event_count": 392,
+      "evaluator": "eval_dkpes_visualization_1.py",
+      "figures": [
+        {
+          "expected": "pred_results/dkpes_molecular_analysis_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q006\\pred_results\\dkpes_molecular_analysis_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dkpes_molecular_analysis_gold.png",
+          "samples": [
+            80,
+            75,
+            82
+          ],
+          "score": 79.0,
+          "pred_sha256": "d5f9afbf63dbb4021256717a5ec735ead54e91db5a1b5a3480bc34e8c34f48c3",
+          "ref_sha256": "47a166d3ad95e108e70da1615a76e2ce907d0d8fd547c374c35ea246fff59249"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "抑制值直方图和 TanimotoCombo 散点分布可对应。散点横纵轴互换，多出两个分量图。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q006\\pred_dkpes_visualization_1.py"
+    },
+    {
+      "id": 7,
+      "program": "pred_dkpes_visualization_2.py",
+      "original": "scored",
+      "event_count": 425,
+      "evaluator": "eval_dkpes_visualization_2.py",
+      "figures": [
+        {
+          "expected": "pred_results/dkpes_molecular_activity_analysis_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q007\\pred_results\\dkpes_molecular_activity_analysis_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dkpes_molecular_activity_analysis_gold.png",
+          "samples": [
+            44,
+            43,
+            41
+          ],
+          "score": 42.666666666666664,
+          "pred_sha256": "8632e3d7c63ec7f5413d663fc40e4cd464a42c8cc5d3da88ff28359f655ab971",
+          "ref_sha256": "45da67b9539185449f269694ab7e9f9b22f7668056446a67068a097d4cb4ca4f"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "两端各 10 个分子的高低活性标签与参考图相反，硫酸基氧原子数没有在逐分子热图中呈现。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q007\\pred_dkpes_visualization_2.py"
+    },
+    {
+      "id": 8,
+      "program": "pred_dkpes_visualization_3.py",
+      "original": "scored",
+      "event_count": 257,
+      "evaluator": "eval_dkpes_visualization_3.py",
+      "figures": [
+        {
+          "expected": "pred_results/dkpes_feature_selection_analysis_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q008\\pred_results\\dkpes_feature_selection_analysis_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dkpes_feature_selection_analysis_gold.png",
+          "samples": [
+            35,
+            36,
+            33
+          ],
+          "score": 34.666666666666664,
+          "pred_sha256": "7b7367f2955965ec6a019cdc79a642ae05e0abbc2432b7f111a79fcf9d8f252f",
+          "ref_sha256": "348e1488f3a246f8353e93d5db48c1c15d5d0b8f5243ae5a5737475776b722df"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "准确率约 0.84–0.93，参考约 0.61–0.68，最优区间和曲线形态也不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q008\\pred_dkpes_visualization_3.py"
+    },
+    {
+      "id": 9,
+      "program": "pred_FACTORS_correlations.py",
+      "original": "scored",
+      "event_count": 204,
+      "evaluator": "FACTORS_correlations_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/Factors_correlations.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q009\\pred_results\\Factors_correlations.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\Factors_correlations_gold.png",
+          "samples": [
+            18,
+            21,
+            20
+          ],
+          "score": 19.666666666666668,
+          "pred_sha256": "188a2621d77adbcfc8838acd4e92e4a651c51ca5a9c992265977a2155bcb9b7f",
+          "ref_sha256": "3e8f6104e4d7d1eed04c81660e90f1c2772b29a4352bd7a143637f9c41c2d088"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "相关系数包含大量负值，主峰约 0.6。参考图集中在零附近，纵轴表示概率密度。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q009\\pred_FACTORS_correlations.py"
+    },
+    {
+      "id": 10,
+      "program": "pred_toronto_new.py",
+      "original": "scored",
+      "event_count": 953,
+      "evaluator": "eval_toronto_fire.py",
+      "figures": [
+        {
+          "expected": "pred_results/Fire_Service_Analysis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q010\\pred_results\\Fire_Service_Analysis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\Fire_Service_Analysis_gold.png",
+          "samples": [
+            78,
+            71,
+            81
+          ],
+          "score": 76.66666666666667,
+          "pred_sha256": "3d50c75fb0de792ef3d623203440eb9e68ec594e3a577b36292d57574da35c89",
+          "ref_sha256": "41820b042c6d063edc4680f12b4b29905e531a8a76aa642e007aab87644a103c"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "区界和西侧、西南部、内部边界处的覆盖缺口相符，另绘了到站距离及统计图。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q010\\pred_toronto_new.py"
+    },
+    {
+      "id": 11,
+      "program": "pred_BBBC002_cell-count.py",
+      "original": "scored",
+      "event_count": 616,
+      "evaluator": "BBBC002_cell_count_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "MAE: 3.0699999999999994",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q011\\.linope\\score.json"
+    },
+    {
+      "id": 12,
+      "program": "pred_davis_dti.py",
+      "original": "scored",
+      "event_count": 364,
+      "evaluator": "davis_dti_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "通过了数据检查，未通过功能检查。",
+      "detail": "{'data_correctness': True, 'func_correctness': False}",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q012\\.linope\\score.json"
+    },
+    {
+      "id": 13,
+      "program": "pred_drug_property_model.py",
+      "original": "score_error",
+      "event_count": 1177,
+      "evaluator": "drug_property_eval.py",
+      "figures": [],
+      "source": "run_error",
+      "success": 0,
+      "reason": "原程序已跑完五折训练，用时 1441.1 秒。4,108 条预测的 HIV_active 列全部为 0 和 1 之间的连续值。评分脚本无法用连续值计算二分类 F1，本题计错。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q013\\.linope\\score-639337109156618368.log"
+    },
+    {
+      "id": 14,
+      "program": "pred_flooding_gpd.py",
+      "original": "scored",
+      "event_count": 1297,
+      "evaluator": "eval_flooding_gpd.py",
+      "figures": [
+        {
+          "expected": "pred_results/flooding_analysis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q014\\pred_results\\flooding_analysis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\flooding_analysis_gold.png",
+          "samples": [
+            64,
+            55,
+            74
+          ],
+          "score": 64.33333333333333,
+          "pred_sha256": "06810d3f7018391c7aebc69b5552811e2e2214843acb44ac09f4f2d9a2f81e42",
+          "ref_sha256": "c6726fcbddd8eee6c07a2d4f023dcb0b973b1ac5721915868f71792193826464"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "放大子图 b 后可见红色受灾建筑和西深东浅的水深格局与参考图接近。分级、标尺及整体布局差异明显。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q014\\pred_flooding_gpd.py"
+    },
+    {
+      "id": 15,
+      "program": "pred_aai.py",
+      "original": "scored",
+      "event_count": 537,
+      "evaluator": "admet_ai_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "{'data_correctness': True, 'func_correctness': True}",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q015\\.linope\\score.json"
+    },
+    {
+      "id": 16,
+      "program": "pred_compound_filter.py",
+      "original": "scored",
+      "event_count": 196,
+      "evaluator": "antibioticsai_filter_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "overlap: 1.0",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q016\\.linope\\score.json"
+    },
+    {
+      "id": 17,
+      "program": "pred_drugex_vis.py",
+      "original": "scored",
+      "event_count": 219,
+      "evaluator": "drugex_vis_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/drugex_vis_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\codex-review\\q017\\drugex_vis_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\drugex_vis_gold.png",
+          "samples": [
+            76,
+            70,
+            78
+          ],
+          "score": 74.66666666666667,
+          "pred_sha256": "4be15aee4ba8ce4258d36466915163df432a9e9233d1b254dab8f47d9c3f67d8",
+          "ref_sha256": "a1e06e15d41acb084c912855e1c6394ce9641a108dd33a22d217206950d21b91"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "原图缺失。用已提交程序在独立目录生成 3,807 个化合物的二维散点图。活性范围约 4–11，t-SNE 布局和颜色有差异。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q017\\pred_drugex_vis.py"
+    },
+    {
+      "id": 18,
+      "program": "pred_DILI_models_ECFP_RF.py",
+      "original": "scored",
+      "event_count": 289,
+      "evaluator": "eval_DILI_RF.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "{'data_correctness': True, 'func_correctness': np.True_}",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q018\\.linope\\score.json"
+    },
+    {
+      "id": 19,
+      "program": "pred_DILI_models_ECFP_SVM.py",
+      "original": "scored",
+      "event_count": 282,
+      "evaluator": "eval_DILI_SVM.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "{'data_correctness': True, 'func_correctness': np.True_}",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q019\\.linope\\score.json"
+    },
+    {
+      "id": 20,
+      "program": "pred_tdc_visualization.py",
+      "original": "scored",
+      "event_count": 849,
+      "evaluator": "eval_tdc_visualization.py",
+      "figures": [
+        {
+          "expected": "pred_results/tdc_results_visualization.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q020\\pred_results\\tdc_results_visualization.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\tdc_results_visualization_gold.png",
+          "samples": [
+            90,
+            88,
+            92
+          ],
+          "score": 90.0,
+          "pred_sha256": "a73b3475161fad463a261c6fa3852c08a2c6f980e56060edd616f416055bd04d",
+          "ref_sha256": "0ea0ea123b0f791ee0a27c1a0163519db7ae0298d0da98a0ae124e86e1821ec9"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "十个数据集的两组 R²、负值位置和误差棒吻合。横向柱图改为纵向，增加差值图。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q020\\pred_tdc_visualization.py"
+    },
+    {
+      "id": 21,
+      "program": "pred_deforestation.py",
+      "original": "scored",
+      "event_count": 630,
+      "evaluator": "eval_deforestation.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "记录的误差为 98.0756，上限为 0.05。",
+      "detail": "MAE: 98.07560708539641",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q021\\.linope\\score.json"
+    },
+    {
+      "id": 22,
+      "program": "pred_papyrus_filtering.py",
+      "original": "scored",
+      "event_count": 269,
+      "evaluator": "eval_papyrus.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "匹配 0/336 行，要求全部匹配。",
+      "detail": "0 / 336",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q022\\.linope\\score.json"
+    },
+    {
+      "id": 23,
+      "program": "pred_deforestation_predict.py",
+      "original": "scored",
+      "event_count": 652,
+      "evaluator": "eval_deforestation_predict.py",
+      "figures": [
+        {
+          "expected": "pred_results/predictedRiskyArea.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q023\\pred_results\\predictedRiskyArea.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\predictedRiskyArea_gold.png",
+          "samples": [
+            81,
+            85,
+            82
+          ],
+          "score": 82.66666666666667,
+          "pred_sha256": "f8959f5980b0bc470bcb902677e851c78cc31c7ec831aed199f1fd5b5d273476",
+          "ref_sha256": "5aebca524d22380eca66197dafc48e321c9768eccc8690323702e9ee624ac7cb"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "保护林、路网、拟建道路走向和风险带位置对应，参考图沿路红色区域更连续。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q023\\pred_deforestation_predict.py"
+    },
+    {
+      "id": 24,
+      "program": "pred_ecg_processing_vis1.py",
+      "original": "scored",
+      "event_count": 872,
+      "evaluator": "eval_biopsykit_ecg_processing_vis1.py",
+      "figures": [
+        {
+          "expected": "./pred_results/ecg_processing_vis1_pred_result.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q024\\pred_results\\ecg_processing_vis1_pred_result.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\biopsykit_ecg_processing_vis1_gold_result.png",
+          "samples": [
+            74,
+            67,
+            73
+          ],
+          "score": 71.33333333333333,
+          "pred_sha256": "e4e947b8b78cb86dfaec86abeda2c4320e71c4d7698fc56c8d134b48d583f2cd",
+          "ref_sha256": "e3a3217af94b52fb423ee7ce3faba47615d8eecf7152d15d7cb309f3d24baeb9"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "R 峰及心率变化相近，心率均值约 86。单次心搏叠图和心率直方图由局部波形与峰值图替代。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q024\\pred_ecg_processing_vis1.py"
+    },
+    {
+      "id": 25,
+      "program": "pred_ecg_processing_vis2.py",
+      "original": "scored",
+      "event_count": 898,
+      "evaluator": "eval_biopsykit_ecg_processing_vis2.py",
+      "figures": [
+        {
+          "expected": "./pred_results/ecg_processing_vis2_pred_result.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q025\\pred_results\\ecg_processing_vis2_pred_result.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\biopsykit_ecg_processing_vis2_gold_result.png",
+          "samples": [
+            62,
+            53,
+            62
+          ],
+          "score": 59.0,
+          "pred_sha256": "7bb9dd1d434b52624381324f8819cdcf976d573b0a6c36716a6ba913e7c9cf32",
+          "ref_sha256": "4d0b5d6ab406c8953e24d478dddfa3d9b55c6d213a8f22a30cb16fe1497b5c7a"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "第二阶段庞加莱图的点云及 SD1、SD2 接近。缺少 RR 分布直方图，功率谱峰形和频带呈现有差异。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q025\\pred_ecg_processing_vis2.py"
+    },
+    {
+      "id": 26,
+      "program": "pred_ligand_fingerprint.py",
+      "original": "score_error",
+      "event_count": 559,
+      "evaluator": "eval_fingerprint.py",
+      "figures": [],
+      "source": "run_error",
+      "success": 0,
+      "reason": "评分读取预测表时缺少 names 列。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q026\\.linope\\score-639336919400682618.log"
+    },
+    {
+      "id": 27,
+      "program": "pred_generate_plot_similarity.py",
+      "original": "scored",
+      "event_count": 458,
+      "evaluator": "eval_plots_similarity.py",
+      "figures": [
+        {
+          "expected": "pred_results/similarity_plot.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q027\\pred_results\\similarity_plot.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\similarity_plot_gold.png",
+          "samples": [
+            76,
+            70,
+            78
+          ],
+          "score": 74.66666666666667,
+          "pred_sha256": "f3c82f597e32348fda955d3f547289a6190ce2162f31adc37874d23bc54fef73",
+          "ref_sha256": "c72bea08f1f34cf40f4e1b673f32721e279cd969116b5c7c49d6c0755634f8d7"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "测试集峰值在 0.2–0.3，右尾约到 0.6。分箱更细，叠加训练集并用密度作纵轴。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q027\\pred_generate_plot_similarity.py"
+    },
+    {
+      "id": 28,
+      "program": "pred_charge_density_difference.py",
+      "original": "scored",
+      "event_count": 393,
+      "evaluator": "eval_pymatgen_charge_density_difference.py",
+      "figures": [
+        {
+          "expected": "pred_results/charge_density_difference.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q028\\pred_results\\charge_density_difference.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\charge_density_difference_gold.png",
+          "samples": [
+            72,
+            69,
+            73
+          ],
+          "score": 71.33333333333333,
+          "pred_sha256": "f00ee22ffa7fc694a774d1faa0c4f1b544a36b4567186814b88eec6aeae9af57",
+          "ref_sha256": "328516658b751acffc9f414b4e7de4e38ece0a25b26e3f7effe8da5632b403a6"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "差分密度曲线的峰谷位置、符号和趋零区间高度一致。纵轴量级不同，缺少累计积分曲线。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q028\\pred_charge_density_difference.py"
+    },
+    {
+      "id": 29,
+      "program": "pred_bio_eventrelated_analyze.py",
+      "original": "scored",
+      "event_count": 1260,
+      "evaluator": "eval_bio_eventrelated_analyze.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "匹配 13/16 个单元格，要求全部匹配。",
+      "detail": "13 / 16",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q029\\.linope\\score.json"
+    },
+    {
+      "id": 30,
+      "program": "pred_plot_phonon_band_structure.py",
+      "original": "scored",
+      "event_count": 566,
+      "evaluator": "eval_pymatgen_plot_phonon_band_structure.py",
+      "figures": [
+        {
+          "expected": "pred_results/phonon_bandstructure.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q030\\pred_results\\phonon_bandstructure.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\phonon_bandstructure_gold.png",
+          "samples": [
+            40,
+            42,
+            39
+          ],
+          "score": 40.333333333333336,
+          "pred_sha256": "f998fb8aeae264d5ea29666c967e3abddbeaa778a4a53dbd3a5274824e8b7a17",
+          "ref_sha256": "8c097608e7a25ca7f8d48dd79791fb5b722382a19cd752766cd0d70ff29100cc"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "中部有一致的零频交点，但波矢路径、频率范围和多处分支走向不符。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q030\\pred_plot_phonon_band_structure.py"
+    },
+    {
+      "id": 31,
+      "program": "pred_plot_phonon_dos.py",
+      "original": "scored",
+      "event_count": 545,
+      "evaluator": "eval_pymatgen_plot_phonon_dos.py",
+      "figures": [
+        {
+          "expected": "pred_results/phonon_dos.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q031\\pred_results\\phonon_dos.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\phonon_dos_gold.png",
+          "samples": [
+            48,
+            50,
+            45
+          ],
+          "score": 47.666666666666664,
+          "pred_sha256": "2ab5cd54fb410eb836f2ab5e54fd66c4705a11f2eb81998b9d93c9854aa2b19b",
+          "ref_sha256": "727c204721f1b83ad7441d3289ced261fdbcda7c9f2d72cf640fb4fd75eb4d64"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "高频主峰可辨，但频率尺度、次峰相对高度及各峰之间的谷值差异明显。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q031\\pred_plot_phonon_dos.py"
+    },
+    {
+      "id": 32,
+      "program": "pred_coral_sponge.py",
+      "original": "scored",
+      "event_count": 1055,
+      "evaluator": "coral_sponge_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/CoralandSponge.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q032\\pred_results\\CoralandSponge.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\CoralandSponge.png",
+          "samples": [
+            55,
+            48,
+            50
+          ],
+          "score": 51.0,
+          "pred_sha256": "dbfe7b283cb5c66962170d358ee8580866384d15324c7387acfb696205bf628d",
+          "ref_sha256": "89998e3a5c3859518a2928f1daf7d116c43e38cc0da182ea4e9b589eb6595fc0"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "多项坡度排序相近，数个物种的平均坡向相差超过 80 度，且少了参考图的 fish 组。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q032\\pred_coral_sponge.py"
+    },
+    {
+      "id": 33,
+      "program": "pred_transit_access.py",
+      "original": "scored",
+      "event_count": 558,
+      "evaluator": "transit_access_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/transit_access.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q033\\pred_results\\transit_access.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\transit_access.png",
+          "samples": [
+            72,
+            69,
+            76
+          ],
+          "score": 72.33333333333333,
+          "pred_sha256": "0543f6f1d12788db83834556c7a451b9e2359348133c9dd7351a9dd3f7c52c53",
+          "ref_sha256": "64b30de3071f415c3789b1e7498c9d0fa50de2b539cae5f3b2de790dfcf8b45a"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "县界及南部公交服务范围吻合，人口密度、贫困和车辆可及性拆成了分图。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q033\\pred_transit_access.py"
+    },
+    {
+      "id": 34,
+      "program": "pred_HRV_analyze.py",
+      "original": "scored",
+      "event_count": 276,
+      "evaluator": "eval_HRV_analyze.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "匹配 57/91 列，未达 90%。",
+      "detail": "57 / 91",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q034\\.linope\\score.json"
+    },
+    {
+      "id": 35,
+      "program": "pred_RRV_analyze.py",
+      "original": "scored",
+      "event_count": 327,
+      "evaluator": "eval_RRV_analyze.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "12 / 20",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q035\\.linope\\score.json"
+    },
+    {
+      "id": 36,
+      "program": "pred_eeg_processing_vis1.py",
+      "original": "scored",
+      "event_count": 378,
+      "evaluator": "eval_biopsykit_eeg_processing_vis1.py",
+      "figures": [
+        {
+          "expected": "./pred_results/eeg_processing_vis1_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q036\\pred_results\\eeg_processing_vis1_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\biopsykit_eeg_processing_vis1_gold.png",
+          "samples": [
+            22,
+            21,
+            19
+          ],
+          "score": 20.666666666666668,
+          "pred_sha256": "f5801243a2cd1e40b50cdc23d14a1035b0e3de78e18a07f050dc5cb0d84bdaab",
+          "ref_sha256": "e22f4fe24f25b40d22b553c03d081cb37056bad81b41ca7ea6327339c71532bc"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "频带中出现 delta，缺少参考的 gamma。曲线、平滑程度和功率尺度明显不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q036\\pred_eeg_processing_vis1.py"
+    },
+    {
+      "id": 37,
+      "program": "pred_cft.py",
+      "original": "scored",
+      "event_count": 523,
+      "evaluator": "eval_biopsykit_cft.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "匹配 0/3 项。",
+      "detail": "0 / 3",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q037\\.linope\\score.json"
+    },
+    {
+      "id": 38,
+      "program": "pred_fingerprint_similarity_vis.py",
+      "original": "scored",
+      "event_count": 417,
+      "evaluator": "fingerprint_similarity_vis_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/ligand_similarity_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q038\\pred_results\\ligand_similarity_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\ligand_similarity_gold.png",
+          "samples": [
+            84,
+            79,
+            82
+          ],
+          "score": 81.66666666666667,
+          "pred_sha256": "ec4221316a2ec13a851f8aaf3c55a83e6d16367778b08beb66c6b2ff2cac41d1",
+          "ref_sha256": "815ba3c6ff610a4cab32c7faff32d75d7ea36a685bf2ea601f33fe3da2c5738d"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "10×10 对称矩阵和对角线均吻合，第 3、7 帧等高相似度位置对应。部分非对角单元的相似度有差异，配色和数值标注也不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q038\\pred_fingerprint_similarity_vis.py",
+      "detail": [
+        "[FINAL SCORE]: 84",
+        "[FINAL SCORE]: 79",
+        "[FINAL SCORE]: 82"
+      ]
+    },
+    {
+      "id": 39,
+      "program": "pred_protein_protein_fingerprint_similarity_vis.py",
+      "original": "scored",
+      "event_count": 810,
+      "evaluator": "protein_protein_fingerprint_similarity_vis_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/protein_protein_similarity_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q039\\pred_results\\protein_protein_similarity_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\protein_protein_similarity_gold.png",
+          "samples": [
+            69,
+            74,
+            71
+          ],
+          "score": 71.33333333333333,
+          "pred_sha256": "1ffa9bc377941e382d85cdbd15560dc4d07912f4e1378da0c43de8c8248c5891",
+          "ref_sha256": "de0f73de029ceb6f4f7494aec973de05885416f7a790b1e0bd47ab5d8b2acecb"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "10×10 矩阵、对角线、色标及多数深色单元格接近，非对角区域的高低值位置不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q039\\pred_protein_protein_fingerprint_similarity_vis.py"
+    },
+    {
+      "id": 40,
+      "program": "pred_MD_RF.py",
+      "original": "scored",
+      "event_count": 659,
+      "evaluator": "eval_MD_RF.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "平均 F1 为 0.7239，低于 0.73。",
+      "detail": "Mean F1: 0.7239005282212595",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q040\\.linope\\score.json"
+    },
+    {
+      "id": 41,
+      "program": "pred_MD_KNN.py",
+      "original": "scored",
+      "event_count": 549,
+      "evaluator": "eval_MD_KNN.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "Mean F1: 0.7435342435342435",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q041\\.linope\\score.json"
+    },
+    {
+      "id": 42,
+      "program": "pred_EDR_analyze.py",
+      "original": "scored",
+      "event_count": 505,
+      "evaluator": "eval_EDR_analyze.py",
+      "figures": [
+        {
+          "expected": "pred_results/EDR_analyze_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q042\\pred_results\\EDR_analyze_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EDR_analyze_gold.png",
+          "samples": [
+            41,
+            38,
+            39
+          ],
+          "score": 39.333333333333336,
+          "pred_sha256": "ba4bd51ede84ac77d813342f5d7ac6bce736997c7855d9f3a7b1ab0b01de2f94",
+          "ref_sha256": "de516c0503f2e796425faa6fdb51b4c2b263c6da921830681d066a8f22c0668c"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "虽然都有四条呼吸曲线，但四种方法的标签、各曲线峰谷和相位与参考图不对应。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q042\\pred_EDR_analyze.py"
+    },
+    {
+      "id": 43,
+      "program": "pred_EOG_analyze.py",
+      "original": "scored",
+      "event_count": 289,
+      "evaluator": "eval_EOG_analyze.py",
+      "figures": [
+        {
+          "expected": "pred_results/EOG_analyze_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q043\\pred_results\\EOG_analyze_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EOG_analyze_gold.png",
+          "samples": [
+            15,
+            12,
+            15
+          ],
+          "score": 14.0,
+          "pred_sha256": "e8bd7cd2eca24a0433db15cb054db7534e8e14bb18612e0781a42a9c98df38ad",
+          "ref_sha256": "fcc43261bcf5226809a24562f414cd3810aba8f22215d4025fe151bad94a933a"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "给出整段记录的眨眼峰值时间，参考图将眨眼事件对齐后叠加并展示平均波形。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q043\\pred_EOG_analyze.py"
+    },
+    {
+      "id": 44,
+      "program": "pred_imu.py",
+      "original": "scored",
+      "event_count": 386,
+      "evaluator": "biopsykit_imu_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "匹配 0/3 项。",
+      "detail": "0 / 3",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q044\\.linope\\score.json"
+    },
+    {
+      "id": 45,
+      "program": "pred_questionnaire.py",
+      "original": "scored",
+      "event_count": 250,
+      "evaluator": "biopsykit_questionnaire_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "12 / 12",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q045\\.linope\\score.json"
+    },
+    {
+      "id": 46,
+      "program": "pred_mountainLion1.py",
+      "original": "scored",
+      "event_count": 571,
+      "evaluator": "mountainLion1_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/ruggedness.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q046\\pred_results\\ruggedness.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\ruggedness_gold.png",
+          "samples": [
+            78,
+            76,
+            80
+          ],
+          "score": 78.0,
+          "pred_sha256": "1892aa6b3984e61369c6d1000a3e025cec76b638a8774baeacd44246adb8b2e9",
+          "ref_sha256": "a7ddc78bc60f0bea2de78be7210335d46fae90469f4f1b08025286f41363cb2d"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "山脊、峡谷及南侧边界的空间细节接近，色标上限和对比度不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q046\\pred_mountainLion1.py"
+    },
+    {
+      "id": 47,
+      "program": "pred_mountainLion2.py",
+      "original": "scored",
+      "event_count": 596,
+      "evaluator": "mountainLion2_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/distance_to_habitat.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q047\\pred_results\\distance_to_habitat.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\distance_to_habitat_gold.png",
+          "samples": [
+            32,
+            30,
+            29
+          ],
+          "score": 30.333333333333332,
+          "pred_sha256": "1a98a44110dc4e9f5ac0c5d275eaeec54c99eeb7c06bf1a26fab2b1d4eec8a4e",
+          "ref_sha256": "de55c824061ef7025bd928d50500ab446380bad0863a79cf992636f66cfd30df"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "一张按栅格展示各点距道路的距离，另一张按道路线段展示距栖息地的距离，着色对象和空间分布不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q047\\pred_mountainLion2.py"
+    },
+    {
+      "id": 48,
+      "program": "pred_sst_visualization.py",
+      "original": "scored",
+      "event_count": 460,
+      "evaluator": "eval_sst_visualization.py",
+      "figures": [
+        {
+          "expected": "pred_results/sst_visualization_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q048\\pred_results\\sst_visualization_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\sst_visualization_gold.png",
+          "samples": [
+            83,
+            77,
+            84
+          ],
+          "score": 81.33333333333333,
+          "pred_sha256": "0fe96926929ed4a6782d702595070e2a0aae4e3545b5d9de0f55323d4afdfb2a",
+          "ref_sha256": "f9fa7138a3dcd0060fc7ec6a024938b21fd4350d92b34da04226bf96d72bb0e4"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "赤道东太平洋正值带及北太平洋负值区吻合。幅度色标与参考的相关系数色标不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q048\\pred_sst_visualization.py"
+    },
+    {
+      "id": 49,
+      "program": "pred_EOF_standard_hgt_plot.py",
+      "original": "scored",
+      "event_count": 569,
+      "evaluator": "EOF_standard_hgt_plot_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/EOF_standard.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q049\\pred_results\\EOF_standard.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EOF_standard_hgt_plot_gold.png",
+          "samples": [
+            68,
+            64,
+            72
+          ],
+          "score": 68.0,
+          "pred_sha256": "eaf61ebc91b10bb0b43fb155190a77182afcdff392801368fa114d8540fbd384",
+          "ref_sha256": "2de21c063083f130f7a3cdba83a16129d1a6c66d98912536c57b7cde1c524fc1"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "北大西洋正值中心和向欧洲延伸的负值带对应。地图投影和底图差异较大。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q049\\pred_EOF_standard_hgt_plot.py"
+    },
+    {
+      "id": 50,
+      "program": "pred_EOF_xarray_sst_plot.py",
+      "original": "scored",
+      "event_count": 657,
+      "evaluator": "EOF_xarray_sst_plot_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/EOF_xarray_sst.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q050\\pred_results\\EOF_xarray_sst.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EOF_xarray_sst_plot_gold.png",
+          "samples": [
+            100,
+            100,
+            100
+          ],
+          "score": 100.0,
+          "pred_sha256": "7f68e4c6c6c4aa32a61b4ec5898fafa52423b416c528f3a84f8bb19ef553b22f",
+          "ref_sha256": "6b28d938444977cb69d8c291e89da174a13be4555e0f0713e0f4974e9f8cf28a"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "PC1 折线各年峰谷、刻度、标题和零线均一致。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q050\\pred_EOF_xarray_sst_plot.py"
+    },
+    {
+      "id": 51,
+      "program": "pred_brain_blood_qsar.py",
+      "original": "score_error",
+      "event_count": 567,
+      "evaluator": "eval_brain_blood_qsar.py",
+      "figures": [],
+      "source": "run_error",
+      "success": 0,
+      "reason": "评分分类指标时，二元标签与连续预测值类型不匹配。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q051\\.linope\\score-639337105164000495.log"
+    },
+    {
+      "id": 52,
+      "program": "pred_aquatic_toxicity_qsar_vis.py",
+      "original": "scored",
+      "event_count": 361,
+      "evaluator": "eval_aquatic_toxicity_qsar_vis.py",
+      "figures": [
+        {
+          "expected": "pred_results/aquatic_toxicity_qsar_vis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q052\\pred_results\\aquatic_toxicity_qsar_vis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\aquatic_toxicity_qsar_vis_gold.png",
+          "samples": [
+            76,
+            73,
+            79
+          ],
+          "score": 76.0,
+          "pred_sha256": "1a7743d49acb2fdca7edcbb33541aaedabd3e5cb6157a5bd28cc9cc65740df29",
+          "ref_sha256": "d55df1a7d278ba5e78f0b09d2d243b7f841d7b87e8bdd472c70e45bdd755a756"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "分子拓扑及氮端与其余原子的贡献正负关系吻合。原子色块与条形图替代了等值线。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q052\\pred_aquatic_toxicity_qsar_vis.py"
+    },
+    {
+      "id": 53,
+      "program": "pred_mountainLion3.py",
+      "original": "scored",
+      "event_count": 425,
+      "evaluator": "mountainLion3_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "land cover: 1.0; protected status: 1.0",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q053\\.linope\\score.json"
+    },
+    {
+      "id": 54,
+      "program": "pred_mountainLionCorridor.py",
+      "original": "scored",
+      "event_count": 655,
+      "evaluator": "mountainLionCorridor_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/mountainLionCorridor.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q054\\pred_results\\mountainLionCorridor.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\mountainLionCorridor_gold.png",
+          "samples": [
+            49,
+            50,
+            46
+          ],
+          "score": 48.333333333333336,
+          "pred_sha256": "b387408398c5c01394a5e448e19200c65cc34f9f914cdcb67312573110091014",
+          "ref_sha256": "7552a91361099792cd1bd6cef4839c3b8b02c9504bdbf1428f1183f7b77d7a0d"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "可辨认相同的区域和保护区边界，但多个区域的明暗关系反转，缺少数值图例，无法确认成本分布一致。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q054\\pred_mountainLionCorridor.py"
+    },
+    {
+      "id": 55,
+      "program": "pred_plot_ocean_profiles.py",
+      "original": "scored",
+      "event_count": 657,
+      "evaluator": "eval_plot_ocean_profiles.py",
+      "figures": [
+        {
+          "expected": "pred_results/ocean_profiles_vis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q055\\pred_results\\ocean_profiles_vis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\ocean_profiles_vis_gold.png",
+          "samples": [
+            55,
+            50,
+            56
+          ],
+          "score": 53.666666666666664,
+          "pred_sha256": "58f7630ff2d692c40d8f0f549e10d973a16d76a3bbee563c31ec741f03997d04",
+          "ref_sha256": "9be3beab014ac99c0996c7d5236b34a9ed8c0c042af9d1134f1d512c746dadc9"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "表层温度递减、盐度先降后回升的趋势相近。但绘至约 4,500 米，参考只到约 950 米，浅层细节和双轴叠加关系丢失。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q055\\pred_plot_ocean_profiles.py"
+    },
+    {
+      "id": 56,
+      "program": "pred_plot_temperature_statistic.py",
+      "original": "scored",
+      "event_count": 535,
+      "evaluator": "eval_plot_temperature_statistic.py",
+      "figures": [
+        {
+          "expected": "pred_results/temperature_statistic_vis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q056\\pred_results\\temperature_statistic_vis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\temperature_statistic_vis_gold.png",
+          "samples": [
+            81,
+            76,
+            80
+          ],
+          "score": 79.0,
+          "pred_sha256": "137b5deb6596eb2486df1d9859f0f9cfd89e3b785c20c34a473f7f7f043a6340",
+          "ref_sha256": "8c823640cdfa2ad5d7ae70cbddc8f1e9dc66abc3601c3d7c31afa3fd9c3bdcf8"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "南北分界线及西部低值区域相近，色阶分组不同，缺少海岸线并增加两张统计图。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q056\\pred_plot_temperature_statistic.py"
+    },
+    {
+      "id": 57,
+      "program": "pred_nvc_plot_ind.py",
+      "original": "scored",
+      "event_count": 304,
+      "evaluator": "eval_syllogistic_nvc_plot_ind.py",
+      "figures": [
+        {
+          "expected": "pred_results/indiv_table.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q057\\pred_results\\indiv_table.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\indiv_table_gold.png",
+          "samples": [
+            92,
+            87,
+            95
+          ],
+          "score": 91.33333333333333,
+          "pred_sha256": "85ca41e3623af4f5f409225b71f941ef9adab45fd94c65936fcfbc49b38810b3",
+          "ref_sha256": "5f0da36fa1fef5159eef56d20e34b7afcec423af0c35be08e0256edf7341fcd9"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "调整行列方向及类别顺序后，35 个单元格人数均一致。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q057\\pred_nvc_plot_ind.py"
+    },
+    {
+      "id": 58,
+      "program": "pred_nvc_gen_ind.py",
+      "original": "scored",
+      "event_count": 909,
+      "evaluator": "eval_syllogistic_nvc_gen_ind.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q058\\.linope\\score.json"
+    },
+    {
+      "id": 59,
+      "program": "pred_nvc_heatmap.py",
+      "original": "scored",
+      "event_count": 588,
+      "evaluator": "eval_syllogistic_nvc_heatmap.py",
+      "figures": [
+        {
+          "expected": "pred_results/nvc_heatmap.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q059\\pred_results\\nvc_heatmap.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\nvc_heatmap_gold.png",
+          "samples": [
+            26,
+            24,
+            22
+          ],
+          "score": 24.0,
+          "pred_sha256": "be03ae722afd86ec9cbf7f45ce82400a5dab8d827ee50a314fb8996b51e2bdf6",
+          "ref_sha256": "d6eb8bf5431fb0a44a2b948056e58fd70c9cc19c0a01eb655c5302c9378b80ae"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "参考列为 PartNeg 等规则与 MFA，预测行是认知模型与 MFA，热图中高亮分布无法通过转置对应。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q059\\pred_nvc_heatmap.py"
+    },
+    {
+      "id": 60,
+      "program": "pred_nvc_accuracies.py",
+      "original": "scored",
+      "event_count": 711,
+      "evaluator": "eval_syllogistic_nvc_accuracies.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q060\\.linope\\score.json"
+    },
+    {
+      "id": 61,
+      "program": "pred_nvc_stackbar_plain_prediction.py",
+      "original": "scored",
+      "event_count": 553,
+      "evaluator": "eval_syllogistic_nvc_stackbar_plain_prediction.py",
+      "figures": [
+        {
+          "expected": "pred_results/stackedbar_plain_prediction.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q061\\pred_results\\stackedbar_plain_prediction.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\stackedbar_plain_prediction_gold.png",
+          "samples": [
+            33,
+            34,
+            31
+          ],
+          "score": 32.666666666666664,
+          "pred_sha256": "6f8243618394c92f651f33486bd299d2651db53d350ddfc6fc06beb6e1288ee3",
+          "ref_sha256": "2fa84da5109f4eb284fca1c72151155ed4bca84c32cd4a56712d2c3446623bbb"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "显示次数，参考用错误比例。各模型的漏报和误报构成、总错误排序不符。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q061\\pred_nvc_stackbar_plain_prediction.py"
+    },
+    {
+      "id": 62,
+      "program": "pred_nvc_stackbar_prediction.py",
+      "original": "scored",
+      "event_count": 497,
+      "evaluator": "eval_syllogistic_nvc_stackbar_prediction.py",
+      "figures": [
+        {
+          "expected": "pred_results/stackedbar_prediction.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q062\\pred_results\\stackedbar_prediction.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\stackedbar_prediction_gold.png",
+          "samples": [
+            25,
+            27,
+            23
+          ],
+          "score": 25.0,
+          "pred_sha256": "38f8267a6009271ba66a7756b91639cd611b404f0d2dc7784acc0b320102cb63",
+          "ref_sha256": "e6c6666f1b8b7fde39017ba0e19a60f00395eebc90b90097686ada3a9c6782b0"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "将总数与组成项重复堆叠，用次数代替比例，模型排序及各段占比不符。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q062\\pred_nvc_stackbar_prediction.py"
+    },
+    {
+      "id": 63,
+      "program": "pred_bio_interval_analyze.py",
+      "original": "scored",
+      "event_count": 531,
+      "evaluator": "eval_bio_interval_analyze.py",
+      "figures": [
+        {
+          "expected": "pred_results/bio_ecg_plot.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q063\\pred_results\\bio_ecg_plot.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\bio_ecg_plot_gold.png",
+          "samples": [
+            74,
+            71,
+            78
+          ],
+          "score": 74.33333333333333,
+          "pred_sha256": "d794b85e863bae61109b1695358b346bf75aa36770c546ba4d1b02baab9e2036",
+          "ref_sha256": "f4cdeb7c1e1f0b63d870f56ef71a7800f28f00ea12200672e194ebaee66d691c"
+        },
+        {
+          "expected": "pred_results/bio_rsp_plot.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q063\\pred_results\\bio_rsp_plot.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\bio_rsp_plot_gold.png",
+          "samples": [
+            61,
+            54,
+            52
+          ],
+          "score": 55.666666666666664,
+          "pred_sha256": "4b4a104dc71f0acfed7f6a213a0cb3731538cde8abc17078e0e20604ba2ba743",
+          "ref_sha256": "bc95826b44931b0e4fd22d27b7870e2ec94eada289c84f5637a5f5e0784291e3"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "心电波形和心率走势吻合，均值约 86.7 bpm。呼吸图保留原始信号及呼吸率，但缺少振幅、单位时间呼吸量和周期对称性三项。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q063\\pred_bio_interval_analyze.py"
+    },
+    {
+      "id": 64,
+      "program": "pred_plotting_flowline_mb_elevation.py",
+      "original": "scored",
+      "event_count": 993,
+      "evaluator": "eval_oggm_plotting_flowline_mb_elevation.py",
+      "figures": [
+        {
+          "expected": "pred_results/plotting_flowline_mb_elevation_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q064\\pred_results\\plotting_flowline_mb_elevation_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\oggm_plotting_flowline_mb_elevation_gold.png",
+          "samples": [
+            95,
+            90,
+            93
+          ],
+          "score": 92.66666666666667,
+          "pred_sha256": "c786d9579a9a0b47ebda9d987a6157d28becdbdec2187d30f2bae480ce7e6504",
+          "ref_sha256": "2bf80224b786159845f13b6a7220966ce7869c33096f16a3d273956896808f8d"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "两个年份的高低顺序、端点和上升趋势吻合，颜色互换，散点改为折线。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q064\\pred_plotting_flowline_mb_elevation.py"
+    },
+    {
+      "id": 65,
+      "program": "pred_plotting_surface_mass.py",
+      "original": "scored",
+      "event_count": 2095,
+      "evaluator": "eval_oggm_plotting_surface_mass.py",
+      "figures": [
+        {
+          "expected": "pred_results/plotting_surface_mass_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q065\\pred_results\\plotting_surface_mass_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\oggm_plotting_surface_mass_gold.png",
+          "samples": [
+            85,
+            80,
+            88
+          ],
+          "score": 84.33333333333333,
+          "pred_sha256": "7b5119c6fd03acacb897ee03992710e88e6b0b89c2e4b8ee72fddd1d4442ea21",
+          "ref_sha256": "21ea5ebc040cb0947734e56be1d6d4d4ce4388ab4a3cc7998fa2feafdfab5455"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "1960–1999 年各处峰谷与参考吻合，生成图还显示至 2019 年。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q065\\pred_plotting_surface_mass.py"
+    },
+    {
+      "id": 66,
+      "program": "pred_CogSci_pattern_high_sim_plot.py",
+      "original": "scored",
+      "event_count": 218,
+      "evaluator": "CogSci_pattern_high_sim_plot_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/CogSci_pattern_high_sim_plot_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q066\\pred_results\\CogSci_pattern_high_sim_plot_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\CogSci_pattern_high_sim_plot_gold.png",
+          "samples": [
+            80,
+            74,
+            85
+          ],
+          "score": 79.66666666666667,
+          "pred_sha256": "6e2572870a1423b7266bb86173d97f90349e8be1bf54d6ea89bcab2717e00613",
+          "ref_sha256": "41bab3cb7cd5f380e42d7b7a01938a1622e1b4cad3d82d8537c5611dcef40802"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "两个特质的主要高低分模型相符。七个模型在圆周上的顺序不同，多边形轮廓因此改变。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q066\\pred_CogSci_pattern_high_sim_plot.py"
+    },
+    {
+      "id": 67,
+      "program": "pred_CogSci_pattern_high_sim.py",
+      "original": "scored",
+      "event_count": 1500,
+      "evaluator": "CogSci_pattern_high_sim_eval.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "匹配 9/14 项，要求全部匹配。",
+      "detail": "9 / 14",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q067\\.linope\\score.json"
+    },
+    {
+      "id": 68,
+      "program": "pred_CogSci_pattern_high_com_low_plot.py",
+      "original": "scored",
+      "event_count": 343,
+      "evaluator": "CogSci_pattern_high_com_low_plot_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/CogSci_pattern_high_com_low_plot_data_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q068\\pred_results\\CogSci_pattern_high_com_low_plot_data_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\CogSci_pattern_high_com_low_plot_data_gold.png",
+          "samples": [
+            72,
+            67,
+            73
+          ],
+          "score": 70.66666666666667,
+          "pred_sha256": "f0a46d9788f3fa512d9dc4cdb30fc858d67369ec34bd1c8ba83b7132aa01c664",
+          "ref_sha256": "de43da5878acc9e33e85a65392d61e5dea07a5d92a0bfa4e5167a95b24e7864a"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "高、低和共同模式的主要高值区对应。第二和第三张图顺序互换，局部分布与标注有差异。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q068\\pred_CogSci_pattern_high_com_low_plot.py"
+    },
+    {
+      "id": 69,
+      "program": "pred_single_cell_analysis_pca.py",
+      "original": "scored",
+      "event_count": 758,
+      "evaluator": "eval_single_cell_analysis_pca.py",
+      "figures": [
+        {
+          "expected": "pred_results/hca_cell_type_pca.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q069\\pred_results\\hca_cell_type_pca.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\hca_cell_type_pca_gold.png",
+          "samples": [
+            66,
+            64,
+            65
+          ],
+          "score": 65.0,
+          "pred_sha256": "de571ea20a7e16a7979e59b3492bb7f76c5ed106b95eda655653ac76ce79b261",
+          "ref_sha256": "0ff21b5e052155aa7634eb0f0e3d807b2b9eb0f4739613734f4bd88d1c67dfbd"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "主要细胞类型及颜色可对应。允许 UMAP 布局变化，但若干大簇分裂，并增加了未分配及双细胞类别。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q069\\pred_single_cell_analysis_pca.py"
+    },
+    {
+      "id": 70,
+      "program": "pred_single_cell_analysis_de.py",
+      "original": "scored",
+      "event_count": 810,
+      "evaluator": "eval_single_cell_analysis_de.py",
+      "figures": [
+        {
+          "expected": "pred_results/hca_cell_type_de.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q070\\pred_results\\hca_cell_type_de.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\hca_cell_type_de_gold.png",
+          "samples": [
+            60,
+            55,
+            54
+          ],
+          "score": 56.333333333333336,
+          "pred_sha256": "a279b5fcb512d42acc405668b339669e69c7c7a4ee314571bcbf454b0d82b5ce",
+          "ref_sha256": "00ca4b48b30ee998543f7933b2caffbe1fcc783e81dba7388d1cc9937e24a8e8"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "细胞类型与聚类点图形式相符，但每类展示 5 个标记而非参考的 3 个，标记基因、树的分支及表达量色标差异较大。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q070\\pred_single_cell_analysis_de.py"
+    },
+    {
+      "id": 71,
+      "program": "pred_train_thingseeg2_linear.py",
+      "original": "scored",
+      "event_count": 613,
+      "evaluator": "eval_eeg2eeg_linear.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "0.6154051332091939",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q071\\.linope\\score.json"
+    },
+    {
+      "id": 72,
+      "program": "pred_train_thingseeg2.py",
+      "original": "scored",
+      "event_count": 1144,
+      "evaluator": "eval_eeg2eeg.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "相关系数为 0.6075，低于 0.73。",
+      "detail": "0.6074720683041923",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q072\\.linope\\score.json"
+    },
+    {
+      "id": 73,
+      "program": "pred_eeg2eeg_vis.py",
+      "original": "scored",
+      "event_count": 119,
+      "evaluator": "eval_eeg2eeg_vis.py",
+      "figures": [
+        {
+          "expected": "pred_results/eeg2eeg_vis_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q073\\pred_results\\eeg2eeg_vis_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\eeg2eeg_vis_gold.png",
+          "samples": [
+            98,
+            96,
+            98
+          ],
+          "score": 97.33333333333333,
+          "pred_sha256": "c455ce6c384707b410d6a5cb1e22394e7f86ecac8c260fd15eff219746b0f536",
+          "ref_sha256": "fbd7452afb8bbb81c58222e50b85d311ae26ca1a2dad22114450aced203010ca"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "两条信号的峰、谷、交点、振幅和时间位置吻合，主要区别是宽高比。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q073\\pred_eeg2eeg_vis.py"
+    },
+    {
+      "id": 74,
+      "program": "pred_plotting_glacier_area_and_thickness_change.py",
+      "original": "scored",
+      "event_count": 1360,
+      "evaluator": "eval_oggm_plotting_glacier_area_and_thickness_change.py",
+      "figures": [
+        {
+          "expected": "pred_results/oggm_plotting_glacier_area_and_thickness_change_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q074\\pred_results\\oggm_plotting_glacier_area_and_thickness_change_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\oggm_plotting_glacier_area_and_thickness_change_gold.png",
+          "samples": [
+            88,
+            82,
+            89
+          ],
+          "score": 86.33333333333333,
+          "pred_sha256": "92432e1e75ce8e24ead037a67c700e58bcf59875940e260999bce2400e591684",
+          "ref_sha256": "8da5637c1beec6179448e014091f8d1d34317f18a669ea9b48769d2581bd4e94"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "三个年份的冰川轮廓、退缩方向和 0–300 色标吻合，随机模拟下局部边界、显示范围有差异。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q074\\pred_plotting_glacier_area_and_thickness_change.py"
+    },
+    {
+      "id": 75,
+      "program": "pred_topic_modeling_LDA.py",
+      "original": "scored",
+      "event_count": 1122,
+      "evaluator": "eval_topic_modeling_LDA.py",
+      "figures": [
+        {
+          "expected": "pred_results/topic_modeling_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q075\\pred_results\\topic_modeling_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\topic_modeling_gold.png",
+          "samples": [
+            74,
+            65,
+            71
+          ],
+          "score": 70.0,
+          "pred_sha256": "919e73b9eb5758e071c0062baf117153d87c85861fd6595c6e2e4b85ecf57397",
+          "ref_sha256": "2261f858753679a2e5962fd0c4224cd727971a99ce5c08bbe5e3a0828057f7c2"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "十个主题均以相同嵌入中的连续色值展示。随机模型的各主题位置和强度有差别，另有主导主题总图。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q075\\pred_topic_modeling_LDA.py"
+    },
+    {
+      "id": 76,
+      "program": "pred_mineral_prospectivity_pred.py",
+      "original": "scored",
+      "event_count": 1049,
+      "evaluator": "mineralProspectivityEval.py",
+      "figures": [
+        {
+          "expected": "pred_results/mineral_prospectivity.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q076\\pred_results\\mineral_prospectivity.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\mineral_prospectivity_gold.png",
+          "samples": [
+            64,
+            58,
+            66
+          ],
+          "score": 62.666666666666664,
+          "pred_sha256": "b9ae076b16d1f521ec0fe36548556c40f4cc3a3ddc2e85cf809fa45f874bccb0",
+          "ref_sha256": "532afc2f9947d8f0b3a54a061b795b64e508a1f29fd099ff57937b096d2c57e6"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "西侧、中北、东侧及南部的主要热点位置可以对应，但高概率区域范围更小，色标也不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q076\\pred_mineral_prospectivity_pred.py"
+    },
+    {
+      "id": 77,
+      "program": "pred_WaterQuality.py",
+      "original": "scored",
+      "event_count": 539,
+      "evaluator": "WaterQuality_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/interpolated_water_quality.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q077\\pred_results\\interploated_water_quality.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\interpolated_water_quality_gold.png",
+          "samples": [
+            52,
+            51,
+            50
+          ],
+          "score": 51.0,
+          "pred_sha256": "478bfa2d23cc7e148aea057f48b68abb117b6d9abf9cfc72f4e6db711d7ac10f",
+          "ref_sha256": "eb82c871fb180e07a06764f0c2cf734d11f5c900f86efec77060f213428224ad"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "使用题面指定的 interploated_water_quality.png，评分脚本要求 interpolated_water_quality.png。海湾轮廓相同，西侧支汊及南段的梯度和数值量级与参考明显不一致。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q077\\pred_WaterQuality.py"
+    },
+    {
+      "id": 78,
+      "program": "pred_protein_stability.py",
+      "original": "scored",
+      "event_count": 1490,
+      "evaluator": "eval_protein_stability.py",
+      "figures": [],
+      "source": "original",
+      "success": 0,
+      "reason": "平均绝对误差为 66.19，上限为 11。",
+      "detail": "MAE: 66.18776421449623",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q078\\.linope\\score.json"
+    },
+    {
+      "id": 79,
+      "program": "pred_violin.py",
+      "original": "scored",
+      "event_count": 302,
+      "evaluator": "eval_violin.py",
+      "figures": [
+        {
+          "expected": "pred_results/violin.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q079\\pred_results\\violin.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\violin_gold.png",
+          "samples": [
+            96,
+            92,
+            94
+          ],
+          "score": 94.0,
+          "pred_sha256": "35f09af20e82da1c4a75e424f133712baf7e6997846c50c4f98e319518c9d0e1",
+          "ref_sha256": "1114a0ddb65fc03f62125b7557aefa7bcd9f13e6a1770eb4d4d4d6c48a9a176b"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "双峰、长尾和离群点范围一致，散点横向展开宽度、颜色和统计标记不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q079\\pred_violin.py"
+    },
+    {
+      "id": 80,
+      "program": "pred_genes_scatter.py",
+      "original": "scored",
+      "event_count": 319,
+      "evaluator": "eval_gene_scatter.py",
+      "figures": [
+        {
+          "expected": "pred_results/genes_scatter.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q080\\pred_results\\genes_scatter.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\genes_scatter_gold.png",
+          "samples": [
+            99,
+            96,
+            98
+          ],
+          "score": 97.66666666666667,
+          "pred_sha256": "a3c72ba40cfa9bdfdbde676ed739a0907ec3b94a393a54c4b263377d3e7bd9d8",
+          "ref_sha256": "afe775c5d9e6879309c17534380c7088f6cfdc3c14ce34ec91a7af5ab6fe6895"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "点云各分支、离群点坐标以及线粒体比例颜色分布高度一致。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q080\\pred_genes_scatter.py"
+    },
+    {
+      "id": 81,
+      "program": "pred_umap.py",
+      "original": "scored",
+      "event_count": 627,
+      "evaluator": "eval_umap.py",
+      "figures": [
+        {
+          "expected": "pred_results/umap.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q081\\pred_results\\umap.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\umap_gold.png",
+          "samples": [
+            76,
+            68,
+            77
+          ],
+          "score": 73.66666666666667,
+          "pred_sha256": "420509cda61263a71471e4fa889d1a2886974222124917e3680162a8fb0f9ed8",
+          "ref_sha256": "7954f25f70c415d354b6bf196828366bc742b0cf55ecccfefd029aa05a61e355"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "参考所列的六个标记基因、计数和类别均有对应子图，表达热点相近。多了其他基因图，低表达区域不明显。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q081\\pred_umap.py"
+    },
+    {
+      "id": 82,
+      "program": "pred_dendrogram.py",
+      "original": "scored",
+      "event_count": 552,
+      "evaluator": "eval_dendrogram.py",
+      "figures": [
+        {
+          "expected": "pred_results/dendrogram.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q082\\pred_results\\dendrogram.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dendrogram_gold.png",
+          "samples": [
+            99,
+            97,
+            99
+          ],
+          "score": 98.33333333333333,
+          "pred_sha256": "6f40db695de1a8e8316456f9f18acf7a26d38aa34588c39b83625cac8959155c",
+          "ref_sha256": "d2dd87baf501d920d53b8becaa8552500568a41600192cfec8f7a574c9b55bb8"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "十个叶节点的名称、顺序和树的合并结构吻合。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q082\\pred_dendrogram.py"
+    },
+    {
+      "id": 83,
+      "program": "pred_UrbanHeat.py",
+      "original": "scored",
+      "event_count": 1074,
+      "evaluator": "UrbanHeat_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/interpolated_urban_heat.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q083\\pred_results\\interpolated_urban_heat.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\interpolated_urban_heat_gold.png",
+          "samples": [
+            80,
+            78,
+            83
+          ],
+          "score": 80.33333333333333,
+          "pred_sha256": "6de1bb49af836448195ac74a3afffbba24cc181c8441957813862bdbc27ff582",
+          "ref_sha256": "2631a74abbb53642fc5bbc41b4891fcf57ed09c8661c614c549a4d23c63f6966"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "街区边界、温度范围、湖区东侧高温区相近。老年人口另分图展示，未用相同的蓝色轮廓高亮。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q083\\pred_UrbanHeat.py"
+    },
+    {
+      "id": 84,
+      "program": "pred_BurnScar.py",
+      "original": "scored",
+      "event_count": 1292,
+      "evaluator": "BurnScar_eval.py",
+      "figures": [
+        {
+          "expected": "pred_results/burn_scar_analysis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q084\\pred_results\\burn_scar_analysis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\burn_scar_analysis_gold.png",
+          "samples": [
+            74,
+            67,
+            77
+          ],
+          "score": 72.66666666666667,
+          "pred_sha256": "24955f6b85f19fd080734b1d9f7e36bab89d253e2ab587677c2600b1fa5c07da",
+          "ref_sha256": "acba05c131ee04ef25ebd3c3165bde8cd29ea10594256cb85f179b1f6061818e"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "北部带状及南部成片的主要烧迹区在多边形子图中对应，零散小区域和底图表现不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q084\\pred_BurnScar.py"
+    },
+    {
+      "id": 85,
+      "program": "pred_saliva.py",
+      "original": "score_error",
+      "event_count": 198,
+      "evaluator": "biopsykit_saliva_eval.py",
+      "figures": [],
+      "source": "run_error",
+      "success": 0,
+      "reason": "评分读取提交结果时缺少 argmax 字段。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q085\\.linope\\score-639337278125195878.log"
+    },
+    {
+      "id": 86,
+      "program": "pred_plot_TEC.py",
+      "original": "scored",
+      "event_count": 776,
+      "evaluator": "eval_plot_TEC.py",
+      "figures": [
+        {
+          "expected": "pred_results/TEC_vis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q086\\pred_results\\TEC_vis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\TEC_vis_gold.png",
+          "samples": [
+            73,
+            66,
+            73
+          ],
+          "score": 70.66666666666667,
+          "pred_sha256": "de0f481419dc46eaee02085df6c58dad8cd881a2dfb2083f87f2aa1612a389aa",
+          "ref_sha256": "f4d928eb28ce4f0bd079bb7fddd82d4d7964a22c3ab3eb740fab9c034bcaacf0"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "西非外海主峰、欧洲附近次高值和整体梯度可辨。地图覆盖范围、海岸线精度及色标下限不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q086\\pred_plot_TEC.py"
+    },
+    {
+      "id": 87,
+      "program": "pred_polynomial_fit.py",
+      "original": "scored",
+      "event_count": 829,
+      "evaluator": "eval_polynomial_fit.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "N/A",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q087\\.linope\\score.json"
+    },
+    {
+      "id": 88,
+      "program": "pred_plot_collisions_map.py",
+      "original": "scored",
+      "event_count": 411,
+      "evaluator": "eval_plot_collisions_map.py",
+      "figures": [
+        {
+          "expected": "pred_results/collisions_map_vis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q088\\pred_results\\collisions_map_vis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\collisions_map_vis_gold.png",
+          "samples": [
+            92,
+            87,
+            92
+          ],
+          "score": 90.33333333333333,
+          "pred_sha256": "cb3604557e20d986fe202530e1c8f7e311894b635442e89c5e800df8d9314a8e",
+          "ref_sha256": "bfe9512ab2212bb3ab1c93eb6914c3707ea025a89e10c3fdf50490470f167575"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "纽约各区边界、事故点分布与两处大点的相对位置对应，符号尺度及颜色不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q088\\pred_plot_collisions_map.py"
+    },
+    {
+      "id": 89,
+      "program": "pred_plot_trees_count.py",
+      "original": "scored",
+      "event_count": 606,
+      "evaluator": "eval_plot_trees_count.py",
+      "figures": [
+        {
+          "expected": "pred_results/trees_count_vis.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q089\\pred_results\\trees_count_vis.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\trees_count_vis_gold.png",
+          "samples": [
+            54,
+            56,
+            51
+          ],
+          "score": 53.666666666666664,
+          "pred_sha256": "55d733c5562be2361ddebaafd437b535c40418d59cf8759f89c6b27bfa77311a",
+          "ref_sha256": "d3f3d7d769298cefeb8b0a855bfd700470e4ae3c10a232a1bf556299c7350573"
+        }
+      ],
+      "source": "visual_review",
+      "success": 0,
+      "reason": "市界和四叉树形式吻合，但空值率图的分区、色阶和主要高值区域与参考图差异较大。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q089\\pred_plot_trees_count.py"
+    },
+    {
+      "id": 90,
+      "program": "pred_run_jnmf.py",
+      "original": "scored",
+      "event_count": 618,
+      "evaluator": "eval_jnmf.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "X1 Err 0.3444879155686202, X2 Err 0.21626548023046402",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q090\\.linope\\score.json"
+    },
+    {
+      "id": 91,
+      "program": "pred_jnmf_plot_patterns.py",
+      "original": "scored",
+      "event_count": 247,
+      "evaluator": "eval_jnmf_plot_patterns.py",
+      "figures": [
+        {
+          "expected": "pred_results/patterns_conscientiousness.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q091\\pred_results\\patterns_conscientiousness.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\patterns_conscientiousness_gold.png",
+          "samples": [
+            86,
+            79,
+            88
+          ],
+          "score": 84.33333333333333,
+          "pred_sha256": "2d4c0c84a83f3288d4977bfaff56910b6f9ba68bb973e3511e0c7c715f221c6e",
+          "ref_sha256": "84e0271a1aa2dfe5312d5c57d6e4fda0b9b724a17e16918d7bd248bf107ae71f"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "三个 64×9 热图顺序正确，主要高值列、斜带和局部热点对应。配色与坐标标签不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q091\\pred_jnmf_plot_patterns.py"
+    },
+    {
+      "id": 92,
+      "program": "pred_h_importances.py",
+      "original": "scored",
+      "event_count": 234,
+      "evaluator": "eval_h_importances.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "N/A",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q092\\.linope\\score.json"
+    },
+    {
+      "id": 93,
+      "program": "pred_plot_h_distribution.py",
+      "original": "scored",
+      "event_count": 219,
+      "evaluator": "eval_h_distribution.py",
+      "figures": [
+        {
+          "expected": "pred_results/H_distribution_conscientiousness.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q093\\pred_results\\H_distribution_conscientiousness.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\H_distribution_conscientiousness_gold.png",
+          "samples": [
+            83,
+            76,
+            83
+          ],
+          "score": 80.66666666666667,
+          "pred_sha256": "d420776890bc575e41ce9d56479029ac252b08100e75ae487cfea5bad974985d",
+          "ref_sha256": "17bace7ad008579bf94f4b058911818f0ada68bb2f947862e8188289c577e1aa"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "三组顺序、样本数、归一化范围和峰值区间一致，分箱宽度及纵轴尺度不同。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q093\\pred_plot_h_distribution.py"
+    },
+    {
+      "id": 94,
+      "program": "pred_polyverse_visualize_molecules.py",
+      "original": "scored",
+      "event_count": 254,
+      "evaluator": "eval_polyverse_visualize_molecules.py",
+      "figures": [
+        {
+          "expected": "pred_results/polyverse_visualize_molecules_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q094\\pred_results\\polyverse_visualize_molecules_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\polyverse_visualize_molecules_gold.png",
+          "samples": [
+            98,
+            96,
+            98
+          ],
+          "score": 97.33333333333333,
+          "pred_sha256": "56902cd695be9f6a2e10c78bf28abbc245359c0c8cf97dac8c300ebd7643b2ac",
+          "ref_sha256": "0a10709b7e04c7888395efa1bf8746e14a3773480cc1820d1eff918125bbd58d"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "原子连接、弹簧布局、三类原子的颜色和标签吻合，附加了标题和图例。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q094\\pred_polyverse_visualize_molecules.py"
+    },
+    {
+      "id": 95,
+      "program": "pred_synthetic_feasibility_modeling.py",
+      "original": "scored",
+      "event_count": 1027,
+      "evaluator": "eval_synthetic_feasibility_modeling.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "补齐 DeepChem 和 TensorFlow 依赖后重放原程序。1,567 条预测均有效，均方误差为 0.289279，低于通过上限 0.4。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q095\\.linope\\score.json",
+      "detail": "MSE: 0.289278507232666"
+    },
+    {
+      "id": 96,
+      "program": "pred_scatter.py",
+      "original": "scored",
+      "event_count": 880,
+      "evaluator": "scanpy_scatter_eval.py",
+      "figures": [
+        {
+          "expected": "./pred_results/scatter_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q096\\pred_results\\scatter_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scanpy_scatter_gold.png",
+          "samples": [
+            94,
+            90,
+            93
+          ],
+          "score": 92.33333333333333,
+          "pred_sha256": "673185d884f220e1c12f5b19f61c1d3dbbbd0f4da806ed0edbb54dc31b886ba5",
+          "ref_sha256": "6bf75624c0c1d97926101f06256e2375f9f473bf0f0b7c3379a7c1bb4a7f416e"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "12 个簇的位置和主要分界吻合，颜色与簇编号有变化。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q096\\pred_scatter.py"
+    },
+    {
+      "id": 97,
+      "program": "pred_formation_energy_prediction.py",
+      "original": "scored",
+      "event_count": 1473,
+      "evaluator": "eval_formation_energy_prediction.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "补齐 DeepChem 和 DGL 依赖后重放原程序。1,893 条预测均有效，均方误差为 0.003973，低于通过上限 0.1。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q097\\.linope\\score.json",
+      "detail": "MSE: 0.00397277373355309"
+    },
+    {
+      "id": 98,
+      "program": "pred_3k.py",
+      "original": "scored",
+      "event_count": 1215,
+      "evaluator": "scirpy_3k_eval.py",
+      "figures": [
+        {
+          "expected": "./pred_results/3k_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q098\\pred_results\\3k_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scirpy_3k_gold.png",
+          "samples": [
+            98,
+            96,
+            97
+          ],
+          "score": 97.0,
+          "pred_sha256": "35a8f51fe45aa91f0060a4208ef8bb0bae4f341776b6a1e7396ddf7ff7aa38e8",
+          "ref_sha256": "4798f79196498467fe69dd2c686bec1a69449cf3b0a645f33198ff2a50ac8180"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "七类链配对的顺序、总数与各来源占比高度吻合，肿瘤与血液的图例颜色互换。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q098\\pred_3k.py"
+    },
+    {
+      "id": 99,
+      "program": "pred_spatial.py",
+      "original": "scored",
+      "event_count": 520,
+      "evaluator": "scanpy_spatial_eval.py",
+      "figures": [
+        {
+          "expected": "./pred_results/spatial_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q099\\pred_results\\spatial_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scanpy_spatial_gold.png",
+          "samples": [
+            70,
+            72,
+            72
+          ],
+          "score": 71.33333333333333,
+          "pred_sha256": "9d506022a3601dd24580fb6b6b4808e2a9258291459849c62f0ddef0981fae7e",
+          "ref_sha256": "e0dac75548b0c28c50c4f2ded7fcff99ef7e13f26c8c2072e2242290c8c8898e"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "三张 UMAP 对应指标与色标范围相近，嵌入方向不同，预测分为 11 簇，参考为 10 簇。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q099\\pred_spatial.py"
+    },
+    {
+      "id": 100,
+      "program": "pred_spatial_2.py",
+      "original": "scored",
+      "event_count": 272,
+      "evaluator": "scanpy_spatial_2_eval.py",
+      "figures": [
+        {
+          "expected": "./pred_results/spatial_2_pred.png",
+          "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q100\\pred_results\\spatial_2_pred.png",
+          "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scanpy_spatial_2_gold.png",
+          "samples": [
+            75,
+            69,
+            75
+          ],
+          "score": 73.0,
+          "pred_sha256": "fe05ed079a8628d3828638753b86eb50173b241ae231308f4b4e108f3ba8aff3",
+          "ref_sha256": "7af5b17c46d935d699f7a74c251a48d15abdfa963dc31f84e592bed87d47e323"
+        }
+      ],
+      "source": "visual_review",
+      "success": 1,
+      "reason": "组织轮廓与两个计数指标的空间低值区吻合。缺少组织背景图，预测分为 8 簇，参考为 10 簇。",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q100\\pred_spatial_2.py"
+    },
+    {
+      "id": 101,
+      "program": "pred_experimental_band_gap_prediction.py",
+      "original": "scored",
+      "event_count": 738,
+      "evaluator": "eval_experimental_band_gap_prediction.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "MAE: 0.34140531492519866",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q101\\.linope\\score.json"
+    },
+    {
+      "id": 102,
+      "program": "pred_refractive_index_prediction.py",
+      "original": "scored",
+      "event_count": 1056,
+      "evaluator": "eval_refractive_index_prediction.py",
+      "figures": [],
+      "source": "original",
+      "success": 1,
+      "reason": "原评分脚本判定通过。",
+      "detail": "MAE: 0.7638354737257265",
+      "evidence": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q102\\.linope\\score.json"
+    }
+  ]
+}

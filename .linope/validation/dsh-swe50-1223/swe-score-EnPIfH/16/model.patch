@@ -1,0 +1,275 @@
+diff --git a/DEPRECATIONS.md b/DEPRECATIONS.md
+index aa606618..21db4a3a 100644
+--- a/DEPRECATIONS.md
++++ b/DEPRECATIONS.md
+@@ -74,6 +74,28 @@ Enabling in-memory cache via `cache.memory` is deprecated in favor of setting th
+       backend: memory
+     ```
+ 
++### tracing.jaeger.enabled
++
++> since [v1.19.0](https://github.com/flipt-io/flipt/releases/tag/v1.19.0)
++
++Enabling tracing via `tracing.jaeger` is deprecated in favor of setting the `tracing.backend` to `jaeger` and `tracing.enabled` to `true`.
++
++=== Before
++
++    ``` yaml
++    tracing:
++      jaeger:
++        enabled: true
++    ```
++
++=== After
++
++    ``` yaml
++    tracing:
++      enabled: true
++      backend: jaeger
++    ```
++
+ ### cache.memory.expiration
+ 
+ > since [v1.10.0](https://github.com/flipt-io/flipt/releases/tag/v1.10.0)
+diff --git a/config/default.yml b/config/default.yml
+index dd939e7b..9f340961 100644
+--- a/config/default.yml
++++ b/config/default.yml
+@@ -38,8 +38,9 @@
+ #   conn_max_lifetime: 0 # unlimited
+ 
+ # tracing:
++#   enabled: false
++#   backend: jaeger
+ #   jaeger:
+-#     enabled: false
+ #     host: localhost
+ #     port: 6831
+ 
+diff --git a/config/flipt.schema.json b/config/flipt.schema.json
+index 06694938..0547a277 100644
+--- a/config/flipt.schema.json
++++ b/config/flipt.schema.json
+@@ -417,13 +417,23 @@
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
++        "enabled": {
++          "type": "boolean",
++          "default": false
++        },
++        "backend": {
++          "type": "string",
++          "enum": ["jaeger"],
++          "default": "jaeger"
++        },
+         "jaeger": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+             "enabled": {
+               "type": "boolean",
+-              "default": false
++              "default": false,
++              "deprecated": true
+             },
+             "host": {
+               "type": "string",
+diff --git a/internal/cmd/grpc.go b/internal/cmd/grpc.go
+index 6ff4320f..c550f44d 100644
+--- a/internal/cmd/grpc.go
++++ b/internal/cmd/grpc.go
+@@ -135,7 +135,7 @@ func NewGRPCServer(
+ 
+ 	var tracingProvider = trace.NewNoopTracerProvider()
+ 
+-	if cfg.Tracing.Jaeger.Enabled {
++	if cfg.Tracing.Enabled && cfg.Tracing.Backend == config.TracingJaeger {
+ 		logger.Debug("otel tracing enabled")
+ 
+ 		exp, err := jaeger.New(jaeger.WithAgentEndpoint(
+diff --git a/internal/config/config.go b/internal/config/config.go
+index 5c5a2ae9..a3974094 100644
+--- a/internal/config/config.go
++++ b/internal/config/config.go
+@@ -18,6 +18,7 @@ var decodeHooks = mapstructure.ComposeDecodeHookFunc(
+ 	stringToSliceHookFunc(),
+ 	stringToEnumHookFunc(stringToLogEncoding),
+ 	stringToEnumHookFunc(stringToCacheBackend),
++	stringToEnumHookFunc(stringToTracingBackend),
+ 	stringToEnumHookFunc(stringToScheme),
+ 	stringToEnumHookFunc(stringToDatabaseProtocol),
+ 	stringToEnumHookFunc(stringToAuthMethod),
+diff --git a/internal/config/config_test.go b/internal/config/config_test.go
+index 2ce15694..34949bce 100644
+--- a/internal/config/config_test.go
++++ b/internal/config/config_test.go
+@@ -208,10 +208,11 @@ func defaultConfig() *Config {
+ 		},
+ 
+ 		Tracing: TracingConfig{
++			Enabled: false,
++			Backend: TracingJaeger,
+ 			Jaeger: JaegerTracingConfig{
+-				Enabled: false,
+-				Host:    jaeger.DefaultUDPSpanServerHost,
+-				Port:    jaeger.DefaultUDPSpanServerPort,
++				Host: jaeger.DefaultUDPSpanServerHost,
++				Port: jaeger.DefaultUDPSpanServerPort,
+ 			},
+ 		},
+ 
+@@ -253,7 +254,7 @@ func TestLoad(t *testing.T) {
+ 			path:     "./testdata/deprecated/cache_memory_items.yml",
+ 			expected: defaultConfig,
+ 			warnings: []string{
+-				"\"cache.memory.enabled\" is deprecated and will be removed in a future version. Please use 'cache.backend' and 'cache.enabled' instead.",
++				"\"cache.memory.enabled\" is deprecated and will be removed in a future version. Please use 'cache.enabled' and 'cache.backend' instead.",
+ 			},
+ 		},
+ 		{
+@@ -267,7 +268,7 @@ func TestLoad(t *testing.T) {
+ 				return cfg
+ 			},
+ 			warnings: []string{
+-				"\"cache.memory.enabled\" is deprecated and will be removed in a future version. Please use 'cache.backend' and 'cache.enabled' instead.",
++				"\"cache.memory.enabled\" is deprecated and will be removed in a future version. Please use 'cache.enabled' and 'cache.backend' instead.",
+ 				"\"cache.memory.expiration\" is deprecated and will be removed in a future version. Please use 'cache.ttl' instead.",
+ 			},
+ 		},
+@@ -455,10 +456,11 @@ func TestLoad(t *testing.T) {
+ 					CertKey:   "./testdata/ssl_key.pem",
+ 				}
+ 				cfg.Tracing = TracingConfig{
++					Enabled: true,
++					Backend: TracingJaeger,
+ 					Jaeger: JaegerTracingConfig{
+-						Enabled: true,
+-						Host:    "localhost",
+-						Port:    6831,
++						Host: "localhost",
++						Port: 6831,
+ 					},
+ 				}
+ 				cfg.Database = DatabaseConfig{
+@@ -511,6 +513,9 @@ func TestLoad(t *testing.T) {
+ 				}
+ 				return cfg
+ 			},
++			warnings: []string{
++				"\"tracing.jaeger.enabled\" is deprecated and will be removed in a future version. Please use 'tracing.enabled' and 'tracing.backend' instead.",
++			},
+ 		},
+ 		{
+ 			name: "version - v1",
+diff --git a/internal/config/deprecations.go b/internal/config/deprecations.go
+index 4c329f56..fe33f939 100644
+--- a/internal/config/deprecations.go
++++ b/internal/config/deprecations.go
+@@ -7,8 +7,9 @@ import (
+ 
+ const (
+ 	// additional deprecation messages
+-	deprecatedMsgMemoryEnabled      = `Please use 'cache.backend' and 'cache.enabled' instead.`
++	deprecatedMsgMemoryEnabled      = `Please use 'cache.enabled' and 'cache.backend' instead.`
+ 	deprecatedMsgMemoryExpiration   = `Please use 'cache.ttl' instead.`
++	deprecatedMsgTracingEnabled     = `Please use 'tracing.enabled' and 'tracing.backend' instead.`
+ 	deprecatedMsgDatabaseMigrations = `Migrations are now embedded within Flipt and are no longer required on disk.`
+ )
+ 
+diff --git a/internal/config/tracing.go b/internal/config/tracing.go
+index 6b03ae20..95fb059e 100644
+--- a/internal/config/tracing.go
++++ b/internal/config/tracing.go
+@@ -1,30 +1,85 @@
+ package config
+ 
+-import "github.com/spf13/viper"
++import (
++	"encoding/json"
++
++	"github.com/spf13/viper"
++)
+ 
+ // cheers up the unparam linter
+ var _ defaulter = (*TracingConfig)(nil)
++var _ deprecator = (*TracingConfig)(nil)
+ 
+ // JaegerTracingConfig contains fields, which configure specifically
+ // Jaeger span and tracing output destination.
+ type JaegerTracingConfig struct {
+-	Enabled bool   `json:"enabled,omitempty" mapstructure:"enabled"`
+-	Host    string `json:"host,omitempty" mapstructure:"host"`
+-	Port    int    `json:"port,omitempty" mapstructure:"port"`
++	Host string `json:"host,omitempty" mapstructure:"host"`
++	Port int    `json:"port,omitempty" mapstructure:"port"`
+ }
+ 
+ // TracingConfig contains fields, which configure tracing telemetry
+ // output destinations.
+ type TracingConfig struct {
+-	Jaeger JaegerTracingConfig `json:"jaeger,omitempty" mapstructure:"jaeger"`
++	Enabled bool                `json:"enabled" mapstructure:"enabled"`
++	Backend TracingBackend      `json:"backend,omitempty" mapstructure:"backend"`
++	Jaeger  JaegerTracingConfig `json:"jaeger,omitempty" mapstructure:"jaeger"`
+ }
+ 
+ func (c *TracingConfig) setDefaults(v *viper.Viper) {
+ 	v.SetDefault("tracing", map[string]any{
++		"enabled": false,
++		"backend": TracingJaeger,
+ 		"jaeger": map[string]any{
+-			"enabled": false,
++			"enabled": false, // deprecated (see below)
+ 			"host":    "localhost",
+ 			"port":    6831,
+ 		},
+ 	})
++
++	if v.GetBool("tracing.jaeger.enabled") {
++		// forcibly set top-level `enabled` to true
++		v.Set("tracing.enabled", true)
++		// ensure backend is set to jaeger
++		v.Set("tracing.backend", TracingJaeger)
++	}
++}
++
++func (c *TracingConfig) deprecations(v *viper.Viper) []deprecation {
++	var deprecations []deprecation
++
++	if v.InConfig("tracing.jaeger.enabled") {
++		deprecations = append(deprecations, deprecation{
++			option:            "tracing.jaeger.enabled",
++			additionalMessage: deprecatedMsgTracingEnabled,
++		})
++	}
++
++	return deprecations
++}
++
++// TracingBackend represents the supported tracing backends.
++type TracingBackend uint8
++
++func (c TracingBackend) String() string {
++	return tracingBackendToString[c]
++}
++
++func (c TracingBackend) MarshalJSON() ([]byte, error) {
++	return json.Marshal(c.String())
+ }
++
++const (
++	_ TracingBackend = iota
++	// TracingJaeger ...
++	TracingJaeger
++)
++
++var (
++	tracingBackendToString = map[TracingBackend]string{
++		TracingJaeger: "jaeger",
++	}
++
++	stringToTracingBackend = map[string]TracingBackend{
++		"jaeger": TracingJaeger,
++	}
++)

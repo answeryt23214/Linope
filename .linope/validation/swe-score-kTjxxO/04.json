@@ -1,0 +1,19 @@
+{
+  "index": 3,
+  "instance_id": "instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "base_commit": "db2d5b09eff918e981c9e10787a5f2c500d1784f",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 91729,
+  "patchSource": "workspace",
+  "patchBytes": 5401,
+  "final": "Implemented `route_targets` support in `lib/ansible/modules/network/nxos/nxos_vrf_af.py`.\n\nSummary of changes:\n- Added `route_targets` list option with `rt`, `direction` (`import`/`export`/`both`), and `state` (`present`/`absent`) fields.\n- Added `match_current_rt()` to compare requested route-targets against current config and emit ordered add/remove commands.\n- Ensured `both` emits `import` before `export`.\n- Preserved input-list order and idempotency.\n- Ensured `route-target both auto evpn` changes are emitted before manual route-target commands.\n- Ensured command output starts with `vrf context <vrf>` and `address-family <afi> unicast`.\n- Ignored route-target options when `state=absent`.\n- Updated module documentation and examples.\n\nValidation:\n- Existing `nxos_vrf_af` unit tests: `3 passed`.\n- Additional local tests covering mixed states, defaults, idempotency, ordering, context creation/removal, and `match_current_rt()`: `7 passed`."
+}

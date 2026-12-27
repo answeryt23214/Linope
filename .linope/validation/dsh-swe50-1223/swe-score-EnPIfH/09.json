@@ -1,0 +1,28 @@
+{
+  "index": 8,
+  "instance_id": "instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+  "base_commit": "4f32727829c1087e9d3d9955785d8a6255457c7d",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 18,
+    "grep": 3,
+    "read": 5,
+    "apply_patch": 2,
+    "job_output": 1
+  },
+  "calls": 29,
+  "solveMs": 410486,
+  "session": "session-d245b6b0-f5eb-42e2-84de-20772001cd29",
+  "patchSource": "workspace",
+  "patchBytes": 4952,
+  "final": "Implemented the space-aware active room recalculation.\n\nChanges:\n- Added `SpaceStoreClass.getLastSelectedRoomIdForSpace(space)` in `src/stores/spaces/SpaceStore.ts`, reading the persisted per-space room record and returning `null` when absent.\n- Updated space context switching in `SpaceStore` to obtain the restored room through that method.\n- Updated `useStickyRoomList` to:\n  - Detect space changes synchronously during room-list rebuilds by comparing `SpaceStore.instance.activeSpace` with the previous build’s space.\n  - Use `SpaceStore.instance.getLastSelectedRoomIdForSpace(newSpace)` when available, otherwise fall back to `SdkContextClass.instance.roomViewStore.getRoomId()`.\n  - Discard the previous space’s active index and avoid sticky reordering when switching spaces.\n  - Leave the active index unset if the selected room is not in the new list.\n  - Continue sticky behavior for room/order updates within the same space.\n\nValidation:\n- `RoomListViewModel-test.tsx`: 33 passed.\n- `SpaceStore-test.ts`: 76 passed.\n- ESLint on modified files passed.\n- Full `tsc` check was attempted but hit the environment heap limit."
+}

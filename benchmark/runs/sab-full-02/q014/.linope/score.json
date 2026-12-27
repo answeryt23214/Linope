@@ -1,0 +1,35 @@
+{
+  "instance_id": 14,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 64",
+    "[FINAL SCORE]: 55",
+    "[FINAL SCORE]: 74"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "放大子图 b 后可见红色受灾建筑和西深东浅的水深格局与参考图接近。分级、标尺及整体布局差异明显。",
+  "figures": [
+    {
+      "expected": "pred_results/flooding_analysis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q014\\pred_results\\flooding_analysis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\flooding_analysis_gold.png",
+      "samples": [
+        64,
+        55,
+        74
+      ],
+      "score": 64.33333333333333,
+      "pred_sha256": "06810d3f7018391c7aebc69b5552811e2e2214843acb44ac09f4f2d9a2f81e42",
+      "ref_sha256": "c6726fcbddd8eee6c07a2d4f023dcb0b973b1ac5721915868f71792193826464"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    64,
+    55,
+    74
+  ],
+  "score": 64.33333333333333
+}

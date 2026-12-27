@@ -1,0 +1,33 @@
+instance_gravitational__teleport-3ff19cf7c41f396ae468797d3aeb61515517edc9-vee9b09fb20c43af7e520f57e9239bbcf46b7113d: Pulling from scaleapi/swe-bench_pro-v2
+4218ac9622d7: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+5e8215654e28: Pulling fs layer
+d065e5305d3c: Pulling fs layer
+c7ab01c638e8: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+73aa04c0c7e8: Pulling fs layer
+872e9dcaf3a1: Pulling fs layer
+dc91f6825991: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b44c36ca6493: Pulling fs layer
+4f4fb700ef54: Already exists
+5e8215654e28: Download complete
+c7ab01c638e8: Download complete
+d065e5305d3c: Download complete
+dc91f6825991: Download complete
+d065e5305d3c: Pull complete
+c7ab01c638e8: Pull complete
+4218ac9622d7: Download complete
+73aa04c0c7e8: Download complete
+73aa04c0c7e8: Pull complete
+dc91f6825991: Pull complete
+5e8215654e28: Pull complete
+872e9dcaf3a1: Download complete
+b44c36ca6493: Download complete
+872e9dcaf3a1: Pull complete
+4f4fb700ef54: Pull complete
+b44c36ca6493: Pull complete
+4218ac9622d7: Pull complete
+Digest: sha256:3a740f3e4afe0bc1807832cc917861d5860120ffc88bb359783d690e72336bc6
+Status: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-3ff19cf7c41f396ae468797d3aeb61515517edc9-vee9b09fb20c43af7e520f57e9239bbcf46b7113d
+ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-3ff19cf7c41f396ae468797d3aeb61515517edc9-vee9b09fb20c43af7e520f57e9239bbcf46b7113d

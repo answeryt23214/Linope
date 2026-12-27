@@ -41,6 +41,22 @@ struct Handle {
     resource_id: String,
     fencing_token: u64,
     status: HandleStatus,
+    instance_id: String,
+    generation: u64,
+    policy_version: u64,
+    operations: Vec<String>,
+    alias: String,
+}
+#[derive(Debug, Clone)]
+pub struct LiveHandle {
+    pub pid: i64,
+    pub resource_id: String,
+    pub fencing_token: u64,
+    pub instance_id: String,
+    pub generation: u64,
+    pub policy_version: u64,
+    pub operations: Vec<String>,
+    pub alias: String,
 }
 #[derive(Default)]
 pub struct ResourceLeaseManager {
@@ -92,6 +108,35 @@ impl ResourceLeaseManager {
         }
         Ok(())
     }
+    pub fn inspect(&self, handle: &str) -> Result<LiveHandle> {
+        let record = self
+            .handles
+            .get(handle)
+            .filter(|record| record.status == HandleStatus::Active)
+            .ok_or_else(|| KernelError::permission("Old credential can no longer write"))?;
+        if self.entities[&record.resource_id].fencing_token != record.fencing_token {
+            return Err(KernelError::permission(
+                "Old credential can no longer write",
+            ));
+        }
+        Ok(LiveHandle {
+            pid: record.pid,
+            resource_id: record.resource_id.clone(),
+            fencing_token: record.fencing_token,
+            instance_id: record.instance_id.clone(),
+            generation: record.generation,
+            policy_version: record.policy_version,
+            operations: record.operations.clone(),
+            alias: record.alias.clone(),
+        })
+    }
+    pub fn file_root_in_use(&self, root: &str) -> bool {
+        self.entities.values().any(|entity| {
+            entity.kind == "file"
+                && entity.refcount > 0
+                && entity.identity.get("root").and_then(|value| value.as_str()) == Some(root)
+        })
+    }
     pub fn acquire(&mut self, context: &ResourceContext) -> Result<Vec<ResourceLease>> {
         let mut acquired = Vec::new();
         let mut pending = Vec::new();
@@ -117,7 +162,9 @@ impl ResourceLeaseManager {
             let token = match next_fencing_token(grant.share_mode, &active, entity.fencing_token) {
                 Ok(token) => token,
                 Err(error) => {
-                    self.release(context.pid);
+                    for issued in &context.grants[..acquired.len()] {
+                        self.revoke(&issued.handle)?;
+                    }
                     return Err(error);
                 }
             };
@@ -142,6 +189,11 @@ impl ResourceLeaseManager {
                     resource_id: grant.resource_id.clone(),
                     fencing_token: token,
                     status: HandleStatus::Active,
+                    instance_id: grant.instance_id.clone(),
+                    generation: grant.generation,
+                    policy_version: grant.policy_version,
+                    operations: grant.operations.clone(),
+                    alias: grant.alias.clone(),
                 },
             );
             self.leases.push(lease.clone());

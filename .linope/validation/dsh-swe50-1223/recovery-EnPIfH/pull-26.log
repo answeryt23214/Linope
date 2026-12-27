@@ -1,0 +1,30 @@
+instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26: Pulling from scaleapi/swe-bench_pro-v2
+251f470d32b4: Pulling fs layer
+54f5faa85ce2: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+2585bd0956d5: Pulling fs layer
+be323d1fe01d: Pulling fs layer
+5e864070c5d7: Pulling fs layer
+fc145a51b0dd: Pulling fs layer
+3054730aee96: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+70543d9a4d68: Download complete
+fc145a51b0dd: Download complete
+fc145a51b0dd: Pull complete
+251f470d32b4: Download complete
+5e864070c5d7: Download complete
+54f5faa85ce2: Download complete
+54f5faa85ce2: Pull complete
+2585bd0956d5: Download complete
+2585bd0956d5: Pull complete
+251f470d32b4: Pull complete
+5e864070c5d7: Pull complete
+be323d1fe01d: Download complete
+3054730aee96: Download complete
+3054730aee96: Pull complete
+4f4fb700ef54: Pull complete
+be323d1fe01d: Pull complete
+Digest: sha256:38dd58ffa8246da2d1dea01c9a123214a99370337c4dfdc716e38642a06b62bc
+Status: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26
+ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26

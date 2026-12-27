@@ -1,5 +1,5 @@
 use super::book::Book;
-use crate::command::events::CollectingEventSink;
+use crate::communication::events::CollectingEventSink;
 use crate::thread::ThreadTable;
 use serde_json::json;
 use std::sync::Arc;

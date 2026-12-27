@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linope.local/protocol/resource-policy.schema.json",
+  "title": "Range policy",
+  "type": "object",
+  "required": ["id", "version", "resources"],
+  "properties": {
+    "id": { "type": "string" },
+    "version": { "type": "integer", "minimum": 0 },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {
+          "kind": { "type": "string" },
+          "alias": { "type": "string" },
+          "operations": { "type": "array", "items": { "type": "string" } },
+          "share": { "type": "boolean" },
+          "constraints": { "type": "object" }
+        }
+      }
+    }
+  }
+}

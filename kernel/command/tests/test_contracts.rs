@@ -1,4 +1,6 @@
-use super::events::*;
+use super::grammar::CommandResult;
+use crate::KernelError;
+use crate::communication::events::*;
 use serde_json::json;
 
 #[test]

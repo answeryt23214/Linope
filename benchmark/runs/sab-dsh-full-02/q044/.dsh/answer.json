@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-32796ba1-10f7-4acb-b98c-d08940e01a1e",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Created `pred_imu.py` and generated `pred_results/imu_pred.json`.\n\nComputed sleep endpoints:\n- **Sleep onset:** `2019-09-03T03:03:17+02:00`\n- **Wake onset:** `2019-09-03T07:14:01+02:00`\n- **Total sleep duration:** `15044.0` seconds (~4 h 10 min 44 s)",
+  "instance_id": 44,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

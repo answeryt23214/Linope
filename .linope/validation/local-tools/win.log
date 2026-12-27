@@ -1,0 +1,5 @@
+   Compiling linope-kernel v0.1.2 (C:\Users\86182\Desktop\Linope\kernel)
+error: failed to remove file `C:\Users\86182\Desktop\Linope\kernel\target\debug\linope-kernel.exe`
+
+Caused by:
+  拒绝访问。 (os error 5)

@@ -1,0 +1,4 @@
+{"at":"2026-12-23T07:30:18.771Z","out":"C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-live-GMOYPZ","model":"deepseek-flash"}
+{"at":"2026-12-23T07:30:18.776Z","n":1,"event":"setup","workspace":"C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-u9EU61\\6ecc791db9bfbb2a22e113e4630071da87ce3c1e"}
+{"at":"2026-12-23T07:30:26.825Z","n":1,"event":"ready","setupMs":8050}
+{"at":"2026-12-23T07:33:23.710Z","event":"complete","n":1,"repo":"NodeBB/NodeBB","base":"6ecc791db9bfbb2a22e113e4630071da87ce3c1e","workspace":"C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-u9EU61\\6ecc791db9bfbb2a22e113e4630071da87ce3c1e","setupMs":8050,"output":"C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-sCsQNX","solveMs":89969,"verifyMs":51231,"scriptMs":176580,"correct":true,"patchBytes":4052,"applies":true,"totalMs":184935}

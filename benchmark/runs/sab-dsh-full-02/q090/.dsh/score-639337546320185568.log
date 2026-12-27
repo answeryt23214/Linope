@@ -1,0 +1,7 @@
+X1/high: W=(576, 46), H=(46, 46), relative error=7.200e-07
+X2/low: W=(576, 60), H=(60, 60), relative error=1.213e-06
+{
+  "instance_id": 90,
+  "success": 1,
+  "detail": "X1 Err 3.317370192750372e-11, X2 Err 9.40930197321959e-11"
+}

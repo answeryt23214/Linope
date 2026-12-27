@@ -1,0 +1,19 @@
+{
+  "index": 8,
+  "instance_id": "instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+  "base_commit": "4f32727829c1087e9d3d9955785d8a6255457c7d",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 159704,
+  "patchSource": "workspace",
+  "patchBytes": 3956,
+  "final": "Implemented the space-switch selection fix.\n\n### Changes\n- **`SpaceStore.ts`**\n  - Added `getLastSelectedRoomIdForSpace(space: SpaceKey): string | null`, reading the existing per-space localStorage context and returning `null` when unset.\n  - Updated `setActiveSpace` context switching to use that method instead of reading the record directly.\n\n- **`useStickyRoomList.tsx`**\n  - Detects space changes synchronously during list rebuilds by comparing `SpaceStore.instance.activeSpace` with the previous build’s space.\n  - Recalculates the active index using `SpaceStore.instance.getLastSelectedRoomIdForSpace(activeSpace)`, falling back to the room view store’s `getRoomId()` only when no room is recorded.\n  - Discards the carried-over index and disables sticky repositioning on space changes so the new list retains its own order.\n\n### Verification\n- Prettier check passed.\n- Targeted unit tests passed: `RoomListViewModel-test.tsx` and `SpaceStore-test.ts` — 109 tests total."
+}

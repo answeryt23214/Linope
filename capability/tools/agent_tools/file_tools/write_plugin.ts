@@ -1,23 +1,61 @@
-import { dispatch } from "./files.js";
 import { schemas } from "../../schema.js";
-import { workspace_tool } from "../../profile.js";
-import {
-  object,
-  type CapabilityContext,
-  type JsonObject,
-} from "../../../types.js";
+import { ok, type CapabilityContext, type JsonObject } from "../../../types.js";
+import { access, fileTool, invoke } from "../harness.js";
+
 export const tool_schemas = () => schemas("tools.write");
-export async function load(
-  kind: string,
-  body: unknown,
-  params: JsonObject = {},
-  context: CapabilityContext = {},
+
+// The caller holds the canonical file lock (write or file_ops).
+export async function writeUnlocked(
+  args: JsonObject,
+  context: CapabilityContext,
 ) {
-  if (kind !== "tool") throw new Error(`Unsupported resource kind: ${kind}`);
-  return dispatch("write", object(body), params, context);
+  const file_path = String(args.file_path ?? args.path ?? "");
+  if (typeof args.content !== "string")
+    throw new TypeError("content must be a string");
+  const files = access(context);
+  const file = await files.resolve(file_path, true, context.cwd);
+  const fs = {
+    resolve: () => ({ targetKey: file, displayPath: file }),
+    processPath: () => file,
+    async writeText(
+      _target: unknown,
+      content: string,
+      intent?: { kind: string },
+    ) {
+      const create = intent?.kind === "createIfAbsent";
+      context.signal?.throwIfAborted();
+      await files.write(file, content, undefined, create);
+      return {
+        operation: create ? "create" : "update",
+        before: null,
+        after: content,
+      };
+    },
+  };
+  const tool = await import("@deepseek-ai/dsh-tool-fs");
+  const { value } = await invoke<{ path: string }>(
+    "write",
+    { file_path, content: args.content },
+    context.signal,
+    files.policy.cwd,
+    { fs },
+    (ctx) =>
+      tool.apply(
+        ctx,
+        tool.Config({
+          read: false,
+          write: true,
+          edit: false,
+          readImage: false,
+        }),
+      ),
+  );
+  return { path: value.path, bytes: Buffer.byteLength(args.content) };
 }
-export const capability_profile = (id: string, changes: unknown) =>
-  workspace_tool(id, changes, "workspace-write");
+
+export const load = fileTool(async (args, context) => {
+  return ok(await writeUnlocked(args, context));
+}, true);
 
 export const PLUGIN_NAME = "write";
 

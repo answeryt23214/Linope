@@ -1,0 +1,42 @@
+{
+  "id": "rec_073fa4a762bbaa9c",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "command.execute",
+    "params": {
+      "argv": [
+        "load",
+        "tool",
+        "2",
+        "--",
+        "{\"file_path\":\"demo/check.js\",\"old_string\":\"before\",\"new_string\":\"after\"}"
+      ],
+      "deadline_ms": 1797919928908,
+      "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a"
+    },
+    "kernel_epoch": "e0e4b080675f4d3906c86628b9feb01f",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+      "revision": "9f474326c8258697d35f7e46cae66ea4706b409f",
+      "policy": "allow"
+    },
+    "revision": "9f474326c8258697d35f7e46cae66ea4706b409f"
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+    "revision": "9f474326c8258697d35f7e46cae66ea4706b409f",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "9f474326c8258697d35f7e46cae66ea4706b409f",
+  "relative": "kernel/84a73a58-13df-45bb-8f5e-abbaceaab09a/rec_073fa4a762bbaa9c.json"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "rec_2144f59abc140f71",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "command.execute",
+    "params": {
+      "argv": [
+        "model",
+        "use",
+        "model.openai_chat_model"
+      ],
+      "deadline_ms": 1798027619927,
+      "request_id": "req_94a4be66-fa79-4db4-9ec4-ca56d15f31aa"
+    },
+    "kernel_epoch": "f6ddaeda2b74a1cbe14477da8e01c6bd",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "req_94a4be66-fa79-4db4-9ec4-ca56d15f31aa",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "req_94a4be66-fa79-4db4-9ec4-ca56d15f31aa",
+      "revision": "e31a3afe5132984e4542c4ef94082f07ec1d0d41",
+      "policy": "allow"
+    },
+    "revision": "e31a3afe5132984e4542c4ef94082f07ec1d0d41"
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "req_94a4be66-fa79-4db4-9ec4-ca56d15f31aa",
+    "revision": "e31a3afe5132984e4542c4ef94082f07ec1d0d41",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "e31a3afe5132984e4542c4ef94082f07ec1d0d41",
+  "relative": "batch_996a979658b04505/00000000/rec_2144f59abc140f71.json"
+}

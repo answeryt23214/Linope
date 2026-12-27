@@ -1,0 +1,24 @@
+{
+  "index": 30,
+  "instance_id": "instance_internetarchive__openlibrary-3f7db6bbbcc7c418b3db72d157c6aed1d45b2ccf-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "base_commit": "c46e5170e93bbfac133dd1e2e1e3b56882f2519f",
+  "repo": "internetarchive/openlibrary",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-3f7db6bbbcc7c418b3db72d157c6aed1d45b2ccf-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 3
+  },
+  "calls": 3,
+  "solveMs": 11029,
+  "session": "session-b10e59be-ad1c-4f59-9505-1135e6074bf3",
+  "patchSource": "workspace",
+  "patchBytes": 1067,
+  "final": "Created `scripts/providers/isbndb.py` (with package `__init__.py`) providing:\n\n- `get_line(line)`: Decodes a `bytes` ISBNdb dump JSON line into a Python dictionary, returning `None` for malformed or undecodable lines.\n- `is_nonbook(binding, nonbooks)`: Splits a binding string on spaces and performs case-insensitive matching against the supplied non-book terms.\n- `NONBOOK`: Lowercase list of non-book binding terms including `dvd`, `cassette`, and `audio`, without common book bindings like `paperback`.\n\nBasic behavior checks pass."
+}

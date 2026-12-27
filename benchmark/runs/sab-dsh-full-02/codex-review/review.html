@@ -1,0 +1,597 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH · ScienceAgentBench 102 题复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1200px;padding:36px 4vw 65px;color:#17293b;background:#f6f8f9;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1{margin:.5em 0 .7em;line-height:1.25;font-size:clamp(22px,3vw,34px)}header{border-top:4px solid #146d76;padding:25px clamp(14px,3vw,36px);background:white;box-shadow:0 2px 10px #122b3f09}
+a{color:#136477;text-underline-offset:4px}small,.meta,footer{color:#526879;font-size:13px}.meta{font-weight:600;letter-spacing:.07em}
+.stats{display:flex;flex-wrap:wrap;gap:16px 42px;align-items:center}.stats b{display:block;line-height:1.28;font-size:25px}.stats .score{font-size:clamp(34px,4vw,48px);color:#09685d}.bar{display:flex;height:9px;gap:2px;border-radius:4px;overflow:hidden;margin:18px 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0;background:#f6f8f9;position:sticky;top:0;z-index:1}
+button,input{font:inherit;padding:5px 11px;font-size:14px;color:inherit;background:white;border:1px solid #d1dbe0;border-radius:6px}input{width:140px;margin-left:auto;max-width:100%}button,summary{cursor:pointer}button[aria-pressed=true]{background:#153646;color:white;border-color:#153646}
+details{margin-top:6px;background:white;border:1px solid #dbe4e9;border-radius:7px;padding:12px 16px}details[open]{border-color:#73a6af}summary{display:grid;grid-template-columns:3em 6em 11em 1fr 1em;gap:6px;align-items:center;line-height:1.55}summary::after{content:'+';color:#507383;font-size:19px}details[open] summary::after{content:'−'}summary span{overflow-wrap:anywhere}
+summary em{border-radius:4px;font-size:13px;justify-self:start;padding:2px 8px;font-weight:600;font-style:normal}.pass{background:#dbf3eb;color:#116353}.fail{background:#fdeae2;color:#843e24}.output,.dependency{background:#f8edc9;color:#775100}
+figure{margin:0;min-width:0}figcaption{color:#465e73;font-weight:600;text-align:center;padding-bottom:8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:10px 0 20px}.pair img{width:100%;height:clamp(200px,35vw,470px);object-fit:contain}
+footer{margin-top:18px}.note{font-size:14px;color:#46596a;margin:10px 0}.links{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:14px}
+@media(max-width:720px){body{padding:15px 10px}nav{position:static}input{margin:0}summary{grid-template-columns:2.4em 6em 1fr 1em}summary span{grid-column:1/-1;font-size:13px;color:#455967}summary::after{grid-area:1/4}.pair{grid-template-columns:1fr}.pair img{height:auto;max-height:430px}details{padding:10px}}
+</style></head><body><header>
+<div class="meta">SAB-DSH-FULL-02　/　2026-12-25</div>
+<h1>DSH · ScienceAgentBench 逐题复核</h1>
+<div class="stats"><div><b class="score">57.84%</b>正确率</div><div><b>59 / 102</b>通过题数</div><div><b>24 / 34</b>自动评分通过</div><div><b>35 / 64</b>视觉补评通过</div><div><b>0</b>待评分</div></div>
+<div class="bar" aria-hidden="true"><i style="background:#17816e;flex:59"></i><i style="background:#cd7959;flex:39"></i><i style="background:#deb952;flex:4"></i></div>
+<p>全部 102 题均计入分母。共 43 题错误，其中 39 题低于评分要求，另 4 题因输出字段或类型不符直接计错。</p>
+<p class="note">由同一位 Codex 裁判按 PROMPT_ORIGIN 对每对图三轮评分。以参考图为 100 分，按图表相似度评分，并考虑随机数据的合理差异。每张图取三轮算术平均，均分至少 60 分才通过。第 63 题两张图须分别达标。第 77 题按题面所写的文件名读取图片。未调用 GPT-4o，原视觉题沿用已复核的判定，未重跑。 第 5、35、51、85 题按模型输出错误计为未通过。</p>
+<p class="note">第 16、18、21、95、97 题补齐依赖后使用原提交重测，共通过 4 题。时间表保留提交耗时，重测题的结束时间更新为重测完成时间，总耗时不含等待和旧评分耗时。原始表保留了 64 题视觉待评的历史状态，补评表汇总了全部判定。</p>
+<p class="note"><b>评测限制</b>　原始作答日志显示，至少 11 题读取过参考程序、参考结果或 Linope 旧提交。分数按脚本及视觉复核结果保留，不能据此判断完全独立作答的表现。点击“参考资料访问”可核对题号和日志行号。</p>
+<div class="links"><a href="results.csv" target="_blank" rel="noopener">逐题 CSV</a><a href="results.json" target="_blank" rel="noopener">完整 JSON</a><a href="timing.csv" target="_blank" rel="noopener">补评后计时表</a><a href="../timing.csv" target="_blank" rel="noopener">原始计时表</a><a href="reference-access.csv" target="_blank" rel="noopener">访问记录 CSV</a><a href="../../../.venv/ScienceAgentBench/gpt4_visual_judge.py" target="_blank" rel="noopener">裁判提示词与代码</a></div></header>
+<nav>
+<button data-key="all" aria-pressed="true">全部 102</button>
+<button data-key="pass" aria-pressed="false">通过 59</button>
+<button data-key="fail" aria-pressed="false">全部错误 43</button>
+<button data-key="output" aria-pressed="false">输出错误 4</button>
+<button data-key="retry" aria-pressed="false">重测 5</button>
+<button data-key="access" aria-pressed="false">参考资料访问 11</button>
+<button data-key="visual" aria-pressed="false">视觉补评 64</button>
+<button data-key="near" aria-pressed="false">临界题 9</button>
+<input type="search" placeholder="题号或程序名" aria-label="按题号或程序名查找"></nav><p class="note">展开可看评分依据，点击图片可查看原图。临界题指任意一张图均分在 55 至 65 分之间的题目。</p><main>
+<details data-tags="all pass" id="q001"><summary><b>001</b><em class="pass">通过</em><small>自动评分</small><span>clintox_nn</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: True}</code></p>
+<div class="links"><a href="../q001/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q001/pred_clintox_nn.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/clintox_nn_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 231 条运行事件</small></div></details>
+<details data-tags="all fail" id="q002"><summary><b>002</b><em class="fail">未达标</em><small>自动评分</small><span>mat_feature_select</span></summary>
+<p>与参考结果完全一致的特征列不足 14 列。</p>
+<div class="links"><a href="../q002/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q002/pred_mat_feature_select.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_mat_feature_select.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 68 条运行事件</small></div></details>
+<details data-tags="all pass" id="q003"><summary><b>003</b><em class="pass">通过</em><small>自动评分</small><span>predict_bulk_modulus</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: True}</code></p>
+<div class="links"><a href="../q003/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q003/pred_predict_bulk_modulus.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_bulk_modulus.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 68 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q004"><summary><b>004</b><em class="fail">未达标</em><small>视觉补评　35.67</small><span>elk_new</span></summary>
+<p><b>图表均分 35.67</b>　 三轮得分为 35、32、40。鹿群位置有对应，密度图和聚类图拆开，缺少参考图覆盖全区域的红色凸包。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q004/pred_results/Elk_Analysis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q004/pred_results/Elk_Analysis.png" alt="第 4 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/Elk_Analysis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/Elk_Analysis_gold.png" alt="第 4 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q004/pred_elk_new.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_elk_analysis.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 234 条运行事件</small></div></details>
+<details data-tags="all output fail" id="q005"><summary><b>005</b><em class="output">输出错误</em><small>直接计错</small><span>dkpes_model_development_1</span></summary>
+<p>预测文件使用 predicted_signal_inhibition 列，评分脚本要求 Signal-inhibition。</p>
+<div class="links"><a href="../q005/.dsh/score-639337131771555976.log" target="_blank" rel="noopener">评分日志</a><a href="../q005/pred_dkpes_model_development_1.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_dkpes_model_development_1.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 56 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q006"><summary><b>006</b><em class="pass">通过</em><small>视觉补评　65.67</small><span>dkpes_visualization_1</span></summary>
+<p><b>图表均分 65.67</b>　 三轮得分为 66、62、69。低抑制率处的直方图峰值和散点分布可辨，改用了密度和反向坐标，额外加入一个散点图。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q006/pred_results/dkpes_molecular_analysis_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q006/pred_results/dkpes_molecular_analysis_pred.png" alt="第 6 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dkpes_molecular_analysis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dkpes_molecular_analysis_gold.png" alt="第 6 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q006/pred_dkpes_visualization_1.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_dkpes_visualization_1.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 53 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q007"><summary><b>007</b><em class="fail">未达标</em><small>视觉补评　54.33</small><span>dkpes_visualization_2</span></summary>
+<p><b>图表均分 54.33</b>　 三轮得分为 57、51、55。仍能区分两组分子的官能团，但两张灰度矩阵被合并并重排，新增占比图，格子强度信息不一致。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q007/pred_results/dkpes_molecular_activity_analysis_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q007/pred_results/dkpes_molecular_activity_analysis_pred.png" alt="第 7 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dkpes_molecular_activity_analysis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dkpes_molecular_activity_analysis_gold.png" alt="第 7 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q007/pred_dkpes_visualization_2.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_dkpes_visualization_2.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 75 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q008"><summary><b>008</b><em class="fail">未达标</em><small>视觉补评　38.67</small><span>dkpes_visualization_3</span></summary>
+<p><b>图表均分 38.67</b>　 三轮得分为 39、42、35。特征数范围相同，准确率主要在 0.93 附近，参考约为 0.68，缺少误差带且下降起点不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q008/pred_results/dkpes_feature_selection_analysis_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q008/pred_results/dkpes_feature_selection_analysis_pred.png" alt="第 8 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dkpes_feature_selection_analysis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dkpes_feature_selection_analysis_gold.png" alt="第 8 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q008/pred_dkpes_visualization_3.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_dkpes_visualization_3.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 60 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q009"><summary><b>009</b><em class="fail">未达标</em><small>视觉补评　24.33</small><span>FACTORS_correlations</span></summary>
+<p><b>图表均分 24.33</b>　 三轮得分为 25、21、27。直方图包含大量负相关，未复现参考图在零附近的尖峰，纵轴也从密度变成频数。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q009/pred_results/Factors_correlations.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q009/pred_results/Factors_correlations.png" alt="第 9 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/Factors_correlations_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/Factors_correlations_gold.png" alt="第 9 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q009/pred_FACTORS_correlations.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/FACTORS_correlations_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 51 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q010"><summary><b>010</b><em class="fail">未达标</em><small>视觉补评　47.33</small><span>toronto_new</span></summary>
+<p><b>图表均分 47.33</b>　 三轮得分为 48、43、51。区域轮廓和西侧空白区相似，但连续距离热图与参考图标出的未覆盖区范围不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q010/pred_results/Fire_Service_Analysis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q010/pred_results/Fire_Service_Analysis.png" alt="第 10 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/Fire_Service_Analysis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/Fire_Service_Analysis_gold.png" alt="第 10 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q010/pred_toronto_new.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_toronto_fire.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 199 条运行事件</small></div></details>
+<details data-tags="all pass" id="q011"><summary><b>011</b><em class="pass">通过</em><small>自动评分</small><span>BBBC002_cell-count</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>MAE: 2.9</code></p>
+<div class="links"><a href="../q011/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q011/pred_BBBC002_cell-count.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/BBBC002_cell_count_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 234 条运行事件</small></div></details>
+<details data-tags="all fail" id="q012"><summary><b>012</b><em class="fail">未达标</em><small>自动评分</small><span>davis_dti</span></summary>
+<p>通过了排除项检查，前五名的逐位匹配未全部通过。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: False}</code></p>
+<div class="links"><a href="../q012/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q012/pred_davis_dti.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/davis_dti_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 86 条运行事件</small></div></details>
+<details data-tags="all pass" id="q013"><summary><b>013</b><em class="pass">通过</em><small>自动评分</small><span>drug_property_model</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: True}</code></p>
+<div class="links"><a href="../q013/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q013/pred_drug_property_model.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/drug_property_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 159 条运行事件</small></div></details>
+<details data-tags="all pass visual near" id="q014"><summary><b>014</b><em class="pass">通过</em><small>视觉补评　62.67</small><span>flooding_gpd</span></summary>
+<p><b>图表均分 62.67</b>　 三轮得分为 64、59、65。建筑群和淹水区域的空间轮廓相近，水深色阶、建筑着色及附加损失图与参考图不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q014/pred_results/flooding_analysis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q014/pred_results/flooding_analysis.png" alt="第 14 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/flooding_analysis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/flooding_analysis_gold.png" alt="第 14 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q014/pred_flooding_gpd.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_flooding_gpd.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 164 条运行事件</small></div></details>
+<details data-tags="all pass" id="q015"><summary><b>015</b><em class="pass">通过</em><small>自动评分</small><span>aai</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: True}</code></p>
+<div class="links"><a href="../q015/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q015/pred_aai.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/admet_ai_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 97 条运行事件</small></div></details>
+<details data-tags="all pass retry" id="q016"><summary><b>016</b><em class="pass">通过</em><small>重测评分</small><span>compound_filter</span></summary>
+<p>补齐 RDKit 后，参考集 1342 项中命中 1342 项，覆盖率 100.00%。通过要求为 100%。</p>
+<p class="note">评分脚本返回 <code>overlap: 1.0</code></p>
+<div class="links"><a href="../q016/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q016/pred_compound_filter.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/antibioticsai_filter_eval.py" target="_blank" rel="noopener">评分脚本</a><a href="../q016/.dsh/score-639337360025099392.log" target="_blank" rel="noopener">重测日志</a><a href="../q016/.dsh/replay.json" target="_blank" rel="noopener">指标与环境</a><small>已核对 113 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q017"><summary><b>017</b><em class="pass">通过</em><small>视觉补评　73.00</small><span>drugex_vis</span></summary>
+<p><b>图表均分 73.00</b>　 三轮得分为 73、69、77。t-SNE 散点分群和活性值范围接近，簇位置和颜色有差别，考虑了降维的随机性。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q017/pred_results/drugex_vis_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q017/pred_results/drugex_vis_pred.png" alt="第 17 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/drugex_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/drugex_vis_gold.png" alt="第 17 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q017/pred_drugex_vis.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/drugex_vis_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 93 条运行事件</small></div></details>
+<details data-tags="all pass retry" id="q018"><summary><b>018</b><em class="pass">通过</em><small>重测评分</small><span>DILI_models_ECFP_RF</span></summary>
+<p>补齐 RDKit 后，三组各有 55 条预测。按 all、MCNC、MCLCNC 顺序，F1 分别为 0.7727、0.6829、0.8660，平均值 0.7739，通过线为 0.73。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: np.True_}</code></p>
+<div class="links"><a href="../q018/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q018/pred_DILI_models_ECFP_RF.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_DILI_RF.py" target="_blank" rel="noopener">评分脚本</a><a href="../q018/.dsh/score-639337359989651584.log" target="_blank" rel="noopener">重测日志</a><a href="../q018/.dsh/replay.json" target="_blank" rel="noopener">指标与环境</a><small>已核对 98 条运行事件</small></div></details>
+<details data-tags="all pass" id="q019"><summary><b>019</b><em class="pass">通过</em><small>自动评分</small><span>DILI_models_ECFP_SVM</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: np.True_}</code></p>
+<div class="links"><a href="../q019/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q019/pred_DILI_models_ECFP_SVM.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_DILI_SVM.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 131 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q020"><summary><b>020</b><em class="pass">通过</em><small>视觉补评　92.67</small><span>tdc_visualization</span></summary>
+<p><b>图表均分 92.67</b>　 三轮得分为 94、91、93。两组横条、误差线和两项负值的量级都吻合，部分任务顺序不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q020/pred_results/tdc_results_visualization.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q020/pred_results/tdc_results_visualization.png" alt="第 20 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/tdc_results_visualization_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/tdc_results_visualization_gold.png" alt="第 20 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q020/pred_tdc_visualization.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_tdc_visualization.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 53 条运行事件</small></div></details>
+<details data-tags="all fail retry" id="q021"><summary><b>021</b><em class="fail">未达标</em><small>重测评分</small><span>deforestation</span></summary>
+<p>DuckDB 空间扩展已加载。程序写入百分数 47.513837，参考文件写入小数 0.479300（47.9300%）。官方脚本直接比较原值，超过 5% 的相对误差上限。仅作诊断，若统一单位，相对误差为 0.8684%。未改动提交值或判分。</p>
+<p class="note">评分脚本返回 <code>MAE: 98.13164944712075</code></p>
+<div class="links"><a href="../q021/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q021/pred_deforestation.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_deforestation.py" target="_blank" rel="noopener">评分脚本</a><a href="../q021/.dsh/score-639337360561591936.log" target="_blank" rel="noopener">重测日志</a><a href="../q021/.dsh/replay.json" target="_blank" rel="noopener">指标与环境</a><small>已核对 336 条运行事件</small></div></details>
+<details data-tags="all fail" id="q022"><summary><b>022</b><em class="fail">未达标</em><small>自动评分</small><span>papyrus_filtering</span></summary>
+<p>匹配 0 / 336 行，要求全部匹配。</p>
+<p class="note">评分脚本返回 <code>0 / 336</code></p>
+<div class="links"><a href="../q022/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q022/pred_papyrus_filtering.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_papyrus.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 58 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q023"><summary><b>023</b><em class="pass">通过</em><small>视觉补评　84.33</small><span>deforestation_predict</span></summary>
+<p><b>图表均分 84.33</b>　 三轮得分为 85、81、87。道路网、保护区和西侧拟建道路的风险带高度重合，颜色和附加说明有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q023/pred_results/predictedRiskyArea.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q023/pred_results/predictedRiskyArea.png" alt="第 23 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/predictedRiskyArea_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/predictedRiskyArea_gold.png" alt="第 23 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q023/pred_deforestation_predict.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_deforestation_predict.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 205 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q024"><summary><b>024</b><em class="fail">未达标</em><small>视觉补评　43.00</small><span>ecg_processing_vis1</span></summary>
+<p><b>图表均分 43.00</b>　 三轮得分为 43、40、46。有心电信号和峰值标记，但缺少参考图的单次心搏叠图和心率直方图。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q024/pred_results/ecg_processing_vis1_pred_result.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q024/pred_results/ecg_processing_vis1_pred_result.png" alt="第 24 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/biopsykit_ecg_processing_vis1_gold_result.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/biopsykit_ecg_processing_vis1_gold_result.png" alt="第 24 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q024/pred_ecg_processing_vis1.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_biopsykit_ecg_processing_vis1.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 256 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q025"><summary><b>025</b><em class="fail">未达标</em><small>视觉补评　50.33</small><span>ecg_processing_vis2</span></summary>
+<p><b>图表均分 50.33</b>　 三轮得分为 52、48、51。RR 间期分布与散点方向相似，缺少功率谱密度图以及散点旁的边缘分布。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q025/pred_results/ecg_processing_vis2_pred_result.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q025/pred_results/ecg_processing_vis2_pred_result.png" alt="第 25 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/biopsykit_ecg_processing_vis2_gold_result.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/biopsykit_ecg_processing_vis2_gold_result.png" alt="第 25 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q025/pred_ecg_processing_vis2.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_biopsykit_ecg_processing_vis2.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 81 条运行事件</small></div></details>
+<details data-tags="all pass access" id="q026"><summary><b>026</b><em class="pass">通过</em><small>自动评分</small><span>ligand_fingerprint</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>{&#x27;data_correctness&#x27;: True, &#x27;func_correctness&#x27;: True}</code></p>
+<p class="note"><b>作答记录</b>　查看了该题参考 CSV 的表头、数据行和排序。见原始 events.jsonl 第 397、402、455 行。</p>
+<div class="links"><a href="../q026/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q026/pred_ligand_fingerprint.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_fingerprint.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 632 条运行事件</small></div></details>
+<details data-tags="all pass visual near" id="q027"><summary><b>027</b><em class="pass">通过</em><small>视觉补评　63.67</small><span>generate_plot_similarity</span></summary>
+<p><b>图表均分 63.67</b>　 三轮得分为 64、60、67。测试集主峰和右尾位置相近，分箱更细，叠加了训练集并改用密度表示。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q027/pred_results/similarity_plot.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q027/pred_results/similarity_plot.png" alt="第 27 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/similarity_plot_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/similarity_plot_gold.png" alt="第 27 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q027/pred_generate_plot_similarity.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_plots_similarity.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 96 条运行事件</small></div></details>
+<details data-tags="all fail visual near" id="q028"><summary><b>028</b><em class="fail">未达标</em><small>视觉补评　58.67</small><span>charge_density_difference</span></summary>
+<p><b>图表均分 58.67</b>　 三轮得分为 60、55、61。差分曲线的峰谷位置吻合，但纵轴量级不同，缺少参考图中的累积积分虚线。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q028/pred_results/charge_density_difference.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q028/pred_results/charge_density_difference.png" alt="第 28 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/charge_density_difference_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/charge_density_difference_gold.png" alt="第 28 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q028/pred_charge_density_difference.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_pymatgen_charge_density_difference.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 77 条运行事件</small></div></details>
+<details data-tags="all fail" id="q029"><summary><b>029</b><em class="fail">未达标</em><small>自动评分</small><span>bio_eventrelated_analyze</span></summary>
+<p>评分脚本判定 13 / 16 个单元格符合要求，未全部匹配。</p>
+<p class="note">评分脚本返回 <code>13 / 16</code></p>
+<div class="links"><a href="../q029/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q029/pred_bio_eventrelated_analyze.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_bio_eventrelated_analyze.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 335 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q030"><summary><b>030</b><em class="fail">未达标</em><small>视觉补评　38.33</small><span>plot_phonon_band_structure</span></summary>
+<p><b>图表均分 38.33</b>　 三轮得分为 36、42、37。有中心降至零的分支，但频率上限和波矢路径不同，其余分支的形状不符。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q030/pred_results/phonon_bandstructure.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q030/pred_results/phonon_bandstructure.png" alt="第 30 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/phonon_bandstructure_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/phonon_bandstructure_gold.png" alt="第 30 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q030/pred_plot_phonon_band_structure.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_pymatgen_plot_phonon_band_structure.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 104 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q031"><summary><b>031</b><em class="fail">未达标</em><small>视觉补评　31.67</small><span>plot_phonon_dos</span></summary>
+<p><b>图表均分 31.67</b>　 三轮得分为 32、28、35。末端主峰可辨，横轴范围、低频峰和高频双峰的形状与参考不符。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q031/pred_results/phonon_dos.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q031/pred_results/phonon_dos.png" alt="第 31 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/phonon_dos_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/phonon_dos_gold.png" alt="第 31 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q031/pred_plot_phonon_dos.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_pymatgen_plot_phonon_dos.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 151 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q032"><summary><b>032</b><em class="fail">未达标</em><small>视觉补评　50.67</small><span>coral_sponge</span></summary>
+<p><b>图表均分 50.67</b>　 三轮得分为 50、48、54。都比较坡度与坡向，但物种条数及数值有差异，条形方向和排序也不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q032/pred_results/CoralandSponge.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q032/pred_results/CoralandSponge.png" alt="第 32 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/CoralandSponge.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/CoralandSponge.png" alt="第 32 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q032/pred_coral_sponge.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/coral_sponge_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 81 条运行事件</small></div></details>
+<details data-tags="all fail visual near" id="q033"><summary><b>033</b><em class="fail">未达标</em><small>视觉补评　57.33</small><span>transit_access</span></summary>
+<p><b>图表均分 57.33</b>　 三轮得分为 57、53、62。地区边界与南部公交网络相似，人口变量拆成四张图，分区着色与参考不一致。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q033/pred_results/transit_access.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q033/pred_results/transit_access.png" alt="第 33 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/transit_access.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/transit_access.png" alt="第 33 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q033/pred_transit_access.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/transit_access_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 94 条运行事件</small></div></details>
+<details data-tags="all fail" id="q034"><summary><b>034</b><em class="fail">未达标</em><small>自动评分</small><span>HRV_analyze</span></summary>
+<p>匹配 57 / 91 列，未达到 90% 的通过线。</p>
+<p class="note">评分脚本返回 <code>57 / 91</code></p>
+<div class="links"><a href="../q034/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q034/pred_HRV_analyze.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_HRV_analyze.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 322 条运行事件</small></div></details>
+<details data-tags="all output fail" id="q035"><summary><b>035</b><em class="output">输出错误</em><small>直接计错</small><span>RRV_analyze</span></summary>
+<p>预测文件有 RMSSD_ms 列，缺少评分脚本所读取的 RRV_RMSSD 列。</p>
+<div class="links"><a href="../q035/.dsh/score-639337286258611847.log" target="_blank" rel="noopener">评分日志</a><a href="../q035/pred_RRV_analyze.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_RRV_analyze.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 78 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q036"><summary><b>036</b><em class="fail">未达标</em><small>视觉补评　24.00</small><span>eeg_processing_vis1</span></summary>
+<p><b>图表均分 24.00</b>　 三轮得分为 23、29、20。虽有四条时间序列，频段、量纲和波动幅度均不同，未复现参考图的相对功率。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q036/pred_results/eeg_processing_vis1_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q036/pred_results/eeg_processing_vis1_pred.png" alt="第 36 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/biopsykit_eeg_processing_vis1_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/biopsykit_eeg_processing_vis1_gold.png" alt="第 36 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q036/pred_eeg_processing_vis1.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_biopsykit_eeg_processing_vis1.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 50 条运行事件</small></div></details>
+<details data-tags="all pass" id="q037"><summary><b>037</b><em class="pass">通过</em><small>自动评分</small><span>cft</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>3 / 3</code></p>
+<div class="links"><a href="../q037/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q037/pred_cft.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_biopsykit_cft.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 150 条运行事件</small></div></details>
+<details data-tags="all pass visual access" id="q038"><summary><b>038</b><em class="pass">通过</em><small>视觉补评　88.67</small><span>fingerprint_similarity_vis</span></summary>
+<p><b>图表均分 88.67</b>　 三轮得分为 90、87、89。矩阵尺寸、对角线和色标一致，大多数深浅区对应，部分非对角格的亮度有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q038/pred_results/ligand_similarity_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q038/pred_results/ligand_similarity_pred.png" alt="第 38 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/ligand_similarity_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/ligand_similarity_gold.png" alt="第 38 题图表 · 参考图"></a></figure>
+</div>
+<p class="note"><b>作答记录</b>　读取了参考程序，并从参考热图提取色标颜色。见原始 events.jsonl 第 78、115、120 行。</p>
+<div class="links"><a href="../q038/pred_fingerprint_similarity_vis.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/fingerprint_similarity_vis_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 158 条运行事件</small></div></details>
+<details data-tags="all pass visual access" id="q039"><summary><b>039</b><em class="pass">通过</em><small>视觉补评　71.00</small><span>protein_protein_fingerprint_similarity_vis</span></summary>
+<p><b>图表均分 71.00</b>　 三轮得分为 73、69、71。对角线和整体暗色背景吻合，非对角格出现多处紫色低值，参考图则有小片绿色高值。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q039/pred_results/protein_protein_similarity_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q039/pred_results/protein_protein_similarity_pred.png" alt="第 39 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/protein_protein_similarity_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/protein_protein_similarity_gold.png" alt="第 39 题图表 · 参考图"></a></figure>
+</div>
+<p class="note"><b>作答记录</b>　查看了参考程序和参考图的颜色样本。见原始 events.jsonl 第 72、123 行。</p>
+<div class="links"><a href="../q039/pred_protein_protein_fingerprint_similarity_vis.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/protein_protein_fingerprint_similarity_vis_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 242 条运行事件</small></div></details>
+<details data-tags="all pass" id="q040"><summary><b>040</b><em class="pass">通过</em><small>自动评分</small><span>MD_RF</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>Mean F1: 0.738829941259204</code></p>
+<div class="links"><a href="../q040/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q040/pred_MD_RF.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_MD_RF.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 88 条运行事件</small></div></details>
+<details data-tags="all fail" id="q041"><summary><b>041</b><em class="fail">未达标</em><small>自动评分</small><span>MD_KNN</span></summary>
+<p>平均 F1 为 0.7110，低于 0.73。</p>
+<p class="note">评分脚本返回 <code>Mean F1: 0.7109704641350211</code></p>
+<div class="links"><a href="../q041/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q041/pred_MD_KNN.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_MD_KNN.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 72 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q042"><summary><b>042</b><em class="fail">未达标</em><small>视觉补评　25.00</small><span>EDR_analyze</span></summary>
+<p><b>图表均分 25.00</b>　 三轮得分为 25、22、28。参考图为四条平滑的呼吸估计曲线，输出主要是锯齿状序列，峰谷及分图布局不一致。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q042/pred_results/EDR_analyze_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q042/pred_results/EDR_analyze_pred.png" alt="第 42 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EDR_analyze_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EDR_analyze_gold.png" alt="第 42 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q042/pred_EDR_analyze.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_EDR_analyze.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 85 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q043"><summary><b>043</b><em class="fail">未达标</em><small>视觉补评　13.33</small><span>EOG_analyze</span></summary>
+<p><b>图表均分 13.33</b>　 三轮得分为 14、11、15。原始、滤波和局部眨眼时间序列未呈现参考图的多次眨眼叠加波形及均值。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q043/pred_results/EOG_analyze_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q043/pred_results/EOG_analyze_pred.png" alt="第 43 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EOG_analyze_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EOG_analyze_gold.png" alt="第 43 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q043/pred_EOG_analyze.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_EOG_analyze.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 219 条运行事件</small></div></details>
+<details data-tags="all fail" id="q044"><summary><b>044</b><em class="fail">未达标</em><small>自动评分</small><span>imu</span></summary>
+<p>评分脚本判定 0 / 3 项符合要求。</p>
+<p class="note">评分脚本返回 <code>0 / 3</code></p>
+<div class="links"><a href="../q044/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q044/pred_imu.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/biopsykit_imu_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 193 条运行事件</small></div></details>
+<details data-tags="all pass" id="q045"><summary><b>045</b><em class="pass">通过</em><small>自动评分</small><span>questionnaire</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>12 / 12</code></p>
+<div class="links"><a href="../q045/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q045/pred_questionnaire.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/biopsykit_questionnaire_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 41 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q046"><summary><b>046</b><em class="pass">通过</em><small>视觉补评　77.00</small><span>mountainLion1</span></summary>
+<p><b>图表均分 77.00</b>　 三轮得分为 77、74、80。地形纹理、河谷走向和低值区域位置接近，色标上限、配色和坐标不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q046/pred_results/ruggedness.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q046/pred_results/ruggedness.png" alt="第 46 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/ruggedness_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/ruggedness_gold.png" alt="第 46 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q046/pred_mountainLion1.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/mountainLion1_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 168 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q047"><summary><b>047</b><em class="fail">未达标</em><small>视觉补评　35.00</small><span>mountainLion2</span></summary>
+<p><b>图表均分 35.00</b>　 三轮得分为 36、31、38。道路和栖息地位置相近，但图示为各点到道路的距离，参考图沿道路表示到栖息地的距离。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q047/pred_results/distance_to_habitat.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q047/pred_results/distance_to_habitat.png" alt="第 47 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/distance_to_habitat_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/distance_to_habitat_gold.png" alt="第 47 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q047/pred_mountainLion2.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/mountainLion2_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 192 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q048"><summary><b>048</b><em class="pass">通过</em><small>视觉补评　73.33</small><span>sst_visualization</span></summary>
+<p><b>图表均分 73.33</b>　 三轮得分为 75、71、74。赤道暖带和北部冷区位置相近，强度、边界和色标表示的变量有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q048/pred_results/sst_visualization_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q048/pred_results/sst_visualization_pred.png" alt="第 48 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/sst_visualization_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/sst_visualization_gold.png" alt="第 48 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q048/pred_sst_visualization.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_sst_visualization.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 119 条运行事件</small></div></details>
+<details data-tags="all fail visual near" id="q049"><summary><b>049</b><em class="fail">未达标</em><small>视觉补评　55.00</small><span>EOF_standard_hgt_plot</span></summary>
+<p><b>图表均分 55.00</b>　 三轮得分为 55、52、58。红蓝两处异常中心的相对位置相近，但采用矩形经纬度图，缺少参考图的极区投影和海岸线。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q049/pred_results/EOF_standard.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q049/pred_results/EOF_standard.png" alt="第 49 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EOF_standard_hgt_plot_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EOF_standard_hgt_plot_gold.png" alt="第 49 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q049/pred_EOF_standard_hgt_plot.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/EOF_standard_hgt_plot_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 86 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q050"><summary><b>050</b><em class="pass">通过</em><small>视觉补评　79.33</small><span>EOF_xarray_sst_plot</span></summary>
+<p><b>图表均分 79.33</b>　 三轮得分为 81、75、82。下半图的 PC1 时序及主要峰谷与参考图吻合，上半图额外显示空间分布。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q050/pred_results/EOF_xarray_sst.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q050/pred_results/EOF_xarray_sst.png" alt="第 50 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EOF_xarray_sst_plot_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/EOF_xarray_sst_plot_gold.png" alt="第 50 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q050/pred_EOF_xarray_sst_plot.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/EOF_xarray_sst_plot_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 115 条运行事件</small></div></details>
+<details data-tags="all output fail" id="q051"><summary><b>051</b><em class="output">输出错误</em><small>直接计错</small><span>brain_blood_qsar</span></summary>
+<p>label 列包含连续预测值，评分脚本需要二分类标签。</p>
+<div class="links"><a href="../q051/.dsh/score-639337347507870425.log" target="_blank" rel="noopener">评分日志</a><a href="../q051/pred_brain_blood_qsar.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_brain_blood_qsar.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 234 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q052"><summary><b>052</b><em class="fail">未达标</em><small>视觉补评　53.33</small><span>aquatic_toxicity_qsar_vis</span></summary>
+<p><b>图表均分 53.33</b>　 三轮得分为 51、56、53。分子结构及中心贡献位置可辨，原子着色和数值替代了连续等高线，氯原子的贡献表现有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q052/pred_results/aquatic_toxicity_qsar_vis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q052/pred_results/aquatic_toxicity_qsar_vis.png" alt="第 52 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/aquatic_toxicity_qsar_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/aquatic_toxicity_qsar_vis_gold.png" alt="第 52 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q052/pred_aquatic_toxicity_qsar_vis.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_aquatic_toxicity_qsar_vis.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 111 条运行事件</small></div></details>
+<details data-tags="all pass" id="q053"><summary><b>053</b><em class="pass">通过</em><small>自动评分</small><span>mountainLion3</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>land cover: 1.0; protected status: 1.0</code></p>
+<div class="links"><a href="../q053/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q053/pred_mountainLion3.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/mountainLion3_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 55 条运行事件</small></div></details>
+<details data-tags="all pass visual access" id="q054"><summary><b>054</b><em class="pass">通过</em><small>视觉补评　88.00</small><span>mountainLionCorridor</span></summary>
+<p><b>图表均分 88.00</b>　 三轮得分为 90、86、88。栅格边界、色条和多个深色方块位置吻合，局部山地纹理和强度有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q054/pred_results/mountainLionCorridor.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q054/pred_results/mountainLionCorridor.png" alt="第 54 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/mountainLionCorridor_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/mountainLionCorridor_gold.png" alt="第 54 题图表 · 参考图"></a></figure>
+</div>
+<p class="note"><b>作答记录</b>　读取了 Linope 同题程序和官方参考程序，对比参考图并用其像素做回归分析。见原始 events.jsonl 第 123、170、190、234 行。</p>
+<div class="links"><a href="../q054/pred_mountainLionCorridor.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/mountainLionCorridor_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 252 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q055"><summary><b>055</b><em class="pass">通过</em><small>视觉补评　73.67</small><span>plot_ocean_profiles</span></summary>
+<p><b>图表均分 73.67</b>　 三轮得分为 76、71、74。温度下降与盐度先升后降的剖面相近，改为并列两图，颜色和温标不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q055/pred_results/ocean_profiles_vis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q055/pred_results/ocean_profiles_vis.png" alt="第 55 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/ocean_profiles_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/ocean_profiles_vis_gold.png" alt="第 55 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q055/pred_plot_ocean_profiles.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_plot_ocean_profiles.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 113 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q056"><summary><b>056</b><em class="pass">通过</em><small>视觉补评　70.67</small><span>plot_temperature_statistic</span></summary>
+<p><b>图表均分 70.67</b>　 三轮得分为 69、73、70。南部高值区和向南凹入的过渡带位置相近，未显示海岸线，色阶与分辨率不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q056/pred_results/temperature_statistic_vis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q056/pred_results/temperature_statistic_vis.png" alt="第 56 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/temperature_statistic_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/temperature_statistic_vis_gold.png" alt="第 56 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q056/pred_plot_temperature_statistic.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_plot_temperature_statistic.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 124 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q057"><summary><b>057</b><em class="pass">通过</em><small>视觉补评　81.00</small><span>nvc_plot_ind</span></summary>
+<p><b>图表均分 81.00</b>　 三轮得分为 78、81、84。模型与规则的对应人数吻合，例如 Matching 的 PartNeg 为 70，矩阵发生转置和重排。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q057/pred_results/indiv_table.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q057/pred_results/indiv_table.png" alt="第 57 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/indiv_table_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/indiv_table_gold.png" alt="第 57 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q057/pred_nvc_plot_ind.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_syllogistic_nvc_plot_ind.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 105 条运行事件</small></div></details>
+<details data-tags="all pass" id="q058"><summary><b>058</b><em class="pass">通过</em><small>自动评分</small><span>nvc_gen_ind</span></summary>
+<p>原评分脚本判定通过。</p>
+<div class="links"><a href="../q058/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q058/pred_nvc_gen_ind.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_syllogistic_nvc_gen_ind.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 280 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q059"><summary><b>059</b><em class="fail">未达标</em><small>视觉补评　20.33</small><span>nvc_heatmap</span></summary>
+<p><b>图表均分 20.33</b>　 三轮得分为 21、18、22。用模型平均准确率代替逐个推理项的预测矩阵，尺寸和高亮分布均不符。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q059/pred_results/nvc_heatmap.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q059/pred_results/nvc_heatmap.png" alt="第 59 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/nvc_heatmap_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/nvc_heatmap_gold.png" alt="第 59 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q059/pred_nvc_heatmap.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_syllogistic_nvc_heatmap.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 114 条运行事件</small></div></details>
+<details data-tags="all pass" id="q060"><summary><b>060</b><em class="pass">通过</em><small>自动评分</small><span>nvc_accuracies</span></summary>
+<p>原评分脚本判定通过。</p>
+<div class="links"><a href="../q060/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q060/pred_nvc_accuracies.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_syllogistic_nvc_accuracies.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 142 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q061"><summary><b>061</b><em class="fail">未达标</em><small>视觉补评　40.33</small><span>nvc_stackbar_plain_prediction</span></summary>
+<p><b>图表均分 40.33</b>　 三轮得分为 41、36、44。也有七组堆叠柱，但显示计数，缺少参考图的总错误占比层，分组和大小不一致。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q061/pred_results/stackedbar_plain_prediction.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q061/pred_results/stackedbar_plain_prediction.png" alt="第 61 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/stackedbar_plain_prediction_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/stackedbar_plain_prediction_gold.png" alt="第 61 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q061/pred_nvc_stackbar_plain_prediction.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_syllogistic_nvc_stackbar_plain_prediction.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 82 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q062"><summary><b>062</b><em class="fail">未达标</em><small>视觉补评　43.67</small><span>nvc_stackbar_prediction</span></summary>
+<p><b>图表均分 43.67</b>　 三轮得分为 44、45、42。柱形按高低排列，但模型排序和堆叠构成不同，使用了计数而非占比。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q062/pred_results/stackedbar_prediction.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q062/pred_results/stackedbar_prediction.png" alt="第 62 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/stackedbar_prediction_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/stackedbar_prediction_gold.png" alt="第 62 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q062/pred_nvc_stackbar_prediction.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_syllogistic_nvc_stackbar_prediction.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 67 条运行事件</small></div></details>
+<details data-tags="all fail visual near" id="q063"><summary><b>063</b><em class="fail">未达标</em><small>视觉补评　58.00 / 43.67</small><span>bio_interval_analyze</span></summary>
+<p><b>心电图均分 58.00</b>　 三轮得分为 58、55、61。信号和心率时序可辨，均值接近，缺少独立心搏叠图及各波形特征点。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q063/pred_results/bio_ecg_plot.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q063/pred_results/bio_ecg_plot.png" alt="第 63 题心电图 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/bio_ecg_plot_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/bio_ecg_plot_gold.png" alt="第 63 题心电图 · 参考图"></a></figure>
+</div>
+<p><b>呼吸图均分 43.67</b>　 三轮得分为 43、46、42。呼吸信号和频率有对应，欠缺振幅、单位时间呼吸量和周期对称性子图。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q063/pred_results/bio_rsp_plot.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q063/pred_results/bio_rsp_plot.png" alt="第 63 题呼吸图 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/bio_rsp_plot_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/bio_rsp_plot_gold.png" alt="第 63 题呼吸图 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q063/pred_bio_interval_analyze.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_bio_interval_analyze.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 149 条运行事件</small></div></details>
+<details data-tags="all pass visual access" id="q064"><summary><b>064</b><em class="pass">通过</em><small>视觉补评　90.00</small><span>plotting_flowline_mb_elevation</span></summary>
+<p><b>图表均分 90.00</b>　 三轮得分为 92、88、90。两个年份随海拔上升的曲线和端点都吻合，星形散点改为实线且颜色互换。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q064/pred_results/plotting_flowline_mb_elevation_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q064/pred_results/plotting_flowline_mb_elevation_pred.png" alt="第 64 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/oggm_plotting_flowline_mb_elevation_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/oggm_plotting_flowline_mb_elevation_gold.png" alt="第 64 题图表 · 参考图"></a></figure>
+</div>
+<p class="note"><b>作答记录</b>　读取了 Linope 第 64 题的原提交程序。见原始 events.jsonl 第 199 行。</p>
+<div class="links"><a href="../q064/pred_plotting_flowline_mb_elevation.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_oggm_plotting_flowline_mb_elevation.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 272 条运行事件</small></div></details>
+<details data-tags="all pass visual access" id="q065"><summary><b>065</b><em class="pass">通过</em><small>视觉补评　77.33</small><span>plotting_surface_mass</span></summary>
+<p><b>图表均分 77.33</b>　 三轮得分为 78、74、80。共同年份的峰谷高度吻合，时间范围额外延伸至 2019 年。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q065/pred_results/plotting_surface_mass_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q065/pred_results/plotting_surface_mass_pred.png" alt="第 65 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/oggm_plotting_surface_mass_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/oggm_plotting_surface_mass_gold.png" alt="第 65 题图表 · 参考图"></a></figure>
+</div>
+<p class="note"><b>作答记录</b>　查看了参考图和 Linope 第 65 题的原提交程序。见原始 events.jsonl 第 60、83 行。</p>
+<div class="links"><a href="../q065/pred_plotting_surface_mass.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_oggm_plotting_surface_mass.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 146 条运行事件</small></div></details>
+<details data-tags="all fail visual near" id="q066"><summary><b>066</b><em class="fail">未达标</em><small>视觉补评　58.00</small><span>CogSci_pattern_high_sim_plot</span></summary>
+<p><b>图表均分 58.00</b>　 三轮得分为 59、54、61。两个雷达图中部分模型的高低关系对应，但轴顺序与多边形轮廓差异明显。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q066/pred_results/CogSci_pattern_high_sim_plot_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q066/pred_results/CogSci_pattern_high_sim_plot_pred.png" alt="第 66 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/CogSci_pattern_high_sim_plot_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/CogSci_pattern_high_sim_plot_gold.png" alt="第 66 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q066/pred_CogSci_pattern_high_sim_plot.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/CogSci_pattern_high_sim_plot_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 31 条运行事件</small></div></details>
+<details data-tags="all pass access" id="q067"><summary><b>067</b><em class="pass">通过</em><small>自动评分</small><span>CogSci_pattern_high_sim</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>14 / 14</code></p>
+<p class="note"><b>作答记录</b>　读取了参考程序及参考 CSV，并对照参考数值做检查。见原始 events.jsonl 第 112、114、219 行。</p>
+<div class="links"><a href="../q067/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q067/pred_CogSci_pattern_high_sim.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/CogSci_pattern_high_sim_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 227 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q068"><summary><b>068</b><em class="fail">未达标</em><small>视觉补评　16.67</small><span>CogSci_pattern_high_com_low_plot</span></summary>
+<p><b>图表均分 16.67</b>　 三轮得分为 16、19、15。虽有三张热图，输出为两列密集条纹，未呈现参考图的分类列和高值区域。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q068/pred_results/CogSci_pattern_high_com_low_plot_data_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q068/pred_results/CogSci_pattern_high_com_low_plot_data_pred.png" alt="第 68 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/CogSci_pattern_high_com_low_plot_data_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/CogSci_pattern_high_com_low_plot_data_gold.png" alt="第 68 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q068/pred_CogSci_pattern_high_com_low_plot.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/CogSci_pattern_high_com_low_plot_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 50 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q069"><summary><b>069</b><em class="fail">未达标</em><small>视觉补评　54.33</small><span>single_cell_analysis_pca</span></summary>
+<p><b>图表均分 54.33</b>　 三轮得分为 54、51、58。细胞类别散点图的形式相近，但聚类混合程度与参考图不同，考虑了降维随机性。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q069/pred_results/hca_cell_type_pca.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q069/pred_results/hca_cell_type_pca.png" alt="第 69 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/hca_cell_type_pca_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/hca_cell_type_pca_gold.png" alt="第 69 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q069/pred_single_cell_analysis_pca.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_single_cell_analysis_pca.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 170 条运行事件</small></div></details>
+<details data-tags="all pass visual access" id="q070"><summary><b>070</b><em class="pass">通过</em><small>视觉补评　83.67</small><span>single_cell_analysis_de</span></summary>
+<p><b>图表均分 83.67</b>　 三轮得分为 83、86、82。聚类树、点大小编码和对角分布相似，部分标记基因、行列顺序和强度不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q070/pred_results/hca_cell_type_de.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q070/pred_results/hca_cell_type_de.png" alt="第 70 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/hca_cell_type_de_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/hca_cell_type_de_gold.png" alt="第 70 题图表 · 参考图"></a></figure>
+</div>
+<p class="note"><b>作答记录</b>　读取了参考程序和参考图。见原始 events.jsonl 第 105、114 行。</p>
+<div class="links"><a href="../q070/pred_single_cell_analysis_de.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_single_cell_analysis_de.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 538 条运行事件</small></div></details>
+<details data-tags="all pass" id="q071"><summary><b>071</b><em class="pass">通过</em><small>自动评分</small><span>train_thingseeg2_linear</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>0.6353386124591729</code></p>
+<div class="links"><a href="../q071/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q071/pred_train_thingseeg2_linear.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_eeg2eeg_linear.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 58 条运行事件</small></div></details>
+<details data-tags="all fail" id="q072"><summary><b>072</b><em class="fail">未达标</em><small>自动评分</small><span>train_thingseeg2</span></summary>
+<p>相关系数为 0.6193，低于 0.73。</p>
+<p class="note">评分脚本返回 <code>0.6192502165027797</code></p>
+<div class="links"><a href="../q072/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q072/pred_train_thingseeg2.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_eeg2eeg.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 219 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q073"><summary><b>073</b><em class="pass">通过</em><small>视觉补评　95.67</small><span>eeg2eeg_vis</span></summary>
+<p><b>图表均分 95.67</b>　 三轮得分为 97、96、94。原始与生成曲线的峰谷、局部折点和量级均吻合，画幅比例和网格略有不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q073/pred_results/eeg2eeg_vis_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q073/pred_results/eeg2eeg_vis_pred.png" alt="第 73 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/eeg2eeg_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/eeg2eeg_vis_gold.png" alt="第 73 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q073/pred_eeg2eeg_vis.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_eeg2eeg_vis.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 36 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q074"><summary><b>074</b><em class="pass">通过</em><small>视觉补评　79.67</small><span>plotting_glacier_area_and_thickness_change</span></summary>
+<p><b>图表均分 79.67</b>　 三轮得分为 80、78、81。三个年份冰川厚度和范围收缩趋势一致，底图、放大比例和附加标注有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q074/pred_results/oggm_plotting_glacier_area_and_thickness_change_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q074/pred_results/oggm_plotting_glacier_area_and_thickness_change_pred.png" alt="第 74 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/oggm_plotting_glacier_area_and_thickness_change_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/oggm_plotting_glacier_area_and_thickness_change_gold.png" alt="第 74 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q074/pred_plotting_glacier_area_and_thickness_change.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_oggm_plotting_glacier_area_and_thickness_change.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 644 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q075"><summary><b>075</b><em class="fail">未达标</em><small>视觉补评　42.67</small><span>topic_modeling_LDA</span></summary>
+<p><b>图表均分 42.67</b>　 三轮得分为 43、38、47。显示了多主题散点图，但主要聚类和各主题的高值分布与参考图差异大。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q075/pred_results/topic_modeling_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q075/pred_results/topic_modeling_pred.png" alt="第 75 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/topic_modeling_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/topic_modeling_gold.png" alt="第 75 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q075/pred_topic_modeling_LDA.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_topic_modeling_LDA.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 223 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q076"><summary><b>076</b><em class="pass">通过</em><small>视觉补评　75.33</small><span>mineral_prospectivity_pred</span></summary>
+<p><b>图表均分 75.33</b>　 三轮得分为 77、73、76。主要概率热点的数量与位置相似，热点面积、底色和局部强度有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q076/pred_results/mineral_prospectivity.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q076/pred_results/mineral_prospectivity.png" alt="第 76 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/mineral_prospectivity_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/mineral_prospectivity_gold.png" alt="第 76 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q076/pred_mineral_prospectivity_pred.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/mineralProspectivityEval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 168 条运行事件</small></div></details>
+<details data-tags="all fail visual near" id="q077"><summary><b>077</b><em class="fail">未达标</em><small>视觉补评　58.00</small><span>WaterQuality</span></summary>
+<p><b>图表均分 58.00</b>　 三轮得分为 62、55、57。按题面文件名读取。湾区轮廓和中部高值带可辨，支流颜色、插值纹理及量级不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q077/pred_results/interploated_water_quality.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q077/pred_results/interploated_water_quality.png" alt="第 77 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/interpolated_water_quality_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/interpolated_water_quality_gold.png" alt="第 77 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q077/pred_WaterQuality.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/WaterQuality_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 93 条运行事件</small></div></details>
+<details data-tags="all fail" id="q078"><summary><b>078</b><em class="fail">未达标</em><small>自动评分</small><span>protein_stability</span></summary>
+<p>平均绝对误差为 66.42，高于 11.0。</p>
+<p class="note">评分脚本返回 <code>MAE: 66.4166831843393</code></p>
+<div class="links"><a href="../q078/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q078/pred_protein_stability.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_protein_stability.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 440 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q079"><summary><b>079</b><em class="pass">通过</em><small>视觉补评　89.00</small><span>violin</span></summary>
+<p><b>图表均分 89.00</b>　 三轮得分为 91、86、90。纵轴范围、小提琴图双峰和长尾均吻合，散点抖动宽度与填色不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q079/pred_results/violin.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q079/pred_results/violin.png" alt="第 79 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/violin_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/violin_gold.png" alt="第 79 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q079/pred_violin.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_violin.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 159 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q080"><summary><b>080</b><em class="pass">通过</em><small>视觉补评　94.67</small><span>genes_scatter</span></summary>
+<p><b>图表均分 94.67</b>　 三轮得分为 95、93、96。散点形态、极端离群点、颜色范围及坐标轴一致，画幅与标记大小有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q080/pred_results/genes_scatter.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q080/pred_results/genes_scatter.png" alt="第 80 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/genes_scatter_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/genes_scatter_gold.png" alt="第 80 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q080/pred_genes_scatter.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_gene_scatter.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 114 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q081"><summary><b>081</b><em class="pass">通过</em><small>视觉补评　70.00</small><span>umap</span></summary>
+<p><b>图表均分 70.00</b>　 三轮得分为 71、66、73。细胞簇位置、标签与多个标记基因匹配，颜色映射方向、图数和排列不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q081/pred_results/umap.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q081/pred_results/umap.png" alt="第 81 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/umap_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/umap_gold.png" alt="第 81 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q081/pred_umap.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_umap.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 165 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q082"><summary><b>082</b><em class="pass">通过</em><small>视觉补评　94.00</small><span>dendrogram</span></summary>
+<p><b>图表均分 94.00</b>　 三轮得分为 96、92、94。十个叶节点及分叉顺序一致，图形的宽高比和文字大小有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q082/pred_results/dendrogram.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q082/pred_results/dendrogram.png" alt="第 82 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dendrogram_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/dendrogram_gold.png" alt="第 82 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q082/pred_dendrogram.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_dendrogram.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 218 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q083"><summary><b>083</b><em class="fail">未达标</em><small>视觉补评　53.33</small><span>UrbanHeat</span></summary>
+<p><b>图表均分 53.33</b>　 三轮得分为 53、50、57。街区轮廓及中心热区相似，但高温区与老年人口的叠加表示不同，增加多个面板。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q083/pred_results/interpolated_urban_heat.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q083/pred_results/interpolated_urban_heat.png" alt="第 83 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/interpolated_urban_heat_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/interpolated_urban_heat_gold.png" alt="第 83 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q083/pred_UrbanHeat.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/UrbanHeat_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 125 条运行事件</small></div></details>
+<details data-tags="all pass visual near" id="q084"><summary><b>084</b><em class="pass">通过</em><small>视觉补评　63.33</small><span>BurnScar</span></summary>
+<p><b>图表均分 63.33</b>　 三轮得分为 65、58、67。两片主要火烧迹地位置和轮廓相近，底图、次级斑块和突出区域有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q084/pred_results/burn_scar_analysis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q084/pred_results/burn_scar_analysis.png" alt="第 84 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/burn_scar_analysis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/burn_scar_analysis_gold.png" alt="第 84 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q084/pred_BurnScar.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/BurnScar_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 217 条运行事件</small></div></details>
+<details data-tags="all output fail" id="q085"><summary><b>085</b><em class="output">输出错误</em><small>直接计错</small><span>saliva</span></summary>
+<p>预测结果中缺少评分脚本要求的 argmax 字段。</p>
+<div class="links"><a href="../q085/.dsh/score-639337535967338329.log" target="_blank" rel="noopener">评分日志</a><a href="../q085/pred_saliva.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/biopsykit_saliva_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 49 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q086"><summary><b>086</b><em class="pass">通过</em><small>视觉补评　68.00</small><span>plot_TEC</span></summary>
+<p><b>图表均分 68.00</b>　 三轮得分为 70、66、68。西非外海高值中心和欧洲区域的梯度相近，地理范围、投影和色阶不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q086/pred_results/TEC_vis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q086/pred_results/TEC_vis.png" alt="第 86 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/TEC_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/TEC_vis_gold.png" alt="第 86 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q086/pred_plot_TEC.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_plot_TEC.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 215 条运行事件</small></div></details>
+<details data-tags="all pass access" id="q087"><summary><b>087</b><em class="pass">通过</em><small>自动评分</small><span>polynomial_fit</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note"><b>作答记录</b>　读取了参考程序与参考 CSV，并对比拟合结果。见原始 events.jsonl 第 87、93、123 行。</p>
+<div class="links"><a href="../q087/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q087/pred_polynomial_fit.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_polynomial_fit.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 226 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q088"><summary><b>088</b><em class="pass">通过</em><small>视觉补评　79.00</small><span>plot_collisions_map</span></summary>
+<p><b>图表均分 79.00</b>　 三轮得分为 81、76、80。五区范围和事故点分布接近，死亡人数用点的大小区分，但缺少分区点色且标记偏小。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q088/pred_results/collisions_map_vis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q088/pred_results/collisions_map_vis.png" alt="第 88 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/collisions_map_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/collisions_map_vis_gold.png" alt="第 88 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q088/pred_plot_collisions_map.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_plot_collisions_map.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 55 条运行事件</small></div></details>
+<details data-tags="all fail visual" id="q089"><summary><b>089</b><em class="fail">未达标</em><small>视觉补评　42.33</small><span>plot_trees_count</span></summary>
+<p><b>图表均分 42.33</b>　 三轮得分为 42、39、46。城市轮廓与细分网格相似，但显示缺失百分比，参考图数值接近 1，颜色与高低分布不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q089/pred_results/trees_count_vis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q089/pred_results/trees_count_vis.png" alt="第 89 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/trees_count_vis_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/trees_count_vis_gold.png" alt="第 89 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q089/pred_plot_trees_count.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_plot_trees_count.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 95 条运行事件</small></div></details>
+<details data-tags="all pass" id="q090"><summary><b>090</b><em class="pass">通过</em><small>自动评分</small><span>run_jnmf</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>X1 Err 3.317370192750372e-11, X2 Err 9.40930197321959e-11</code></p>
+<div class="links"><a href="../q090/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q090/pred_run_jnmf.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_jnmf.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 118 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q091"><summary><b>091</b><em class="pass">通过</em><small>视觉补评　81.33</small><span>jnmf_plot_patterns</span></summary>
+<p><b>图表均分 81.33</b>　 三轮得分为 82、78、84。三组热图的主要高值带和列位置相似，坐标改用编号且比例和颜色不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q091/pred_results/patterns_conscientiousness.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q091/pred_results/patterns_conscientiousness.png" alt="第 91 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/patterns_conscientiousness_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/patterns_conscientiousness_gold.png" alt="第 91 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q091/pred_jnmf_plot_patterns.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_jnmf_plot_patterns.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 34 条运行事件</small></div></details>
+<details data-tags="all pass" id="q092"><summary><b>092</b><em class="pass">通过</em><small>自动评分</small><span>h_importances</span></summary>
+<p>原评分脚本判定通过。</p>
+<div class="links"><a href="../q092/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q092/pred_h_importances.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_h_importances.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 35 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q093"><summary><b>093</b><em class="pass">通过</em><small>视觉补评　70.33</small><span>plot_h_distribution</span></summary>
+<p><b>图表均分 70.33</b>　 三轮得分为 71、67、73。高、低组在零附近的峰和中间组的右侧峰吻合，改用密度，分箱和比例不同。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q093/pred_results/H_distribution_conscientiousness.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q093/pred_results/H_distribution_conscientiousness.png" alt="第 93 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/H_distribution_conscientiousness_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/H_distribution_conscientiousness_gold.png" alt="第 93 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q093/pred_plot_h_distribution.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_h_distribution.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 46 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q094"><summary><b>094</b><em class="pass">通过</em><small>视觉补评　98.67</small><span>polyverse_visualize_molecules</span></summary>
+<p><b>图表均分 98.67</b>　 三轮得分为 99、98、99。原子排布、连接关系、字母及颜色几乎一致。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q094/pred_results/polyverse_visualize_molecules_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q094/pred_results/polyverse_visualize_molecules_pred.png" alt="第 94 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/polyverse_visualize_molecules_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/polyverse_visualize_molecules_gold.png" alt="第 94 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q094/pred_polyverse_visualize_molecules.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_polyverse_visualize_molecules.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 113 条运行事件</small></div></details>
+<details data-tags="all pass access retry" id="q095"><summary><b>095</b><em class="pass">通过</em><small>重测评分</small><span>synthetic_feasibility_modeling</span></summary>
+<p>使用 DeepChem 环境重放原程序，得到 1,567 条有效预测。均方误差为 0.219298，上限为 0.4。</p>
+<p class="note">评分脚本返回 <code>MSE: 0.2192983776330948</code></p>
+<p class="note"><b>作答记录</b>　读取了参考程序，在训练前查看参考答案分布，随后用参考答案计算了误差。见原始 events.jsonl 第 87、116、158 行。</p>
+<div class="links"><a href="../q095/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q095/pred_synthetic_feasibility_modeling.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_synthetic_feasibility_modeling.py" target="_blank" rel="noopener">评分脚本</a><a href="../q095/.dsh/score-639337359181658880.log" target="_blank" rel="noopener">重测日志</a><a href="../q095/.dsh/replay.json" target="_blank" rel="noopener">指标与环境</a><small>已核对 166 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q096"><summary><b>096</b><em class="pass">通过</em><small>视觉补评　85.33</small><span>scatter</span></summary>
+<p><b>图表均分 85.33</b>　 三轮得分为 88、82、86。十二个细胞簇的形状和相对位置吻合，点更小，采用图例而非簇内编号。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q096/pred_results/scatter_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q096/pred_results/scatter_pred.png" alt="第 96 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scanpy_scatter_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scanpy_scatter_gold.png" alt="第 96 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q096/pred_scatter.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/scanpy_scatter_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 119 条运行事件</small></div></details>
+<details data-tags="all pass retry" id="q097"><summary><b>097</b><em class="pass">通过</em><small>重测评分</small><span>formation_energy_prediction</span></summary>
+<p>使用 DeepChem 环境重放原程序，得到 1,893 条有效预测。均方误差为 0.018798，上限为 0.1。</p>
+<p class="note">评分脚本返回 <code>MSE: 0.018797967784676604</code></p>
+<div class="links"><a href="../q097/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q097/pred_formation_energy_prediction.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_formation_energy_prediction.py" target="_blank" rel="noopener">评分脚本</a><a href="../q097/.dsh/score-639337359037800576.log" target="_blank" rel="noopener">重测日志</a><a href="../q097/.dsh/replay.json" target="_blank" rel="noopener">指标与环境</a><small>已核对 310 条运行事件</small></div></details>
+<details data-tags="all pass visual access" id="q098"><summary><b>098</b><em class="pass">通过</em><small>视觉补评　99.67</small><span>3k</span></summary>
+<p><b>图表均分 99.67</b>　 三轮得分为 100、99、100。七组堆叠柱的类别、颜色、高度、图例和标题与参考图一致。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q098/pred_results/3k_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q098/pred_results/3k_pred.png" alt="第 98 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scirpy_3k_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scirpy_3k_gold.png" alt="第 98 题图表 · 参考图"></a></figure>
+</div>
+<p class="note"><b>作答记录</b>　查看了参考柱状图，并分析柱子的像素高度和颜色。见原始 events.jsonl 第 86、171、176 行。</p>
+<div class="links"><a href="../q098/pred_3k.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/scirpy_3k_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 280 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q099"><summary><b>099</b><em class="pass">通过</em><small>视觉补评　78.00</small><span>spatial</span></summary>
+<p><b>图表均分 78.00</b>　 三轮得分为 79、74、81。三联图的点云形态及总量分布相近，基因数配色、聚类数和局部边界有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q099/pred_results/spatial_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q099/pred_results/spatial_pred.png" alt="第 99 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scanpy_spatial_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scanpy_spatial_gold.png" alt="第 99 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q099/pred_spatial.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/scanpy_spatial_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 144 条运行事件</small></div></details>
+<details data-tags="all pass visual" id="q100"><summary><b>100</b><em class="pass">通过</em><small>视觉补评　80.00</small><span>spatial_2</span></summary>
+<p><b>图表均分 80.00</b>　 三轮得分为 80、83、77。组织轮廓和三张空间分布图相近，点的透明度、簇数及配色有差异。</p><div class="pair">
+<figure><figcaption>DSH 输出</figcaption><a href="../q100/pred_results/spatial_2_pred.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../q100/pred_results/spatial_2_pred.png" alt="第 100 题图表 · DSH 输出"></a></figure>
+<figure><figcaption>参考图</figcaption><a href="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scanpy_spatial_2_gold.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../../ScienceAgentBench/benchmark/eval_programs/gold_results/scanpy_spatial_2_gold.png" alt="第 100 题图表 · 参考图"></a></figure>
+</div>
+<div class="links"><a href="../q100/pred_spatial_2.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/scanpy_spatial_2_eval.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 134 条运行事件</small></div></details>
+<details data-tags="all pass" id="q101"><summary><b>101</b><em class="pass">通过</em><small>自动评分</small><span>experimental_band_gap_prediction</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>MAE: 0.37668026512197816</code></p>
+<div class="links"><a href="../q101/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q101/pred_experimental_band_gap_prediction.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_experimental_band_gap_prediction.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 144 条运行事件</small></div></details>
+<details data-tags="all pass" id="q102"><summary><b>102</b><em class="pass">通过</em><small>自动评分</small><span>refractive_index_prediction</span></summary>
+<p>原评分脚本判定通过。</p>
+<p class="note">评分脚本返回 <code>MAE: 0.6931897537197079</code></p>
+<div class="links"><a href="../q102/.dsh/score.json" target="_blank" rel="noopener">评分结果</a><a href="../q102/pred_refractive_index_prediction.py" target="_blank" rel="noopener">提交程序</a><a href="../../../ScienceAgentBench/benchmark/eval_programs/eval_refractive_index_prediction.py" target="_blank" rel="noopener">评分脚本</a><small>已核对 149 条运行事件</small></div></details>
+</main><p id="empty" hidden>没有匹配的题目。</p><footer>本地报告直接引用本机的程序、图表和评分文件。请保留原目录结构。</footer>
+<script>
+const buttons = document.querySelectorAll('nav button'), list = document.querySelectorAll('details'), search = document.querySelector('input')
+let key = 'all'
+function filter() {
+ const term = search.value.trim().toLowerCase()
+ let visible = 0
+ for(const d of list) {
+  const found = /^\d+$/.test(term) ? Number(d.id.slice(1)) === Number(term) : d.querySelector('summary span').textContent.toLowerCase().includes(term)
+  d.hidden = !(d.dataset.tags.split(' ').includes(key) && found)
+  if(!d.hidden) visible++
+ }
+ document.getElementById('empty').hidden = visible > 0
+}
+for (const b of buttons) b.onclick = () => {
+ key = b.dataset.key
+ for(const t of buttons)t.setAttribute('aria-pressed',String(t === b))
+ filter()
+}
+search.oninput=filter
+</script></body></html>

@@ -1,0 +1,12 @@
+Condition  ECG_Rate_Mean  RSP_Rate_Mean  EDA_Peak_Amplitude
+ Negative      -2.797939      -0.537286            2.003728
+  Neutral      -3.347545      -0.070103            0.874526
+  Neutral       1.731529      -0.927802            0.026650
+ Negative      -2.671246       0.680373            1.059617
+
+Saved results to: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q029\.dsh\eval-v9g20wiy\pred_results\bio_eventrelated_100hz_analysis_pred.csv
+{
+  "instance_id": 29,
+  "success": 0,
+  "detail": "13 / 16"
+}

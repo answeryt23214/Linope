@@ -1,0 +1,35 @@
+{
+  "instance_id": 59,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 26",
+    "[FINAL SCORE]: 24",
+    "[FINAL SCORE]: 22"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "参考列为 PartNeg 等规则与 MFA，预测行是认知模型与 MFA，热图中高亮分布无法通过转置对应。",
+  "figures": [
+    {
+      "expected": "pred_results/nvc_heatmap.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q059\\pred_results\\nvc_heatmap.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\nvc_heatmap_gold.png",
+      "samples": [
+        26,
+        24,
+        22
+      ],
+      "score": 24.0,
+      "pred_sha256": "be03ae722afd86ec9cbf7f45ce82400a5dab8d827ee50a314fb8996b51e2bdf6",
+      "ref_sha256": "d6eb8bf5431fb0a44a2b948056e58fd70c9cc19c0a01eb655c5302c9378b80ae"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    26,
+    24,
+    22
+  ],
+  "score": 24.0
+}

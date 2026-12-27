@@ -1,0 +1,5 @@
+error: corrupt patch at line 25
+error: corrupt patch at line 25
+patching file lib/ansible/executor/play_iterator.py
+patch: **** malformed patch at line 25: @@ -587,4 +605,4 @@
+

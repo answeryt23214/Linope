@@ -1,0 +1,14 @@
+Matplotlib created a temporary cache directory at C:\Users\86182\AppData\Local\Temp\matplotlib-yz9abluh because there was an issue with resolving the home directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Dataset : C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q029\.linope\eval-l3ryg0n2\benchmark\datasets\biosignals\bio_eventrelated_100hz.csv
+Backend : NeuroKit2 0.3.0
+Saved   : C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q029\.linope\eval-l3ryg0n2\pred_results\bio_eventrelated_100hz_analysis_pred.csv
+Condition  ECG_Rate_Mean  RSP_Rate_Mean  EDA_Peak_Amplitude
+ Negative      -2.797939      -0.537286            2.003728
+  Neutral      -3.347545      -0.070103            0.874526
+  Neutral       1.731529      -0.927802            0.026650
+ Negative      -2.671246       0.680373            1.059617
+{
+  "instance_id": 29,
+  "success": 0,
+  "detail": "13 / 16"
+}

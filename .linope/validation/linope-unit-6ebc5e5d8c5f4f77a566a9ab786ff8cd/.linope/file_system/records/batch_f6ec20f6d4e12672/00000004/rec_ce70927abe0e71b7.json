@@ -1,0 +1,37 @@
+{
+  "id": "rec_ce70927abe0e71b7",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_cc39e792d2b618a6",
+    "params": null,
+    "result": "keep",
+    "kernel_epoch": "86ee7781bc688e3ffed5bea77d3ead76",
+    "pid": 3,
+    "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-3",
+    "task_id": "3",
+    "request_id": "req_cc39e792d2b618a6",
+    "producer": {
+      "kind": "plugin",
+      "capability": "tools.bash_persistent",
+      "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-3",
+      "pid": 3,
+      "request_id": "req_cc39e792d2b618a6",
+      "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+      "policy": "allow"
+    },
+    "revision": "cefbdf2be527658f63a1e7956617af922e360c26"
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "tools.bash_persistent",
+    "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-3",
+    "pid": 3,
+    "request_id": "req_cc39e792d2b618a6",
+    "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+  "relative": "batch_f6ec20f6d4e12672/00000004/rec_ce70927abe0e71b7.json"
+}

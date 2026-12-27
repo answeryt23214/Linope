@@ -1,0 +1,97 @@
+diff --git a/lib/ansible/cli/doc.py b/lib/ansible/cli/doc.py
+index f7e9a15806..98c524da35 100755
+--- a/lib/ansible/cli/doc.py
++++ b/lib/ansible/cli/doc.py
+@@ -114,6 +114,35 @@ class RoleMixin(object):
+         except (IOError, OSError) as e:
+             raise AnsibleParserError("An error occurred while trying to read the file '%s': %s" % (path, to_native(e)), orig_exc=e)
+ 
++    def _load_meta(self, role_name, collection_path=None, role_path=None):
++        """Load the role metadata from the source file.
++
++        :param str role_name: The name of the role for which we want to load metadata.
++        :param str collection_path: Path to the collection containing the role. This
++            will be None for standard roles.
++        :param str role_path: Path to the standard role. This will be None for
++            collection roles.
++
++        :returns: A dict of role metadata. Empty dict is returned if there is no data.
++        """
++        if collection_path:
++            meta_path = os.path.join(collection_path, 'roles', role_name, 'meta')
++        elif role_path:
++            meta_path = os.path.join(role_path, 'meta')
++        else:
++            raise AnsibleError("A path is required to load metadata for role '%s'" % role_name)
++
++        for metafile in ['main' + e for e in C.YAML_FILENAME_EXTENSIONS]:
++            full_path = os.path.join(meta_path, metafile)
++            if os.path.exists(full_path):
++                try:
++                    with open(full_path, 'r') as f:
++                        data = from_yaml(f.read(), file_name=full_path)
++                    return data if isinstance(data, dict) else {}
++                except (IOError, OSError) as e:
++                    raise AnsibleParserError("An error occurred while trying to read the file '%s': %s" % (full_path, to_native(e)), orig_exc=e)
++        return {}
++
+     def _find_all_normal_roles(self, role_paths, name_filters=None):
+         """Find all non-collection roles that have an argument spec file.
+ 
+@@ -190,7 +219,7 @@ class RoleMixin(object):
+                             break
+         return found
+ 
+-    def _build_summary(self, role, collection, argspec):
++    def _build_summary(self, role, collection, meta, argspec):
+         """Build a summary dict for a role.
+ 
+         Returns a simplified role arg spec containing only the role entry points and their
+@@ -198,6 +227,7 @@ class RoleMixin(object):
+ 
+         :param role: The simple role name.
+         :param collection: The collection containing the role (None or empty string if N/A).
++        :param meta: Dict of role metadata, or None.
+         :param argspec: The complete role argspec data dict.
+ 
+         :returns: A tuple with the FQCN role name and a summary dict.
+@@ -208,6 +238,10 @@ class RoleMixin(object):
+             fqcn = role
+         summary = {}
+         summary['collection'] = collection
++        galaxy_info = (meta or {}).get('galaxy_info') or {}
++        if not isinstance(galaxy_info, dict):
++            galaxy_info = {}
++        summary['description'] = galaxy_info.get('description') or 'UNDOCUMENTED'
+         summary['entry_points'] = {}
+         for ep in argspec.keys():
+             entry_spec = argspec[ep] or {}
+@@ -277,7 +311,8 @@ class RoleMixin(object):
+         for role, role_path in roles:
+             try:
+                 argspec = self._load_argspec(role, role_path=role_path)
+-                fqcn, summary = self._build_summary(role, '', argspec)
++                meta = self._load_meta(role, role_path=role_path)
++                fqcn, summary = self._build_summary(role, '', meta, argspec)
+                 result[fqcn] = summary
+             except Exception as e:
+                 if fail_on_errors:
+@@ -289,7 +324,8 @@ class RoleMixin(object):
+         for role, collection, collection_path in collroles:
+             try:
+                 argspec = self._load_argspec(role, collection_path=collection_path)
+-                fqcn, summary = self._build_summary(role, collection, argspec)
++                meta = self._load_meta(role, collection_path=collection_path)
++                fqcn, summary = self._build_summary(role, collection, meta, argspec)
+                 result[fqcn] = summary
+             except Exception as e:
+                 if fail_on_errors:
+@@ -422,7 +458,7 @@ class DocCLI(CLI, RoleMixin):
+     def tty_ify(cls, text):
+ 
+         # general formatting
+-        t = cls._ITALIC.sub(r"`\1'", text)    # I(word) => `word'
++        t = cls._ITALIC.sub(r"`\1`", text)    # I(word) => `word`
+         t = cls._BOLD.sub(r"*\1*", t)         # B(word) => *word*
+         t = cls._MODULE.sub("[" + r"\1" + "]", t)       # M(word) => [word]
+         t = cls._URL.sub(r"\1", t)                      # U(word) => word

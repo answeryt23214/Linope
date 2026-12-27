@@ -1,0 +1,7 @@
+{"at":1797932871455,"workspace":"C:\\Users\\86182\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4295b2a0-3434-4f4c-82dd-577b95daba2b}\\Temp\\linope-qa-rEUg0U","epoch":"9acd587d7295f9de51482f0669e9c7f9","cores":1,"configured":false,"jobs":[{"name":"A","pid":1,"id":"56245b1d-c0b8-43f2-80e1-8544c1d88510","task":"instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan"},{"name":"B","pid":2,"id":"1a55ee8c-68dc-4d79-93e2-d99387289707","task":"instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e"}]}
+{"at":1797932871457,"name":"A","t":0.09949999999844295}
+{"at":1797932872410,"name":"A","error":"Error: model_not_configured: model use <card>"}
+{"at":1797932872471,"name":"B","t":1013.8058999999994}
+{"at":1797932873446,"name":"B","error":"Error: model_not_configured: model use <card>"}
+{"at":1797932873461,"e":{"data":{"error":"model_not_configured: model use <card>"},"instance_id":"kernel","kind":"command.failed","pid":null,"request_id":"56245b1d-c0b8-43f2-80e1-8544c1d88510","seq":8,"task_id":""}}
+{"at":1797932873462,"e":{"data":{"error":"model_not_configured: model use <card>"},"instance_id":"kernel","kind":"command.failed","pid":null,"request_id":"1a55ee8c-68dc-4d79-93e2-d99387289707","seq":9,"task_id":""}}

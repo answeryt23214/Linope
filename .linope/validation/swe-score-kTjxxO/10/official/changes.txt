@@ -1,0 +1,2 @@
+ .../views/rooms/wysiwyg_composer/hooks/useSelection.ts        | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)

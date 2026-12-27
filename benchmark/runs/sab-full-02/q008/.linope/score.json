@@ -1,0 +1,35 @@
+{
+  "instance_id": 8,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 35",
+    "[FINAL SCORE]: 36",
+    "[FINAL SCORE]: 33"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "准确率约 0.84–0.93，参考约 0.61–0.68，最优区间和曲线形态也不同。",
+  "figures": [
+    {
+      "expected": "pred_results/dkpes_feature_selection_analysis_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q008\\pred_results\\dkpes_feature_selection_analysis_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dkpes_feature_selection_analysis_gold.png",
+      "samples": [
+        35,
+        36,
+        33
+      ],
+      "score": 34.666666666666664,
+      "pred_sha256": "7b7367f2955965ec6a019cdc79a642ae05e0abbc2432b7f111a79fcf9d8f252f",
+      "ref_sha256": "348e1488f3a246f8353e93d5db48c1c15d5d0b8f5243ae5a5737475776b722df"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    35,
+    36,
+    33
+  ],
+  "score": 34.666666666666664
+}

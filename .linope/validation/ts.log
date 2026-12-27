@@ -1,0 +1,204 @@
+
+> linope@0.1.2 test:capability
+> npm test --prefix capability
+
+
+> @linope/capability@0.1.2 test
+> npm run build && node scripts/test.mjs
+
+
+> @linope/capability@0.1.2 build
+> node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-resources.mjs && node scripts/pack-lp.mjs
+
+Published 38 LP plugins into C:\Users\86182\Desktop\Linope\plugins
+context_scheduler.linope_scheduler dca398aa4a6e
+model.anthropic_model 3eb26feae153
+model.gemini_model 358f08a46dc2
+model.openai_chat_model 394acb91047b
+model.openai_response_model be2c1645132e
+sandbox.policy 09e7168037e5
+tools.run_code c39f4634fba3
+tools.edit 03b69357fc7e
+tools.file_ops 7e2d1b7c2a9b
+tools.glob 89159e6f7d35
+tools.grep 630f18513306
+tools.list_dir ff465df79f8c
+tools.read 1b06c7a7d3ed
+tools.read_image 6dd78d964b17
+tools.str_replace_editor 71045c7e5eb7
+tools.write af55764f2768
+tools.ask_user 57197f65a537
+tools.bash ba618e376b46
+tools.bash_persistent 0745c6b42133
+tools.pwsh 5db9376ed090
+terminal.service f309e94ad046
+tools.terminal_close_session d9f52db5d4e6
+tools.terminal_desktop 7449ceb410c0
+tools.terminal_list 8d8160d0ef63
+tools.terminal_open 4f249bfdffbb
+tools.terminal_read_session 39ff97bcbc66
+tools.terminal_send 186c6318480a
+tools.terminal_signal 7e3da398f638
+tools.brave_free 09ec09a6af6a
+tools.ddgs 69d3ae9b84ed
+tools.deepseek 6fcc1e82a736
+tools.exa 9a3e588cf7de
+tools.firecrawl def20641e9b0
+tools.keenable 1f9ac316116b
+tools.parallel c301f887816f
+tools.searxng 3a65dbc697bb
+tools.tavily 0653a7aeeb18
+tools.mcp_tool_manager 24dcdc490e3d
+✔ sliding boundary keeps complete causal tool groups and user/assistant pairs (10.8486ms)
+✔ head protection decays only for a previous/bounded-head handoff (3.7759ms)
+✔ blank user echoes exclude media and summary rows and require a following assistant (1.7216ms)
+✔ tail budget retains progress and aligns forward after head floor (1.0546ms)
+✔ tool pairs, duplicate outputs, JSON truncation and media stripping preserve input objects (3.2818ms)
+✔ prune gate requires measurable reclaim and deterministic passes validate results (1.0907ms)
+✔ skill markers retain recent and user-mentioned skills and survive demotion (1.1624ms)
+✔ summary input and output budgets are bounded at edges (127.5971ms)
+✔ handoff normalization, assembly and rehydration keep live tail content (1.6993ms)
+✔ zero-user summaries reject invented attribution and model failures return explicit records (1.1832ms)
+✔ summary prompts quote provider context as data and ground the latest real ask (2.0132ms)
+✔ context retains older repeated questions and normalizes model history (3.5058ms)
+✔ context preserves tool correlation and image content (1.5124ms)
+✔ native task and unlinked artifact rows remain usable context (0.433ms)
+✔ both aliases only read the requested range and return inert messages (244.1509ms)
+✔ explicit messages bypass memory, preserve input and do not trigger a command (0.8997ms)
+✔ request disclosure intersects live tools and does not survive exit or disabling (1.5871ms)
+✔ same input in parallel can have different ranges and disclosure sets (0.8503ms)
+✔ legacy actions, invalid fields and cancelled reads fail explicitly (1.4604ms)
+✔ a request cannot replace the selector supplied at delivery (0.3654ms)
+✔ both process declarations request memory read and append (2.2129ms)
+✔ model inputs separate trusted command descriptions from history and LP arguments (2.3728ms)
+✔ temporary files are ignored and a large message round-trips (39.9787ms)
+✔ duplicate request files keep both payloads until the kernel dedupes (27.0075ms)
+✔ consuming a queue copy leaves the canonical record (26.6317ms)
+✔ a busy serial call fails instead of waiting (0.4268ms)
+✔ diagnostic delivery failures stay counted and do not throw (0.7046ms)
+✔ openai_chat request translates roles, tool calls and tool results (3.3272ms)
+✔ openai_response request translates roles, tool calls and tool results (0.7137ms)
+✔ anthropic request translates roles, tool calls and tool results (0.5959ms)
+✔ gemini request translates roles, tool calls and tool results (0.6825ms)
+✔ provider parsing preserves reasoning, tool ids, usage and finish boundaries (2.9727ms)
+✔ card declarations validate changes and keep permission outside provider request (223.1667ms)
+✔ rough token estimators count ASCII, CJK, images and tool schemas (2.425ms)
+✔ context error max_model_len is 65536 (0.6378ms)
+✔ context error Maximum model length is 131072 (0.3985ms)
+✔ context error context window: 262144 (0.6206ms)
+✔ context error Request exceeds 128000 token context (0.4697ms)
+✔ context error context window: 512 (0.3477ms)
+✔ output budget 4096 (0.4953ms)
+✔ output budget 2048 (0.2839ms)
+✔ output budget 1024 (0.3751ms)
+✔ output budget 3000 (0.3387ms)
+✔ model context matching prefers longest key and probe tiers decrease strictly (1.06ms)
+✔ native output becomes one RPC and bare command text is not a call (1.7203ms)
+✔ tool JSON fragments assemble and incomplete calls are discarded (4.6119ms)
+✔ credentials are explicit and UNSET parameters are omitted (2.5052ms)
+✔ real HTTP SSE reader handles split bytes and emits deltas without a paid API (117.2133ms)
+✔ file mode narrows operations and keeps the workspace root (220.8799ms)
+✔ an administrative ceiling removes operations and roots outside it (0.7588ms)
+✔ plugin denials travel with the same policy and do not widen operations (0.4656ms)
+✔ reviews reject unknown modes and keep empty operations and roots empty (0.607ms)
+✔ a fresh review narrows targets and compares complete path components (0.8274ms)
+✔ commands in history, partial answers, explanations and multi-command replies stay inert (1.8987ms)
+✔ Windows command quoting "" (1.6485ms)
+✔ Windows command quoting "a" (0.3537ms)
+✔ Windows command quoting "a b" (0.2522ms)
+✔ Windows command quoting "a\"b" (0.2061ms)
+✔ Windows command quoting "a\\b" (0.2628ms)
+✔ Windows command quoting "a b\\" (0.2128ms)
+✔ Windows SID identities are stable, distinct, byte-sensitive and domain-separated (1.9652ms)
+✔ canonical roots and private temp boundaries preserve path identity (40.1583ms)
+✔ host scope preserves cwd as a hint and workspace scope enforces roots and secrets (232.864ms)
+✔ sandbox vocabulary and unavailable errors fail closed (1.6315ms)
+✔ platform profiles, explicit runner contract and host execution (7.3157ms)
+✔ policy precedence is per-call approval then session event then deployment default (3.5866ms)
+✔ escalation asks only for a wider mode, and all unavailable/denial outcomes fail (1.1636ms)
+✖ Windows restricted-token process denies read-only writes and confines workspace writes (1655.2005ms)
+✔ LP capability registry retains public names and schemas (3703.2045ms)
+✔ published entry executes file and TS tools with PATH empty and no Python discovery (1269.9845ms)
+✔ TS code calls explicit tools, emits output and returns JSON (225.1477ms)
+✔ VM timeout terminates infinite code and the next execution still works (359.5108ms)
+✔ cancellation reaches an awaited host tool (208.7473ms)
+✖ file read/write/edit, hidden glob, blocked paths, permissions and directory escape (261.3828ms)
+✔ consolidated file tools preserve read budgets, dedup, stale warnings and unavailable patch mode (340.6827ms)
+✔ PTY open/send/read/close uses only the owning service (1847.2935ms)
+✔ terminal and shell report missing dependencies and unsupported backends (1.1783ms)
+✖ commands time out, cancel, and PowerShell output remains available (45012.4425ms)
+✔ search validates keys, empty and oversized queries before HTTP (2.8232ms)
+✔ DeepSeek and Keenable requests/results and HTTP failure use local replacement (69.1794ms)
+✔ DuckDuckGo HTML and all provider normalization retain standard result fields (11.5315ms)
+✔ official MCP client initializes, paginates tools, calls tool and reports down hub (158.7385ms)
+✔ Node Dockerfile, stable content hash, build context and package validation (25.644ms)
+✔ Docker CLI builds once, owns lifecycle and copies bytes without daemon (92.7604ms)
+✔ failed Docker builds include diagnostics; cache hits avoid build (15.6534ms)
+✔ Docker exec preserves timeout results and legacy workdir alias (0.9304ms)
+ℹ tests 86
+ℹ suites 0
+ℹ pass 83
+ℹ fail 2
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 392092.7198
+
+✖ failing tests:
+
+test at dist\sandbox\tests\windows-native.test.js:7:1
+✖ Windows restricted-token process denies read-only writes and confines workspace writes (1655.2005ms)
+  AssertionError [ERR_ASSERTION]: node:fs:2415
+      return binding.writeFileUtf8(
+                     ^
+  
+  Error: EPERM: operation not permitted, open 'C:\Users\86182\Desktop\Linope\kernel\target\tmp\linope-acl-native-EAxWbo\workspace\allowed.txt'
+      at Object.writeFileSync (node:fs:2415:20)
+      at [eval]:1:27
+      at runScriptInThisContext (node:internal/vm:219:10)
+      at node:internal/process/execution:451:12
+      at [eval]-wrapper:6:24
+      at runScriptInContext (node:internal/process/execution:449:60)
+      at evalFunction (node:internal/process/execution:283:30)
+      at evalTypeScript (node:internal/process/execution:295:3)
+      at node:internal/main/eval_string:71:3 {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'open',
+    path: 'C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-acl-native-EAxWbo\\workspace\\allowed.txt'
+  }
+  
+  Node.js v24.12.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/86182/Desktop/Linope/capability/dist/sandbox/tests/windows-native.test.js:36:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at dist\tools\agent_tools\file_tools\tests\files.test.js:8:1
+✖ file read/write/edit, hidden glob, blocked paths, permissions and directory escape (261.3828ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\86182\Desktop\Linope\kernel\target\tmp' -> 'C:\Users\86182\Desktop\Linope\kernel\target\tmp\linope-files-gZPLuc\escape'
+      at async symlink (node:internal/fs/promises:1009:10)
+      at async TestContext.<anonymous> (file:///C:/Users/86182/Desktop/Linope/capability/dist/tools/agent_tools/file_tools/tests/files.test.js:50:9)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp',
+    dest: 'C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-files-gZPLuc\\escape'
+  }
+
+test at dist\tools\agent_tools\terminal_tools\tests\terminal.test.js:45:1
+✖ commands time out, cancel, and PowerShell output remains available (45012.4425ms)
+  'test timed out after 45000ms'

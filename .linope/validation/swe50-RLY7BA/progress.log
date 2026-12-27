@@ -1,0 +1,13 @@
+2026-12-23T17:40:05.0381346+08:00 Q1 correct=True solveMs=34927 verifyMs=42043 elapsedMs=116403
+2026-12-23T17:40:49.4150624+08:00 Q2 correct= solveMs= verifyMs= elapsedMs=44214
+2026-12-23T17:42:30.2463665+08:00 Q3 correct=True solveMs=28885 verifyMs=33305 elapsedMs=101017
+2026-12-23T17:49:46.8180363+08:00 Q4 correct=True solveMs=98462 verifyMs=279944 elapsedMs=436571
+2026-12-23T17:49:47.5826136+08:00 Q5 correct= solveMs= verifyMs= elapsedMs=747
+2026-12-23T17:54:37.0009556+08:00 Q6 correct=True solveMs=198547 verifyMs=51083 elapsedMs=289410
+2026-12-23T17:57:23.5136214+08:00 Q7 correct=True solveMs=70289 verifyMs=54543 elapsedMs=166488
+2026-12-23T17:57:29.0817500+08:00 Q8 correct= solveMs= verifyMs= elapsedMs=1324
+2026-12-23T17:58:24.3165105+08:00 Q9 correct= solveMs= verifyMs= elapsedMs=59289
+2026-12-23T18:00:56.2865814+08:00 Q10 correct= solveMs= verifyMs= elapsedMs=151972
+2026-12-23T18:03:10.4603382+08:00 Q11 correct= solveMs= verifyMs= elapsedMs=134179
+2026-12-23T18:05:34.5043026+08:00 Q12 correct= solveMs= verifyMs= elapsedMs=144060
+2026-12-23T18:09:48.6833101+08:00 Q13 correct=True solveMs=109445 verifyMs=37350 elapsedMs=254318

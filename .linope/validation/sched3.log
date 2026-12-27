@@ -1,0 +1,77 @@
+RUN memory backend local --path memory-store
+OK {"backend":"local","path":"memory-store"}
+RUN create from-command.txt
+OK {"path":"C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-e2e-P3DNu5\\from-command.txt"}
+RUN process start context_scheduler
+OK {"processes":[{"capability":"context_scheduler","instance_id":"17949d18b9470b1d6e4f7e27e8581484-2","pid":2}]}
+RUN load tool 2 with model
+RUN load tool 2 no model
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN process stop 2
+OK {"stopped":"17949d18b9470b1d6e4f7e27e8581484-2"}
+RUN load env test.env
+OK {"env_file":"C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-e2e-P3DNu5\\test.env"}
+RUN model use model.openai_chat_model --change base_url=http://127.0.0.1:58570
+OK {"capability":"model.openai_chat_model","card":"openai_chat_model","configured":true,"context_limit":1048576,"cores":1,"model":"deepseek-flash","provider":"open
+RUN model run -- {"messages":[{"role":"user","content":"独立模型"}]}
+OK {"blocks":[{"text":"你好，Linope","type":"text"}],"finish_reason":"stop","rpc":{"jsonrpc":"2.0","result":{"content":"你好，Linope","role":"assistant"}},"type":"model_
+RUN process start tools.list_dir
+OK {"processes":[{"capability":"tools.list_dir","instance_id":"17949d18b9470b1d6e4f7e27e8581484-4","pid":4}]}
+RUN load tool 4 -- {"path":"."}
+OK "{\"success\":true,\"path\":\".\",\"entries\":[{\"name\":\"from-command.txt\"},{\"name\":\"hello.txt\"},{\"name\":\"memory-store\"},{\"name\":\"test.env\"}]}"
+RUN load tool 4 forever --
+RUN process stop 4
+OK {"stopped":"17949d18b9470b1d6e4f7e27e8581484-4"}
+RUN process start context_scheduler.linope_scheduler
+OK {"processes":[{"capability":"context_scheduler.linope_scheduler","instance_id":"17949d18b9470b1d6e4f7e27e8581484-5","pid":5}]}
+RUN process start context_scheduler
+OK {"processes":[{"capability":"context_scheduler","instance_id":"17949d18b9470b1d6e4f7e27e8581484-6","pid":6}]}
+RUN load tool 5 for 30m
+OK {"loaded":true,"name":"rules.md","pid":5,"until":"2026-12-21T13:29:10.433274900+00:00"}
+RUN load tool 5 forever --
+OK {"loaded":true,"name":"rules.md","pid":5,"until":""}
+RUN load tool 5 -- {"question":"process start tools.read","extra_prompt":"THIS_QUERY_ONLY"}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 5 -- load tool 999 -- {}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 5 -- {"operation":"advance"}
+RUN load tool 6 for 30m
+OK {"loaded":true,"name":"rules.md","pid":6,"until":"2026-12-21T13:29:25.835266100+00:00"}
+RUN load tool 6 forever --
+OK {"loaded":true,"name":"rules.md","pid":6,"until":""}
+RUN load tool 6 -- {"question":"process start tools.read","extra_prompt":"THIS_QUERY_ONLY"}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 6 -- load tool 999 -- {}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 6 -- {"operation":"advance"}
+RUN process start tools.read
+OK {"processes":[{"capability":"tools.read","instance_id":"17949d18b9470b1d6e4f7e27e8581484-7","pid":7}]}
+RUN load tool 5 -- {"question":"Read","disclosed":["tools.read"],"catalog":[{"id":"tools.read"},{"id":"tools.write"}]}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN process stop 7
+OK {"stopped":"17949d18b9470b1d6e4f7e27e8581484-7"}
+RUN load tool 5 -- {"question":"Read","disclosed":["tools.read"],"catalog":[{"id":"tools.read"},{"id":"tools.write"}]}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 5 with model
+RUN model run -- native-only
+OK {"blocks":[{"arguments":{},"id":"only","index":0,"name":"process_list","type":"tool-call"}],"finish_reason":"tool_calls","rpc":{"jsonrpc":"2.0","method":"resour
+RUN load tool 5 with model
+OK {"blocks":[{"text":"你好，Linope","type":"text"}],"finish_reason":"stop","rpc":{"jsonrpc":"2.0","result":{"content":"你好，Linope","role":"assistant"}},"tool_results"
+RUN load tool 5 with model
+OK {"tool_results":[{"result":"{\"success\":true,\"path\":\"hello.txt\",\"content\":\"     1|Linope proof\",\"lineCount\":1,\"returned\":1}","tool_call_id":"silent
+RUN process stop 8
+OK {"stopped":"17949d18b9470b1d6e4f7e27e8581484-8"}
+RUN process start tools.ask_user
+OK {"processes":[{"capability":"tools.ask_user","instance_id":"17949d18b9470b1d6e4f7e27e8581484-9","pid":9}]}
+RUN load tool 9 -- {"questions":[{"id":"q","question":"选择测试答案"}]}
+OK "{\"success\":true,\"answers\":[\"完成\"]}"
+RUN process stop 9
+OK {"stopped":"17949d18b9470b1d6e4f7e27e8581484-9"}
+RUN create ../escaped.txt
+RUN process start tools.ask_user
+OK {"processes":[{"capability":"tools.ask_user","instance_id":"17949d18b9470b1d6e4f7e27e8581484-11","pid":11}]}
+RUN load tool 10 -- {}
+OK "{\"success\":true,\"path\":\"reports/a.md\",\"bytes\":12}"
+RUN process stop 1
+OK {"stopped":"17949d18b9470b1d6e4f7e27e8581484-1"}
+PASS shared kernel, commands, context queries, independent model and tool calls C:\Users\86182\Desktop\Linope\kernel\target\tmp\linope-e2e-P3DNu5

@@ -1,0 +1,55 @@
+{
+  index: 1,
+  instance_id: 'instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e',
+  base_commit: '61d17c95e573f91ab5c65d25218451e9afd07d77'
+}
+{
+  model: 'deepseek-flash',
+  workspace: 'C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-qa-4fkjhy'
+}
+{
+  index: 1,
+  instance_id: 'instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e',
+  repo: 'NodeBB/NodeBB',
+  correct: false,
+  prediction: '```diff\n' +
+    'diff --git a/src/controllers/admin/uploads.js b/src/controllers/admin/uploads.js\n' +
+    'index 7b8f0d0..0000000 100644\n' +
+    '--- a/src/controllers/admin/uploads.js\n' +
+    '+++ b/src/controllers/admin/uploads.js\n' +
+    '@@ -198,6 +198,10 @@ uploadsController.uploadFile = async function (req, res, next) {\n' +
+    ' \t}\n' +
+    ' \n' +
+    ' \ttry {\n' +
+    "+\t\tconst uploadPath = path.join(nconf.get('upload_path'), params.folder);\n" +
+    "+\t\tif (!uploadPath.startsWith(nconf.get('upload_path')) || !await file.exists(uploadPath)) {\n" +
+    "+\t\t\tthrow new Error('[[error:invalid-path]]');\n" +
+    '+\t\t}\n' +
+    ' \t\tconst data = await file.saveFileToLocal(uploadedFile.name, params.folder, uploadedFile.path);\n' +
+    ' \t\tres.json([{ url: data.url }]);\n' +
+    ' \t} catch (err) {\n' +
+    'diff --git a/src/file.js b/src/file.js\n' +
+    'index 6c2b2f0..0000000 100644\n' +
+    '--- a/src/file.js\n' +
+    '+++ b/src/file.js\n' +
+    '@@ -24,6 +24,11 @@ file.saveFileToLocal = async function (filename, folder, tempPath) {\n' +
+    " \tif (!uploadPath.startsWith(nconf.get('upload_path'))) {\n" +
+    " \t\tthrow new Error('[[error:invalid-path]]');\n" +
+    ' \t}\n' +
+    '+\tconst targetDir = path.dirname(uploadPath);\n' +
+    '+\tif (!await file.exists(targetDir)) {\n' +
+    "+\t\tthrow new Error('[[error:invalid-path]]');\n" +
+    '+\t}\n' +
+    '+\n' +
+    ' \n' +
+    ' \twinston.verbose(`Saving file ${filename} to : ${uploadPath}`);\n' +
+    ' \tawait mkdirp(path.dirname(uploadPath));\n' +
+    '```',
+  workspace: 'C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-qa-4fkjhy',
+  formatError: null,
+  elapsedMs: 347066
+}
+{
+  workspace: 'C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-qa-4fkjhy'
+}
+{ total: 1, failed: 1, passed: 0 }

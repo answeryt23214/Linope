@@ -1,0 +1,71 @@
+diff --git a/openlibrary/catalog/add_book/load_book.py b/openlibrary/catalog/add_book/load_book.py
+index d7de937c0..d4d0ab151 100644
+--- a/openlibrary/catalog/add_book/load_book.py
++++ b/openlibrary/catalog/add_book/load_book.py
+@@ -1,7 +1,58 @@
++import re
++
+ import web
+ from openlibrary.catalog.utils import flip_name, author_dates_match, key_int
+ 
+ 
++AUTHOR_HONORIFICS = {
++    'm.',
++    'mr',
++    'mr.',
++    'monsieur',
++    'doctor',
++    'dr',
++    'dr.',
++}
++
++AUTHOR_HONORIFIC_EXCEPTIONS = {
++    'dr. seuss',
++    'dr seuss',
++}
++
++# Keep aliases for callers/tests using the shorter lowercase names.
++author_honorifics = AUTHOR_HONORIFICS
++author_honorific_exceptions = AUTHOR_HONORIFIC_EXCEPTIONS
++
++_AUTHOR_HONORIFIC_RE = re.compile(
++    r'^(?:'
++    + '|'.join(
++        re.escape(h)
++        for h in sorted(AUTHOR_HONORIFICS, key=len, reverse=True)
++    )
++    + r')(?=\s|$)\s*',
++    re.IGNORECASE,
++)
++
++
++def remove_author_honorifics(author):
++    """
++    Strip a leading honorific from an author's name.
++
++    Exception names (for example, "Dr. Seuss") are returned unchanged.
++
++    :param dict author: Author import dict {"name": "Some One"}
++    :rtype: dict
++    """
++    result = author.copy()
++    name = author['name']
++    if name.lower() in AUTHOR_HONORIFIC_EXCEPTIONS:
++        return result
++    match = _AUTHOR_HONORIFIC_RE.match(name)
++    if match:
++        result['name'] = name[match.end():]
++    return result
++
++
+ def east_in_by_statement(rec, author):
+     """
+     Returns False if there is no by_statement in rec.
+@@ -156,6 +207,7 @@ def import_author(author, eastern=False):
+     :return: Open Library style Author representation, either existing with "key",
+              or new candidate without "key".
+     """
++    author = remove_author_honorifics(author)
+     if existing := find_entity(author):
+         assert existing.type.key == '/type/author'
+         for k in 'last_modified', 'id', 'revision', 'created':

@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-ec36d35b-60eb-40ae-b860-8a4bfe9c4589",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Completed the event-related biosignal analysis.\n\n**Outputs**\n- Standalone program: `pred_bio_eventrelated_analyze.py`\n- Results CSV: `pred_results/bio_eventrelated_100hz_analysis_pred.csv`\n\n**Detected events and conditions**\n- 4 events localized from `Photosensor`: onset samples `1017, 4916, 9160, 12896`\n- Conditions: `Negative, Neutral, Neutral, Negative`\n\n**Saved results**\n\n| Condition | ECG_Rate_Mean | RSP_Rate_Mean | EDA_Peak_Amplitude |\n|---|---:|---:|---:|\n| Negative | -2.797939 | -0.537286 | 2.003728 |\n| Neutral | -3.347545 | -0.070103 | 0.874526 |\n| Neutral | 1.731529 | -0.927802 | 0.026650 |\n| Negative | -2.671246 | 0.680373 | 1.059617 |",
+  "instance_id": 29,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

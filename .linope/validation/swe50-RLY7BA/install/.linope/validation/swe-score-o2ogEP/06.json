@@ -1,0 +1,19 @@
+{
+  "index": 5,
+  "instance_id": "instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "base_commit": "375d3889de9f437bc120ade623c170198629375d",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 198547,
+  "patchSource": "workspace",
+  "patchBytes": 11769,
+  "final": "Implemented the Galaxy server configuration fixes:\n\n- Added `AnsibleRequiredOptionError` in `lib/ansible/errors/__init__.py` and raised it for missing required configuration options.\n- Added `GALAXY_SERVER_DEF` and `GALAXY_SERVER_ADDITIONAL` to `ansible.config.manager`.\n- Added `ConfigManager.load_galaxy_server_defs()` to register per-server options while skipping empty/falsy server entries.\n- Made Galaxy server timeout defaults resolve from `GALAXY_SERVER_TIMEOUT` with CLI and per-server precedence preserved.\n- Updated `ansible-galaxy` to use the shared server definitions and resolved server options.\n- Updated `ansible-config` to handle `AnsibleRequiredOptionError`.\n\nTests could not be executed because the available bash tooling is blocked by the host sandbox configuration."
+}

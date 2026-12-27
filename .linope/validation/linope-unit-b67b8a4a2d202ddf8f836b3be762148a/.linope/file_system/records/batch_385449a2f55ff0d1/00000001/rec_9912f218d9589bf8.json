@@ -1,0 +1,110 @@
+{
+  "id": "rec_9912f218d9589bf8",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "auto",
+    "method": "model.run",
+    "params": {
+      "messages": [
+        {
+          "content": "test",
+          "role": "user"
+        }
+      ],
+      "tools": [
+        {
+          "name": "bash",
+          "parameters": {
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "pid": {
+                "type": "integer"
+              },
+              "with_model": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "pid",
+              "with_model",
+              "command"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "name": "process_start",
+          "parameters": {
+            "properties": {
+              "capability": {
+                "enum": [
+                  "tools.bash",
+                  "tools.bash_persistent"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "process_show",
+          "parameters": {
+            "properties": {
+              "end": {
+                "type": "integer"
+              },
+              "offset": {
+                "type": "integer"
+              },
+              "pid": {
+                "type": "integer"
+              },
+              "selector": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "pid",
+              "selector"
+            ]
+          }
+        }
+      ]
+    },
+    "kernel_epoch": "51b13cfdbbea4e2c68b04ae92bef36d5",
+    "request_id": "auto",
+    "producer": {
+      "kind": "model",
+      "capability": "51b13cfdbbea4e2c68b04ae92bef36d5-5",
+      "instance_id": "51b13cfdbbea4e2c68b04ae92bef36d5-1",
+      "pid": 1,
+      "request_id": "auto",
+      "revision": "6a3c26ccf8326cdb6389b8115cb5f7bf6d39e4e8",
+      "policy": "allow"
+    },
+    "revision": "6a3c26ccf8326cdb6389b8115cb5f7bf6d39e4e8"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "51b13cfdbbea4e2c68b04ae92bef36d5-5",
+    "instance_id": "51b13cfdbbea4e2c68b04ae92bef36d5-1",
+    "pid": 1,
+    "request_id": "auto",
+    "revision": "6a3c26ccf8326cdb6389b8115cb5f7bf6d39e4e8",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "6a3c26ccf8326cdb6389b8115cb5f7bf6d39e4e8",
+  "relative": "batch_385449a2f55ff0d1/00000001/rec_9912f218d9589bf8.json"
+}

@@ -1,0 +1,46 @@
+{
+  "pid": 0,
+  "instance_id": "kernel",
+  "kernel_epoch": "2f6d16734fad70995ac41abf8ce6b8c8",
+  "task_ids": [
+    "0"
+  ],
+  "request_id": "retry",
+  "status": "completed",
+  "input": {
+    "method": "tool",
+    "options": {
+      "committed_history": false,
+      "context_limit": 0,
+      "selector": "",
+      "with_model": false
+    },
+    "params": "same",
+    "request_id": "retry",
+    "target": "2f6d16734fad70995ac41abf8ce6b8c8-1"
+  },
+  "reads": [],
+  "calls": [
+    {
+      "pid": 1,
+      "instance_id": "2f6d16734fad70995ac41abf8ce6b8c8-1",
+      "task_id": "1",
+      "request_id": "req_e54edb4d5d08e4f2"
+    }
+  ],
+  "output": {
+    "completed": true,
+    "request_id": "retry",
+    "result": "answer"
+  },
+  "started_at": "2026-12-23T17:00:36.498659+00:00",
+  "dispatched_at": "2026-12-23T17:00:36.499365+00:00",
+  "finished_at": "2026-12-23T17:00:36.597197+00:00",
+  "wait_ms": 0,
+  "rtt_ms": 97,
+  "duration_ms": 98,
+  "input_record_id": "rec_2eae6e3858fae94c",
+  "root_request_id": "retry",
+  "reply_status": "received",
+  "business_status": "ok"
+}

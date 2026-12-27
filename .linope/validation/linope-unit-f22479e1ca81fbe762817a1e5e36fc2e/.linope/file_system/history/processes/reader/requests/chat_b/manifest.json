@@ -1,0 +1,40 @@
+{
+  "business_status": "unknown",
+  "caller": null,
+  "calls": [],
+  "dispatched_at": null,
+  "duration_ms": 0,
+  "finished_at": "2026-12-23T17:00:31.434231+00:00",
+  "input": null,
+  "input_record_id": null,
+  "instance_id": "reader",
+  "kernel_epoch": "4483ee68c9507b498c3056a88caf4799",
+  "output": "ok",
+  "output_record_id": null,
+  "pid": 1,
+  "reads": [
+    {
+      "address": "message/0",
+      "content": "same text",
+      "instance_id": "reader",
+      "pid": 1,
+      "real_record_id": "message/0",
+      "request_id": "chat_b",
+      "resource_id": "chat_b",
+      "task_id": "task",
+      "version": 1
+    }
+  ],
+  "reply_status": "none",
+  "request_id": "chat_b",
+  "reused": false,
+  "root_request_id": "chat_b",
+  "rtt_ms": null,
+  "started_at": "2026-12-23T17:00:31.434214+00:00",
+  "status": "completed",
+  "task_ids": [
+    "task"
+  ],
+  "user_wait_ended": false,
+  "wait_ms": 0
+}

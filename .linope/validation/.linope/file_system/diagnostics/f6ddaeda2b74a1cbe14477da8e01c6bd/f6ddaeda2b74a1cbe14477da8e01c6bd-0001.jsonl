@@ -1,0 +1,5 @@
+{"epoch":"f6ddaeda2b74a1cbe14477da8e01c6bd","event":"kernel.started","level":"info","seq":1,"source":"kernel","time":"2026-12-23T12:01:11.376573+00:00"}
+{"capability":"context_scheduler.linope_scheduler","epoch":"f6ddaeda2b74a1cbe14477da8e01c6bd","event":"process.spawned","instance_id":"f6ddaeda2b74a1cbe14477da8e01c6bd-1","level":"info","seq":2,"source":"kernel","time":"2026-12-23T12:01:29.588809+00:00"}
+{"epoch":"f6ddaeda2b74a1cbe14477da8e01c6bd","event":"task.step","kind":"task.step","level":"debug","pc":"idle","pid":1,"seq":3,"source":"kernel","task_id":"1","time":"2026-12-23T12:01:29.772599+00:00"}
+{"capability":"context_scheduler.linope_scheduler","epoch":"f6ddaeda2b74a1cbe14477da8e01c6bd","event":"process.ready","instance_id":"f6ddaeda2b74a1cbe14477da8e01c6bd-1","level":"info","pid":1,"seq":4,"source":"kernel","time":"2026-12-23T12:01:29.784990+00:00"}
+{"epoch":"f6ddaeda2b74a1cbe14477da8e01c6bd","event":"kernel.stopped","level":"info","seq":5,"source":"kernel","time":"2026-12-23T12:02:03.983230+00:00"}

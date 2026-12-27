@@ -1,0 +1,35 @@
+{
+  "instance_id": 62,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 25",
+    "[FINAL SCORE]: 27",
+    "[FINAL SCORE]: 23"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "将总数与组成项重复堆叠，用次数代替比例，模型排序及各段占比不符。",
+  "figures": [
+    {
+      "expected": "pred_results/stackedbar_prediction.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q062\\pred_results\\stackedbar_prediction.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\stackedbar_prediction_gold.png",
+      "samples": [
+        25,
+        27,
+        23
+      ],
+      "score": 25.0,
+      "pred_sha256": "38f8267a6009271ba66a7756b91639cd611b404f0d2dc7784acc0b320102cb63",
+      "ref_sha256": "e6c6666f1b8b7fde39017ba0e19a60f00395eebc90b90097686ada3a9c6782b0"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    25,
+    27,
+    23
+  ],
+  "score": 25.0
+}

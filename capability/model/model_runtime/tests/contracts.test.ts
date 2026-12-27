@@ -157,11 +157,11 @@ test("card declarations validate changes and keep permission outside provider re
     ["temperature", "0.2"],
     ["stream", "false"],
     ["permission", "read-only"],
-    ["capabilities", "read,glob"],
+    ["capabilities", "read,find"],
   ]);
   assert.equal(cfg.model, "gpt-4o");
   assert.equal(cfg.call_params.temperature, 0.2);
-  assert.deepEqual(cfg.call_params.capabilities, ["read", "glob"]);
+  assert.deepEqual(cfg.call_params.capabilities, ["read", "find"]);
   await assert.rejects(
     declaration_from_card("model.openai_chat_model", card, [["unknown", "x"]]),
   );
@@ -242,5 +242,81 @@ test("model context matching prefers longest key and probe tiers decrease strict
     !is_output_cap_error(
       "max_tokens is invalid because the prompt is too long",
     ),
+  );
+});
+
+test("the chat provider preserves tool ids in a mixed continuation", () => {
+  const names = ["process_list", "read", "write"];
+  const calls = names.map((name, i) => ({
+    id: "id" + i,
+    type: "function",
+    function: {
+      name,
+      arguments: JSON.stringify(i ? { pid: i, with_model: i === 1 } : {}),
+    },
+  }));
+  const messages = [
+    { role: "user", content: "test" },
+    { role: "assistant", content: "", tool_calls: calls },
+    ...calls.map((c, i) => ({
+      role: "tool",
+      tool_call_id: c.id,
+      content: ["[]", "visible", "结果未回传"][i],
+    })),
+  ];
+  const { body } = request("openai_chat", {
+    api_key: "test",
+    model: "local",
+    messages,
+    parameters: {
+      tools: names.map((name) => ({
+        name,
+        description: name,
+        parameters: { type: "object" },
+      })),
+    },
+  });
+  const sent = body.messages as Record<string, unknown>[];
+  assert.deepEqual(
+    sent.slice(-3).map((m) => m.tool_call_id),
+    ["id0", "id1", "id2"],
+  );
+  assert.equal(sent.at(-1)?.content, "结果未回传");
+  assert.equal((body.tools as unknown[]).length, 3);
+});
+
+test("read_image sends image data only after the matching tool batch", () => {
+  const reply = JSON.stringify({
+    success: true,
+    mediaType: "image/png",
+    data: "YWJj",
+    width: 1,
+  });
+  const messages = [
+    {
+      role: "model_msg",
+      content: [
+        { type: "tool-call", name: "read_image", id: "a", arguments: {} },
+        { type: "tool-call", name: "read", id: "b", arguments: {} },
+      ],
+    },
+    { role: "tool_msg", tool_call_id: "a", content: reply },
+    { role: "tool_msg", tool_call_id: "b", content: reply },
+  ];
+  const send = (m: unknown[]) =>
+    request("openai_chat", { model: "local", api_key: "test", messages: m })
+      .body.messages as Record<string, unknown>[];
+  const sent = send(messages);
+  assert.deepEqual(
+    sent.map((m) => m.role),
+    ["assistant", "tool", "tool", "user"],
+  );
+  assert.equal(JSON.parse(String(sent[1].content)).data, undefined);
+  assert.equal(sent[2].content, reply);
+  assert.match(JSON.stringify(sent[3].content), /data:image\/png;base64,YWJj/);
+  assert.equal(
+    send([messages[0], { ...messages[1], content: "结果未回传" }, messages[2]])
+      .length,
+    3,
   );
 });

@@ -1,0 +1,34 @@
+{
+  "id": "rec_d10e579749f584e1",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "auto",
+    "method": "model.run",
+    "params": {
+      "body_ref": "ff2c9d3e81c3cb21d162ea4cc45d8ee08ccb6c04c13546ea9d78238d23e4dce0"
+    },
+    "kernel_epoch": "e17c0be9a3cdd311474b7d6ac0d77471",
+    "request_id": "auto",
+    "producer": {
+      "kind": "model",
+      "capability": "e17c0be9a3cdd311474b7d6ac0d77471-5",
+      "instance_id": "e17c0be9a3cdd311474b7d6ac0d77471-1",
+      "pid": 1,
+      "request_id": "auto",
+      "policy": "allow"
+    },
+    "body_ref": "ff2c9d3e81c3cb21d162ea4cc45d8ee08ccb6c04c13546ea9d78238d23e4dce0"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "e17c0be9a3cdd311474b7d6ac0d77471-5",
+    "instance_id": "e17c0be9a3cdd311474b7d6ac0d77471-1",
+    "pid": 1,
+    "request_id": "auto",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_86f21dd73900a186/00000004/rec_d10e579749f584e1.json"
+}

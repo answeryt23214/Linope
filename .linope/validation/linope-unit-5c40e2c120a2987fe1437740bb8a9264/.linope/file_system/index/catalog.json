@@ -1,0 +1,98 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-5c40e2c120a2987fe1437740bb8a9264\\.linope/file_system\\index\\catalog.json",
+  "next_order": 3,
+  "requests": [
+    {
+      "pid": 1,
+      "instance_id": "e349585d9e36076e5cfc044cebe0aaf2-1",
+      "kernel_epoch": "e349585d9e36076e5cfc044cebe0aaf2",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_78021691934fad1d",
+      "status": "completed",
+      "archive": "pending",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "hold"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 2,
+      "started_at": "2026-12-23T17:00:34.914113+00:00",
+      "dispatched_at": "2026-12-23T17:00:34.914117+00:00",
+      "finished_at": "2026-12-23T17:00:34.914248+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 0,
+      "root_request_id": "hold",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "e349585d9e36076e5cfc044cebe0aaf2",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "hold",
+      "status": "completed",
+      "archive": "pending",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 1,
+          "instance_id": "e349585d9e36076e5cfc044cebe0aaf2-1",
+          "task_id": "1",
+          "request_id": "req_78021691934fad1d"
+        }
+      ],
+      "order": 3,
+      "started_at": "2026-12-23T17:00:34.913002+00:00",
+      "dispatched_at": "2026-12-23T17:00:34.914109+00:00",
+      "finished_at": "2026-12-23T17:00:34.914549+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 1,
+      "input_record_id": "rec_45c36f90bb2a7d1b",
+      "root_request_id": "hold",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_45c36f90bb2a7d1b",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "e349585d9e36076e5cfc044cebe0aaf2",
+      "request_id": "hold",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "",
+      "status": "pending",
+      "relative": "batch_5d9f811397b40a8f/00000000/rec_45c36f90bb2a7d1b.json",
+      "order": 1,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "serial",
+          "instance_id": "e349585d9e36076e5cfc044cebe0aaf2-1",
+          "pid": 1,
+          "request_id": "hold",
+          "policy": "allow"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "rec_d20124a9eb7cc743",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "params": null,
+    "error": {
+      "code": -32000,
+      "message": "Path outside the permitted workspace",
+      "data": {
+        "_links": {
+          "catalog": {
+            "method": "capability.list",
+            "params": {}
+          }
+        },
+        "message": "Path outside the permitted workspace"
+      }
+    },
+    "kernel_epoch": "6cfc6b59040d133120b57561ae5246a1",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "9cf531b9-3bde-4153-b09f-2b8f9d74080b",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "9cf531b9-3bde-4153-b09f-2b8f9d74080b",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "9cf531b9-3bde-4153-b09f-2b8f9d74080b",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/9cf531b9-3bde-4153-b09f-2b8f9d74080b/rec_d20124a9eb7cc743.json"
+}

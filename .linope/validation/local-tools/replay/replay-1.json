@@ -1,0 +1,179 @@
+{
+  "data": [
+    {
+      "round": 1,
+      "ms": 39,
+      "results": [
+        {
+          "name": "process_list",
+          "args": {},
+          "elapsedMs": 39,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "ms": 181,
+      "results": [
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.grep"
+          },
+          "elapsedMs": 161,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.read"
+          },
+          "elapsedMs": 161,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.glob"
+          },
+          "elapsedMs": 181,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "ms": 1644,
+      "results": [
+        {
+          "name": "grep",
+          "args": {
+            "include": "*.js",
+            "pattern": "invalid-path"
+          },
+          "elapsedMs": 748,
+          "expectedError": null,
+          "count": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "src/controllers/admin/uploads.js"
+          },
+          "elapsedMs": 101,
+          "expectedError": null,
+          "count": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "name": "grep",
+          "args": {
+            "include": "*.js",
+            "pattern": "uploadFile|uploadFiles|folder"
+          },
+          "elapsedMs": 1644,
+          "expectedError": null,
+          "count": 100,
+          "expected": 100,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "ms": 360,
+      "results": [
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/controllers/admin/uploads.js"
+          },
+          "elapsedMs": 124,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/file.js",
+            "limit": 140
+          },
+          "elapsedMs": 206,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "test/uploads.js",
+            "limit": 80,
+            "offset": 360
+          },
+          "elapsedMs": 278,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/middleware/assert.js",
+            "limit": 50,
+            "offset": 80
+          },
+          "elapsedMs": 360,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "ms": 797,
+      "results": [
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/routes/admin.js",
+            "limit": 40,
+            "offset": 75
+          },
+          "elapsedMs": 134,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "test/uploads.js",
+            "limit": 75,
+            "offset": 1
+          },
+          "elapsedMs": 207,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "grep",
+          "args": {
+            "include": "*.js",
+            "pattern": "saveFileToLocal\\("
+          },
+          "elapsedMs": 797,
+          "expectedError": null,
+          "count": 12,
+          "expected": 12,
+          "match": true
+        }
+      ]
+    }
+  ],
+  "total": 3021
+}

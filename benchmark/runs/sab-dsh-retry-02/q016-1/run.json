@@ -1,0 +1,35 @@
+{
+  "id": 16,
+  "attempt": 1,
+  "start": "2026-12-25T03:06:43.282150+08:00",
+  "program": "pred_compound_filter.py",
+  "sha256": "3bd19cd9865b597e19be7ad2b75bb8d194e61b992fd904ac73390667cc16bde7",
+  "answer_sha256": "17e37dd9498665748118d83af4002da0b72a9aa2abb036949448e616da9029a5",
+  "environment": {
+    "python": "3.13.2",
+    "packages": {
+      "rdkit": "2026.9.3",
+      "numpy": "2.2.6"
+    }
+  },
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-rdkit\\Scripts\\python.exe",
+  "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "settings": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "DGLBACKEND": "pytorch"
+  },
+  "eval_folder": "eval-retry1",
+  "log": "score-639337360025099392.log",
+  "evaluator": "antibioticsai_filter_eval.py",
+  "eval_script_sha256": "216935482b08427dc5c713f4c4b0a83f46eb637846c7f847cfab44cf270bf873",
+  "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff",
+  "pid": 54008,
+  "program_returncode": 0,
+  "program_s": 30.951,
+  "status": "scored",
+  "success": 1,
+  "end": "2026-12-25T03:07:14.822868+08:00",
+  "score_s": 31.541
+}

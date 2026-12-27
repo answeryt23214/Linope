@@ -12,6 +12,20 @@ pub fn class_of(kind: &str) -> Result<&'static str> {
         _ => Err(KernelError::value(format!("Unknown memory: {kind}"))),
     }
 }
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TraceMeta {
+    #[serde(default)]
+    pub pid: i64,
+    #[serde(default)]
+    pub instance_id: String,
+    #[serde(default)]
+    pub task_id: String,
+    #[serde(default)]
+    pub request_id: String,
+    #[serde(default)]
+    pub kernel_epoch: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MemoryRow {
     pub real: String,
@@ -27,13 +41,18 @@ pub struct MemoryRow {
     pub tokens: usize,
     #[serde(default = "one", skip_serializing)]
     pub version: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trace: Option<TraceMeta>,
 }
 fn one() -> u64 {
     1
 }
 impl MemoryRow {
     pub fn view(&self, address: &str, name: &str) -> Value {
-        let mut row = json!({"address":address,"real":self.real,"name":name,"kind":self.kind,"content":self.content,"time":self.time,"seq":self.seq});
+        let mut row = json!({"address":address,"real":self.real,"name":name,"kind":self.kind,"content":self.content,"time":self.time,"seq":self.seq,"version":self.version});
+        if let Some(t) = &self.trace {
+            row["turn_id"] = json!(t.request_id);
+        }
         if !self.state.is_empty() {
             row["state"] = json!(self.state);
         }

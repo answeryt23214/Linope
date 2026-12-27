@@ -1,0 +1,4 @@
+Checking patch lib/ansible/executor/play_iterator.py...
+Hunk #1 succeeded at 256 (offset -1 lines).
+Hunk #2 succeeded at 605 (offset -3 lines).
+Applied patch lib/ansible/executor/play_iterator.py cleanly.

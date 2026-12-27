@@ -1,0 +1,47 @@
+{
+  "business_status": "failed",
+  "caller": {
+    "instance_id": "kernel",
+    "pid": 0,
+    "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+    "task_id": "0"
+  },
+  "calls": [],
+  "dispatched_at": "2026-12-22T06:11:29.968765+00:00",
+  "duration_ms": 1741,
+  "finished_at": "2026-12-22T06:11:31.710682+00:00",
+  "input": {
+    "method": "tool",
+    "options": {
+      "committed_history": false,
+      "selector": "",
+      "with_model": false
+    },
+    "params": {
+      "file_path": "demo/check.js",
+      "new_string": "after",
+      "old_string": "before"
+    },
+    "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+    "target": "e0e4b080675f4d3906c86628b9feb01f-2"
+  },
+  "input_record_id": "rec_f5c25dead0ade7b2",
+  "instance_id": "e0e4b080675f4d3906c86628b9feb01f-2",
+  "kernel_epoch": "e0e4b080675f4d3906c86628b9feb01f",
+  "output": "{\"success\":false,\"error\":\"Kernel control data is not available through a workspace file grant\"}",
+  "output_record_id": "rec_0d1aa228f08b3f47",
+  "pid": 2,
+  "reads": [],
+  "reply_status": "received",
+  "request_id": "req_878f8bb86faa0a65",
+  "reused": false,
+  "root_request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+  "rtt_ms": 1741,
+  "started_at": "2026-12-22T06:11:29.968764+00:00",
+  "status": "completed",
+  "task_ids": [
+    "2"
+  ],
+  "user_wait_ended": false,
+  "wait_ms": 0
+}

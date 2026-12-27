@@ -1,0 +1,167 @@
+import { randomUUID } from "node:crypto";
+import { SandboxFileAccess } from "../sandbox/access.js";
+import { bindExecution } from "./context.js";
+export function bindDependencies(client, bound, signal) {
+    const execution = bindExecution({
+        pid: bound.pid,
+        instanceId: bound.instanceId,
+        taskId: bound.taskId,
+        requestId: bound.requestId,
+        kernelEpoch: bound.kernelEpoch,
+    });
+    const call = (method, params) => {
+        signal?.throwIfAborted();
+        if (bound.deadlineMs === undefined)
+            return client.call(method, params);
+        const remaining = bound.deadlineMs - Date.now();
+        if (remaining <= 0)
+            throw new Error("Request expired");
+        return client.call(method, params, remaining);
+    };
+    const authorize = (alias, operation) => {
+        signal?.throwIfAborted();
+        const grant = bound.handles[alias];
+        if (!grant?.operations.includes(operation))
+            throw new Error("Operation is not authorized: " + operation);
+        return grant;
+    };
+    const operate = (alias, operation, args) => {
+        const grant = authorize(alias, operation);
+        return call("resource.operate", {
+            request_id: bound.requestId,
+            handle: grant.handle,
+            operation,
+            arguments: args,
+        });
+    };
+    const runModel = (body) => operate("model", "call", { body });
+    return {
+        cwd: bound.workspace,
+        systemPrompt: bound.prompt,
+        progress: (notice) => {
+            if (notice.kind === "diagnostic") {
+                client.notifyDiagnostic({
+                    request_id: bound.requestId,
+                    notice,
+                });
+                return;
+            }
+            client.notify("process.progress", {
+                request_id: bound.requestId,
+                notice,
+            });
+        },
+        owner: { pid: bound.pid, instanceId: bound.instanceId },
+        execution,
+        reads: [],
+        outputs: [],
+        signal,
+        files: bound.workspace && bound.fileScope && bound.requestId
+            ? SandboxFileAccess.granted(bound.workspace, bound.fileScope, (operation) => {
+                signal?.throwIfAborted();
+                if (bound.deadlineMs !== undefined &&
+                    Date.now() >= bound.deadlineMs)
+                    throw new Error("Request expired");
+                const grant = bound.handles.workspace;
+                if (grant?.kind !== "file" ||
+                    !grant.operations.includes(operation) ||
+                    !bound.fileScope?.operations.includes(operation))
+                    throw new Error("Operation is not authorized: " + operation);
+            })
+            : undefined,
+        secrets: {
+            resolve: async (name) => {
+                const value = (await operate("secrets", "resolve", { name }));
+                return String(value.value ?? "");
+            },
+        },
+        memory: {
+            read: async (selector) => {
+                const page = await operate("memory", "read", {
+                    selector: selector ?? "",
+                });
+                const memory = page;
+                const system = [bound.prompt, memory.system]
+                    .filter((part) => typeof part === "string" && part.length > 0)
+                    .join("\n\n");
+                return { ...memory, system };
+            },
+        },
+        model: bound.handles.model ? { run: runModel } : undefined,
+        rpc: {
+            call: async (method, params, callSignal) => {
+                callSignal?.throwIfAborted();
+                const result = await call(method, {
+                    ...params,
+                    request_id: bound.requestId,
+                });
+                callSignal?.throwIfAborted();
+                return {
+                    jsonrpc: "2.0",
+                    result,
+                    producer: {
+                        kind: "plugin",
+                        capability: String(params.capability ?? bound.instanceId),
+                        instance_id: bound.instanceId,
+                        request_id: bound.requestId,
+                    },
+                    depends_on: params.capability
+                        ? [{ kind: "plugin", capability: String(params.capability) }]
+                        : [],
+                };
+            },
+        },
+        tools: {
+            list: () => structuredClone(bound.tools ?? []),
+            call: async (pid, name, body, callSignal) => {
+                callSignal?.throwIfAborted();
+                authorize("tools", "call");
+                if (!Number.isSafeInteger(pid) || pid < 1)
+                    throw new Error("Missing or invalid tool PID");
+                const target = (await call("process.resolve", { pid, name, body }));
+                callSignal?.throwIfAborted();
+                const input = target.multiple ? { name, arguments: body } : body;
+                const result = await call("command.execute", {
+                    argv: ["load", "tool", String(pid), "--", JSON.stringify(input)],
+                    request_id: randomUUID(),
+                    parent_request_id: bound.requestId,
+                    expected_epoch: bound.kernelEpoch,
+                    expected_instance_id: target.instance_id,
+                });
+                callSignal?.throwIfAborted();
+                return {
+                    jsonrpc: "2.0",
+                    result,
+                    tool_call_id: body.tool_call_id,
+                    producer: {
+                        kind: "plugin",
+                        capability: target.capability,
+                        request_id: bound.requestId,
+                    },
+                    depends_on: [{ kind: "plugin", capability: target.capability }],
+                };
+            },
+        },
+        askUser: async (questions) => {
+            const asked = (await call("kernel.ask", {
+                questions,
+                request_id: bound.requestId,
+            }));
+            for (;;) {
+                signal?.throwIfAborted();
+                const polled = (await call("kernel.pollAnswer", {
+                    id: asked.id,
+                }));
+                if (polled.ready)
+                    return { answers: polled.value?.answers ?? [] };
+                await new Promise((resolve) => setTimeout(resolve, 30));
+            }
+        },
+        terminal: {
+            authorize(operation) {
+                authorize("terminal", operation);
+            },
+            call: (action, body) => operate("terminal", action.replace("terminal_", ""), body),
+        },
+    };
+}

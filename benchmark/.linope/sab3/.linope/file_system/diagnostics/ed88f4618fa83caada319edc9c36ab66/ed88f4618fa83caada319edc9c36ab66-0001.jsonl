@@ -1,0 +1,2 @@
+{"epoch":"ed88f4618fa83caada319edc9c36ab66","event":"kernel.started","level":"info","seq":1,"source":"kernel","time":"2026-12-23T16:08:08.114388+00:00"}
+{"epoch":"ed88f4618fa83caada319edc9c36ab66","event":"kernel.stopped","level":"info","seq":2,"source":"kernel","time":"2026-12-23T16:08:08.930211+00:00"}

@@ -12,7 +12,7 @@ const result = await read.load('tool', {file_path:'README.md'});
 
 Every module exposes async `load(kind, body, callParams, context)`. `types.ts` defines explicit file, credential, command, model, memory, tool, question and progress dependencies. Missing required dependencies fail explicitly. `createCapability(name, context)` retains per-caller state for persistent shell/file operations. Allocate a `TerminalService` per owner and close it after use. It owns a worker and native PTY helper threads, not a kernel or frontend session.
 
-`index.ts` statically exports business loaders; `metadata.json` declares schemas/resources and `model/catalog.json` declares JSON cards/context limits. There is no interpreter discovery or capability process launch table. Four model interfaces use Node HTTP/SSE; pass credentials through `context.secrets` or an explicit API-key argument. Tests use local HTTP replacements.
+每个插件把静态配置保存在源码旁受版本管理的 `.lp` 原包中。`npm run build` 从原包复制出 `plugins/*.lp`，并且只替换程序分区。`index.ts` 从库用 LP 加载库模块。模型卡和上下文长度规则放在对应模型插件包中。四种模型接口使用 Node HTTP/SSE；凭据通过 `context.secrets` 或显式 API key 传入。测试使用本地 HTTP 替换。
 
 `run_code` accepts TypeScript/JavaScript, transpiles it and executes it in Pi Codemode's QuickJS worker. Use `await tools.name({...})`, `text(value)` or `return value`; host tools are explicit. Timeouts and cancellation terminate execution. No filesystem/process globals are exposed inside the VM.
 
@@ -23,3 +23,6 @@ Context functions are direct typed exports. Group loaders accept `{operation, ar
 Windows sandbox uses Koffi ACL/restricted-token operations adapted from DeepSeek Harness; see `sandbox/sandbox-windows-acl/LICENSE.deepseek`. Windows enforcement remains partial: restricted tokens do not restrict reads/network, and ambient Everyone ACEs/hard links limit write confinement. Missing confined backends fail closed. Existing unsupported terminal desktop/preview backends and standalone V4A patching remain unavailable.
 
 The [file map](../docs/capability-ts-migration-map.json) records all 163 owned Python sources, their replacements and retired connection tests. This map is traceability, not a line/branch coverage percentage. JSON, Markdown, images and TSX remain resources.
+
+插件可通过 `context.progress({kind:"diagnostic", ...})` 上报诊断批次。投递失败只计数，不会关闭业务连接。
+

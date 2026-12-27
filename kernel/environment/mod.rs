@@ -9,8 +9,6 @@ pub mod lifecycle;
 pub mod mount;
 pub mod policy;
 pub mod room;
-pub mod sandbox_vocab;
-pub mod session_mode;
 pub mod shell;
 
 #[cfg(test)]

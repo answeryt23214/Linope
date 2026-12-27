@@ -3,12 +3,14 @@ import {
   appendLoopUser,
   appendUserTurn,
   bindRequest,
+  cancellationTargets,
   currentWindowLines,
   dequeueConversation,
   enqueueConversation,
   estimateTokens,
   hostedMessages,
   initialUiState,
+  forKernelEpoch,
   occupiedTokens,
   openConversation,
   reduceViewEvent,
@@ -169,7 +171,7 @@ if (remaining?.queue.join(",") !== "丁") throw new Error(`dequeue order: ${rema
 
 const quiet = reduceViewEvent(
   parallel,
-  event("command.completed", { command: "list", value: null }, { request_id: "listed" }),
+  event("command.completed", { command: "list", result: null }, { request_id: "listed" }),
 );
 if (quiet.turns.length !== 0) throw new Error("an empty command completion was shown");
 
@@ -259,7 +261,7 @@ capability = reduceViewEvent(
   capability,
   event(
     "command.completed",
-    { command: 'load tool 3 -- {"path":"."}', value: '{"success":true,"entries":[]}' },
+    { command: 'load tool 3 -- {"path":"."}', result: '{"success":true,"entries":[]}' },
     { request_id: "cap-1" },
   ),
 );
@@ -313,4 +315,92 @@ if (afterHub.join("|") !== "error:MCPHub is not running|assistant:你好，我�
   throw new Error(`the turn stopped after the hub failure: ${afterHub.join("|")}`);
 }
 
+// A new kernel may give a new process the exact same numeric PID.
+const oldKernel = forKernelEpoch(parallel, "old");
+const live = openConversation(oldKernel, {
+  id:"old-window",pid:"1",instanceId:"old-1",capability:"demo",
+  createRequestId:"",queue:["unsent"],awaiting:true,
+});
+live.hosted["1"] = [{id:"private",role:"user",text:"private"}];
+live.activeTurns.set("old-job","1");
+if (forKernelEpoch(live,"old") !== live) throw new Error("Same epoch lost pending turns");
+const fresh = forKernelEpoch(live,"new");
+if (fresh.hosted["1"] || fresh.activeTurns.size || fresh.conversations.length || fresh.requestConversation.size)
+  throw new Error("Restart inherited a conversation, queued message or active request");
+const reconnected = reduceViewEvent(fresh,event("process.started",{capability:"demo"},{pid:1,instance_id:"new-1"}));
+if (reconnected.processes[0].instanceId !== "new-1") throw new Error("Instance changed during reconnect");
+
+const snapshot = {
+  epoch: "same", seq: 15, workspace: "work",
+  processes: [{ pid: 20, instance_id: "current", capability: "context_scheduler", ready: true }],
+  history: { "20": { items: [{ kind: "user", content: "旧问题" }, { kind: "model", content: "已完成" }] } },
+  running: [
+    { pid: 20, request_id: "a", instance_id: "current", text: "同题", task_id: "20.a", pc: "wait_tool" },
+    { pid: 20, request_id: "b", text: "同题", state: "waiting" },
+    { pid: 20, request_id: "gone", instance_id: "previous", text: "过期" },
+  ],
+};
+let restored = reduceViewEvent(initialUiState(), { kind: "kernel.snapshot", data: snapshot });
+if (restored.hosted["20"].map(t => t.text).join("|") !== "旧问题|已完成|同题|同题" ||
+    restored.running.get("a")?.pc !== "wait_tool" || restored.running.get("b")?.state !== "waiting")
+  throw new Error("snapshot lost history, running questions or task state");
+if (cancellationTargets(restored, "20", "b").join() !== "b" ||
+    cancellationTargets(restored, "21", "b").length || cancellationTargets(restored, "20").join() !== "a,b")
+  throw new Error("cancellation crossed a request or PID boundary");
+const receive = (kind: string, id: string, data: Record<string, unknown>, seq: number) => {
+  restored = reduceViewEvent(restored, { kind, request_id: id, data, seq });
+};
+receive("model.delta", "a", { text: "stale" }, 15);
+receive("turn.started", "b", { text: "同题" }, 16);
+receive("process.progress", "a", { text: "call · a-1" }, 17);
+receive("capability.notice", "b", { kind: "agent.progress", text: "旧进度" }, 18);
+receive("model.reasoning.delta", "a", { text: "想甲" }, 19);
+receive("model.delta", "b", { text: "乙" }, 20);
+receive("model.delta", "a", { text: "甲" }, 21);
+const nextPage = { ...snapshot, seq: 21 };
+for (let i = 0; i < 2; i++)
+  restored = reduceViewEvent(restored, { kind: "kernel.snapshot", data: nextPage });
+const liveRows = restored.hosted["20"];
+if (liveRows.map(t => t.requestId ?? "-").join() !== "-,-,a,a,a,b,b,b" ||
+    !liveRows[3].text.includes("call") || !liveRows[3].text.includes("a-1") ||
+    liveRows[4].reasoning !== "想甲" || liveRows[4].text !== "甲" ||
+    liveRows[6].text !== "旧进度" || liveRows[7].text !== "乙")
+  throw new Error("request progress, streams or prompts duplicated on reconnect");
+receive("command.failed", "a", { error: "Cancelled" }, 22);
+receive("action.failed", "a", { error: "Cancelled" }, 23);
+receive("model.delta", "a", { text: "late" }, 24);
+if (cancellationTargets(restored, "20").join() !== "b" || !restored.conversations[0].awaiting ||
+    restored.hosted["20"].filter(t => t.stream).map(t => t.requestId).join() !== "b")
+  throw new Error("cancelling one request stopped its sibling or left a stale stream");
+receive("command.completed", "b", { result: "答乙" }, 25);
+receive("turn.completed", "b", { result: "答乙" }, 26);
+const afterCancel = restored.hosted["20"];
+if (restored.activeTurns.size || restored.conversations[0].awaiting || restored.turns.length ||
+    afterCancel.filter(t => t.role === "error").length !== 1 || afterCancel[5].requestId !== "a" ||
+    afterCancel.filter(t => t.text === "答乙").length !== 1)
+  throw new Error("terminal events duplicated or escaped their request");
+restored = reduceViewEvent(restored, {
+  kind: "kernel.snapshot", data: { ...snapshot, seq: 27, running: [{ request_id: "standalone", text: "独立" }] },
+});
+if (restored.hosted["20"].length !== 2 || restored.turns[0]?.requestId !== "standalone" ||
+    cancellationTargets(restored, "20").length)
+  throw new Error("reconnect retained stale live requests or misplaced a PID-less request");
+
 console.log("task routing checks passed");
+
+for (const capability of ["context_scheduler", "context_scheduler.linope_scheduler"]) {
+  const open = reduceViewEvent(initialUiState(), event("process.started", { capability }, { pid: 88 }));
+  const query = reduceViewEvent(open, event("command.completed",
+    { result: [{ role: "user", content: "history" }] }, { pid: 88, request_id: "query" }));
+  const turn = { pid: 88, request_id: "auto" };
+  const stream = reduceViewEvent(query, event("model.delta", { text: "中间内容" }, turn));
+  const done = reduceViewEvent(stream, event("command.completed", {
+    result: { type: "model_turn", blocks: [{ type: "text", text: "最终回答" }] }
+  }, turn));
+  const replies = done.hosted["88"].filter(t => t.role === "assistant");
+  if (replies.length !== 1 || replies[0].text !== "最终回答")
+    throw new Error("Expected only the final model answer");
+  const result = query.hosted["88"]?.at(-1);
+  if (result?.role !== "system" || !result.text.includes("history"))
+    throw new Error("Context query was not displayed as a system result");
+}

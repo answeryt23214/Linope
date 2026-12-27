@@ -1,0 +1,5 @@
+error: corrupt patch at line 29
+error: corrupt patch at line 29
+patching file lib/ansible/executor/play_iterator.py
+patch: **** malformed patch at line 29: @@ -587,4 +608,4 @@ class PlayIterator(metaclass=MetaPlayIterator):
+

@@ -1,0 +1,35 @@
+{
+  "instance_id": 17,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 76",
+    "[FINAL SCORE]: 70",
+    "[FINAL SCORE]: 78"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "原图缺失。用已提交程序在独立目录生成 3,807 个化合物的二维散点图。活性范围约 4–11，t-SNE 布局和颜色有差异。",
+  "figures": [
+    {
+      "expected": "pred_results/drugex_vis_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\codex-review\\q017\\drugex_vis_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\drugex_vis_gold.png",
+      "samples": [
+        76,
+        70,
+        78
+      ],
+      "score": 74.66666666666667,
+      "pred_sha256": "4be15aee4ba8ce4258d36466915163df432a9e9233d1b254dab8f47d9c3f67d8",
+      "ref_sha256": "a1e06e15d41acb084c912855e1c6394ce9641a108dd33a22d217206950d21b91"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    76,
+    70,
+    78
+  ],
+  "score": 74.66666666666667
+}

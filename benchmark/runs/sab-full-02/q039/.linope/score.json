@@ -1,0 +1,35 @@
+{
+  "instance_id": 39,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 69",
+    "[FINAL SCORE]: 74",
+    "[FINAL SCORE]: 71"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "10×10 矩阵、对角线、色标及多数深色单元格接近，非对角区域的高低值位置不同。",
+  "figures": [
+    {
+      "expected": "pred_results/protein_protein_similarity_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q039\\pred_results\\protein_protein_similarity_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\protein_protein_similarity_gold.png",
+      "samples": [
+        69,
+        74,
+        71
+      ],
+      "score": 71.33333333333333,
+      "pred_sha256": "1ffa9bc377941e382d85cdbd15560dc4d07912f4e1378da0c43de8c8248c5891",
+      "ref_sha256": "de0f73de029ceb6f4f7494aec973de05885416f7a790b1e0bd47ab5d8b2acecb"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    69,
+    74,
+    71
+  ],
+  "score": 71.33333333333333
+}

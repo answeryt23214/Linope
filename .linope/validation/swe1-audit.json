@@ -1,0 +1,871 @@
+{
+  "summary": {
+    "i": 1,
+    "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+    "model": "deepseek-flash",
+    "base": "kernel/target/tmp/linope-qa-4fkjhy/.linope/file_system/history/",
+    "rounds": 21,
+    "markers": 0,
+    "commands": 0,
+    "calls": 40,
+    "paired": 40,
+    "dispatched": 34,
+    "unmatched": 0,
+    "failures": [],
+    "errors": [
+      {
+        "round": 2,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 2,
+        "name": "grep",
+        "error": "Missing parameter: pid"
+      },
+      {
+        "round": 3,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 4,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 4,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 11,
+        "name": "read",
+        "error": "系统找不到指定的文件。 (os error 2)"
+      },
+      {
+        "round": 12,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      },
+      {
+        "round": 12,
+        "name": "glob",
+        "error": "A resolved path is not authorization"
+      }
+    ],
+    "diff": true,
+    "fences": true,
+    "applies": true,
+    "git": "",
+    "score": 0
+  },
+  "results": [
+    {
+      "round": 1,
+      "id": "req_da2c304bce62d563912b931a",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start"
+      ],
+      "request": "kernel\\req_da2c304bce62d563912b931a\\rec_a5bf740b8bcdd59f.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_da2c304bce62d563912b931a\\rec_fe462211af70d83e.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_g7nJck3K850yOfH5a2p08392",
+          "name": "process_list",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        },
+        {
+          "id": "call_01_HJMaLZpCgmSJY0uf8V3m0084",
+          "name": "process_start",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        },
+        {
+          "id": "call_02_gRW8NDB2vAkixwPPJy8i3349",
+          "name": "process_start",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        },
+        {
+          "id": "call_03_uOIvR4p5i16gmrlICHfc6018",
+          "name": "process_start",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        },
+        {
+          "id": "call_04_VOhK4PhDKynQFyPVXauA4186",
+          "name": "process_start",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "id": "req_719d6149d8bc899af43dd1e9",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_719d6149d8bc899af43dd1e9\\rec_e23483705803ab3f.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_719d6149d8bc899af43dd1e9\\rec_47342821dff28d51.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_2Fjr3yJLKFaxyKSouCts1867",
+          "name": "glob",
+          "pid": 4,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_0a7ba30711a8f4f82ad1f805",
+          "matched": true,
+          "error": "A resolved path is not authorization"
+        },
+        {
+          "id": "call_01_WCWfqc8JxxHS0OvN7rr73531",
+          "name": "grep",
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "matched": true,
+          "error": "Missing parameter: pid"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "id": "req_4d37818173997e57944c6554",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_4d37818173997e57944c6554\\rec_39654de0379d8ccd.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_4d37818173997e57944c6554\\rec_0c7d685039138476.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_lIHsTiLpXNrGoWoqe3hO0751",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_b31a349d104077a7fb5fcf26",
+          "matched": true
+        },
+        {
+          "id": "call_01_dERHxRaikmLUKSDNR2II7062",
+          "name": "grep",
+          "pid": 5,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_d5af3404af6b90a18b73ab54",
+          "matched": true,
+          "error": "A resolved path is not authorization"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "id": "req_696fabe7f1699e5063489678",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_696fabe7f1699e5063489678\\rec_7e6e6d5c14a63cb0.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_696fabe7f1699e5063489678\\rec_e1ecbeeb5e805591.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_FpIaVmG80b7Hin694ycT8721",
+          "name": "grep",
+          "pid": 5,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_f48a386115e7e23951e2c48a",
+          "matched": true,
+          "error": "A resolved path is not authorization"
+        },
+        {
+          "id": "call_01_5nX983rUPXTPwDbXZcfb4168",
+          "name": "glob",
+          "pid": 4,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_9a5c6d15019bc4dcd237b424",
+          "matched": true,
+          "error": "A resolved path is not authorization"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "id": "req_d0f12d51e1dd9dc1f8b2490e",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_d0f12d51e1dd9dc1f8b2490e\\rec_88a4305138783d59.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_d0f12d51e1dd9dc1f8b2490e\\rec_ceb82a7eaa962628.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_fcvsPbftcshsw2Ehz8Vw5123",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_61fe5153430c7e2301dbb514",
+          "matched": true
+        },
+        {
+          "id": "call_01_N3BKZQO2mhwSchukfQXf3651",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_94c98f3a16e6b09aab2982b7",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "id": "req_4343c550ef347959ead6aad4",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_4343c550ef347959ead6aad4\\rec_ec502801f33ce3fa.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_4343c550ef347959ead6aad4\\rec_bb844124733f3fad.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_HX2GldbfwXOt6rqH6rHW4846",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_f2ebea8d3f43f3f3559cc545",
+          "matched": true
+        },
+        {
+          "id": "call_01_fhcWXj0vWOeFZnBg15Fn7159",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_fcabbbb6b242de3deaf44344",
+          "matched": true
+        },
+        {
+          "id": "call_02_QwnO1S3ngXUsSKzAqFOw2782",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_ada29347e0d7f5a46a279bac",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "id": "req_c89703b43cd1f2bc8c6ab9f7",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_c89703b43cd1f2bc8c6ab9f7\\rec_755c5de657ed45b5.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_c89703b43cd1f2bc8c6ab9f7\\rec_d67bd8fb2974ca9f.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_l5tSaj46aFt1veIi7sfe7526",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_1c47ed7950a392db3d7fc0eb",
+          "matched": true
+        },
+        {
+          "id": "call_01_67gPcm043v2PX8zPojy60883",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_38fdb5d701926a27ed6ce315",
+          "matched": true
+        },
+        {
+          "id": "call_02_oeIlQDYyGXexmNXcbUca7726",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_9d898fe7bf30e66a89c07ba3",
+          "matched": true
+        },
+        {
+          "id": "call_03_dHWQoi67DKdFhl75s3ic1914",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_84899e553d74d49a80783165",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "id": "req_dac35ce725b9af990089a135",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_dac35ce725b9af990089a135\\rec_8b184bddcf6f36d6.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_dac35ce725b9af990089a135\\rec_faff11c1350be258.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_2rlUPU9sgyyEgF3XDAUd4458",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_2139c95388f123380acda1fd",
+          "matched": true
+        },
+        {
+          "id": "call_01_4OK1DHeNA6IxpZuqjxH10421",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_aa828970f488150e136028b5",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "id": "req_e22f8277ab8df713959da46d",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_e22f8277ab8df713959da46d\\rec_6ca8ef0210918d1c.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_e22f8277ab8df713959da46d\\rec_e69de810afbf51b7.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_zSoiI7Lu9oT245dmGqBL7919",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_8e73a3dfb9d1aca0ba0af3b2",
+          "matched": true
+        },
+        {
+          "id": "call_01_q2SfdKm58FXoRp5vBz7n8440",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_f4a64898a1c1086e40619edc",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "id": "req_ae8fcd738fe50752f0f30b40",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_ae8fcd738fe50752f0f30b40\\rec_0de0f6863d9278e6.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_ae8fcd738fe50752f0f30b40\\rec_bf6b911854a4a357.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_vYN42By62aSbrglpWXNd9972",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_931963dbf7e27527a4fae0ec",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "id": "req_3ffbcc44fe5df99c62e7b37c",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_3ffbcc44fe5df99c62e7b37c\\rec_851b198c15db6613.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_3ffbcc44fe5df99c62e7b37c\\rec_2b5c1f7f63fc186e.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_vjCxTKmY7cmeXOXWQ8xs4873",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_521f934d15fd46696a5d1fa2",
+          "matched": true
+        },
+        {
+          "id": "call_01_SOHW9MwagDv24K3jqDz58402",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_c8c63b95d1abdf5dffcf6f0c",
+          "matched": true,
+          "error": "系统找不到指定的文件。 (os error 2)"
+        },
+        {
+          "id": "call_02_sbYlYoLHCvlAXhlTEbNv4506",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_b29a4d8268d261ad83a11a7f",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "id": "req_c74e307e4cdc74dd143b0f9a",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_c74e307e4cdc74dd143b0f9a\\rec_203b18445251f9e6.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_c74e307e4cdc74dd143b0f9a\\rec_ffadb6dfa428a8bb.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_M2Oj9rDvAUejTsqsaWvl0946",
+          "name": "grep",
+          "pid": 5,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_a2e5945af8fb2140ef186e72",
+          "matched": true,
+          "error": "A resolved path is not authorization"
+        },
+        {
+          "id": "call_01_MMGmqHMGS0NxhEpmiD0T3634",
+          "name": "glob",
+          "pid": 4,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_c30e887ee4e238252063a99f",
+          "matched": true,
+          "error": "A resolved path is not authorization"
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "id": "req_1198316fcf9a3131fac99dd2",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_1198316fcf9a3131fac99dd2\\rec_a60c40905f58e33a.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_1198316fcf9a3131fac99dd2\\rec_88159201a85bc2b5.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_ukmEiRNWC26gp5UZfqVd5529",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_539baee2359eee12b54d35d7",
+          "matched": true
+        },
+        {
+          "id": "call_01_FdpgwdmuZlYgzlZIfyZj8184",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_cc65a3a6e9e20abeaf66f793",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "id": "req_02737f749360ac4510e7af0a",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_02737f749360ac4510e7af0a\\rec_6f2230cc68f7d683.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_02737f749360ac4510e7af0a\\rec_eb37b4bede9ac309.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_zsbh91y8J42UxH7xMjTH1176",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_e91da3baddbce62f8da5e9e5",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 15,
+      "id": "req_525d71e616df8129ec1b89d9",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_525d71e616df8129ec1b89d9\\rec_725aba8f028f3e7a.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_525d71e616df8129ec1b89d9\\rec_fefa4f1995d69c7f.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_8LN1O9wkQMLFJNlOf6mV0041",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_3e23d6db61b39efd7dce132c",
+          "matched": true
+        },
+        {
+          "id": "call_01_bR7I6jImfZUcrpHa94ws4320",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_17a85df67068def0551fabe5",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 16,
+      "id": "req_ce45161051a53a6a63cde4e5",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_ce45161051a53a6a63cde4e5\\rec_816432008ffa3e6e.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_ce45161051a53a6a63cde4e5\\rec_dd87ddfd89cfd669.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_iyIE8HfL8WwbBNtQLoMZ3827",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_a1fc7ae0d8e71180d5496188",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 17,
+      "id": "req_3445231afdc7fa2ace0b9b35",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_3445231afdc7fa2ace0b9b35\\rec_8d5aad8da7d1c73b.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_3445231afdc7fa2ace0b9b35\\rec_295cef1052351af4.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_qavcQrWpSr618dX4WXnK0569",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_8764942e688a8afebebee75f",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 18,
+      "id": "req_b16277e993745a179afbc64d",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_b16277e993745a179afbc64d\\rec_7ee841cdf3766e12.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_b16277e993745a179afbc64d\\rec_d60aa804875fa66a.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_lhGAGRAw61aBz2d7Uk146405",
+          "name": "list_dir",
+          "pid": 6,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_6db606fd342ef913fb751944",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 19,
+      "id": "req_bbce87273c1a9689208011f5",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_bbce87273c1a9689208011f5\\rec_791786a9c7890874.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_bbce87273c1a9689208011f5\\rec_9c9532ae52a0d214.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_oi1qtDsZ23DmYYeg9sm87497",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_f955e1e03693af71bdfc07a9",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 20,
+      "id": "req_fc197427e2e9507a9cefffc3",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_fc197427e2e9507a9cefffc3\\rec_9d5301a6957c95c9.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_fc197427e2e9507a9cefffc3\\rec_2da7fa4e28fcdd83.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_Ny1lI9MVWjYtgPETvAHM6419",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_807a5159faf05fdc7ef8fd67",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 21,
+      "id": "req_371915cc4ba418debe959788",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "list_dir",
+        "read"
+      ],
+      "request": "kernel\\req_371915cc4ba418debe959788\\rec_120f0b522d8a7081.json",
+      "response": "036193fb9f1982fa46bccd1e5ada0139-1\\req_371915cc4ba418debe959788\\rec_32c6d8d45f6aeb7f.json",
+      "finish": "stop",
+      "markers": [],
+      "commands": [],
+      "checks": []
+    }
+  ]
+}

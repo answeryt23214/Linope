@@ -1,0 +1,30 @@
+--- a/lib/ansible/executor/play_iterator.py
++++ b/lib/ansible/executor/play_iterator.py
+@@ -256,6 +256,24 @@
+ 
+         return self._host_states[host.name].copy()
+ 
++    def set_state_for_host(self, hostname: str, state: HostState) -> None:
++        if not isinstance(state, HostState):
++            raise TypeError(f'state must be of type HostState, got {type(state)}')
++        self._host_states[hostname] = state
++
++    def set_run_state_for_host(self, hostname: str, run_state: IteratingStates) -> None:
++        if not isinstance(run_state, IteratingStates):
++            raise TypeError(f'run_state must be of type IteratingStates, got {type(run_state)}')
++        self._host_states[hostname].run_state = run_state
++
++    def set_fail_state_for_host(self, hostname: str, fail_state: FailedStates) -> None:
++        if not isinstance(fail_state, FailedStates):
++            raise TypeError(f'fail_state must be of type FailedStates, got {type(fail_state)}')
++        self._host_states[hostname].fail_state = fail_state
++
+     def cache_block_tasks(self, block):
+         # now a noop, we've changed the way we do caching and finding of
+         # original task entries, but just in case any 3rd party strategies
+@@ -587,4 +605,4 @@
+         return state
+ 
+     def add_tasks(self, host, task_list):
+-        self._host_states[host.name] = self._insert_tasks_into_state(self.get_host_state(host), task_list)
++        self.set_state_for_host(host.name, self._insert_tasks_into_state(self.get_host_state(host), task_list))

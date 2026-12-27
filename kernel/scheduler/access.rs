@@ -1,6 +1,6 @@
 //! The single authorization boundary for resource memory operations.
 use super::memory_space::{
-    PointerSpace, authorize_resource, authorize_selector, classes_of, outside,
+    ContextRef, PointerSpace, authorize_resource, authorize_selector, classes_of, outside,
 };
 use crate::resource::{
     definition::ResourceGrant,
@@ -91,6 +91,19 @@ pub fn take_expired_sections(
         Some(id) => pool.store.memory.take_expired(&id),
     })
 }
+pub(crate) fn prompt_grant(grants: &[ResourceGrant]) -> Result<&ResourceGrant> {
+    let grant = memory_grant(grants).ok_or_else(outside)?;
+    if !grant.allows("read")
+        || !grant.allows("append")
+        || grant.share_mode != crate::resource::definition::ResourceShareMode::Exclusive
+    {
+        return Err(KernelError::permission(
+            "Prompt files require private system memory with read and append",
+        ));
+    }
+    PointerSpace::from_grants("", grants)?.require("system", None)?;
+    Ok(grant)
+}
 pub fn keep_memory_system(
     pool: &mut ResourcePool,
     grants: &[ResourceGrant],
@@ -104,8 +117,7 @@ pub fn keep_memory_system(
         .ok_or_else(|| KernelError::runtime("This process has no memory"))?;
     let scope = address_scope(grants);
     admit(grants, &scope)?;
-    PointerSpace::from_grants("", grants)?.require("system", None)?;
-    let grant = memory_grant(grants).unwrap();
+    let grant = prompt_grant(grants)?;
     let writer = holder_id(pool, grant);
     let holders = holders(pool, &id)?;
     pool.store.memory.write_system(
@@ -123,12 +135,52 @@ pub fn keep_memory_system(
         },
     )
 }
+pub fn remember_turn_pair(
+    pool: &mut ResourcePool,
+    grants: &[ResourceGrant],
+    question: &str,
+    answer: &str,
+    trace: crate::resource::memory::records::TraceMeta,
+) -> Result<()> {
+    let Some(grant) = memory_grant(grants) else {
+        return Ok(());
+    };
+    if !grant.allows("append") {
+        return Ok(());
+    }
+    let id = entity_id(pool, grants)?.ok_or_else(outside)?;
+    let scope = address_scope(grants);
+    admit(grants, &scope)?;
+    PointerSpace::from_grants("", grants)?.require("message", None)?;
+    let holders = holders(pool, &id)?;
+    pool.store.memory.append_turn(
+        &id,
+        &holders,
+        crate::resource::memory::backends::TurnWrite {
+            scope: &scope,
+            question,
+            answer,
+            when: &now(),
+            trace,
+        },
+    )
+}
 pub fn remember(
     pool: &mut ResourcePool,
     grants: &[ResourceGrant],
     kind: &str,
     content: &str,
     state: &str,
+) -> Result<Option<String>> {
+    remember_with_trace(pool, grants, kind, content, state, None)
+}
+pub fn remember_with_trace(
+    pool: &mut ResourcePool,
+    grants: &[ResourceGrant],
+    kind: &str,
+    content: &str,
+    state: &str,
+    trace: Option<crate::resource::memory::records::TraceMeta>,
 ) -> Result<Option<String>> {
     let class = crate::resource::memory::records::class_of(kind)?;
     if !state.is_empty() && !crate::resource::memory::records::STATES.contains(&state) {
@@ -154,6 +206,7 @@ pub fn remember(
                 content,
                 row_state: state,
                 when: &now(),
+                trace,
             },
         )
         .map(Some)
@@ -169,6 +222,13 @@ pub fn memory_contents(
     grants: &[ResourceGrant],
     selector: &str,
 ) -> Result<Option<Value>> {
+    if memory_grant(grants).is_some_and(|g| !g.allows("read")) {
+        return if selector.is_empty() {
+            Ok(None)
+        } else {
+            Err(outside())
+        };
+    }
     let Some(id) = entity_id(pool, grants)? else {
         return Ok(None);
     };
@@ -179,7 +239,12 @@ pub fn memory_contents(
     let foreign: BTreeMap<_, _> = space
         .pointers
         .into_iter()
-        .filter(|pointer| !pointer.resource_id.is_empty())
+        .filter(|pointer| {
+            !pointer.resource_id.is_empty()
+                && grants
+                    .iter()
+                    .any(|g| g.handle == pointer.handle && g.allows("read"))
+        })
         .map(|pointer| (pointer.scope.clone(), (pointer.resource_id, pointer.scope)))
         .collect();
     let pid = holder_id(pool, memory_grant(grants).unwrap());
@@ -193,19 +258,6 @@ pub fn memory_contents(
         .and_then(|row| row["content"].as_str())
         .unwrap_or("");
     Ok(Some(json!({"system":system,"items":rows})))
-}
-pub fn page_messages(
-    pool: &mut ResourcePool,
-    grants: &[ResourceGrant],
-    page: &Value,
-) -> Result<Vec<Value>> {
-    let mut messages = Vec::new();
-    let system = memory_system(pool, grants)?;
-    if !system.is_empty() {
-        messages.push(json!({"role":"system","content":system}));
-    }
-    messages.push(json!({"role":"user","content":python_spaced_json(page)}));
-    Ok(messages)
 }
 pub fn prompt_budget(
     pool: &mut ResourcePool,
@@ -225,6 +277,106 @@ pub fn prompt_budget(
         return Err(KernelError::new("ContextCapacity", "context_capacity"));
     }
     Ok(size.available().max(0) as usize)
+}
+fn pointer_value(
+    row: &crate::resource::memory::records::MemoryRow,
+    reference: &ContextRef,
+) -> Value {
+    json!({
+        "resource_id": reference.resource_id,
+        "real": row.real,
+        "version": row.version,
+        "content": row.content,
+        "address": reference.address,
+        "kind": row.kind,
+    })
+}
+pub fn read_pointer(
+    pool: &mut ResourcePool,
+    grants: &[ResourceGrant],
+    reference: &ContextRef,
+    archived: Option<&str>,
+) -> Result<Value> {
+    let readable: Vec<_> = grants
+        .iter()
+        .filter(|g| g.allows("read"))
+        .cloned()
+        .collect();
+    let pointer = authorize_resource(&readable, &reference.resource_id)?;
+    let row = read_resolved(pool, reference, archived)?;
+    let class = if row["archived"] == true {
+        // The archived address is taken from the sealed index, never the request.
+        reference
+            .address
+            .split('/')
+            .find(|s| super::memory_space::CLASSES.contains(s))
+            .ok_or_else(outside)?
+    } else {
+        crate::resource::memory::records::class_of(row["kind"].as_str().unwrap_or(""))?
+    };
+    if !pointer.classes.iter().any(|name| name == class) {
+        return Err(outside());
+    }
+    Ok(row)
+}
+pub fn read_resolved(
+    pool: &mut ResourcePool,
+    reference: &ContextRef,
+    archived: Option<&str>,
+) -> Result<Value> {
+    if let Some(text) = archived {
+        return Ok(json!({
+            "resource_id": reference.resource_id,
+            "real": reference.real_record_id,
+            "version": reference.version,
+            "content": text,
+            "address": reference.address,
+            "archived": true,
+        }));
+    }
+    if let Some(row) = pool
+        .store
+        .memory
+        .row(&reference.resource_id, &reference.real_record_id)?
+        && (reference.version == 0 || row.version == reference.version)
+    {
+        return Ok(pointer_value(&row, reference));
+    }
+    if reference.version != 0
+        && let Some(row) = pool.store.memory.historical(
+            &reference.resource_id,
+            &reference.real_record_id,
+            reference.version,
+        )?
+    {
+        return Ok(pointer_value(&row, reference));
+    }
+    Err(KernelError::value("The archived version is not available"))
+}
+pub fn refs_from_read(
+    resource_id: &str,
+    value: &Value,
+    pid: i64,
+    instance_id: &str,
+    task_id: &str,
+    request_id: &str,
+) -> Vec<ContextRef> {
+    value["items"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|item| ContextRef {
+            resource_id: resource_id.into(),
+            real_record_id: item["real"].as_str().unwrap_or("").into(),
+            version: item["version"].as_u64().unwrap_or(0),
+            address: item["address"].as_str().unwrap_or("").into(),
+            pid,
+            instance_id: instance_id.into(),
+            task_id: task_id.into(),
+            request_id: request_id.into(),
+            content: item["content"].as_str().unwrap_or("").into(),
+        })
+        .collect()
 }
 /// json.dumps uses spaces after separators; those characters affect token budgets.
 pub fn python_spaced_json(value: &Value) -> String {

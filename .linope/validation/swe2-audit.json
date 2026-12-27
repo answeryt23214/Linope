@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "i": 2,
+    "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+    "model": "deepseek-flash",
+    "base": "kernel/target/tmp/linope-qa-7P5WHO/.linope/file_system/history/",
+    "rounds": 4,
+    "markers": 0,
+    "commands": 0,
+    "calls": 6,
+    "paired": 6,
+    "dispatched": 2,
+    "unmatched": 0,
+    "failures": [],
+    "errors": [
+      {
+        "round": 3,
+        "name": "grep",
+        "error": "A resolved path is not authorization"
+      }
+    ],
+    "diff": true,
+    "fences": true,
+    "applies": false,
+    "git": "error: corrupt patch at line 26",
+    "score": 0
+  },
+  "results": [
+    {
+      "round": 1,
+      "id": "req_a108eb7808c2167844986bec",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start"
+      ],
+      "request": "kernel\\req_a108eb7808c2167844986bec\\rec_f1528287f99edf19.json",
+      "response": "672eddb7b33a37941967983eaaccac9f-1\\req_a108eb7808c2167844986bec\\rec_e784fa73c8d7b555.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_XGi613Ka2wMIxvUsLfon6356",
+          "name": "process_list",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "id": "req_959356a546aef612e3ce0cd1",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start"
+      ],
+      "request": "kernel\\req_959356a546aef612e3ce0cd1\\rec_4d59ceee03c20f9e.json",
+      "response": "672eddb7b33a37941967983eaaccac9f-1\\req_959356a546aef612e3ce0cd1\\rec_42b7d343b5a984bc.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_nLa1cVCw2ZTByrOsz4Uq1196",
+          "name": "process_start",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        },
+        {
+          "id": "call_01_ahvpvlDMWXTEtbkq9gaM4854",
+          "name": "process_start",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        },
+        {
+          "id": "call_02_Q4R0TNnUiS42xXXZkw351214",
+          "name": "process_start",
+          "offered": true,
+          "paired": true,
+          "matched": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "id": "req_6bad0f063d2f38939a78b6dc",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "read"
+      ],
+      "request": "kernel\\req_6bad0f063d2f38939a78b6dc\\rec_d0794993e2720cd7.json",
+      "response": "672eddb7b33a37941967983eaaccac9f-1\\req_6bad0f063d2f38939a78b6dc\\rec_285a4ee9ca6ebc38.json",
+      "finish": "tool_calls",
+      "markers": [],
+      "commands": [],
+      "checks": [
+        {
+          "id": "call_00_ET_hgl7fHcPP0ULp28P1xyw4424",
+          "name": "read",
+          "pid": 3,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_2eb5af9f79a417eadc8fc9de",
+          "matched": true
+        },
+        {
+          "id": "call_01_ET_WWzV1zHVyrGnoEAwrfIH4881",
+          "name": "grep",
+          "pid": 4,
+          "with_model": true,
+          "offered": true,
+          "paired": true,
+          "dispatch": "req_2f1ce32505686986f60334a5",
+          "matched": true,
+          "error": "A resolved path is not authorization"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "id": "req_d31c9a4f143e004763a75c4b",
+      "tools": [
+        "process_list",
+        "ping",
+        "process_start",
+        "glob",
+        "grep",
+        "read"
+      ],
+      "request": "kernel\\req_d31c9a4f143e004763a75c4b\\rec_53c8d7f01221220c.json",
+      "response": "672eddb7b33a37941967983eaaccac9f-1\\req_d31c9a4f143e004763a75c4b\\rec_5a3b5785a84b7435.json",
+      "finish": "stop",
+      "markers": [],
+      "commands": [],
+      "checks": []
+    }
+  ]
+}

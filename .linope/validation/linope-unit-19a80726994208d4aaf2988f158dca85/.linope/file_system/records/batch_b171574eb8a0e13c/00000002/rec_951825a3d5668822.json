@@ -1,0 +1,34 @@
+{
+  "id": "rec_951825a3d5668822",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "auto",
+    "method": "model.run",
+    "params": {
+      "body_ref": "b63eeef7a73ec8f48cc562fb8ec374cd4a5812735a0844d01d2ad50b1bfd7c08"
+    },
+    "kernel_epoch": "7a430f851e85bec9df84f1146fb4dfc6",
+    "request_id": "auto",
+    "producer": {
+      "kind": "model",
+      "capability": "7a430f851e85bec9df84f1146fb4dfc6-5",
+      "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-1",
+      "pid": 1,
+      "request_id": "auto",
+      "policy": "allow"
+    },
+    "body_ref": "b63eeef7a73ec8f48cc562fb8ec374cd4a5812735a0844d01d2ad50b1bfd7c08"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "7a430f851e85bec9df84f1146fb4dfc6-5",
+    "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-1",
+    "pid": 1,
+    "request_id": "auto",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_b171574eb8a0e13c/00000002/rec_951825a3d5668822.json"
+}

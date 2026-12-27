@@ -1,0 +1,37 @@
+{
+  "id": "rec_57f7c3a838029246",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_d06e7fbcfcd4e4a3",
+    "params": null,
+    "result": {
+      "body_ref": "e252b47caac3fd0070a5a741a0043792c446d97ad48b42370115fed79d3f7fc7"
+    },
+    "kernel_epoch": "7a430f851e85bec9df84f1146fb4dfc6",
+    "pid": 4,
+    "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-4",
+    "task_id": "4",
+    "request_id": "req_d06e7fbcfcd4e4a3",
+    "producer": {
+      "kind": "plugin",
+      "capability": "tools.bash_persistent",
+      "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-4",
+      "pid": 4,
+      "request_id": "req_d06e7fbcfcd4e4a3",
+      "policy": "allow"
+    },
+    "body_ref": "e252b47caac3fd0070a5a741a0043792c446d97ad48b42370115fed79d3f7fc7"
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "tools.bash_persistent",
+    "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-4",
+    "pid": 4,
+    "request_id": "req_d06e7fbcfcd4e4a3",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_97de6098b980cd10/00000004/rec_57f7c3a838029246.json"
+}

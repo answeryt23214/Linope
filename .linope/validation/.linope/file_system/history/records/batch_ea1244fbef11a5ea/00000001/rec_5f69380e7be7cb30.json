@@ -1,0 +1,183 @@
+{
+  "id": "rec_5f69380e7be7cb30",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "params": null,
+    "result": [
+      {
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "base_url": "https://eapi.site",
+        "capability": "model.anthropic_model",
+        "card_id": "anthropic_model",
+        "changes": [
+          "max_tokens",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "client_kwargs": {},
+        "context_limit": 1000000,
+        "error": null,
+        "extra_body": {},
+        "generate_kwargs": {},
+        "interface": "anthropic",
+        "model": "claude-opus-5",
+        "parameters": {
+          "max_tokens": 128000,
+          "temperature": "UNSET",
+          "tool_choice": "UNSET",
+          "tools": "UNSET",
+          "top_p": "UNSET"
+        },
+        "plugin": "model.anthropic_model",
+        "provider": "anthropic",
+        "ready": false,
+        "routes": [
+          "anthropic_model",
+          "anthropic"
+        ],
+        "stream": true
+      },
+      {
+        "api_key_env": "GEMINI_API_KEY",
+        "base_url": "",
+        "capability": "model.gemini_model",
+        "card_id": "gemini_model",
+        "changes": [
+          "max_tokens",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "client_kwargs": {},
+        "context_limit": 1048576,
+        "error": null,
+        "extra_body": {},
+        "generate_kwargs": {},
+        "interface": "gemini",
+        "model": "your-gemini-model",
+        "parameters": {
+          "max_tokens": "UNSET",
+          "temperature": "UNSET",
+          "tool_choice": "UNSET",
+          "tools": "UNSET",
+          "top_p": "UNSET"
+        },
+        "plugin": "model.gemini_model",
+        "provider": "gemini",
+        "ready": false,
+        "routes": [
+          "gemini_model",
+          "gemini"
+        ],
+        "stream": "UNSET"
+      },
+      {
+        "api_key_env": "OPENAI_API_KEY",
+        "base_url": "https://api.deepseek.com",
+        "capability": "model.openai_chat_model",
+        "card_id": "openai_chat_model",
+        "changes": [
+          "max_tokens",
+          "parallel_tool_calls",
+          "reasoning_effort",
+          "temperature",
+          "thinking_enable",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "client_kwargs": {},
+        "context_limit": 1048576,
+        "error": null,
+        "extra_body": {},
+        "generate_kwargs": {},
+        "interface": "openai_chat",
+        "model": "deepseek-flash",
+        "organization_env": "OPENAI_ORGANIZATION",
+        "parameters": {
+          "max_tokens": "UNSET",
+          "parallel_tool_calls": "UNSET",
+          "reasoning_effort": "UNSET",
+          "temperature": "UNSET",
+          "thinking_enable": "UNSET",
+          "tool_choice": "UNSET",
+          "tools": "UNSET",
+          "top_p": "UNSET"
+        },
+        "plugin": "model.openai_chat_model",
+        "provider": "openai",
+        "ready": false,
+        "routes": [
+          "openai_chat_model",
+          "openai"
+        ],
+        "stream": true
+      },
+      {
+        "api_key_env": "OPENAI_API_KEY",
+        "base_url": "https://eapi.site/v1",
+        "capability": "model.openai_response_model",
+        "card_id": "openai_response_model",
+        "changes": [
+          "max_tokens",
+          "parallel_tool_calls",
+          "reasoning_effort",
+          "temperature",
+          "thinking_enable",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "client_kwargs": {},
+        "context_limit": 256000,
+        "error": null,
+        "extra_body": {},
+        "generate_kwargs": {},
+        "interface": "openai_response",
+        "model": "gpt-6-astra",
+        "organization_env": "OPENAI_ORGANIZATION",
+        "parameters": {
+          "max_tokens": "UNSET",
+          "parallel_tool_calls": "UNSET",
+          "reasoning_effort": "UNSET",
+          "temperature": "UNSET",
+          "thinking_enable": "UNSET",
+          "tool_choice": "UNSET",
+          "tools": "UNSET",
+          "top_p": "UNSET"
+        },
+        "plugin": "model.openai_response_model",
+        "provider": "openai",
+        "ready": false,
+        "routes": [
+          "openai_response_model"
+        ],
+        "stream": true
+      }
+    ],
+    "kernel_epoch": "f6ddaeda2b74a1cbe14477da8e01c6bd",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "req_dc425017-cbf1-4b9f-bbd5-48a392bdaf73",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "req_dc425017-cbf1-4b9f-bbd5-48a392bdaf73",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "req_dc425017-cbf1-4b9f-bbd5-48a392bdaf73",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_ea1244fbef11a5ea/00000001/rec_5f69380e7be7cb30.json"
+}

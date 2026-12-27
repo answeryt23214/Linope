@@ -1,0 +1,33 @@
+Training rows: 923 | Test rows: 55
+Building ECFP fingerprints for test set...
+
+====================================================================
+Task configuration: MCNC
+Samples: 401 | Positive (DILI): 174 | Negative (NoDILI): 227
+Fitting 5 folds for each of 8 candidates, totalling 40 fits
+Best CV ROC-AUC: 0.8375
+Best parameters: {'max_depth': 20, 'min_samples_leaf': 1, 'n_estimators': 200}
+Saved 55 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q018\.linope\eval-18ctf67a\pred_results\MCNC_RF.csv (DILI=24, NoDILI=31)
+
+====================================================================
+Task configuration: MCLCNC
+Samples: 661 | Positive (DILI): 434 | Negative (NoDILI): 227
+Fitting 5 folds for each of 8 candidates, totalling 40 fits
+Best CV ROC-AUC: 0.7988
+Best parameters: {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 400}
+Saved 55 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q018\.linope\eval-18ctf67a\pred_results\MCLCNC_RF.csv (DILI=50, NoDILI=5)
+
+====================================================================
+Task configuration: all
+Samples: 923 | Positive (DILI): 434 | Negative (NoDILI): 489
+Fitting 5 folds for each of 8 candidates, totalling 40 fits
+Best CV ROC-AUC: 0.7794
+Best parameters: {'max_depth': None, 'min_samples_leaf': 2, 'n_estimators': 400}
+Saved 55 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q018\.linope\eval-18ctf67a\pred_results\all_RF.csv (DILI=34, NoDILI=21)
+
+Done.
+{
+  "instance_id": 18,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': np.True_}"
+}

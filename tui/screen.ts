@@ -739,6 +739,8 @@ export function renderScreen(state: ScreenState): string {
 
 export const helpText = [
   '/help   show these keys',
+  '/cancel cancel current request',
+  '/answer <id> <text> answer a question',
   '/clear  clear this session screen',
   '/quit   quit',
   'Tab / Shift+Tab     move focus between the input line and the history pane',
@@ -755,4 +757,3 @@ export const helpText = [
   'right-click / Ctrl+V  paste into the input line',
   'Every other line goes to the Linope terminal, for example process list or create file.md'
 ].join('\n')
-

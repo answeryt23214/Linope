@@ -1,0 +1,35 @@
+{
+  "instance_id": 66,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 80",
+    "[FINAL SCORE]: 74",
+    "[FINAL SCORE]: 85"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "两个特质的主要高低分模型相符。七个模型在圆周上的顺序不同，多边形轮廓因此改变。",
+  "figures": [
+    {
+      "expected": "pred_results/CogSci_pattern_high_sim_plot_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q066\\pred_results\\CogSci_pattern_high_sim_plot_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\CogSci_pattern_high_sim_plot_gold.png",
+      "samples": [
+        80,
+        74,
+        85
+      ],
+      "score": 79.66666666666667,
+      "pred_sha256": "6e2572870a1423b7266bb86173d97f90349e8be1bf54d6ea89bcab2717e00613",
+      "ref_sha256": "41bab3cb7cd5f380e42d7b7a01938a1622e1b4cad3d82d8537c5611dcef40802"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    80,
+    74,
+    85
+  ],
+  "score": 79.66666666666667
+}

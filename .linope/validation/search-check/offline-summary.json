@@ -1,0 +1,182 @@
+[
+  {
+    "i": 0,
+    "k": 0,
+    "name": "grep",
+    "body": {
+      "pattern": "sortedSetsCardSum"
+    },
+    "missingPid": false,
+    "elapsedMs": 18355,
+    "matches": 13,
+    "reference": 13,
+    "truncated": false
+  },
+  {
+    "i": 0,
+    "k": 1,
+    "name": "grep",
+    "body": {
+      "path": ".",
+      "pattern": "sortedSetsCardSum"
+    },
+    "missingPid": false,
+    "elapsedMs": 18284,
+    "matches": 13,
+    "reference": 13,
+    "truncated": false
+  },
+  {
+    "i": 0,
+    "k": 2,
+    "name": "glob",
+    "body": {
+      "pattern": "src/database/*/sorted.js"
+    },
+    "missingPid": false,
+    "elapsedMs": 17705,
+    "matches": 3,
+    "reference": 3,
+    "truncated": false
+  },
+  {
+    "i": 0,
+    "k": 3,
+    "name": "glob",
+    "body": {
+      "path": "src",
+      "pattern": "**/sorted.js"
+    },
+    "missingPid": false,
+    "elapsedMs": 3077,
+    "matches": 4,
+    "reference": 4,
+    "truncated": false
+  },
+  {
+    "i": 0,
+    "k": 4,
+    "name": "grep",
+    "body": {
+      "path": "src",
+      "pattern": "sortedSetsCardSum"
+    },
+    "missingPid": false,
+    "elapsedMs": 3229,
+    "matches": 7,
+    "reference": 7,
+    "truncated": false
+  },
+  {
+    "i": 1,
+    "k": 0,
+    "name": "glob",
+    "body": {
+      "pattern": "**/*upload*"
+    },
+    "missingPid": false,
+    "elapsedMs": 18418,
+    "matches": 100,
+    "reference": 187,
+    "truncated": true
+  },
+  {
+    "i": 1,
+    "k": 1,
+    "name": "grep",
+    "body": {
+      "include": "*.js",
+      "pattern": "invalid-path"
+    },
+    "missingPid": true,
+    "elapsedMs": 18243,
+    "matches": 16,
+    "reference": 16,
+    "truncated": false
+  },
+  {
+    "i": 1,
+    "k": 2,
+    "name": "grep",
+    "body": {
+      "include": "*.js",
+      "pattern": "invalid-path"
+    },
+    "missingPid": false,
+    "elapsedMs": 18606,
+    "matches": 16,
+    "reference": 16,
+    "truncated": false
+  },
+  {
+    "i": 1,
+    "k": 3,
+    "name": "grep",
+    "body": {
+      "include": "*.js",
+      "path": ".",
+      "pattern": "invalid-path"
+    },
+    "missingPid": false,
+    "elapsedMs": 17880,
+    "matches": 16,
+    "reference": 16,
+    "truncated": false
+  },
+  {
+    "i": 1,
+    "k": 4,
+    "name": "glob",
+    "body": {
+      "path": ".",
+      "pattern": "src/**/*upload*.js"
+    },
+    "missingPid": false,
+    "elapsedMs": 18477,
+    "matches": 17,
+    "reference": 17,
+    "truncated": false
+  },
+  {
+    "i": 1,
+    "k": 5,
+    "name": "grep",
+    "body": {
+      "path": "src/controllers/admin/uploads.js",
+      "pattern": "invalid-path"
+    },
+    "missingPid": false,
+    "elapsedMs": 184,
+    "matches": 1,
+    "reference": 1,
+    "truncated": false
+  },
+  {
+    "i": 1,
+    "k": 6,
+    "name": "glob",
+    "body": {
+      "path": "src/controllers/admin",
+      "pattern": "*.js"
+    },
+    "missingPid": false,
+    "elapsedMs": 183,
+    "matches": 23,
+    "reference": 23,
+    "truncated": false
+  },
+  {
+    "i": 2,
+    "k": 0,
+    "name": "grep",
+    "body": {
+      "path": "lib/ansible",
+      "pattern": "_host_states|insert_tasks"
+    },
+    "missingPid": false,
+    "elapsedMs": 2592,
+    "matches": 22,
+    "reference": 22,
+    "truncated": false
+  }
+]

@@ -8,6 +8,8 @@ pub struct ServiceGroup {
     #[serde(rename = "id")]
     pub service_id: i64,
     pub pids: Vec<i64>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub instances: Vec<String>,
 }
 pub struct ServiceBook {
     pub path: PathBuf,
@@ -34,6 +36,17 @@ impl ServiceBook {
         Ok(self.groups()?.into_iter().find(|g| g.service_id == id))
     }
     pub fn add(&self, pids: Vec<i64>) -> Result<ServiceGroup> {
+        self.add_members(pids, Vec::new())
+    }
+    pub(crate) fn add_members(
+        &self,
+        pids: Vec<i64>,
+        instances: Vec<String>,
+    ) -> Result<ServiceGroup> {
+        if !instances.is_empty() && instances.len() != pids.len() {
+            return Err(KernelError::value("Invalid service members"));
+        }
+
         if pids.is_empty() || pids.iter().any(|pid| *pid <= 0) {
             return Err(KernelError::value(
                 "A service must have at least one process",
@@ -46,6 +59,7 @@ impl ServiceBook {
         let group = ServiceGroup {
             service_id: groups.iter().map(|g| g.service_id).max().unwrap_or(0) + 1,
             pids,
+            instances,
         };
         groups.push(group.clone());
         crate::resource::memory::backends::replace_json(&self.path, &json!({"services":groups}))?;

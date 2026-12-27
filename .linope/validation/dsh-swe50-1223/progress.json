@@ -1,0 +1,58 @@
+{
+  "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+  "total": 50,
+  "finished": 1,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "accuracy": null,
+  "solveMs": 82271,
+  "verifyMs": 50721,
+  "absent": [],
+  "results": [
+    {
+      "index": 0,
+      "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+      "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+      "repo": "NodeBB/NodeBB",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+      "agent": "deepseek-harness",
+      "version": "0.3.0-rc.4",
+      "model": "deepseek-flash",
+      "host": "api.deepseek.com",
+      "port": 443,
+      "network": "none+socket",
+      "tls": true,
+      "blocked": true,
+      "toolCounts": {
+        "grep": 1,
+        "bash": 22,
+        "read": 4,
+        "apply_patch": 1
+      },
+      "calls": 28,
+      "solveMs": 82271,
+      "session": "session-1eb33f4e-cc53-4eff-8b0c-3af5ef286019",
+      "patchSource": "workspace",
+      "patchBytes": 3997,
+      "official": {
+        "reward": 1,
+        "applies": true,
+        "failToPass": {
+          "total": 1,
+          "passed": 1,
+          "missing": []
+        },
+        "passToPass": {
+          "total": 277,
+          "passed": 277,
+          "missing": []
+        }
+      },
+      "correct": true,
+      "verifyMs": 50721,
+      "elapsedMs": 203736,
+      "folder": "swe-score-ULQZt7"
+    }
+  ]
+}

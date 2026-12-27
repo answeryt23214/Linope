@@ -1,0 +1,33 @@
+info: configJSON
+info: {"url":"http://127.0.0.1:4567","secret":"local-disposable","database":"redis","redis":{"host":"127.0.0.1","port":6379,"database":0},"test_database":{"host":"127.0.0.1","port":6379,"database":1}}
+info: database config redis {"database":1,"host":"127.0.0.1","port":6379}
+info: environment production
+
+
+info: test_database flushed
+info: Populating database with default configs, if not already set...
+
+warn: [cache-buster] could not read cache buster ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster' {"code":"ENOENT","errno":-2,"path":"/tmp/verify/build/cache-buster","stack":"Error: ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster'","syscall":"open"}
+info: Giving default global privileges...
+
+info: Enabling default plugins
+
+info: [install/enableDefaultPlugins] activating default plugins {"0":"nodebb-plugin-dbsearch","1":"nodebb-widget-essentials","2":"nodebb-plugin-composer-default"}
+warn: [outdated] nodebb-plugin-2factor installed v7.5.3, package.json requires 7.5.2
+
+warn: [outdated] nodebb-plugin-dbsearch installed v6.2.4, package.json requires 6.2.3
+
+warn: [outdated] nodebb-plugin-markdown installed v13.0.0-pre.6, package.json requires 13.0.0-pre.4
+
+  1) "before all" hook in "{root}"
+
+  0 passing (1s)
+  1 failing
+
+  1) "before all" hook in "{root}":
+     Error: dependencies-out-of-date
+      at Dependencies.check (src/meta/dependencies.js:28:9)
+      at async Context.<anonymous> (test/mocks/databasemock.js:163:2)
+
+
+

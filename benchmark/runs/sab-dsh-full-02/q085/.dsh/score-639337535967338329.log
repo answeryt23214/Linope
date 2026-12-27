@@ -1,0 +1,14 @@
+Saved features for 22 subjects to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q085\.dsh\eval-wnzjwwwu\pred_results\saliva_pred.json
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 181, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 175, in main
+    result = score_science(work, row, meta)
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 81, in score_science
+    passed, detail = runpy.run_path(str(row["evaluator"]))["eval"]()
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\ScienceAgentBench\benchmark\eval_programs\biopsykit_saliva_eval.py", line 19, in eval
+    pred_value = pred_values[key]
+                 ~~~~~~~~~~~^^^^^
+KeyError: 'argmax'

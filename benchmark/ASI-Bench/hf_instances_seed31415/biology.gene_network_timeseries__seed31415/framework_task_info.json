@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "task_id": "task_dbacdf5c00e7",
+  "prompt_level": "b2",
+  "expected_outputs": [
+    {
+      "name": "analysis.py",
+      "type": "code"
+    },
+    {
+      "name": "inferred_network.npy",
+      "type": "data"
+    },
+    {
+      "name": "edge_sign_predictions.npy",
+      "type": "data"
+    },
+    {
+      "name": "hub_genes.json",
+      "type": "data"
+    },
+    {
+      "name": "method_comparison.json",
+      "type": "data"
+    },
+    {
+      "name": "network_metrics.json",
+      "type": "data"
+    }
+  ],
+  "timeout_seconds": 10800,
+  "instance_id": "biology.gene_network_timeseries__n_genes25_n_hubs2_n_series5_n_timepoints50_network_density0._8655d805",
+  "parameters": {
+    "n_genes": 25,
+    "n_timepoints": 50,
+    "n_series": 5,
+    "n_hubs": 2,
+    "network_density": 0.1,
+    "noise_level": 0.05,
+    "seed": 1802620927
+  }
+}

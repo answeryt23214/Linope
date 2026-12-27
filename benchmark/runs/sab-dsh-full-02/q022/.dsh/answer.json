@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-7d99a352-3405-457e-aae1-995a94fce8a1",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Implemented and ran `pred_papyrus_filtering.py`.\n\n**Filters applied:**\n1. Quality: `High` or `Medium`\n2. Protein classification: ligand-gated ion channels or SLC superfamily of solute carriers\n3. Activity type: `Ki` or `KD`\n4. Organism: human (`Homo sapiens`) or rat (`Rattus norvegicus`)\n\n**Output:** `pred_results/papyrus_filtered.pkl` — 491 rows, 32 columns, preserving the original column names and order.",
+  "instance_id": 22,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

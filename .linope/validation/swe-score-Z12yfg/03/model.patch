@@ -1,0 +1,8 @@
+Implemented public host-state accessors on `PlayIterator`:
+
+- Added `set_state_for_host(hostname, state)` with `HostState` validation.
+- Added `set_run_state_for_host(hostname, run_state)` with `IteratingStates` validation.
+- Added `set_fail_state_for_host(hostname, fail_state)` with `FailedStates` validation.
+- Updated `add_tasks`, task iteration, and failure handling to use the new public methods.
+- Updated strategy code to use the public setters instead of directly mutating `_host_states`.
+- Imported `AnsibleAssertionError` for validation failures.

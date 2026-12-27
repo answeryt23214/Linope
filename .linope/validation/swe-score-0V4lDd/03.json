@@ -1,0 +1,12 @@
+{
+  "index": 2,
+  "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+  "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+  "patchSource": "workspace",
+  "patchBytes": 5165,
+  "solveMs": 56126,
+  "verifyMs": null,
+  "final": "Implemented public host-state accessors in `PlayIterator`:\n\n- Added `set_state_for_host(hostname, state)` with type validation for hostname and `HostState`.\n- Added `set_run_state_for_host(hostname, run_state)` with validation for `IteratingStates`.\n- Added `set_fail_state_for_host(hostname, fail_state)` with validation for `FailedStates`.\n- Updated `add_tasks()` to assign state via `set_state_for_host()`.\n- Replaced direct `_host_states` mutations in strategy code with the new public methods.\n\nValidation raises `AnsibleError` for invalid inputs.\n\nNote: shell execution was denied by the environment, so I could not run the unit tests."
+}

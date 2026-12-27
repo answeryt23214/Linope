@@ -1,0 +1,39 @@
+{
+  "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "accuracy": 0,
+  "results": [
+    {
+      "index": 9,
+      "instance_id": "instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+      "base_commit": "29f9ccfb633dd2bac9082fff9016b90945a77b53",
+      "repo": "element-hq/element-web",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+      "official": {
+        "reward": 0,
+        "applies": false,
+        "failToPass": {
+          "total": 3,
+          "passed": 0,
+          "missing": [
+            "test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.tsx | Emoji when { isRichTextEnabled: true } | Should add an emoji in an empty composer",
+            "test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.tsx | Emoji when { isRichTextEnabled: true } | Should add an emoji in the middle of a word",
+            "test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.tsx | Emoji when { isRichTextEnabled: true } | Should leave selection untouched when anchor or focus is missing"
+          ]
+        },
+        "passToPass": {
+          "total": 149,
+          "passed": 148,
+          "missing": [
+            "test/components/views/dialogs/ForwardDialog-test.tsx | ForwardDialog | tracks message sending progress across multiple rooms"
+          ]
+        }
+      },
+      "correct": false,
+      "elapsedMs": 86086
+    }
+  ]
+}

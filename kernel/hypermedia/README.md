@@ -1,5 +1,3 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
 # hypermedia
 
 English | [中文](README.cn.md)
@@ -37,9 +35,13 @@ The process page is `process_page.rs`. `activity` is the current state. The link
 
 `closed` does not offer `stop`. `show` prints this page: the facts plus these links.
 
-The memory page is `memory_page.rs`. It shows only the rows for this request and does not link every historical address. Command handles still include the current sequence. After another row is written, the sequence changes and the handle on the old page no longer matches.
+## On-demand model context
 
-The command menu a model may run is assembled in [`kernel/communication`](../communication/README.md). It uses the page and the links from here to put "start a process, load a tool, or ask" on the page the model sees. This directory supplies the page, the links, and the local HTTP service. The command that starts the service is [`kernel/command/screen`](../command/screen/README.md).
+`message/0` resolves through the process page table. `chat/message/0` addresses an authorized resource. Explicit archive requests use `context.read` with a record ID or revision.
+
+[Memory pages](memory_page.rs) expose read links for omitted history and large tool results. The model calls `process_show` with the linked `pid`, `selector` and `version`. The kernel uses its normal command parser to run `process show 6 message/3-5` for messages 3 through 5 or `process show 6 result/<ref> --version 1 --start 500 --end 500` for line 500 of a tool result. Line numbers are inclusive and start at one. The kernel checks the instance, grants and version, then returns text or an error with the original `tool_call_id`. Visible tool output is forwarded in full for the current call. Historical links preview up to 10,000 estimated tokens (40,000 characters). The total budget for previous tool links is one quarter of the context limit, counted in bytes and clamped to 160–256 KiB. Links are included newest first until the next one would exceed the budget. For ranges over 50,000 estimated tokens (200,000 characters), pass the returned `next_offset` as `offset`.
+
+The calling conversation owns a 16 MiB budget for tool results. Active reads and uncommitted results are protected. After eviction, revocation or process exit the call fails without reopening a file, searching the archive or fetching a web page.
 
 ## Each script
 
@@ -80,14 +82,6 @@ Turns memory rows into a page. The page contains only the rows named for this re
 `process_page.rs`
 
 The process page that `show` prints. The facts say what the process is doing. The links list only the next steps allowed now.
-
-`link_selector.rs`
-
-Picks links on a page. A selected link that carries a handle goes into `followed`. A link with no handle stays in `left`. This returns links only. It does not read memory, start a process, or call a tool.
-
-`follow.rs`
-
-The old name. New code uses `link_selector`. A model turn is [`kernel/scheduler`](../scheduler/README.md).
 
 `http_server.rs`
 

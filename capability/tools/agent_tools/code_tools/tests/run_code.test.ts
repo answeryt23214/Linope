@@ -7,13 +7,18 @@ test("TS code calls explicit tools, emits output and returns JSON", async () => 
       "tool",
       {
         description: "test",
-        code: "const value: number = await tools.double({n:3}); text(value); return {value};",
+        code: "const value: number = await tools.double({pid:3,n:3}); text(value); return {value};",
       },
       {},
       {
         tools: {
           list: () => [{ name: "double", description: "", parameters: {} }],
-          call: async (_name, args) => Number(args.n) * 2,
+          call: async (pid, name, args) => {
+            assert.equal(pid, 3);
+            assert.equal(name, "double");
+            assert.deepEqual(args, { n: 3 });
+            return Number(args.n) * 2;
+          },
         },
       },
     ),
@@ -43,13 +48,13 @@ test("cancellation reaches an awaited host tool", async () => {
   const result = JSON.parse(
     await load(
       "tool",
-      { description: "test", code: "await tools.wait({});" },
+      { description: "test", code: "await tools.wait({pid:4});" },
       {},
       {
         signal: abort.signal,
         tools: {
           list: () => [{ name: "wait", description: "", parameters: {} }],
-          call: async (_name, _args, signal) =>
+          call: async (_pid, _name, _args, signal) =>
             new Promise((resolve, reject) => {
               signal?.addEventListener(
                 "abort",

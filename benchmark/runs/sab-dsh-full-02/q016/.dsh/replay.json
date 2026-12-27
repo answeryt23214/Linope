@@ -1,0 +1,73 @@
+{
+  "id": 16,
+  "attempt": 1,
+  "start": "2026-12-25T03:06:43.282150+08:00",
+  "program": "pred_compound_filter.py",
+  "sha256": "3bd19cd9865b597e19be7ad2b75bb8d194e61b992fd904ac73390667cc16bde7",
+  "answer_sha256": "17e37dd9498665748118d83af4002da0b72a9aa2abb036949448e616da9029a5",
+  "environment": {
+    "python": "3.13.2",
+    "packages": {
+      "rdkit": "2026.9.3",
+      "numpy": "2.2.6"
+    }
+  },
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-rdkit\\Scripts\\python.exe",
+  "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "settings": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "DGLBACKEND": "pytorch"
+  },
+  "eval_folder": "eval-retry1",
+  "log": "score-639337360025099392.log",
+  "evaluator": "antibioticsai_filter_eval.py",
+  "eval_script_sha256": "216935482b08427dc5c713f4c4b0a83f46eb637846c7f847cfab44cf270bf873",
+  "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff",
+  "pid": 54008,
+  "program_returncode": 0,
+  "program_s": 30.951,
+  "status": "scored",
+  "success": 1,
+  "end": "2026-12-25T03:07:14.822868+08:00",
+  "score_s": 31.541,
+  "metrics": {
+    "reference": 1342,
+    "predicted": 1342,
+    "matched": 1342,
+    "overlap": 1.0
+  },
+  "reason_zh": "补齐 RDKit 后，参考集 1342 项中命中 1342 项，覆盖率 100.00%。通过要求为 100%。",
+  "output_sha256": {
+    "compound_filter_results.txt": "bad3cea5b4017bf0b6b082c32ba5d4c71c1cd9429c91d531902e60ca217a7ca4"
+  },
+  "previous_timing": {
+    "id": "16",
+    "status": "score_error",
+    "success": "",
+    "start": "2026-12-24T14:29:00.8537643+08:00",
+    "end": "2026-12-24T14:35:59.3900013+08:00",
+    "answer_s": "417.676",
+    "score_s": "0.855",
+    "total_s": "418.536",
+    "workspace": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-full-02\\q016"
+  },
+  "current_timing": {
+    "id": "16",
+    "status": "scored",
+    "success": "1",
+    "start": "2026-12-24T14:29:00.8537643+08:00",
+    "end": "2026-12-25T03:07:14.822868+08:00",
+    "answer_s": "417.676",
+    "score_s": "31.541",
+    "total_s": "449.222",
+    "workspace": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-full-02\\q016"
+  },
+  "previous_log": "score-639337193408537643.log",
+  "previous_eval": "eval-1sea6lkg",
+  "original_submission": true,
+  "score_log_sha256": "ca6dded0128cef47dacbfcf3406de8f22291b43c5383ef46af5d4f2d9a491132",
+  "score_sha256": "63e89a3c5250109701798ff6dbf1085a71b32140a970ac1f006a04d89c5aa531",
+  "timing_note": "Start and answer_s refer to the original submission. End and score_s refer to the completed replay. Total excludes the superseded score and idle interval."
+}

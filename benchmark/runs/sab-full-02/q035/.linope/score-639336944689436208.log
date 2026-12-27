@@ -1,0 +1,32 @@
+Matplotlib created a temporary cache directory at C:\Users\86182\AppData\Local\Temp\matplotlib-7n8ty03j because there was an issue with resolving the home directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Dataset: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q035\.linope\eval-yt57_0xp\benchmark\datasets\biosignals\bio_eventrelated_100hz.csv
+Inhalation peaks: 40, troughs: 40
+Mean respiratory rate: 17.18 breaths/min
+RRV indices computed: 20
+                        0
+RRV_RMSSD     1636.437884
+RRV_MeanBB    3537.948718
+RRV_SDBB      1165.046147
+RRV_SDSD      1658.383869
+RRV_CVBB         0.329300
+RRV_CVSD         0.462539
+RRV_MedianBB  3230.000000
+RRV_MadBB      429.954000
+RRV_MCVBB        0.133113
+RRV_VLF          0.006620
+RRV_LF           0.025954
+RRV_HF           0.000693
+RRV_LFHF        37.456848
+RRV_LFn          0.780174
+RRV_HFn          0.020829
+RRV_SD1       1172.654479
+RRV_SD2       1157.387800
+RRV_SD2SD1       0.986981
+RRV_ApEn         0.545669
+RRV_SampEn       1.116004
+Saved: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q035\.linope\eval-yt57_0xp\pred_results\rrv_analysis_pred.csv
+{
+  "instance_id": 35,
+  "success": 1,
+  "detail": "12 / 20"
+}

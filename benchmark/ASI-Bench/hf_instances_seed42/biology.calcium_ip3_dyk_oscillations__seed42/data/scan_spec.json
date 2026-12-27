@@ -1,0 +1,32 @@
+{
+  "ip3_levels_micromolar": [
+    0.183,
+    0.2399,
+    0.28,
+    0.3957,
+    0.4821,
+    0.672
+  ],
+  "channel_counts": [
+    5,
+    30,
+    120,
+    800
+  ],
+  "n_replicates": 3,
+  "T_obs_seconds": 80.0,
+  "dt_out_seconds": 0.05,
+  "output_requirements": {
+    "ca_traces_keys_format": "ip3{i}_N{j}",
+    "ca_traces_value_shape": "[n_replicates, 1600]",
+    "summary_stats_fields": [
+      "ip3_levels",
+      "channel_counts",
+      "period_vs_ip3",
+      "cv_isi_vs_N",
+      "p_open_vs_ip3",
+      "conservation_error_max",
+      "cr_ip3_idx_used"
+    ]
+  }
+}

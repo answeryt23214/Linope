@@ -32,11 +32,35 @@ pub struct MemoryChannel<'a> {
     pub pool: &'a mut ResourcePool,
 }
 impl Channel for MemoryChannel<'_> {
-    fn send(&mut self, to: &str, message: Value, _sender: &str) -> Result<String> {
+    fn send(&mut self, to: &str, message: Value, sender: &str) -> Result<String> {
         let pid = to
             .parse()
             .map_err(|_| KernelError::new("LookupError", format!("No such open process: {to}")))?;
-        let grants = self.pool.grants_for(pid)?.to_vec();
+        let sender_pid = sender
+            .parse::<i64>()
+            .map_err(|_| KernelError::permission("The sender is not an authenticated process"))?;
+        if sender_pid != pid {
+            let sender_grants = self.pool.grants_for(sender_pid)?;
+            let allowed = sender_grants.iter().any(|grant| {
+                grant.allows("send")
+                    && grant
+                        .constraints
+                        .get("target")
+                        .and_then(|value| value.as_i64())
+                        == Some(pid)
+            });
+            if !allowed {
+                return Err(KernelError::permission(
+                    "The sender cannot use the receiver's authorization",
+                ));
+            }
+        }
+        let grants = self.pool.grants_for(sender_pid)?.to_vec();
+        let grants = if sender_pid == pid {
+            grants
+        } else {
+            self.pool.grants_for(pid)?.to_vec()
+        };
         if crate::scheduler::access::memory_grant(&grants).is_none() {
             return Err(KernelError::runtime("This process has no memory"));
         }

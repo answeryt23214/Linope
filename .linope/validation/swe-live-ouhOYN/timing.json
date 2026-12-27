@@ -1,0 +1,32 @@
+[
+  {
+    "n": 2,
+    "repo": "NodeBB/NodeBB",
+    "base": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-go937L\\61d17c95e573f91ab5c65d25218451e9afd07d77",
+    "setupMs": 6621,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-R191RW",
+    "solveMs": 71508,
+    "verifyMs": 10049,
+    "scriptMs": 116468,
+    "correct": true,
+    "patchBytes": 791,
+    "applies": true,
+    "totalMs": 123358
+  },
+  {
+    "n": 3,
+    "repo": "ansible/ansible",
+    "base": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+    "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-swe-O7wjNT\\d7fbb209b403e782c6e2b7883a106e6dca15b330",
+    "setupMs": 9397,
+    "output": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\swe-score-0V4lDd",
+    "solveMs": 56126,
+    "verifyMs": 42258,
+    "scriptMs": 148853,
+    "correct": true,
+    "patchBytes": 5165,
+    "applies": true,
+    "totalMs": 158556
+  }
+]

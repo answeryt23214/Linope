@@ -14,12 +14,22 @@ impl CommandOffer {
     pub fn relation(&self) -> String {
         format!("{}:{}", self.way, self.capability)
     }
-    pub fn pointer(&self) -> String {
+    pub fn method(&self) -> String {
         match self.way.as_str() {
-            "start" => format!("process start {}", self.capability),
-            "ask" => format!("ask {} -- ", self.pid),
-            _ => format!("load tool {} -- ", self.pid),
+            "start" => "process.launch".into(),
+            "ask" => "kernel.ask".into(),
+            _ => "resource.operate".into(),
         }
+    }
+    pub fn rpc_params(&self) -> Value {
+        match self.way.as_str() {
+            "start" => json!({"capability": self.capability}),
+            "ask" => json!({"pid": self.pid}),
+            _ => json!({"capability": self.capability, "pid": self.pid}),
+        }
+    }
+    pub fn pointer(&self) -> String {
+        self.capability.clone()
     }
 }
 pub fn catalog_offers(
@@ -59,89 +69,6 @@ pub fn catalog_offers(
     }
     offers
 }
-pub fn looks_like_command(line: &str) -> bool {
-    line == "answer"
-        || ["process start ", "load tool ", "ask ", "show "]
-            .iter()
-            .any(|prefix| line.starts_with(prefix))
-}
-pub fn pointer_payload(text: &str) -> Option<Value> {
-    let value: Value = serde_json::from_str(text).ok()?;
-    value
-        .is_object()
-        .then_some(value)
-        .filter(|v| v.get("pointer").is_some())
-}
-pub fn read_model_reply(text: &str, offers: &[CommandOffer]) -> (String, Value) {
-    let allowed: Vec<_> = offers.iter().map(CommandOffer::pointer).collect();
-    let matches = |line: &str| {
-        allowed.iter().any(|pointer| {
-            line == pointer || (pointer.ends_with(" -- ") && line.starts_with(pointer))
-        })
-    };
-    let reject = |got: &str| {
-        (
-            "reject".into(),
-            json!({"error":"This reply does not match a link on the page","got":got,"allowed":allowed}),
-        )
-    };
-    let stripped = text.trim();
-    if let Some(pointer) = pointer_payload(stripped) {
-        let mut line = pointer["pointer"].as_str().unwrap_or("").trim().to_owned();
-        if line == "answer" {
-            return (
-                "answer".into(),
-                json!(
-                    pointer["body"]
-                        .as_str()
-                        .map(str::to_owned)
-                        .unwrap_or_else(|| if pointer["body"].is_null() {
-                            String::new()
-                        } else {
-                            crate::scheduler::access::python_spaced_json(&pointer["body"])
-                        })
-                ),
-            );
-        }
-        if line.ends_with("-- ") {
-            line.push_str(pointer["body"].as_str().unwrap_or(""));
-        }
-        return if matches(&line) {
-            ("commands".into(), json!([line]))
-        } else {
-            reject(&line)
-        };
-    }
-    let commands: Vec<_> = text
-        .lines()
-        .map(str::trim)
-        .filter(|line| looks_like_command(line))
-        .collect();
-    if commands == ["answer"] {
-        return (
-            "answer".into(),
-            json!(
-                text.lines()
-                    .filter(|l| l.trim() != "answer")
-                    .collect::<Vec<_>>()
-                    .join("\n")
-                    .trim()
-            ),
-        );
-    }
-    if !commands.is_empty() {
-        if commands
-            .iter()
-            .all(|line| *line != "answer" && matches(line))
-        {
-            ("commands".into(), json!(commands))
-        } else {
-            reject(stripped)
-        }
-    } else {
-        ("answer".into(), json!(stripped))
-    }
-}
 pub fn model_page(
     rows: &[Value],
     scope: &str,
@@ -154,11 +81,15 @@ pub fn model_page(
     let mut details = crate::Object::new();
     for offer in commands {
         let rel = offer.relation();
-        let pointer = offer.pointer();
-        page.links.push(Link::new(
+        let method = offer.method();
+        let params = offer.rpc_params();
+        page.links.push(Link::rpc(
             &rel,
-            &pointer,
-            &opaque(&[scope, &seq.to_string(), &pointer]),
+            &offer.capability,
+            &opaque(&[scope, &seq.to_string(), &method, &offer.capability]),
+            &method,
+            &params.to_string(),
+            "",
         ));
         let mut detail = json!({"capability":offer.capability});
         if offer.pid != 0 {

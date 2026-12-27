@@ -1,0 +1,19 @@
+{
+  "index": 15,
+  "instance_id": "instance_flipt-io__flipt-af7a0be46d15f0b63f16a868d13f3b48a838e7ce",
+  "base_commit": "165ba79a44732208147f516fa6fa4d1dc72b7008",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-af7a0be46d15f0b63f16a868d13f3b48a838e7ce",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 308803,
+  "patchSource": "workspace",
+  "patchBytes": 9871,
+  "final": "Implemented the unified tracing configuration and Jaeger deprecation.\n\nSummary of changes:\n- Added `TracingBackend` enum with `TracingJaeger`, `String()`, and `MarshalJSON()`.\n- Added top-level `tracing.enabled` and `tracing.backend` fields with defaults `false` / `jaeger`.\n- Removed `Enabled` from `JaegerTracingConfig`, keeping `host` and `port`.\n- Added legacy `tracing.jaeger.enabled` handling:\n  - Emits the required deprecation warning.\n  - Enables tracing and selects the Jaeger backend when set to `true`.\n- Registered the tracing backend decode hook.\n- Updated runtime tracing initialization in `internal/cmd/grpc.go` to require `tracing.enabled && tracing.backend == jaeger`.\n- Updated JSON/CUE schemas and default config example while retaining deprecated `tracing.jaeger.enabled` in the schema.\n- Updated the `cache.memory.enabled` deprecation message to reference `cache.enabled` and `cache.backend` in the required order.\n- Updated tests, docs, and tracing example configuration.\n\nValidation:\n- `go test ./internal/config` passes.\n- `internal/cmd` compiles successfully.\n- Verified legacy `tracing.jaeger.enabled: true` enables tracing, selects Jaeger, and emits the expected warning."
+}

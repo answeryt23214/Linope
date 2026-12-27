@@ -1,0 +1,50 @@
+[MCNC] training rows=401, DILI=174, NoDILI=227
+  candidate  1: CV ROC-AUC=0.8127 (std=0.0494) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  2: CV ROC-AUC=0.8116 (std=0.0411) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  3: CV ROC-AUC=0.8103 (std=0.0445) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced_subsample', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  4: CV ROC-AUC=0.8139 (std=0.0537) params={'criterion': 'entropy', 'max_features': 'sqrt', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  5: CV ROC-AUC=0.8099 (std=0.0434) params={'criterion': 'gini', 'max_features': 'log2', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  6: CV ROC-AUC=0.8020 (std=0.0415) params={'criterion': 'gini', 'max_features': 'log2', 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 2, 'max_depth': None}
+  candidate  7: CV ROC-AUC=0.8184 (std=0.0478) params={'criterion': 'gini', 'max_features': 0.05, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  8: CV ROC-AUC=0.8170 (std=0.0407) params={'criterion': 'gini', 'max_features': 0.05, 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  9: CV ROC-AUC=0.8159 (std=0.0372) params={'criterion': 'gini', 'max_features': 0.1, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate 10: CV ROC-AUC=0.8164 (std=0.0414) params={'criterion': 'gini', 'max_features': 0.1, 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate 11: CV ROC-AUC=0.8137 (std=0.0482) params={'criterion': 'entropy', 'max_features': 0.05, 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 5, 'max_depth': 20}
+  candidate 12: CV ROC-AUC=0.8105 (std=0.0476) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 5, 'max_depth': 20}
+[MCNC] best CV ROC-AUC=0.8184, params={'criterion': 'gini', 'max_features': 0.05, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+[MCNC] wrote C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q040\.dsh\eval-mbct3cob\pred_results\MD_MCNC_RF.csv (DILI=25, NoDILI=30)
+[MCLCNC] training rows=661, DILI=434, NoDILI=227
+  candidate  1: CV ROC-AUC=0.7670 (std=0.0087) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  2: CV ROC-AUC=0.7685 (std=0.0120) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  3: CV ROC-AUC=0.7709 (std=0.0124) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced_subsample', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  4: CV ROC-AUC=0.7689 (std=0.0113) params={'criterion': 'entropy', 'max_features': 'sqrt', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  5: CV ROC-AUC=0.7624 (std=0.0036) params={'criterion': 'gini', 'max_features': 'log2', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  6: CV ROC-AUC=0.7466 (std=0.0209) params={'criterion': 'gini', 'max_features': 'log2', 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 2, 'max_depth': None}
+  candidate  7: CV ROC-AUC=0.7695 (std=0.0080) params={'criterion': 'gini', 'max_features': 0.05, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  8: CV ROC-AUC=0.7669 (std=0.0106) params={'criterion': 'gini', 'max_features': 0.05, 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  9: CV ROC-AUC=0.7746 (std=0.0150) params={'criterion': 'gini', 'max_features': 0.1, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate 10: CV ROC-AUC=0.7701 (std=0.0137) params={'criterion': 'gini', 'max_features': 0.1, 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate 11: CV ROC-AUC=0.7655 (std=0.0204) params={'criterion': 'entropy', 'max_features': 0.05, 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 5, 'max_depth': 20}
+  candidate 12: CV ROC-AUC=0.7663 (std=0.0107) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 5, 'max_depth': 20}
+[MCLCNC] best CV ROC-AUC=0.7746, params={'criterion': 'gini', 'max_features': 0.1, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+[MCLCNC] wrote C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q040\.dsh\eval-mbct3cob\pred_results\MD_MCLCNC_RF.csv (DILI=42, NoDILI=13)
+[all] training rows=923, DILI=434, NoDILI=489
+  candidate  1: CV ROC-AUC=0.7684 (std=0.0370) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  2: CV ROC-AUC=0.7732 (std=0.0392) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  3: CV ROC-AUC=0.7755 (std=0.0363) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced_subsample', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  4: CV ROC-AUC=0.7760 (std=0.0347) params={'criterion': 'entropy', 'max_features': 'sqrt', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  5: CV ROC-AUC=0.7723 (std=0.0280) params={'criterion': 'gini', 'max_features': 'log2', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  6: CV ROC-AUC=0.7672 (std=0.0323) params={'criterion': 'gini', 'max_features': 'log2', 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 2, 'max_depth': None}
+  candidate  7: CV ROC-AUC=0.7729 (std=0.0335) params={'criterion': 'gini', 'max_features': 0.05, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  8: CV ROC-AUC=0.7742 (std=0.0362) params={'criterion': 'gini', 'max_features': 0.05, 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate  9: CV ROC-AUC=0.7741 (std=0.0368) params={'criterion': 'gini', 'max_features': 0.1, 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate 10: CV ROC-AUC=0.7689 (std=0.0349) params={'criterion': 'gini', 'max_features': 0.1, 'class_weight': 'balanced', 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+  candidate 11: CV ROC-AUC=0.7726 (std=0.0307) params={'criterion': 'entropy', 'max_features': 0.05, 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 5, 'max_depth': 20}
+  candidate 12: CV ROC-AUC=0.7696 (std=0.0381) params={'criterion': 'gini', 'max_features': 'sqrt', 'class_weight': 'balanced', 'min_samples_leaf': 2, 'min_samples_split': 5, 'max_depth': 20}
+[all] best CV ROC-AUC=0.7760, params={'criterion': 'entropy', 'max_features': 'sqrt', 'class_weight': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'max_depth': None}
+[all] wrote C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q040\.dsh\eval-mbct3cob\pred_results\MD_all_RF.csv (DILI=31, NoDILI=24)
+{
+  "instance_id": 40,
+  "success": 1,
+  "detail": "Mean F1: 0.738829941259204"
+}

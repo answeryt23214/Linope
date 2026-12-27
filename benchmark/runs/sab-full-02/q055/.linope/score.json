@@ -1,0 +1,35 @@
+{
+  "instance_id": 55,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 55",
+    "[FINAL SCORE]: 50",
+    "[FINAL SCORE]: 56"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "表层温度递减、盐度先降后回升的趋势相近。但绘至约 4,500 米，参考只到约 950 米，浅层细节和双轴叠加关系丢失。",
+  "figures": [
+    {
+      "expected": "pred_results/ocean_profiles_vis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q055\\pred_results\\ocean_profiles_vis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\ocean_profiles_vis_gold.png",
+      "samples": [
+        55,
+        50,
+        56
+      ],
+      "score": 53.666666666666664,
+      "pred_sha256": "58f7630ff2d692c40d8f0f549e10d973a16d76a3bbee563c31ec741f03997d04",
+      "ref_sha256": "9be3beab014ac99c0996c7d5236b34a9ed8c0c042af9d1134f1d512c746dadc9"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    55,
+    50,
+    56
+  ],
+  "score": 53.666666666666664
+}

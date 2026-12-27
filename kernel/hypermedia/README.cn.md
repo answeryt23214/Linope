@@ -1,5 +1,3 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
 # hypermedia
 
 [English](README.md) | 中文
@@ -35,11 +33,15 @@
 | 有共享记忆的活进程 | `share`，指向还持有同一份记忆的进程 |
 | 记录上有记忆范围 | `memory`，指向那份记忆 |
 
-`closed` 不再提供 `stop`。`show` 打出的就是这一页：事实加上这些链接。
+`closed` 不再提供 `stop`。`show` 打出的就是这一页：事实、句柄，加上这些链接。链接说明下一步的 RPC 方法和参数，不写裸命令。
 
-记忆页在 `memory_page.rs`。它只展示这一次要给模型看的行，不为历史地址逐条做链接。命令链接的句柄里仍含有当前序号。记忆又写了一行，序号变了，旧页上的句柄就对不上。
+## 模型按需补读
 
-模型要执行的命令菜单不在这里拼，在 [`kernel/communication`](../communication/README.cn.md)。它用这里的页和链接，把「现在能 `process start`、`load tool` 还是 `ask`」写进模型看到的那一页。本目录给出页、链接和本地 HTTP。启动服务的命令在 [`kernel/command/screen`](../command/screen/README.cn.md)。
+进程消息从授权记忆读取。`message/0` 查本进程页表，`chat/message/0` 查有权访问的共享资源。显式历史归档查询使用 `context.read` 和记录 ID 或版本。
+
+[记忆页](memory_page.rs) 为省略的历史和较长的工具结果提供只读链接。模型用链接中的 `pid`、`selector` 和 `version` 发出 `process_show` 调用。内核通过现有命令解析器执行 `process show 6 message/3-5` 读取编号 3 至 5 的消息，或执行 `process show 6 result/<引用> --version 1 --start 500 --end 500` 读取结果正文第 500 行。行号从 1 开始，包含两端。内核复核实例、权限和版本，按原 `tool_call_id` 返回片段或错误。本次可见的工具输出完整返回。历史链接最多预览 10,000 个估算 Token（40,000 个字符）。历史工具链接总预算为上下文上限除以 4，按字节累计，范围为 160 至 256 KiB。从最新的链接开始收录，遇到第一条放不下的链接就停止。每次补读最多返回 50,000 个估算 Token（200,000 个字符）。使用返回的 `next_offset` 作为下次的 `offset`。
+
+工具原文归发起调用的对话进程所有。当前每个进程的工具结果预算为 16 MiB。线程正在读取的结果与未提交结果受保护。回收、撤权或进程退出后，补读失败，内核不会重新打开文件、查询归档或请求网页。
 
 ## 每个脚本
 
@@ -81,14 +83,6 @@
 
 `show` 打印的进程页。事实是这个进程现在在做什么。链接只列此刻允许的下一步。
 
-`link_selector.rs`
-
-从一页里挑链接。选中的、并且带句柄的，放进 `followed`。没有句柄的留在 `left`。这里只返回链接，不读记忆，不开进程，不调工具。
-
-`follow.rs`
-
-旧名字。新代码用 `link_selector`。模型回合在 [`kernel/scheduler`](../scheduler/README.cn.md)。
-
 `http_server.rs`
 
 本机 HTTP。`serve_resources` 只听 `127.0.0.1`、`localhost`、`::1`。空的存储路径用 `file:.linope/resources.json`。`memory:` 存储不能单独起这个服务。同一份存储已经有服务在跑，就拒绝。页上没有的关系返回 `409`，正文是 `relation not offered`。
@@ -99,4 +93,4 @@
 
 ## 已知限制与暂缓事项
 
-- **HTTP 只在回环上提供文件存储** — 没有私网绑定，没有动态认证，也没有 CAS 或 ETag。
+- **HTTP 默认只听回环** — 文件账本仍走原来的 pin、swap、admit。上下文记录要带会话凭据，Git 版本不能代替授权。`node_base` 只预留节点基址，没有私网绑定、自动发现或集群调度。

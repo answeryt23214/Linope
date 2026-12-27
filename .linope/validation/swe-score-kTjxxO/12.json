@@ -1,0 +1,19 @@
+{
+  "index": 11,
+  "instance_id": "instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan",
+  "base_commit": "29c193210fc5297f0839f02eddea36aa63977516",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 170427,
+  "patchSource": "workspace",
+  "patchBytes": 3752,
+  "final": "Implemented registration token support in InteractiveAuth.\n\nChanges in `src/components/views/auth/InteractiveAuthEntryComponents.tsx`:\n- Added `RegistrationTokenAuthEntry` component with:\n  - Token field named `registrationTokenField`\n  - Primary `AccessibleButton` disabled when the token is empty\n  - Submission via `submitAuthDict({ type: loginType, token })`, preserving the server-advertised type (including the unstable variant)\n  - Error display and busy spinner handling\n- Routed both `m.login.registration_token` and `org.matrix.msc3021.login.registration_token` authentication stages to the new component.\n\nValidation:\n- Prettier and ESLint passed on the modified file.\n- Existing `InteractiveAuthDialog` and `Registration` test suites passed."
+}

@@ -1,0 +1,351 @@
+diff --git a/openlibrary/core/bestbook.py b/openlibrary/core/bestbook.py
+new file mode 100644
+index 000000000..a30bcc187
+--- /dev/null
++++ b/openlibrary/core/bestbook.py
+@@ -0,0 +1,164 @@
++"""Support for Best Book Awards."""
++
++from openlibrary.core.bookshelves import Bookshelves
++
++from . import db
++
++
++class Bestbook(db.CommonExtras):
++    """Provides Best Book Award operations for Open Library."""
++
++    TABLENAME = "bestbook_awards"
++    PRIMARY_KEY = ("username", "work_id")
++    ALLOW_DELETE_ON_CONFLICT = False
++
++    class AwardConditionsError(Exception):
++        """Exception raised when award conditions are not met."""
++
++    @classmethod
++    def prepare_query(
++        cls,
++        select: str = "*",
++        work_id: str | None = None,
++        username: str | None = None,
++        topic: str | None = None,
++    ) -> tuple[str, dict]:
++        """Build a SQL query and its bound variables for fetching awards."""
++        query = f"SELECT {select} FROM {cls.TABLENAME}"
++        filters = []
++        variables: dict[str, str] = {}
++
++        if work_id:
++            filters.append("work_id=$work_id")
++            variables["work_id"] = work_id
++        if username:
++            filters.append("username=$username")
++            variables["username"] = username
++        if topic:
++            filters.append("topic=$topic")
++            variables["topic"] = topic
++
++        if filters:
++            query += " WHERE " + " AND ".join(filters)
++        return query, variables
++
++    @classmethod
++    def get_awards(
++        cls,
++        work_id: str | None = None,
++        username: str | None = None,
++        topic: str | None = None,
++    ) -> list:
++        """Return the best book awards matching the specified filters."""
++        query, variables = cls.prepare_query(
++            work_id=work_id, username=username, topic=topic
++        )
++        return list(db.get_db().query(query, vars=variables))
++
++    @classmethod
++    def get_count(
++        cls,
++        work_id: str | None = None,
++        username: str | None = None,
++        topic: str | None = None,
++    ) -> int:
++        """Return the count of best book awards matching the filters."""
++        query, variables = cls.prepare_query(
++            select="COUNT(*) AS count",
++            work_id=work_id,
++            username=username,
++            topic=topic,
++        )
++        results = list(db.get_db().query(query, vars=variables))
++        if not results:
++            return 0
++
++        row = results[0]
++        if isinstance(row, dict) or hasattr(row, "keys"):
++            if "count" in row:
++                return int(row["count"])
++            for key in row:
++                if str(key).lower().startswith("count"):
++                    return int(row[key])
++            return int(next(iter(row.values())))
++
++        # Fallback for tuple-like rows.
++        try:
++            return int(row[0])
++        except (IndexError, KeyError, TypeError):
++            return int(row)
++
++    @classmethod
++    def get_leaderboard(cls) -> list[dict]:
++        """Return works aggregated with their award counts, most awarded first."""
++        query = (
++            f"SELECT work_id, COUNT(*) AS count FROM {cls.TABLENAME} "
++            "GROUP BY work_id ORDER BY count DESC"
++        )
++        return [dict(row) for row in db.get_db().query(query)]
++
++    @classmethod
++    def add(
++        cls,
++        username: str,
++        work_id: str,
++        topic: str,
++        comment: str = "",
++        edition_id: int | None = None,
++    ) -> int | None:
++        """Add an award when all conditions are met.
++
++        Raises AwardConditionsError when the patron has not read the work or
++        when the work/topic has already been nominated by the patron.
++        """
++        if not Bookshelves.user_has_read_work(username, work_id):
++            raise cls.AwardConditionsError(
++                "Only books which have been marked as read may be given awards"
++            )
++
++        if cls.get_awards(username=username, work_id=work_id):
++            raise cls.AwardConditionsError(
++                "You have already nominated this book for an award"
++            )
++
++        if cls.get_awards(username=username, topic=topic):
++            raise cls.AwardConditionsError(
++                "You have already used this award topic for a different book"
++            )
++
++        oldb = db.get_db()
++        return oldb.insert(
++            cls.TABLENAME,
++            username=username,
++            work_id=work_id,
++            topic=topic,
++            comment=comment,
++            edition_id=edition_id,
++        )
++
++    @classmethod
++    def remove(
++        cls,
++        username: str,
++        work_id: str | None = None,
++        topic: str | None = None,
++    ) -> int:
++        """Remove awards for a patron matching the given work_id or topic."""
++        filters = ["username=$username"]
++        variables: dict[str, str] = {"username": username}
++
++        matches = []
++        if work_id:
++            matches.append("work_id=$work_id")
++            variables["work_id"] = work_id
++        if topic:
++            matches.append("topic=$topic")
++            variables["topic"] = topic
++
++        if len(matches) == 1:
++            filters.append(matches[0])
++        elif len(matches) > 1:
++            filters.append("(" + " OR ".join(matches) + ")")
++
++        where = " AND ".join(filters)
++        return db.get_db().delete(cls.TABLENAME, where=where, vars=variables)
+diff --git a/openlibrary/core/bookshelves.py b/openlibrary/core/bookshelves.py
+index 6cd60519a..66ac12a41 100644
+--- a/openlibrary/core/bookshelves.py
++++ b/openlibrary/core/bookshelves.py
+@@ -627,6 +627,12 @@ class Bookshelves(db.CommonExtras):
+         logged_books = list(oldb.query(query, vars=data))
+         return cls.fetch(logged_books) if fetch else logged_books
+ 
++    @classmethod
++    def user_has_read_work(cls, username: str, work_id: str) -> bool:
++        """Return True only if the user marked the work as "Already Read"."""
++        status = cls.get_users_read_status_of_work(username, work_id)
++        return status == cls.PRESET_BOOKSHELVES['Already Read']
++
+     @classmethod
+     def get_users_read_status_of_work(cls, username: str, work_id: str) -> int | None:
+         """A user can mark a book as (1) want to read, (2) currently reading,
+diff --git a/openlibrary/core/models.py b/openlibrary/core/models.py
+index d77ec3427..f69d97a9d 100644
+--- a/openlibrary/core/models.py
++++ b/openlibrary/core/models.py
+@@ -16,6 +16,7 @@ from infogami.infobase import client
+ from openlibrary import accounts
+ from openlibrary.catalog import add_book  # noqa: F401 side effects may be needed
+ from openlibrary.core import lending
++from openlibrary.core.bestbook import Bestbook
+ from openlibrary.core.booknotes import Booknotes
+ from openlibrary.core.bookshelves import Bookshelves
+ from openlibrary.core.follows import PubSub
+@@ -501,6 +502,24 @@ class Work(Thing):
+         status_id = Bookshelves.get_users_read_status_of_work(username, work_id)
+         return status_id
+ 
++    def get_awards(self):
++        if not self.key:
++            return []
++        work_id = extract_numeric_id_from_olid(self.key)
++        return Bestbook.get_awards(work_id=work_id)
++
++    def check_if_user_awarded(self, username: str) -> bool:
++        if not self.key:
++            return False
++        return bool(self.get_award_by_username(username))
++
++    def get_award_by_username(self, username: str):
++        if not self.key:
++            return None
++        work_id = extract_numeric_id_from_olid(self.key)
++        awards = Bestbook.get_awards(username=username, work_id=work_id)
++        return awards[0] if awards else None
++
+     def get_users_notes(self, username, edition_olid=None):
+         if not username:
+             return None
+diff --git a/openlibrary/core/schema.sql b/openlibrary/core/schema.sql
+index 84e0d47bb..21cb6c420 100644
+--- a/openlibrary/core/schema.sql
++++ b/openlibrary/core/schema.sql
+@@ -10,6 +10,20 @@ CREATE TABLE ratings (
+ );
+ CREATE INDEX ratings_work_id_idx ON ratings (work_id);
+ 
++CREATE TABLE bestbook_awards (
++    id serial not null primary key,
++    username text NOT NULL,
++    work_id text NOT NULL,
++    topic text NOT NULL,
++    comment text default '',
++    edition_id integer default null,
++    updated timestamp without time zone default (current_timestamp at time zone 'utc'),
++    created timestamp without time zone default (current_timestamp at time zone 'utc')
++);
++CREATE INDEX bestbook_awards_work_id_idx ON bestbook_awards (work_id);
++CREATE INDEX bestbook_awards_username_idx ON bestbook_awards (username);
++CREATE INDEX bestbook_awards_topic_idx ON bestbook_awards (topic);
++
+ CREATE TABLE follows (
+     subscriber text NOT NULL,
+     publisher text NOT NULL,
+diff --git a/openlibrary/plugins/openlibrary/api.py b/openlibrary/plugins/openlibrary/api.py
+index 7a747cac1..7c9dcc607 100644
+--- a/openlibrary/plugins/openlibrary/api.py
++++ b/openlibrary/plugins/openlibrary/api.py
+@@ -24,6 +24,7 @@ from openlibrary.accounts.model import (
+ )
+ from openlibrary.core import helpers as h
+ from openlibrary.core import lending, models
++from openlibrary.core.bestbook import Bestbook
+ from openlibrary.core.bookshelves_events import BookshelvesEvents
+ from openlibrary.core.follows import PubSub
+ from openlibrary.core.helpers import NothingEncoder
+@@ -350,6 +351,89 @@ class work_bookshelves(delegate.page):
+         )
+ 
+ 
++class bestbook_award(delegate.page):
++    path = r"/works/OL(\d+)W/awards.json"
++    encoding = "json"
++
++    def POST(self, work_id):
++        user = accounts.get_current_user()
++        if not user:
++            return delegate.RawText(
++                json.dumps({'errors': ['Authentication failed']}),
++                content_type="application/json",
++            )
++
++        username = user.key.split('/')[-1]
++        i = web.input(op="add", topic="", comment="", edition_key=None)
++
++        op = i.get('op', "add") if hasattr(i, 'get') else getattr(i, 'op', "add")
++        topic = (
++            i.get('topic', "") if hasattr(i, 'get') else getattr(i, 'topic', "")
++        )
++        comment = (
++            i.get('comment', "") if hasattr(i, 'get') else getattr(i, 'comment', "")
++        )
++        edition_key = (
++            i.get('edition_key')
++            if hasattr(i, 'get')
++            else getattr(i, 'edition_key', None)
++        )
++
++        if op is None:
++            op = "add"
++        edition_id = (
++            int(extract_numeric_id_from_olid(edition_key)) if edition_key else None
++        )
++
++        if op in ("add", "update"):
++            try:
++                award = Bestbook.add(
++                    username=username,
++                    work_id=work_id,
++                    topic=topic,
++                    comment=comment,
++                    edition_id=edition_id,
++                )
++            except Bestbook.AwardConditionsError as e:
++                return delegate.RawText(
++                    json.dumps({'errors': [str(e)]}),
++                    content_type="application/json",
++                )
++            return delegate.RawText(
++                json.dumps({'success': True, 'award': award}),
++                content_type="application/json",
++            )
++        elif op == "remove":
++            rows = Bestbook.remove(username, work_id=work_id)
++            return delegate.RawText(
++                json.dumps({'success': True, 'rows': rows}),
++                content_type="application/json",
++            )
++        return delegate.RawText(
++            json.dumps({'errors': ['Invalid operation']}),
++            content_type="application/json",
++        )
++
++
++class bestbook_count(delegate.page):
++    path = "/awards/count.json"
++    encoding = "json"
++
++    def GET(self):
++        i = web.input(work_id=None, username=None, topic=None)
++        work_id = (
++            i.get('work_id') if hasattr(i, 'get') else getattr(i, 'work_id', None)
++        )
++        username = (
++            i.get('username') if hasattr(i, 'get') else getattr(i, 'username', None)
++        )
++        topic = i.get('topic') if hasattr(i, 'get') else getattr(i, 'topic', None)
++        count = Bestbook.get_count(work_id=work_id, username=username, topic=topic)
++        return delegate.RawText(
++            json.dumps({'count': count}), content_type="application/json"
++        )
++
++
+ class work_editions(delegate.page):
+     path = r"(/works/OL\d+W)/editions"
+     encoding = "json"

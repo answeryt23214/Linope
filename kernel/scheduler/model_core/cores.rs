@@ -113,6 +113,25 @@ impl Cores {
         Ok(())
     }
     /// Preserve the direct model-run path; this does not admit a new queued turn.
+    pub fn run_linked(
+        &self,
+        body: &Value,
+        on_notice: Option<Notice>,
+        request_id: &str,
+    ) -> Result<Value> {
+        for model in self.models() {
+            if model.busy() {
+                continue;
+            }
+            match model.run_linked(body, on_notice.clone(), request_id) {
+                Err(error) if error.code == "RuntimeError" && error.message == "model_busy" => {
+                    continue;
+                }
+                result => return result,
+            }
+        }
+        Err(KernelError::runtime("model_busy"))
+    }
     pub fn run(&self, body: &Value, on_notice: Option<Notice>) -> Result<Value> {
         for model in self.models() {
             if model.busy() {

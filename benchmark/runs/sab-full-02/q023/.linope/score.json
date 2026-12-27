@@ -1,0 +1,35 @@
+{
+  "instance_id": 23,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 81",
+    "[FINAL SCORE]: 85",
+    "[FINAL SCORE]: 82"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "保护林、路网、拟建道路走向和风险带位置对应，参考图沿路红色区域更连续。",
+  "figures": [
+    {
+      "expected": "pred_results/predictedRiskyArea.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q023\\pred_results\\predictedRiskyArea.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\predictedRiskyArea_gold.png",
+      "samples": [
+        81,
+        85,
+        82
+      ],
+      "score": 82.66666666666667,
+      "pred_sha256": "f8959f5980b0bc470bcb902677e851c78cc31c7ec831aed199f1fd5b5d273476",
+      "ref_sha256": "5aebca524d22380eca66197dafc48e321c9768eccc8690323702e9ee624ac7cb"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    81,
+    85,
+    82
+  ],
+  "score": 82.66666666666667
+}

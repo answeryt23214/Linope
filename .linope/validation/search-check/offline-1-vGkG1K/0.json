@@ -1,0 +1,15 @@
+{
+  "i": 1,
+  "k": 0,
+  "name": "glob",
+  "body": {
+    "pattern": "**/*upload*"
+  },
+  "oldError": "A resolved path is not authorization",
+  "missingPid": false,
+  "elapsedMs": 329836,
+  "result": {
+    "error": "Error: Cancelled",
+    "success": false
+  }
+}

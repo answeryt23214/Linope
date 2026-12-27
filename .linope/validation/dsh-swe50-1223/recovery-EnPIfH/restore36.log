@@ -1,0 +1,90 @@
+ghcr.io/scaleapi/swe-bench_pro-v2@sha256:fa8f832c40a85bea4c3d99a4b5f01035ef4d8629a4402058abb9d4588fa9ebb5: Pulling from scaleapi/swe-bench_pro-v2
+4ba96c04b764: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+e7e803ebe2d3: Pulling fs layer
+c61445b192c3: Pulling fs layer
+c242abda7ec7: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+268366d3758d: Pulling fs layer
+f9802842986e: Pulling fs layer
+537609134ba4: Pulling fs layer
+4a5c13a7a42d: Pulling fs layer
+885acaa6f822: Pulling fs layer
+f0f056a2843c: Pulling fs layer
+c50f6cb516f9: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+bacfa285bf83: Pulling fs layer
+47a8c5b69c06: Pulling fs layer
+2fb13ca5a498: Pulling fs layer
+4f4fb700ef54: Already exists
+edef8875546a: Download complete
+e7e803ebe2d3: Download complete
+c242abda7ec7: Download complete
+f0f056a2843c: Download complete
+4a5c13a7a42d: Download complete
+268366d3758d: Download complete
+f0f056a2843c: Pull complete
+4f4fb700ef54: Pull complete
+c50f6cb516f9: Download complete
+2fb13ca5a498: Download complete
+885acaa6f822: Download complete
+f9802842986e: Download complete
+bacfa285bf83: Download complete
+47a8c5b69c06: Download complete
+bacfa285bf83: Pull complete
+47a8c5b69c06: Pull complete
+2fb13ca5a498: Pull complete
+4ba96c04b764: Download complete
+short read: expected 2638433164 bytes but got 2092889024: unexpected EOF
+ghcr.io/scaleapi/swe-bench_pro-v2@sha256:fa8f832c40a85bea4c3d99a4b5f01035ef4d8629a4402058abb9d4588fa9ebb5: Pulling from scaleapi/swe-bench_pro-v2
+4ba96c04b764: Pulling fs layer
+f9802842986e: Pulling fs layer
+c50f6cb516f9: Pulling fs layer
+47a8c5b69c06: Pulling fs layer
+c61445b192c3: Pulling fs layer
+2fb13ca5a498: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+885acaa6f822: Pulling fs layer
+bacfa285bf83: Pulling fs layer
+e7e803ebe2d3: Pulling fs layer
+f0f056a2843c: Pulling fs layer
+c242abda7ec7: Pulling fs layer
+4a5c13a7a42d: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+537609134ba4: Pulling fs layer
+268366d3758d: Pulling fs layer
+4f4fb700ef54: Already exists
+edef8875546a: Download complete
+c50f6cb516f9: Download complete
+e7e803ebe2d3: Download complete
+c242abda7ec7: Download complete
+f0f056a2843c: Download complete
+4a5c13a7a42d: Download complete
+f0f056a2843c: Pull complete
+268366d3758d: Download complete
+4f4fb700ef54: Pull complete
+2fb13ca5a498: Download complete
+885acaa6f822: Download complete
+f9802842986e: Download complete
+47a8c5b69c06: Download complete
+bacfa285bf83: Download complete
+bacfa285bf83: Pull complete
+47a8c5b69c06: Pull complete
+2fb13ca5a498: Pull complete
+4ba96c04b764: Download complete
+c61445b192c3: Download complete
+537609134ba4: Download complete
+c61445b192c3: Pull complete
+885acaa6f822: Pull complete
+c50f6cb516f9: Pull complete
+268366d3758d: Pull complete
+f9802842986e: Pull complete
+e7e803ebe2d3: Pull complete
+4a5c13a7a42d: Pull complete
+537609134ba4: Pull complete
+c242abda7ec7: Pull complete
+4ba96c04b764: Pull complete
+Digest: sha256:fa8f832c40a85bea4c3d99a4b5f01035ef4d8629a4402058abb9d4588fa9ebb5
+Status: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2@sha256:fa8f832c40a85bea4c3d99a4b5f01035ef4d8629a4402058abb9d4588fa9ebb5
+ghcr.io/scaleapi/swe-bench_pro-v2@sha256:fa8f832c40a85bea4c3d99a4b5f01035ef4d8629a4402058abb9d4588fa9ebb5

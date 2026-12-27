@@ -1,0 +1,27 @@
+{
+  "index": 1,
+  "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+  "repo": "NodeBB/NodeBB",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 15,
+    "grep": 1,
+    "read": 6,
+    "apply_patch": 1
+  },
+  "calls": 23,
+  "solveMs": 46910,
+  "session": "session-13ea41d3-74a8-4d3f-ba4d-4689cd6b387d",
+  "patchSource": "workspace",
+  "patchBytes": 1057,
+  "final": "Implemented directory existence validation for admin file uploads.\n\n### Change\n- Updated `src/controllers/admin/uploads.js` in `uploadsController.uploadFile`:\n  - Resolves the requested folder against `nconf.get('upload_path')`.\n  - Ensures the resolved path stays within the configured upload directory.\n  - Verifies the target exists and is a directory using `fs.promises.stat`.\n  - Rejects invalid or missing directories with `[[error:invalid-path]]` before saving the file.\n  - Existing cleanup still removes the temporary uploaded file on failure.\n\nValidated with `node --check` and ESLint."
+}

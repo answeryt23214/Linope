@@ -1,0 +1,16 @@
+              conscientiousness  openness
+model                                    
+Atmosphere             0.498674  0.323779
+Conversion             0.399791  0.680551
+MMT                    0.592100  0.624145
+Matching               0.505788  0.234855
+PHM                    0.475864  0.307656
+PSYCOP                 0.367628  0.714077
+VerbalModels           0.510684  0.719510
+
+Saved to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q067\.linope\eval-a12b3jco\pred_results\CogSci_pattern_high_sim_data_pred.csv
+{
+  "instance_id": 67,
+  "success": 0,
+  "detail": "9 / 14"
+}

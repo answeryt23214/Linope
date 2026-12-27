@@ -1,0 +1,16 @@
+{
+  "id": 95,
+  "start": "2026-12-24T20:08:54.223406+08:00",
+  "program": "pred_synthetic_feasibility_modeling.py",
+  "evaluator": "eval_synthetic_feasibility_modeling.py",
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\python\\Scripts\\python.exe",
+  "mode": "provision original .pydeps in replay",
+  "log": "score-639337109342235136.log",
+  "sha256": "487b0c323e6ef9c386b7a9b874b073cd8f4d50748dc530cb7679a3cc8c3e8541",
+  "program_returncode": 0,
+  "program_s": 345.8,
+  "status": "scored",
+  "success": 1,
+  "end": "2026-12-24T20:14:40.620447+08:00",
+  "score_s": 346.397
+}

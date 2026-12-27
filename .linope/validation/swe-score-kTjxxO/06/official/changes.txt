@@ -1,0 +1,4 @@
+ lib/ansible/cli/galaxy.py      | 58 ++++++------------------------
+ lib/ansible/config/manager.py  | 81 ++++++++++++++++++++++++++++++++++++++++--
+ lib/ansible/errors/__init__.py |  5 +++
+ 3 files changed, 93 insertions(+), 51 deletions(-)

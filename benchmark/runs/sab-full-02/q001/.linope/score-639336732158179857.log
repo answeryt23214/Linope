@@ -1,0 +1,27 @@
+Train: 1192 compounds | Test: 292 compounds
+  FDA_APPROVED: positives = 1110 (93.1%)
+  CT_TOX: positives = 96 (8.1%)
+Vocab size: 49 | descriptors: 42
+[seed 0] best_epoch=  2 val mean ROC-AUC=0.9995 mean AP=1.0000
+[seed 1] best_epoch=  9 val mean ROC-AUC=0.9672 mean AP=0.9483
+[seed 2] best_epoch=  4 val mean ROC-AUC=0.9967 mean AP=0.9891
+[seed 3] best_epoch= 10 val mean ROC-AUC=0.9942 mean AP=0.9750
+[seed 4] best_epoch=  6 val mean ROC-AUC=0.9983 mean AP=0.9999
+Ensemble validation: ROC-AUC = 0.9912 (+/- 0.0121), AP = 0.9825
+
+Saved test predictions -> pred_results\clintox_test_pred.csv
+                                                                                                                                                                                            smiles  FDA_APPROVED   CT_TOX
+                                                                                                        Cc1c(cccc1O)C(=O)N[C@@H](CSc2ccccc2)[C@@H](C[NH+]3C[C@H]4CCCC[C@H]4C[C@H]3C(=O)NC(C)(C)C)O      0.999960 0.000001
+                                                                                                                                                               c1ccc(cc1)CN(CC2=[NH+]CCN2)c3ccccc3      0.999991 0.000000
+                                                                                                                                                                        c1ccc(cc1)C(=O)NCC(=O)[O-]      0.999980 0.000001
+                                                                                                                                                                 Cc1nccn1CC2CCc3c(c4ccccc4n3C)C2=O      0.999990 0.000000
+C[C@@H]1C[C@@H]([C@H]([C@@H](O1)O[C@H]2[C@H](C[C@@]3(CO3)C(=O)[C@@H]([C@H]([C@H]([C@H](OC(=O)[C@@H]([C@H]([C@@H]2C)O[C@H]4C[C@@H]([C@H]([C@@H](O4)C)OC(=O)C)OC)C)C)C)OC(=O)C)C)C)OC(=O)C)[NH+](C)C      0.954609 0.020346
+
+Positive-probability summary:
+  FDA_APPROVED: mean=0.9072 min=0.0011 max=1.0000
+  CT_TOX: mean=0.0892 min=0.0000 max=0.9998
+{
+  "instance_id": 1,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': True}"
+}

@@ -1,0 +1,14 @@
+{
+    "common error": 0.019074017463533988,
+    "common importance": 0.6769477302939783,
+    "high importance": 0.2983605570114919,
+    "low importance": 0.3425926412464023,
+    "distinct error": 0.005405837429051289,
+    "distinct importance": 0.32305226970602163
+}
+Saved to pred_results\jnmf_h_importances.json
+{
+  "instance_id": 92,
+  "success": 1,
+  "detail": "N/A"
+}

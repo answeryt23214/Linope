@@ -1,0 +1,141 @@
+diff --git a/internal/cue/fixtures/invalid.yaml b/internal/cue/fixtures/invalid.yaml
+index c173c8b0..9790e308 100644
+--- a/internal/cue/fixtures/invalid.yaml
++++ b/internal/cue/fixtures/invalid.yaml
+@@ -14,12 +14,12 @@ flags:
+     rank: 1
+     distributions:
+     - variant: fromFlipt
+-      rollout: 110
++      rollout: 100
+   - segment: all-users
+     rank: 2
+     distributions:
+     - variant: fromFlipt2
+-      rollout: 100
++      rollout: 110
+ segments:
+ - key: all-users
+   name: All Users
+diff --git a/internal/cue/validate.go b/internal/cue/validate.go
+index fe050a44..42a0af22 100644
+--- a/internal/cue/validate.go
++++ b/internal/cue/validate.go
+@@ -18,6 +18,9 @@ import (
+ const (
+ 	jsonFormat = "json"
+ 	textFormat = "text"
++
++	schemaSource = "flipt.cue"
++	inputSource  = "<input>"
+ )
+ 
+ var (
+@@ -26,6 +29,96 @@ var (
+ 	ErrValidationFailed = errors.New("validation failed")
+ )
+ 
++// Result represents the outcome of a validation call.
++type Result struct {
++	Errors []Error `json:"errors"`
++}
++
++// FeaturesValidator validates feature configuration YAML against the embedded
++// CUE schema.
++type FeaturesValidator struct {
++	cctx   *cue.Context
++	schema cue.Value
++}
++
++// NewFeaturesValidator initializes a FeaturesValidator with the embedded
++// feature schema.
++func NewFeaturesValidator() (*FeaturesValidator, error) {
++	cctx := cuecontext.New()
++	schema := cctx.CompileBytes(cueFile, cue.Filename(schemaSource))
++	if err := schema.Err(); err != nil {
++		return nil, err
++	}
++
++	return &FeaturesValidator{
++		cctx:   cctx,
++		schema: schema,
++	}, nil
++}
++
++// Validate validates raw YAML bytes against the feature schema and reports any
++// validation errors at their locations in the supplied source file.
++func (v *FeaturesValidator) Validate(file string, b []byte) (Result, error) {
++	res := Result{Errors: make([]Error, 0)}
++
++	f, err := yaml.Extract(inputSource, b)
++	if err != nil {
++		res.Errors = appendValidationErrors(res.Errors, file, err)
++		return res, ErrValidationFailed
++	}
++
++	yv := v.cctx.BuildFile(f, cue.Scope(v.schema))
++	yv = v.schema.Unify(yv)
++
++	if err := yv.Validate(); err != nil {
++		res.Errors = appendValidationErrors(res.Errors, file, err)
++		return res, ErrValidationFailed
++	}
++
++	return res, nil
++}
++
++func appendValidationErrors(dst []Error, file string, err error) []Error {
++	cerrs := cueerror.Errors(err)
++	for _, m := range cerrs {
++		loc := Location{File: file}
++
++		ips := m.InputPositions()
++		for _, p := range ips {
++			if p.Filename() == inputSource {
++				loc.Line = p.Line()
++				loc.Column = p.Column()
++				break
++			}
++		}
++
++		// Fall back to any position that did not originate in the schema.
++		if loc.Line == 0 && loc.Column == 0 {
++			for _, p := range ips {
++				if p.Filename() != schemaSource {
++					loc.Line = p.Line()
++					loc.Column = p.Column()
++					break
++				}
++			}
++		}
++
++		dst = append(dst, Error{
++			Message:  m.Error(),
++			Location: loc,
++		})
++	}
++
++	if len(cerrs) == 0 {
++		dst = append(dst, Error{
++			Message:  err.Error(),
++			Location: Location{File: file},
++		})
++	}
++
++	return dst
++}
++
+ // ValidateBytes takes a slice of bytes, and validates them against a cue definition.
+ func ValidateBytes(b []byte) error {
+ 	cctx := cuecontext.New()
+diff --git a/internal/cue/validate_test.go b/internal/cue/validate_test.go
+index 2111fc4f..64c5c85d 100644
+--- a/internal/cue/validate_test.go
++++ b/internal/cue/validate_test.go
+@@ -25,5 +25,5 @@ func TestValidate_Failure(t *testing.T) {
+ 	cctx := cuecontext.New()
+ 
+ 	err = validate(b, cctx)
+-	require.EqualError(t, err, "flags.0.rules.0.distributions.0.rollout: invalid value 110 (out of bound <=100)")
++	require.EqualError(t, err, "flags.0.rules.1.distributions.0.rollout: invalid value 110 (out of bound <=100)")
+ }

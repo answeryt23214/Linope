@@ -1,0 +1,35 @@
+{
+  "instance_id": 9,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 18",
+    "[FINAL SCORE]: 21",
+    "[FINAL SCORE]: 20"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "相关系数包含大量负值，主峰约 0.6。参考图集中在零附近，纵轴表示概率密度。",
+  "figures": [
+    {
+      "expected": "pred_results/Factors_correlations.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q009\\pred_results\\Factors_correlations.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\Factors_correlations_gold.png",
+      "samples": [
+        18,
+        21,
+        20
+      ],
+      "score": 19.666666666666668,
+      "pred_sha256": "188a2621d77adbcfc8838acd4e92e4a651c51ca5a9c992265977a2155bcb9b7f",
+      "ref_sha256": "3e8f6104e4d7d1eed04c81660e90f1c2772b29a4352bd7a143637f9c41c2d088"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    18,
+    21,
+    20
+  ],
+  "score": 19.666666666666668
+}

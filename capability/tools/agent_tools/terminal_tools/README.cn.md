@@ -22,7 +22,7 @@
 | `terminal_focus_plugin.ts` | 宿主注入发射器时，聚焦一个桌面窗格。 |
 | `terminal_close_plugin.ts` | 宿主注入关闭器时，关闭一个后台进程标签。 |
 
-沙箱或持久终端资源是 [`kernel/resource`](../../../../kernel/resource/README.cn.md) 里的 `sandbox` 种类。这些插件自己不打开那份租约。`capability_profile` 打开。
+终端工具在源 LP 的 `resources` 中申请内置 `terminal` 操作。当前内核支持 `open`、`send`、`read` 和 `close`。`terminal_list` 和 `terminal_signal` 没有对应的内核操作，保留空申请，不借用其他操作的权限。会话归属和调用适配仍由现有运行时处理。
 
 ## 模型体验
 

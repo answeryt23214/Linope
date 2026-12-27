@@ -1,0 +1,19 @@
+{
+  "index": 6,
+  "instance_id": "instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+  "base_commit": "6d34eb88d95c02013d781a29dfffaaf2901cd81f",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 45217,
+  "patchSource": "workspace",
+  "patchBytes": 4757,
+  "final": "Implemented the requested changes in `lib/ansible/cli/doc.py`:\n\n- Changed italic markup rendering so `I(text)` produces symmetric backticks: `` `text` ``.\n- Confirmed no-color markup mappings remain:\n  - `B(text)` → `*text*`\n  - `M(name)` → `[name]`\n  - `C(text)` → `` `text' ``\n  - `U(url)` → `url`\n  - `L(text, url)` → `text <url>`\n  - `R(text, ref)` → `text`\n  - Horizontal rules, unknown directives, and plain text remain unchanged.\n- Updated `RoleMixin._build_summary(role, collection, meta, argspec)`:\n  - Added `meta` as the third positional argument.\n  - Includes `'description'` from `meta['galaxy_info']['description']` when available.\n  - Falls back to `'UNDOCUMENTED'` when metadata or `galaxy_info` is missing or unusable.\n  - Preserves `collection` and `entry_points`.\n- Added role metadata loading and updated `_create_role_list()` to pass metadata into `_build_summary()`."
+}

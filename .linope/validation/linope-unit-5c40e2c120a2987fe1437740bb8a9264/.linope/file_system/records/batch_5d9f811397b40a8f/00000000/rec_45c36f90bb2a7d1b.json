@@ -1,0 +1,59 @@
+{
+  "id": "rec_45c36f90bb2a7d1b",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "hold",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "context_limit": 0,
+        "selector": "",
+        "with_model": false
+      },
+      "params": "same",
+      "request_id": "hold",
+      "target": "e349585d9e36076e5cfc044cebe0aaf2-1"
+    },
+    "kernel_epoch": "e349585d9e36076e5cfc044cebe0aaf2",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "hold",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "hold",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "serial",
+        "instance_id": "e349585d9e36076e5cfc044cebe0aaf2-1",
+        "pid": 1,
+        "request_id": "hold",
+        "policy": "allow"
+      }
+    ]
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "hold",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "serial",
+      "instance_id": "e349585d9e36076e5cfc044cebe0aaf2-1",
+      "pid": 1,
+      "request_id": "hold",
+      "policy": "allow"
+    }
+  ],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_5d9f811397b40a8f/00000000/rec_45c36f90bb2a7d1b.json"
+}

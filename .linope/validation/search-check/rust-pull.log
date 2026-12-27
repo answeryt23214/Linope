@@ -1,0 +1,12 @@
+1.94-slim-bookworm: Pulling from library/rust
+da539b676105: Pulling fs layer
+8766bab005df: Pulling fs layer
+23da99b487ff: Download complete
+da539b676105: Download complete
+da539b676105: Pull complete
+39f5f9f8292c: Download complete
+8766bab005df: Download complete
+8766bab005df: Pull complete
+Digest: sha256:cf9dd0ec73e75f827fe59123fff9dc65af1a1c8363c3c31ee8d7f8ad0b6a5fb2
+Status: Downloaded newer image for rust:1.94-slim-bookworm
+docker.io/library/rust:1.94-slim-bookworm

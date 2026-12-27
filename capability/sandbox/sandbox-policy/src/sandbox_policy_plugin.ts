@@ -32,8 +32,8 @@ export class SandboxPolicy {
         ? (session.events as JsonObject[])
         : [],
       mode =
-        request.mode != null
-          ? require_sandbox_mode(String(request.mode))
+        request.mode === "read-only"
+          ? "read-only"
           : (this.options.effective_mode || effective_sandbox_mode)(events) ||
             this.options.mode ||
             "read-only",
@@ -47,7 +47,7 @@ export class SandboxPolicy {
       );
     return {
       mode,
-      scope: this.options.scope || "host",
+      scope: this.options.scope ?? "workspace",
       workspace_root: cwd,
       cwd,
       ...(session.id || session.session_id

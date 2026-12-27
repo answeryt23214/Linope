@@ -1,0 +1,25 @@
+{
+  "index": 33,
+  "instance_id": "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "base_commit": "d8518f64d954113c9363335eb25201befa2de6f2",
+  "repo": "internetarchive/openlibrary",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 47,
+    "read": 11
+  },
+  "calls": 58,
+  "solveMs": 371311,
+  "session": "session-873d7020-b3c3-4be7-8a9f-ba010d1843d8",
+  "patchSource": "workspace",
+  "patchBytes": 24747,
+  "final": "Implemented the MARC alternate-script (`880`) and normalization changes across:\n\n- `openlibrary/catalog/marc/marc_base.py`\n  - Added public `MarcFieldBase` with shared subfield methods.\n  - Made `get_fields()` read fields directly without `build_fields()`.\n  - Added `get_control()`, including duplicate `008` preference for 40-character values and fewest whitespace.\n  - Added `get_linkage()` matching `880` fields by source tag/occurrence prefix.\n\n- `openlibrary/catalog/marc/marc_binary.py`\n  - Made `BinaryDataField` inherit `MarcFieldBase`.\n  - Preserved `read_fields()` behavior and attached source tag metadata to fields.\n\n- `openlibrary/catalog/marc/marc_xml.py`\n  - Made `DataField` inherit `MarcFieldBase`.\n  - Updated constructor to accept `(record, element)` with absent record support, retaining `field.rec`.\n  - Updated XML field reading/decoding so fields are returned directly.\n\n- `openlibrary/catalog/marc/parse.py`\n  - Added `title_from_list()` and `name_from_list()`.\n  - Implemented linked `880` handling for titles, subtitles, publisher/place fallback, and author `alternate_names`.\n  - Combined 246/730/740 titles with linked `880` alternate titles.\n  - Discarded bracketed-only subtitles, deduplicated series, stripped series punctuation from all parts including volume, preserved `[s.n.]`, and bounded notes to 500–589 excluding 505/520.\n\nRemaining local fixture mismatches are the stale expected files for org suffix cleanup, duplicate series, and `[s.n.]`, which were intentionally left untouched as requested."
+}

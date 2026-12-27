@@ -1,0 +1,190 @@
+{
+  "input": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q070\\benchmark\\datasets\\hca\\hca_subsampled_20k.h5ad",
+  "figure": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q070\\pred_results\\hca_cell_type_de.png",
+  "n_cells_analysed": 18641,
+  "n_genes_total": 26662,
+  "n_genes_used": 4000,
+  "cell_types": {
+    "Adipocytes": 145,
+    "Atrial_Cardiomyocyte": 1009,
+    "Endothelial": 4109,
+    "Fibroblast": 2446,
+    "Lymphoid": 653,
+    "Mesothelial": 17,
+    "Myeloid": 957,
+    "Neuronal": 153,
+    "Pericytes": 3204,
+    "Smooth_muscle_cells": 641,
+    "Ventricular_Cardiomyocyte": 5307
+  },
+  "cell_type_dendrogram_order": [
+    "Lymphoid",
+    "Myeloid",
+    "Adipocytes",
+    "Endothelial",
+    "Mesothelial",
+    "Neuronal",
+    "Pericytes",
+    "Smooth_muscle_cells",
+    "Fibroblast",
+    "Atrial_Cardiomyocyte",
+    "Ventricular_Cardiomyocyte"
+  ],
+  "markers": {
+    "Adipocytes": [
+      "PLIN1",
+      "GPAM",
+      "FASN",
+      "CIDEC",
+      "MLXIPL"
+    ],
+    "Atrial_Cardiomyocyte": [
+      "KCNJ3",
+      "SYNPR",
+      "HAMP",
+      "NPPA",
+      "ZNF385B"
+    ],
+    "Endothelial": [
+      "LCN6",
+      "ECSCR",
+      "ANO2",
+      "RAMP3",
+      "FCN3"
+    ],
+    "Fibroblast": [
+      "ACSM1",
+      "MEG8",
+      "NOX4",
+      "ABCA9-AS1",
+      "PDGFRA"
+    ],
+    "Lymphoid": [
+      "CD2",
+      "KLRB1",
+      "CCL5",
+      "GZMA",
+      "TRGC1"
+    ],
+    "Mesothelial": [
+      "FLRT3",
+      "ITLN1",
+      "PRG4",
+      "KRT19",
+      "MSLN"
+    ],
+    "Myeloid": [
+      "LILRB2",
+      "MARCO",
+      "CD163",
+      "MS4A6A",
+      "VSIG4"
+    ],
+    "Neuronal": [
+      "NRXN1",
+      "XKR4",
+      "FXYD3",
+      "INSC",
+      "ITGB8"
+    ],
+    "Pericytes": [
+      "LZTS1-AS1",
+      "AGAP2",
+      "EGFLAM",
+      "LZTS1",
+      "GUCY1A2"
+    ],
+    "Smooth_muscle_cells": [
+      "MYH11",
+      "ACTA2",
+      "CCDC3",
+      "MYLK",
+      "TAGLN"
+    ],
+    "Ventricular_Cardiomyocyte": [
+      "LINC02552",
+      "FHL2",
+      "TRDN-AS1",
+      "PCDH7",
+      "ANKRD2"
+    ]
+  },
+  "marker_gene_order_in_dotplot": [
+    "CD2",
+    "KLRB1",
+    "CCL5",
+    "GZMA",
+    "TRGC1",
+    "LILRB2",
+    "MARCO",
+    "CD163",
+    "MS4A6A",
+    "VSIG4",
+    "PLIN1",
+    "GPAM",
+    "FASN",
+    "CIDEC",
+    "MLXIPL",
+    "LCN6",
+    "ECSCR",
+    "ANO2",
+    "RAMP3",
+    "FCN3",
+    "FLRT3",
+    "ITLN1",
+    "PRG4",
+    "KRT19",
+    "MSLN",
+    "NRXN1",
+    "XKR4",
+    "FXYD3",
+    "INSC",
+    "ITGB8",
+    "LZTS1-AS1",
+    "AGAP2",
+    "EGFLAM",
+    "LZTS1",
+    "GUCY1A2",
+    "MYH11",
+    "ACTA2",
+    "CCDC3",
+    "MYLK",
+    "TAGLN",
+    "ACSM1",
+    "MEG8",
+    "NOX4",
+    "ABCA9-AS1",
+    "PDGFRA",
+    "KCNJ3",
+    "SYNPR",
+    "HAMP",
+    "NPPA",
+    "ZNF385B",
+    "LINC02552",
+    "FHL2",
+    "TRDN-AS1",
+    "PCDH7",
+    "ANKRD2"
+  ],
+  "vae": {
+    "latent": 10,
+    "epochs": 120,
+    "batch_size": 256,
+    "lr": 0.001,
+    "final_loss": 568.613853141053,
+    "final_nll": 554.8086698349208,
+    "final_kl": 13.805179190962281
+  },
+  "de_test": {
+    "method": "one-vs-all Welch t-test on log1p VAE-denoised expression",
+    "fold_change": "log2 ratio of mean normalised denoised expression",
+    "multiple_testing": "Benjamini-Hochberg FDR per cell type",
+    "min_lfc": 0.25,
+    "n_top_markers": 5
+  },
+  "outputs": {
+    "markers_csv": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q070\\pred_results\\hca_cell_type_de_markers.csv",
+    "full_de_csv": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q070\\pred_results\\hca_cell_type_de_full.csv"
+  },
+  "runtime_seconds": 354.0
+}

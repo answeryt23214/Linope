@@ -1,0 +1,409 @@
+info: configJSON
+info: {"url":"http://127.0.0.1:4567","secret":"local-disposable","database":"redis","redis":{"host":"127.0.0.1","port":6379,"database":0},"test_database":{"host":"127.0.0.1","port":6379,"database":1}}
+info: database config redis {"database":1,"host":"127.0.0.1","port":6379}
+info: environment production
+
+
+info: test_database flushed
+info: Populating database with default configs, if not already set...
+
+warn: [cache-buster] could not read cache buster ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster' {"code":"ENOENT","errno":-2,"path":"/tmp/verify/build/cache-buster","stack":"Error: ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster'","syscall":"open"}
+info: Giving default global privileges...
+
+info: Enabling default plugins
+
+info: [install/enableDefaultPlugins] activating default plugins {"0":"nodebb-plugin-dbsearch","1":"nodebb-widget-essentials","2":"nodebb-plugin-composer-default"}
+info: [socket.io] Restricting access to origin: *:*
+info: [api] Adding 0 route(s) to `api/v3/plugins`
+info: [router] Routes added
+info: 🎉 NodeBB Ready
+info: 🤝 Enabling 'trust proxy'
+info: 📡 NodeBB is now listening on: 0.0.0.0:4567
+info: 🔗 Canonical URL: http://127.0.0.1:4567
+  Test database
+    ✔ should work
+    info
+      ✔ should return info about database
+      ✔ should not error and return info if client is falsy
+    checkCompatibility
+      ✔ should not throw
+      ✔ should return error with a too low version
+    Key methods
+      ✔ should set a key without error
+      ✔ should get a key without error
+      ✔ should return null if key does not exist
+      ✔ should return multiple keys and null if key doesn't exist
+      ✔ should return empty array if keys is empty array or falsy
+      ✔ should return true if key exist
+      ✔ should return false if key does not exist
+      ✔ should work for an array of keys
+      ✔ should delete a key without error
+      ✔ should return false if key was deleted
+      ✔ should delete all keys passed in
+      ✔ should delete all sorted set elements
+      scan
+        ✔ should scan keys for pattern
+      increment
+        ✔ should initialize key to 1
+        ✔ should increment key to 2
+        ✔ should set then increment a key
+        ✔ should return the correct value
+      rename
+        ✔ should rename key to new name
+        ✔ should rename multiple keys
+        ✔ should not error if old key does not exist
+      type
+        ✔ should return null if key does not exist
+        ✔ should return hash as type
+        ✔ should return zset as type
+        ✔ should return set as type
+        ✔ should return list as type
+        ✔ should return string as type
+        ✔ should expire a key using seconds
+        ✔ should expire a key using milliseconds
+    List methods
+      listAppend()
+        ✔ should append to a list
+        ✔ should not add anyhing if key is falsy
+        ✔ should append each element to list
+      listPrepend()
+        ✔ should prepend to a list
+        ✔ should prepend 2 more elements to a list
+        ✔ should not add anyhing if key is falsy
+        ✔ should prepend each element to list
+      getListRange()
+        ✔ should return an empty list
+        ✔ should return a list with one element
+        ✔ should return a list with 2 elements 3, 7
+        ✔ should not get anything if key is falsy
+        ✔ should return list elements in reverse order
+      listRemoveLast()
+        ✔ should remove the last element of list and return it
+        ✔ should not remove anyhing if key is falsy
+      listRemoveAll()
+        ✔ should remove all the matching elements of list
+        ✔ should not remove anyhing if key is falsy
+        ✔ should remove multiple elements from list
+      listTrim()
+        ✔ should trim list to a certain range
+        ✔ should not add anyhing if key is falsy
+      listLength
+        ✔ should get the length of a list
+        ✔ should return 0 if list does not have any elements
+    Set methods
+      setAdd()
+        ✔ should add to a set
+        ✔ should add an array to a set
+        ✔ should not do anything if values array is empty
+        ✔ should not error with parallel adds
+      getSetMembers()
+        ✔ should return an empty set
+        ✔ should return a set with all elements
+      setsAdd()
+        ✔ should add to multiple sets
+        ✔ should not error if keys is empty array
+      getSetsMembers()
+        ✔ should return members of two sets
+      isSetMember()
+        ✔ should return false if element is not member of set
+        ✔ should return true if element is a member of set
+      isSetMembers()
+        ✔ should return an array of booleans
+      isMemberOfSets()
+        ✔ should return an array of booleans
+      setCount()
+        ✔ should return the element count of set
+        ✔ should return 0 if set does not exist
+      setsCount()
+        ✔ should return the element count of sets
+      setRemove()
+        ✔ should remove a element from set
+        ✔ should remove multiple elements from set
+        ✔ should remove multiple values from multiple keys
+      setsRemove()
+        ✔ should remove a element from multiple sets
+      setRemoveRandom()
+        ✔ should remove a random element from set
+    Hash methods
+      setObject()
+        ✔ should create a object
+        ✔ should set two objects to same data
+        ✔ should do nothing if key is falsy
+        ✔ should do nothing if data is falsy
+        ✔ should not error if a key is empty string
+        ✔ should work for field names with "." in them
+        ✔ should set multiple keys to different objects
+        ✔ should not error if object is empty
+        ✔ should update existing object on second call
+        ✔ should not error if object is empty
+        ✔ should not error if object is empty
+        ✔ should not error if object is empty
+      setObjectField()
+        ✔ should create a new object with field
+        ✔ should add a new field to an object
+        ✔ should set two objects fields to same data
+        ✔ should work for field names with "." in them
+        ✔ should work for field names with "." in them when they are cached
+      getObject()
+        ✔ should return falsy if object does not exist
+        ✔ should retrieve an object
+        ✔ should return null if key is falsy
+        ✔ should return fields if given
+      getObjects()
+        ✔ should return 3 objects with correct data
+        ✔ should return fields if given
+      getObjectField()
+        ✔ should return falsy if object does not exist
+        ✔ should return falsy if field does not exist
+        ✔ should get an objects field
+        ✔ should return null if key is falsy
+        ✔ should return null and not error
+      getObjectFields()
+        ✔ should return an object with falsy values
+        ✔ should return an object with correct fields
+        ✔ should return null if key is falsy
+      getObjectsFields()
+        ✔ should return an array of objects with correct values
+        ✔ should return undefined for all fields if object does not exist
+        ✔ should return all fields if fields is empty array
+        ✔ should return objects if fields is not an array
+      getObjectKeys()
+        ✔ should return an empty array for a object that does not exist
+        ✔ should return an array of keys for the object's fields
+      getObjectValues()
+        ✔ should return an empty array for a object that does not exist
+        ✔ should return an array of values for the object's fields
+      isObjectField()
+        ✔ should return false if object does not exist
+        ✔ should return false if field does not exist
+        ✔ should return true if field exists
+        ✔ should not error if field is falsy
+      isObjectFields()
+        ✔ should return an array of false if object does not exist
+        ✔ should return false if field does not exist
+        ✔ should not error if one field is falsy
+      deleteObjectField()
+        ✔ should delete an objects field
+        ✔ should delete multiple fields of the object
+        ✔ should delete multiple fields of multiple objects
+        ✔ should not error if fields is empty array
+        ✔ should not error if key is undefined
+        ✔ should not error if key is null
+        ✔ should not error if field is undefined
+        ✔ should not error if one of the fields is undefined
+        ✔ should not error if field is null
+      incrObjectField()
+        ✔ should set an objects field to 1 if object does not exist
+        ✔ should increment an object fields by 1 and return it
+      decrObjectField()
+        ✔ should set an objects field to -1 if object does not exist
+        ✔ should decrement an object fields by 1 and return it
+        ✔ should decrement multiple objects field by 1 and return an array of new values
+      incrObjectFieldBy()
+        ✔ should set an objects field to 5 if object does not exist
+        ✔ should increment an object fields by passed in value and return it
+        ✔ should increment an object fields by passed in value and return it
+        ✔ should return null if value is NaN
+      incrObjectFieldByBulk
+        ✔ should increment multiple object fields
+    Sorted Set methods
+      sortedSetScan
+        ✔ should find matches in sorted set containing substring
+        ✔ should find matches in sorted set with scores
+        ✔ should find matches in sorted set with a limit
+        ✔ should work for special characters
+        ✔ should find everything starting with string
+        ✔ should find everything ending with string
+      sortedSetAdd()
+        ✔ should add an element to a sorted set
+        ✔ should add two elements to a sorted set
+        ✔ should gracefully handle adding the same element twice
+        ✔ should error if score is null
+        ✔ should error if any score is undefined
+        ✔ should add null value as `null` string
+      sortedSetsAdd()
+        ✔ should add an element to two sorted sets
+        ✔ should add an element to two sorted sets with different scores
+        ✔ should error if keys.length is different than scores.length
+        ✔ should error if score is null
+        ✔ should error if scores has null
+      sortedSetAddMulti()
+        ✔ should add elements into multiple sorted sets with different scores
+        ✔ should not error if data is undefined
+        ✔ should error if score is null
+      getSortedSetRange()
+        ✔ should return the lowest scored element
+        ✔ should return elements sorted by score lowest to highest
+        ✔ should return empty array if set does not exist
+        ✔ should handle negative start/stop
+        ✔ should handle negative start/stop
+        ✔ should handle negative start/stop
+        ✔ should handle negative start/stop
+        ✔ should handle negative start/stop
+        ✔ should return empty array if keys is empty array
+        ✔ should return duplicates if two sets have same elements
+        ✔ should return correct number of elements
+        ✔ should work with big arrays (length > 100)  (467ms)
+      getSortedSetRevRange()
+        ✔ should return the highest scored element
+        ✔ should return elements sorted by score highest to lowest
+      getSortedSetRangeWithScores()
+        ✔ should return array of elements sorted by score lowest to highest with scores
+      getSortedSetRevRangeWithScores()
+        ✔ should return array of elements sorted by score highest to lowest with scores
+      getSortedSetRangeByScore()
+        ✔ should get count elements with score between min max sorted by score lowest to highest
+        ✔ should return empty array if set does not exist
+        ✔ should return empty array if count is 0
+        ✔ should return elements from 1 to end
+        ✔ should return elements from 3 to last
+        ✔ should return elements if min/max are numeric strings
+      getSortedSetRevRangeByScore()
+        ✔ should get count elements with score between max min sorted by score highest to lowest
+      getSortedSetRangeByScoreWithScores()
+        ✔ should get count elements with score between min max sorted by score lowest to highest with scores
+      getSortedSetRevRangeByScoreWithScores()
+        ✔ should get count elements with score between max min sorted by score highest to lowest
+        ✔ should work with an array of keys
+      sortedSetCount()
+        ✔ should return 0 for a sorted set that does not exist
+        ✔ should return number of elements between scores min max inclusive
+        ✔ should return number of elements between scores -inf +inf inclusive
+      sortedSetCard()
+        ✔ should return 0 for a sorted set that does not exist
+        ✔ should return number of elements in a sorted set
+      sortedSetsCard()
+        ✔ should return the number of elements in sorted sets
+        ✔ should return empty array if keys is falsy
+        ✔ should return empty array if keys is empty array
+      sortedSetsCardSum()
+        ✔ should return the total number of elements in sorted sets
+        ✔ should return 0 if keys is falsy
+        ✔ should return 0 if keys is empty array
+        ✔ should return the total number of elements in sorted set
+        ✔ should work with min/max
+      sortedSetRank()
+        ✔ should return falsy if sorted set does not exist
+        ✔ should return falsy if element isnt in sorted set
+        ✔ should return the rank of the element in the sorted set sorted by lowest to highest score
+        ✔ should return the rank sorted by the score and then the value (a)
+        ✔ should return the rank sorted by the score and then the value (b)
+        ✔ should return the rank sorted by the score and then the value (c)
+      sortedSetRevRank()
+        ✔ should return falsy if sorted set doesnot exist
+        ✔ should return falsy if element isnt in sorted set
+        ✔ should return the rank of the element in the sorted set sorted by highest to lowest score
+      sortedSetsRanks()
+        ✔ should return the ranks of values in sorted sets
+      sortedSetRanks()
+        ✔ should return the ranks of values in a sorted set
+        ✔ should return the ranks of values in a sorted set in reverse
+      sortedSetScore()
+        ✔ should return falsy if sorted set does not exist
+        ✔ should return falsy if element is not in sorted set
+        ✔ should return the score of an element
+        ✔ should not error if key is undefined
+        ✔ should not error if value is undefined
+      sortedSetsScore()
+        ✔ should return the scores of value in sorted sets
+        ✔ should return scores even if some keys are undefined
+        ✔ should return empty array if keys is empty array
+      sortedSetScores()
+        ✔ should return 0 if score is 0
+        ✔ should return the scores of value in sorted sets
+        ✔ should return scores even if some values are undefined
+        ✔ should return empty array if values is an empty array
+        ✔ should return scores properly
+      isSortedSetMember()
+        ✔ should return false if sorted set does not exist
+        ✔ should return false if element is not in sorted set
+        ✔ should return true if element is in sorted set
+        ✔ should return true if element is in sorted set with score 0
+      isSortedSetMembers()
+        ✔ should return an array of booleans indicating membership
+        ✔ should return true if element is in sorted set with score 0
+      isMemberOfSortedSets
+        ✔ should return true for members false for non members
+        ✔ should return empty array if keys is empty array
+      getSortedSetsMembers
+        ✔ should return members of a sorted set
+        ✔ should return members of multiple sorted sets
+        ✔ should return members of sorted set with scores
+        ✔ should return members of multiple sorted sets with scores
+      sortedSetUnionCard
+        ✔ should return the number of elements in the union
+      getSortedSetUnion()
+        ✔ should return an array of values from both sorted sets sorted by scores lowest to highest
+        ✔ should return an array of values and scores from both sorted sets sorted by scores lowest to highest
+      getSortedSetRevUnion()
+        ✔ should return an array of values from both sorted sets sorted by scores highest to lowest
+        ✔ should return empty array if sets is empty
+      sortedSetIncrBy()
+        ✔ should create a sorted set with a field set to 1
+        ✔ should increment a field of a sorted set by 5
+        ✔ should increment fields of sorted sets with a single call
+        ✔ should increment the same field
+      sortedSetRemove()
+        ✔ should remove an element from a sorted set
+        ✔ should not think the sorted set exists if the last element is removed
+        ✔ should remove multiple values from multiple keys
+        ✔ should remove value from multiple keys
+        ✔ should remove multiple values from multiple keys
+        ✔ should not remove anything if values is empty array
+        ✔ should do a bulk remove
+        ✔ should not remove wrong elements in bulk remove
+      sortedSetsRemove()
+        ✔ should remove element from multiple sorted sets
+      sortedSetsRemoveRangeByScore()
+        ✔ should remove elements with scores between min max inclusive
+        ✔ should remove elements with if strin score is passed in
+      getSortedSetIntersect
+        ✔ should return the intersection of two sets
+        ✔ should return the intersection of two sets with scores
+        ✔ should return the reverse intersection of two sets
+        ✔ should return the intersection of two sets with scores aggregate MIN
+        ✔ should return the intersection of two sets with scores aggregate MAX
+        ✔ should return the intersection with scores modified by weights
+        ✔ should return empty array if sets do not exist
+        ✔ should return empty array if one set does not exist
+        ✔ should return correct results if sorting by different zset
+        ✔ should return correct results when intersecting big zsets (132ms)
+      sortedSetIntersectCard
+        ✔ should return # of elements in intersection
+        ✔ should return 0 if intersection is empty
+      getSortedSetRangeByLex
+        ✔ should return an array of all values
+        ✔ should return an array with an inclusive range by default
+        ✔ should return an array with an inclusive range
+        ✔ should return an array with an exclusive range
+        ✔ should return an array limited to the first two values
+        ✔ should return correct result
+      getSortedSetRevRangeByLex
+        ✔ should return an array of all values reversed
+        ✔ should return an array with an inclusive range by default reversed
+        ✔ should return an array with an inclusive range reversed
+        ✔ should return an array with an exclusive range reversed
+        ✔ should return an array limited to the first two values reversed
+      sortedSetLexCount
+        ✔ should return the count of all values
+        ✔ should return the count with an inclusive range by default
+        ✔ should return the count with an inclusive range
+        ✔ should return the count with an exclusive range
+      sortedSetRemoveRangeByLex
+        ✔ should remove an inclusive range by default
+        ✔ should remove an inclusive range
+        ✔ should remove an exclusive range
+        ✔ should remove all values
+info: test_database flushed
+info: Populating database with default configs, if not already set...
+
+warn: [cache-buster] could not read cache buster ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster' {"code":"ENOENT","errno":-2,"path":"/tmp/verify/build/cache-buster","stack":"Error: ENOENT: no such file or directory, open '/tmp/verify/build/cache-buster'","syscall":"open"}
+info: Giving default global privileges...
+
+info: Enabling default plugins
+
+info: [install/enableDefaultPlugins] activating default plugins {"0":"nodebb-plugin-dbsearch","1":"nodebb-widget-essentials","2":"nodebb-plugin-composer-default"}
+
+
+  287 passing (3s)
+

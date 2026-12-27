@@ -1,0 +1,35 @@
+{
+  "instance_id": 65,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 85",
+    "[FINAL SCORE]: 80",
+    "[FINAL SCORE]: 88"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "1960–1999 年各处峰谷与参考吻合，生成图还显示至 2019 年。",
+  "figures": [
+    {
+      "expected": "pred_results/plotting_surface_mass_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q065\\pred_results\\plotting_surface_mass_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\oggm_plotting_surface_mass_gold.png",
+      "samples": [
+        85,
+        80,
+        88
+      ],
+      "score": 84.33333333333333,
+      "pred_sha256": "7b5119c6fd03acacb897ee03992710e88e6b0b89c2e4b8ee72fddd1d4442ea21",
+      "ref_sha256": "21ea5ebc040cb0947734e56be1d6d4d4ce4388ab4a3cc7998fa2feafdfab5455"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    85,
+    80,
+    88
+  ],
+  "score": 84.33333333333333
+}

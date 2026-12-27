@@ -1,0 +1,35 @@
+{
+  "instance_id": 69,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 66",
+    "[FINAL SCORE]: 64",
+    "[FINAL SCORE]: 65"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "主要细胞类型及颜色可对应。允许 UMAP 布局变化，但若干大簇分裂，并增加了未分配及双细胞类别。",
+  "figures": [
+    {
+      "expected": "pred_results/hca_cell_type_pca.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q069\\pred_results\\hca_cell_type_pca.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\hca_cell_type_pca_gold.png",
+      "samples": [
+        66,
+        64,
+        65
+      ],
+      "score": 65.0,
+      "pred_sha256": "de571ea20a7e16a7979e59b3492bb7f76c5ed106b95eda655653ac76ce79b261",
+      "ref_sha256": "0ff21b5e052155aa7634eb0f0e3d807b2b9eb0f4739613734f4bd88d1c67dfbd"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    66,
+    64,
+    65
+  ],
+  "score": 65.0
+}

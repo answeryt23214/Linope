@@ -1,0 +1,89 @@
+{
+  "source_result": "harbor",
+  "task_id": "robotics.ukf_bearing_only_tracking",
+  "instance_id": "robotics.ukf_bearing_only_tracking__seed31415",
+  "prompt_level": "b1",
+  "attempt": 1,
+  "hard_gates_passed": false,
+  "soft_gate_failures": 1,
+  "gate_results": [
+    {
+      "scorer_name": "file_match",
+      "score": 0.0,
+      "max_score": 1.0,
+      "passed": false,
+      "details": {
+        "checks": [
+          {
+            "passed": false,
+            "file": "analysis.py",
+            "message": "File not found: analysis.py"
+          },
+          {
+            "passed": false,
+            "file": "state_history.npy",
+            "message": "File not found: state_history.npy"
+          },
+          {
+            "passed": false,
+            "file": "covariance_history.npy",
+            "message": "File not found: covariance_history.npy"
+          },
+          {
+            "passed": false,
+            "file": "measurement_outlier_prob.npy",
+            "message": "File not found: measurement_outlier_prob.npy"
+          },
+          {
+            "passed": true,
+            "check": "no_nan_inf"
+          },
+          {
+            "passed": true,
+            "check": "no_nan_inf"
+          },
+          {
+            "passed": true,
+            "check": "no_nan_inf"
+          },
+          {
+            "passed": false,
+            "check": "value_range",
+            "message": "File not found: measurement_outlier_prob.npy"
+          }
+        ],
+        "scoring_mode": "all_or_nothing"
+      },
+      "message": "File not found: analysis.py; File not found: state_history.npy; File not found: covariance_history.npy; File not found: measurement_outlier_prob.npy; File not found: measurement_outlier_prob.npy",
+      "severity": "hard"
+    },
+    {
+      "scorer_name": "code_analysis",
+      "score": 0.0,
+      "max_score": 1.0,
+      "passed": false,
+      "details": {
+        "error": "File not found: analysis.py"
+      },
+      "message": "Target file not found: analysis.py",
+      "severity": "soft"
+    }
+  ],
+  "score_results": [],
+  "evaluation_status": "completed",
+  "final_score": 0.0,
+  "max_score": 100.0,
+  "score_divisor": 1.0,
+  "scorer_internal_error": false,
+  "schema_version": 1,
+  "benchmark": "ASI-Bench",
+  "repo": "seed31415",
+  "official": false,
+  "artifact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "task_bundle_sha256": "770cc0610c6bc67fd7b9226bada7a0e5c36401705a6c278895e35cc14510ddf2",
+  "task_bundle_revision": "a0945096b683db2d3f09e20cae44aabf462218be",
+  "provenance": {
+    "framework_version": "0.3.0",
+    "python_version": "3.13.2"
+  }
+}

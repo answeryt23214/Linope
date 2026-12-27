@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-af6b814f-107f-48b5-9095-5e4d44155fec",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Completed the analysis and saved both deliverables:\n\n- **Standalone script:** `pred_elk_new.py`\n- **Final figure:** `pred_results/Elk_Analysis.png`\n\nKey results documented in the figure:\n\n- **Dataset:** 150,191 GPS fixes from 68 elk across 7 study areas in southwestern Alberta, 2009.\n- **Home ranges:** Population 95% KDE = 2,739 km²; 50% core = 399 km². Individual median 95% KDE = 207 km², median 95% MCP = 182 km², median core = 48 km².\n- **Habitat selection:** Strong selection for 1,250–1,400 m elevation (selection ratio 1.68), avoidance of 1,700–2,100 m, and seasonal upward shift of ~256 m from winter to summer.\n- **Spatial clusters:** K-means with k = 8 (silhouette = 0.531) identified eight movement clusters from Waterton through Carbondale/Crowsnest to the Whaleback; largest cluster was East Carbondale–Beauvais with 54,342 fixes from 46 elk.\n- **Data quality:** 11.0% of height records were invalid and excluded from elevation analyses; this is noted in the figure. Elevation was used as the habitat proxy because no land-cover/forage layer was provided.",
+  "instance_id": 4,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

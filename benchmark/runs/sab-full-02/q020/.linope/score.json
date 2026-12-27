@@ -1,0 +1,35 @@
+{
+  "instance_id": 20,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 90",
+    "[FINAL SCORE]: 88",
+    "[FINAL SCORE]: 92"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "十个数据集的两组 R²、负值位置和误差棒吻合。横向柱图改为纵向，增加差值图。",
+  "figures": [
+    {
+      "expected": "pred_results/tdc_results_visualization.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q020\\pred_results\\tdc_results_visualization.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\tdc_results_visualization_gold.png",
+      "samples": [
+        90,
+        88,
+        92
+      ],
+      "score": 90.0,
+      "pred_sha256": "a73b3475161fad463a261c6fa3852c08a2c6f980e56060edd616f416055bd04d",
+      "ref_sha256": "0ea0ea123b0f791ee0a27c1a0163519db7ae0298d0da98a0ae124e86e1821ec9"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    90,
+    88,
+    92
+  ],
+  "score": 90.0
+}

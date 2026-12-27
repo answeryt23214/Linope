@@ -1,0 +1,35 @@
+{
+  "instance_id": 27,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 76",
+    "[FINAL SCORE]: 70",
+    "[FINAL SCORE]: 78"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "测试集峰值在 0.2–0.3，右尾约到 0.6。分箱更细，叠加训练集并用密度作纵轴。",
+  "figures": [
+    {
+      "expected": "pred_results/similarity_plot.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q027\\pred_results\\similarity_plot.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\similarity_plot_gold.png",
+      "samples": [
+        76,
+        70,
+        78
+      ],
+      "score": 74.66666666666667,
+      "pred_sha256": "f3c82f597e32348fda955d3f547289a6190ce2162f31adc37874d23bc54fef73",
+      "ref_sha256": "c72bea08f1f34cf40f4e1b673f32721e279cd969116b5c7c49d6c0755634f8d7"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    76,
+    70,
+    78
+  ],
+  "score": 74.66666666666667
+}

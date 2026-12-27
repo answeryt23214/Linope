@@ -1,3 +1,4 @@
+import { setTimeout as delay } from "node:timers/promises";
 import {
   object,
   type CapabilityContext,
@@ -80,7 +81,7 @@ export function messages(value: unknown): JsonObject[] {
       else sources.push({ role: "user", content: [contentPart(item)] });
     }
   }
-  return sources.map((source) => {
+  const normalized: JsonObject[] = sources.map((source) => {
     const content = Array.isArray(source.content)
       ? source.content.map(contentPart)
       : (source.content ?? "");
@@ -117,6 +118,51 @@ export function messages(value: unknown): JsonObject[] {
     }
     return message;
   });
+  // Tool replies must stay adjacent to their assistant calls. Project actual
+  // read_image bytes through the existing multimodal input after the batch.
+  const imageCalls = new Set<unknown>();
+  const images: JsonObject[] = [];
+  const output: JsonObject[] = [];
+  for (const [i, message] of normalized.entries()) {
+    if (message.role === "assistant") {
+      imageCalls.clear();
+      for (const call of rows(message.tool_calls))
+        if (call.id && row(call.function).name === "read_image")
+          imageCalls.add(call.id);
+    }
+    if (
+      message.role === "tool" &&
+      imageCalls.delete(message.tool_call_id) &&
+      typeof message.content === "string" &&
+      message.content.startsWith("{")
+    ) {
+      let image: JsonObject;
+      try {
+        image = row(JSON.parse(message.content));
+      } catch {
+        image = {};
+      }
+      const { data, ...metadata } = image;
+      if (
+        image.success === true &&
+        typeof data === "string" &&
+        /^image\/(png|jpeg|webp|gif)$/.test(String(image.mediaType))
+      ) {
+        message.content = JSON.stringify(metadata);
+        images.push(
+          { type: "text", text: "read_image " + message.tool_call_id },
+          {
+            type: "image_url",
+            image_url: { url: `data:${image.mediaType};base64,${data}` },
+          },
+        );
+      }
+    }
+    output.push(message);
+    if (images.length && normalized[i + 1]?.role !== "tool")
+      output.push({ role: "user", content: images.splice(0) });
+  }
+  return output;
 }
 function anthropicContent(message: JsonObject): JsonObject[] {
   if (message.role === "tool")
@@ -548,6 +594,29 @@ async function* events(response: Response): AsyncGenerator<unknown> {
   if (last.startsWith("data:") && last.slice(5).trim() !== "[DONE]")
     yield JSON.parse(last.slice(5));
 }
+const maxAttempts = 4;
+const transientNetworkCodes = new Set([
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ETIMEDOUT",
+  "EPIPE",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "UND_ERR_SOCKET",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_BODY_TIMEOUT",
+]);
+
+function networkFailure(error: unknown): string | undefined {
+  if (!(error instanceof Error)) return;
+  const code = row(error.cause).code ?? row(error).code;
+  if (typeof code === "string")
+    return transientNetworkCodes.has(code) ? code : undefined;
+  if (!error.cause && error.message === "fetch failed") return error.message;
+}
+
 export async function callProvider(
   kind: Interface,
   payload: JsonObject,
@@ -558,47 +627,10 @@ export async function callProvider(
   const signal = context.signal
     ? AbortSignal.any([context.signal, AbortSignal.timeout(300_000)])
     : AbortSignal.timeout(300_000);
-  let response: Response | undefined;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    response = await fetch(req.url, {
-      method: "POST",
-      headers: req.headers,
-      body: JSON.stringify(req.body),
-      signal,
-    });
-    if (response.ok) break;
-    const detail = await response.text();
-    const bad =
-      /[Uu]nsupported (?:parameter|argument)[:\s]*['"]([^'"]+)['"]/.exec(
-        detail,
-      )?.[1];
-    if (response.status === 400 && bad && bad in req.body && attempt < 3) {
-      delete req.body[bad];
-      continue;
-    }
-    if (response.status === 400 && attempt < 3) {
-      const available = parse_available_output_tokens_from_error(detail),
-        limit = parse_context_limit_from_error(detail),
-        key =
-          kind === "openai_response"
-            ? "max_output_tokens"
-            : kind === "openai_chat"
-              ? "max_completion_tokens"
-              : "max_tokens";
-      if (available && Number(req.body[key]) > available) {
-        req.body[key] = available;
-        continue;
-      }
-      if (limit && Number(req.body[key]) > limit) {
-        req.body[key] = Math.max(1, Math.floor(limit / 4));
-        continue;
-      }
-    }
-    throw new Error(`Model HTTP ${response.status}: ${detail.slice(0, 1000)}`);
-  }
-  if (!response?.ok) throw new Error("Model request failed");
+  let received = false;
   let previousResponseDelta: unknown;
   const consume = (value: unknown) => {
+    received = true;
     const data = row(value);
     if (
       kind === "openai_response" &&
@@ -619,8 +651,63 @@ export async function callProvider(
         });
     }
   };
-  if (response.headers.get("content-type")?.includes("text/event-stream"))
-    for await (const frame of events(response)) consume(frame);
-  else consume(await response.json());
-  return assembler.finish();
+  // Share the existing attempt and timeout budgets with parameter recovery.
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    signal.throwIfAborted();
+    let response: Response;
+    try {
+      response = await fetch(req.url, {
+        method: "POST",
+        headers: req.headers,
+        body: JSON.stringify(req.body),
+        signal,
+      });
+      if (response.ok) {
+        if (response.headers.get("content-type")?.includes("text/event-stream"))
+          for await (const frame of events(response)) consume(frame);
+        else consume(await response.json());
+        return assembler.finish();
+      }
+    } catch (error) {
+      signal.throwIfAborted();
+      const reason = networkFailure(error);
+      // Never replay a stream once any model output has been accepted.
+      if (!reason || received) throw error;
+      if (attempt === maxAttempts)
+        throw new Error(`Model fetch failed after ${attempt} attempts (${reason})`, {
+          cause: error,
+        });
+      await delay(500 * 2 ** (attempt - 1), undefined, { signal });
+      continue;
+    }
+    const detail = await response.text();
+    const bad =
+      /[Uu]nsupported (?:parameter|argument)[:\s]*['"]([^'"]+)['"]/.exec(
+        detail,
+      )?.[1];
+    if (response.status === 400 && bad && bad in req.body && attempt < maxAttempts) {
+      delete req.body[bad];
+      continue;
+    }
+    if (response.status === 400 && attempt < maxAttempts) {
+      const available = parse_available_output_tokens_from_error(detail),
+        limit = parse_context_limit_from_error(detail),
+        key =
+          kind === "openai_response"
+            ? "max_output_tokens"
+            : kind === "openai_chat"
+              ? "max_completion_tokens"
+              : "max_tokens";
+      if (available && Number(req.body[key]) > available) {
+        req.body[key] = available;
+        continue;
+      }
+      if (limit && Number(req.body[key]) > limit) {
+        req.body[key] = Math.max(1, Math.floor(limit / 4));
+        continue;
+      }
+    }
+    throw new Error(`Model HTTP ${response.status}: ${detail.slice(0, 1000)}`);
+  }
+  throw new Error("Model request failed");
 }

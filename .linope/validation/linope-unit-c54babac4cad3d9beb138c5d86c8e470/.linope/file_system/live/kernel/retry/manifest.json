@@ -1,0 +1,45 @@
+{
+  "pid": 0,
+  "instance_id": "kernel",
+  "kernel_epoch": "eb8eec04f030020daab557f8ac899ee4",
+  "task_ids": [
+    "0"
+  ],
+  "request_id": "retry",
+  "status": "completed",
+  "input": {
+    "method": "tool",
+    "options": {
+      "committed_history": false,
+      "selector": "",
+      "with_model": false
+    },
+    "params": "same",
+    "request_id": "retry",
+    "target": "eb8eec04f030020daab557f8ac899ee4-1"
+  },
+  "reads": [],
+  "calls": [
+    {
+      "pid": 1,
+      "instance_id": "eb8eec04f030020daab557f8ac899ee4-1",
+      "task_id": "1",
+      "request_id": "req_c31f64d5a37e43d0"
+    }
+  ],
+  "output": {
+    "completed": true,
+    "request_id": "retry",
+    "result": "answer"
+  },
+  "started_at": "2026-12-21T12:52:06.123680+00:00",
+  "dispatched_at": "2026-12-21T12:52:06.732141+00:00",
+  "finished_at": "2026-12-21T12:52:06.753072+00:00",
+  "wait_ms": 0,
+  "rtt_ms": 20,
+  "duration_ms": 629,
+  "input_record_id": "rec_19fc4f994a0a819a",
+  "root_request_id": "retry",
+  "reply_status": "received",
+  "business_status": "ok"
+}

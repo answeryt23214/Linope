@@ -1,0 +1,33 @@
+{
+  "id": 97,
+  "attempt": 1,
+  "start": "2026-12-25T03:05:04.228360+08:00",
+  "program": "pred_formation_energy_prediction.py",
+  "sha256": "8a17ff0b134a3095d0094a0dda310315dc6b7d683508032972bc09d671e2c9c5",
+  "answer_sha256": "6ded09b4f0aff1b32dae93985a1a074c97f15a546f628f0211fa4ee2ff7a97f6",
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "deepchem": "2.8.0",
+      "torch": "2.5.1",
+      "dgl": "1.1.2",
+      "numpy": "1.26.4",
+      "rdkit": "2026.9.3"
+    }
+  },
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\sab97\\Scripts\\python.exe",
+  "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "settings": {
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "DGLBACKEND": "pytorch",
+    "DGLDEFAULTDIR": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\q097-1\\eval-retry1\\.dgl"
+  },
+  "eval_folder": "eval-retry1",
+  "log": "score-639337359037800576.log",
+  "evaluator": "eval_formation_energy_prediction.py",
+  "eval_script_sha256": "aee98aa394bf52b805ae26b3b72cf2829a92f2a219048d7caf0121d84ed78776",
+  "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff",
+  "pid": 54652
+}

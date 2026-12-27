@@ -29,6 +29,17 @@ pub trait ModelDriver: Send + Sync {
         env_file: &str,
     ) -> Result<ModelCard>;
     fn run(&self, card: &ModelCard, body: &Value, on_notice: Option<Notice>) -> Result<Value>;
+    fn run_linked(
+        &self,
+        card: &ModelCard,
+        body: &Value,
+        on_notice: Option<Notice>,
+        request_id: &str,
+    ) -> Result<Value> {
+        let _ = request_id;
+        self.run(card, body, on_notice)
+    }
+    fn cancel(&self, _request_id: &str) {}
 }
 
 /// Native mechanisms can exist before an external capability is connected.
@@ -106,6 +117,27 @@ impl Model {
         };
         let _lease = Running(self);
         self.driver.run(&card, body, on_notice)
+    }
+    pub fn run_linked(
+        &self,
+        body: &Value,
+        on_notice: Option<Notice>,
+        request_id: &str,
+    ) -> Result<Value> {
+        let card = {
+            let mut state = self.state.lock().expect("model state poisoned");
+            let card = state
+                .card
+                .clone()
+                .ok_or_else(|| KernelError::runtime("model_not_configured"))?;
+            if state.running {
+                return Err(KernelError::runtime("model_busy"));
+            }
+            state.running = true;
+            card
+        };
+        let _lease = Running(self);
+        self.driver.run_linked(&card, body, on_notice, request_id)
     }
 }
 /// Release the logical core after success, error, or unwinding. No inference retry.

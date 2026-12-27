@@ -1,0 +1,31 @@
+Training set : 4022 materials, 415 features
+MP_2018.6    : 2055 materials, 5060 features
+Selected 300 input features (activation: elu, hidden layers: (128, 64, 32))
+  fold 1/5: validation MAE = 0.0633
+  fold 2/5: validation MAE = 0.0668
+  fold 3/5: validation MAE = 0.0701
+  fold 4/5: validation MAE = 0.0580
+  fold 5/5: validation MAE = 0.0595
+
+Cross-validated performance of the MODNet ensemble (5 folds x 2 seeds):
+  MAE  = 0.0635
+  RMSE = 0.1621
+  R^2  = 0.8554
+  (training set: n=4022, mean=1.9603, std=0.4263)
+
+Predicted refractive index for 2055 MP_2018.6 materials
+  mean = 2.4857, std = 0.9142, min = 1.3153, max = 5.6303
+  head:
+           refractive_index
+mvc-11636          2.184807
+mp-23227           2.488261
+mp-10740           4.090610
+mp-22661           2.169507
+mp-29946           1.948753
+
+Predictions written to pred_results\ref_index_predictions_pred.csv  (100 s)
+{
+  "instance_id": 102,
+  "success": 1,
+  "detail": "MAE: 0.7638354737257265"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "rec_5c542ba841184f31",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "cancel",
+    "method": "model.run",
+    "params": "same",
+    "kernel_epoch": "c9c6e723cb3c208733d73b2850facf96",
+    "request_id": "cancel",
+    "producer": {
+      "kind": "model",
+      "capability": "c9c6e723cb3c208733d73b2850facf96-1",
+      "instance_id": "kernel",
+      "request_id": "cancel",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "c9c6e723cb3c208733d73b2850facf96-1",
+    "instance_id": "kernel",
+    "request_id": "cancel",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/cancel/rec_5c542ba841184f31.json"
+}

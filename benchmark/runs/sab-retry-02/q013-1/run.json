@@ -1,0 +1,16 @@
+{
+  "id": 13,
+  "start": "2026-12-24T20:08:35.661306+08:00",
+  "program": "pred_drug_property_model.py",
+  "evaluator": "drug_property_eval.py",
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\python\\Scripts\\python.exe",
+  "mode": "original submission, verified feature cache, no replay timeout",
+  "log": "score-639337109156618368.log",
+  "sha256": "88872960a82f4ae7b1427ec58033937fc356c51cc0ec0f30737c55bf3b5778f3",
+  "program_returncode": 0,
+  "program_s": 1441.141,
+  "status": "score_error",
+  "error": "Classification metrics can't handle a mix of binary and continuous targets",
+  "end": "2026-12-24T20:32:41.599339+08:00",
+  "score_s": 1445.938
+}

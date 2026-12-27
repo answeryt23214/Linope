@@ -1,0 +1,27 @@
+{
+  "name": "linope",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "bin": {
+    "linope": "tui/bin.js"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build:capability": "npm run build --prefix capability",
+    "test:capability": "npm test --prefix capability",
+    "tui": "tsx tui/main.ts",
+    "desktop": "npm run desktop --prefix ui",
+    "kernel": "node tui/bin.js kernel",
+    "check:connection": "node scripts/check-connection.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3"
+  }
+}

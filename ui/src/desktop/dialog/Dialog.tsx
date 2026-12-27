@@ -1,4 +1,11 @@
-import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Glass } from "@/components/ui/glass";
 import {
   PRESS_DURATION,
@@ -23,10 +30,24 @@ import {
   releaseAttachments,
   type Attachment,
 } from "@/desktop/dialog/Attachments";
-import { SettingsBodySlot, SettingsIsland, SettingsLensSlot } from "@/desktop/setting/SettingsPanel";
-import { AppsBodySlot, AppsIsland, AppsLensSlot } from "@/desktop/apps/AppsPanel";
-import { ToolBodySlot, ToolIsland, ToolLensSlot } from "@/desktop/apps/HostedAppWindow";
+import {
+  SettingsBodySlot,
+  SettingsIsland,
+  SettingsLensSlot,
+} from "@/desktop/setting/SettingsPanel";
+import {
+  AppsBodySlot,
+  AppsIsland,
+  AppsLensSlot,
+} from "@/desktop/apps/AppsPanel";
+import {
+  ToolBodySlot,
+  ToolIsland,
+  ToolLensSlot,
+} from "@/desktop/apps/HostedAppWindow";
 import { EdgeSidebar } from "@/desktop/apps/EdgeSidebar";
+import { promptForProcess } from "@/desktop/setting/loaded-loops";
+import { Questions } from "@/desktop/dialog/Questions";
 import { useDesktopState } from "@/desktop/link/useDesktopState";
 import { currentWindowLines, hostedMessages } from "@/desktop/link/state";
 import { loopAppId, routeDraft } from "@/desktop/link/route";
@@ -49,7 +70,6 @@ function dragHasFiles(event: DragEvent) {
   const types = event.dataTransfer?.types;
   return Boolean(types && Array.from(types).includes("Files"));
 }
-
 
 function pointInNode(event: DragEvent, node: HTMLElement | null) {
   if (!node) return false;
@@ -87,6 +107,7 @@ function Dialog({ children }: { children: ReactNode }) {
     sendToConversation,
     state,
     turns: messages,
+    stop: stopRequest,
   } = useDesktopState();
   const settings = useSettings();
   const [shown, setShown] = useState(false);
@@ -103,7 +124,9 @@ function Dialog({ children }: { children: ReactNode }) {
   const settingsFrame = useChatFrame(settingsOpen, reduced);
   const settingsVisible = settingsOpen && !settingsFrame.minimized;
   const [appsOpen, setAppsOpen] = useState(false);
-  const [appsFocusFeatureId, setAppsFocusFeatureId] = useState<string | null>(null);
+  const [appsFocusFeatureId, setAppsFocusFeatureId] = useState<string | null>(
+    null,
+  );
   const appsFrame = useChatFrame(appsOpen, reduced);
   const appsVisible = appsOpen && !appsFrame.minimized;
   const [toolOpen, setToolOpen] = useState(false);
@@ -182,15 +205,18 @@ function Dialog({ children }: { children: ReactNode }) {
       event.preventDefault();
       const over =
         dragHasFiles(event) &&
-        (pointInNode(event, barRef.current) || pointInNode(event, circleRef.current));
-      if (event.dataTransfer) event.dataTransfer.dropEffect = over ? "copy" : "none";
+        (pointInNode(event, barRef.current) ||
+          pointInNode(event, circleRef.current));
+      if (event.dataTransfer)
+        event.dataTransfer.dropEffect = over ? "copy" : "none";
       setFileOver((current) => (current === over ? current : over));
     };
     const onDrop = (event: DragEvent) => {
       event.preventDefault();
       const inside =
         dragHasFiles(event) &&
-        (pointInNode(event, barRef.current) || pointInNode(event, circleRef.current));
+        (pointInNode(event, barRef.current) ||
+          pointInNode(event, circleRef.current));
       setFileOver(false);
       const files = event.dataTransfer?.files;
       if (!inside || !files?.length) return;
@@ -224,7 +250,11 @@ function Dialog({ children }: { children: ReactNode }) {
     const onPointer = (event: PointerEvent) => {
       const target = event.target;
       if (!(target instanceof Node)) return;
-      if (previewRef.current?.contains(target) || circleRef.current?.contains(target)) return;
+      if (
+        previewRef.current?.contains(target) ||
+        circleRef.current?.contains(target)
+      )
+        return;
       setPreviewOpen(false);
     };
     window.addEventListener("keydown", onKey);
@@ -243,7 +273,11 @@ function Dialog({ children }: { children: ReactNode }) {
       const bar = barRef.current;
       if (!(event.target instanceof Node)) return;
       if (bar?.contains(event.target)) return;
-      if (circleRef.current?.contains(event.target) || previewRef.current?.contains(event.target)) return;
+      if (
+        circleRef.current?.contains(event.target) ||
+        previewRef.current?.contains(event.target)
+      )
+        return;
       setExpanded(false);
       inputRef.current?.blur();
     };
@@ -261,7 +295,8 @@ function Dialog({ children }: { children: ReactNode }) {
     const previousWidth = area.style.width;
     const previousFlex = area.style.flex;
     const previousHeight = area.style.height;
-    const measureWidth = (expanded ? glass.expandedWidth : glass.width) - RAIL_WIDTH;
+    const measureWidth =
+      (expanded ? glass.expandedWidth : glass.width) - RAIL_WIDTH;
     area.style.flex = "none";
     area.style.width = `${measureWidth}px`;
     area.style.height = "auto";
@@ -278,7 +313,8 @@ function Dialog({ children }: { children: ReactNode }) {
     setSingleLine(lines <= 1);
     if (!expanded) {
       setFit((current) =>
-        current.width === glass.expandedWidth && current.height === glass.expandedHeight
+        current.width === glass.expandedWidth &&
+        current.height === glass.expandedHeight
           ? current
           : { width: glass.expandedWidth, height: glass.expandedHeight },
       );
@@ -292,9 +328,12 @@ function Dialog({ children }: { children: ReactNode }) {
         Math.max(glass.expandedHeight, content + TEXT_PAD * 2),
       );
       const span = glass.maxHeight - glass.expandedHeight;
-      const ratio = span <= 0 ? 1 : (wantedHeight - glass.expandedHeight) / span;
+      const ratio =
+        span <= 0 ? 1 : (wantedHeight - glass.expandedHeight) / span;
       nextHeight = wantedHeight;
-      nextWidth = Math.round(glass.expandedWidth + ratio * (glass.maxWidth - glass.expandedWidth));
+      nextWidth = Math.round(
+        glass.expandedWidth + ratio * (glass.maxWidth - glass.expandedWidth),
+      );
     }
     setFit((current) =>
       current.width === nextWidth && current.height === nextHeight
@@ -320,7 +359,10 @@ function Dialog({ children }: { children: ReactNode }) {
       const direction = event.deltaY > 0 ? 1 : -1;
       const index = Math.max(
         0,
-        Math.min(railApps.length - 1, Math.round(node.scrollTop / page) + direction),
+        Math.min(
+          railApps.length - 1,
+          Math.round(node.scrollTop / page) + direction,
+        ),
       );
       node.scrollTo({
         top: index * page,
@@ -346,16 +388,28 @@ function Dialog({ children }: { children: ReactNode }) {
     panel.restoreIfMinimized();
   };
 
-  const modelChanges = () =>
-    settings.card.startsWith("model.") ? [{ topic: "model", value: settings.card }] : undefined;
+  const modelChanges = (capability = loopCapability) => {
+    const prompt = promptForProcess(capability ?? "", settings.promptOverrides);
+    return [
+      ...(!["context_scheduler", "context_scheduler.linope_scheduler"].includes(capability ?? "") && settings.card.startsWith("model.")
+        ? [{ topic: "model", value: settings.card }]
+        : []),
+      ...(prompt !== undefined
+        ? [{ topic: "system_prompt", value: prompt }]
+        : []),
+    ];
+  };
   const linopeId = loopAppId(loops);
   const loopCapability = toolAppId ? loops[toolAppId] : undefined;
   const loopConversations = loopCapability
     ? conversations.filter((item) => item.capability === loopCapability)
     : [];
   const selectedConversation =
-    loopConversations.find((item) => item.id === selectedConversationId) ?? loopConversations[0] ?? null;
+    loopConversations.find((item) => item.id === selectedConversationId) ??
+    loopConversations[0] ??
+    null;
   const activePids = new Set(state.activeTurns.values());
+  const activeHere = [...state.activeTurns].filter(([,pid])=>!selectedConversation?.pid || selectedConversation.pid===pid);
   const conversationTabs = loopConversations.map((item) => ({
     id: item.id,
     pid: item.pid,
@@ -363,15 +417,27 @@ function Dialog({ children }: { children: ReactNode }) {
     running:
       item.awaiting ||
       Boolean(item.pid && activePids.has(item.pid)) ||
-      state.processes.some((process) => process.id === item.pid && process.activity === "busy"),
+      state.processes.some(
+        (process) => process.id === item.pid && process.activity === "busy",
+      ),
   }));
   const loopProcess = selectedConversation?.pid
-    ? state.processes.find((item) => item.id === selectedConversation.pid) ?? null
+    ? (state.processes.find((item) => item.id === selectedConversation.pid) ??
+      null)
     : null;
-  const loopTasks = loopProcess ? state.tasks.filter((task) => task.pid === loopProcess.id) : [];
-  const loopMessages = hostedMessages(state, loopCapability, selectedConversation?.pid);
+  const loopTasks = loopProcess
+    ? state.tasks.filter((task) => task.pid === loopProcess.id)
+    : [];
+  const loopMessages = hostedMessages(
+    state,
+    loopCapability,
+    selectedConversation?.pid,
+  );
   const windowLines = currentWindowLines(state, selectedConversation);
-  const contextLines = currentWindowLines(state, selectedConversation ?? conversations.at(-1) ?? null);
+  const contextLines = currentWindowLines(
+    state,
+    selectedConversation ?? conversations.at(-1) ?? null,
+  );
 
   const finishSend = () => {
     setText("");
@@ -405,12 +471,13 @@ function Dialog({ children }: { children: ReactNode }) {
     const current =
       capability === loopCapability
         ? selectedConversation
-        : conversations.find((item) => item.capability === capability) ?? null;
+        : (conversations.find((item) => item.capability === capability) ??
+          null);
     const sentId = current
       ? sendToConversation(current.id, value)
         ? current.id
         : ""
-      : newConversation(capability, modelChanges(), value);
+      : newConversation(capability, modelChanges(capability), value);
     if (!sentId) return;
     setSelectedConversationId(sentId);
     finishSend();
@@ -477,7 +544,10 @@ function Dialog({ children }: { children: ReactNode }) {
               />
             ) : null}
             <ChatLensSlot frame={panel.frame} open={visible} />
-            <SettingsLensSlot frame={settingsFrame.frame} open={settingsVisible} />
+            <SettingsLensSlot
+              frame={settingsFrame.frame}
+              open={settingsVisible}
+            />
             <AppsLensSlot frame={appsFrame.frame} open={appsVisible} />
             <ToolLensSlot frame={toolFrame.frame} open={toolVisible} />
           </>
@@ -616,11 +686,15 @@ function Dialog({ children }: { children: ReactNode }) {
               setToolAppId(null);
             })
           }
-          onCreateConversation={canSend ? () => {
-            if (!loopCapability) return;
-            const id = newConversation(loopCapability, modelChanges());
-            if (id) setSelectedConversationId(id);
-          } : undefined}
+          onCreateConversation={
+            canSend
+              ? () => {
+                  if (!loopCapability) return;
+                  const id = newConversation(loopCapability, modelChanges());
+                  if (id) setSelectedConversationId(id);
+                }
+              : undefined
+          }
           onFullscreen={toolFrame.toggleFullscreen}
           onMinimize={toolFrame.toggleMinimize}
           onResizeStart={toolFrame.startResize}
@@ -646,11 +720,19 @@ function Dialog({ children }: { children: ReactNode }) {
             color: "#1c1c1e",
           }}
         >
-          <span style={{ fontSize: 14, lineHeight: "20px" }}>这句话要交给哪里？</span>
+          <span style={{ fontSize: 14, lineHeight: "20px" }}>
+            这句话要交给哪里？
+          </span>
           <button
             className="cursor-pointer border-0"
-            onClick={() => deliverToChat(messageWithAttachments(text, attachments))}
-            style={{ borderRadius: 999, background: "rgba(255,255,255,0.82)", padding: "6px 12px" }}
+            onClick={() =>
+              deliverToChat(messageWithAttachments(text, attachments))
+            }
+            style={{
+              borderRadius: 999,
+              background: "rgba(255,255,255,0.82)",
+              padding: "6px 12px",
+            }}
             type="button"
           >
             对话
@@ -658,8 +740,18 @@ function Dialog({ children }: { children: ReactNode }) {
           {linopeId ? (
             <button
               className="cursor-pointer border-0"
-              onClick={() => deliverToLoop(messageWithAttachments(text, attachments), loops[linopeId], linopeId)}
-              style={{ borderRadius: 999, background: "rgba(255,255,255,0.82)", padding: "6px 12px" }}
+              onClick={() =>
+                deliverToLoop(
+                  messageWithAttachments(text, attachments),
+                  loops[linopeId],
+                  linopeId,
+                )
+              }
+              style={{
+                borderRadius: 999,
+                background: "rgba(255,255,255,0.82)",
+                padding: "6px 12px",
+              }}
               type="button"
             >
               linope
@@ -693,10 +785,41 @@ function Dialog({ children }: { children: ReactNode }) {
         style={{
           ...barStyle,
           ...(fileOver
-            ? { borderRadius: glass.radius, boxShadow: "inset 0 0 0 2px rgba(28,28,30,0.72)" }
+            ? {
+                borderRadius: glass.radius,
+                boxShadow: "inset 0 0 0 2px rgba(28,28,30,0.72)",
+              }
             : null),
         }}
       >
+        {activeHere.length > 1 ? (
+          <select
+            aria-label="选择要取消的任务"
+            className="pointer-events-auto max-w-32 bg-transparent px-2 text-sm"
+            value=""
+            onChange={event => {
+              const id = event.target.value;
+              if (id) stopRequest(selectedConversation?.pid, id === "all" ? undefined : id);
+            }}
+          >
+            <option value="" disabled>取消任务</option>
+            {activeHere.map(([id,pid]) => (
+              <option key={id} value={id}>
+                {state.hosted[pid]?.find(t=>t.role==="user" && t.requestId===id)?.text.slice(0,28) ?? pid} · {id.slice(-6)}
+              </option>
+            ))}
+            <option value="all">全部取消</option>
+          </select>
+        ) : activeHere.length === 1 ? (
+          <button
+            type="button"
+            className="pointer-events-auto px-3 py-1"
+            onClick={() => stopRequest(selectedConversation?.pid, activeHere[0]?.[0])}
+          >
+            取消任务
+          </button>
+        ) : null}
+        <Questions />
         <textarea
           aria-label="输入"
           placeholder={canSend ? "输入" : "未连接 · 可编辑草稿"}
@@ -724,8 +847,12 @@ function Dialog({ children }: { children: ReactNode }) {
             boxShadow: "none",
             caretColor: "#1c1c1e",
             lineHeight: `${LINE_HEIGHT}px`,
-            paddingTop: singleLine ? Math.max(0, (height - LINE_HEIGHT) / 2) : TEXT_PAD,
-            paddingBottom: singleLine ? Math.max(0, (height - LINE_HEIGHT) / 2) : TEXT_PAD,
+            paddingTop: singleLine
+              ? Math.max(0, (height - LINE_HEIGHT) / 2)
+              : TEXT_PAD,
+            paddingBottom: singleLine
+              ? Math.max(0, (height - LINE_HEIGHT) / 2)
+              : TEXT_PAD,
             overflowX: "hidden",
             overflowY: singleLine ? "hidden" : "auto",
             overflowWrap: "anywhere",
@@ -778,14 +905,23 @@ function Dialog({ children }: { children: ReactNode }) {
                 style={{
                   outline: "none",
                   boxShadow: "none",
-                  transform: pressedId === app.id && !reduced ? "scale(0.86)" : "scale(1)",
+                  transform:
+                    pressedId === app.id && !reduced
+                      ? "scale(0.86)"
+                      : "scale(1)",
                   transition: reduced
                     ? "none"
                     : `transform ${pressedId === app.id ? PRESS_DURATION : RELEASE_DURATION}s ${PRESS_EASE}`,
                 }}
                 type="button"
               >
-                <img alt="" draggable={false} height={22} src={app.icon} width={22} />
+                <img
+                  alt=""
+                  draggable={false}
+                  height={22}
+                  src={app.icon}
+                  width={22}
+                />
               </button>
             </div>
           ))}

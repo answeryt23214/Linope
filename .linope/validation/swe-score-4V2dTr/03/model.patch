@@ -1,0 +1,38 @@
+diff --git a/lib/ansible/executor/play_iterator.py b/lib/ansible/executor/play_iterator.py
+index f5431a3..69348dc 100644
+--- a/lib/ansible/executor/play_iterator.py
++++ b/lib/ansible/executor/play_iterator.py
+@@ -256,6 +256,27 @@ class PlayIterator(metaclass=MetaPlayIterator):
+ 
+         return self._host_states[host.name].copy()
+ 
++    def set_state_for_host(self, hostname: str, state: HostState) -> None:
++        if not isinstance(hostname, str):
++            raise TypeError("hostname must be a string")
++        if not isinstance(state, HostState):
++            raise TypeError("state must be a HostState instance")
++        self._host_states[hostname] = state
++
++    def set_run_state_for_host(self, hostname: str, run_state: IteratingStates) -> None:
++        if not isinstance(hostname, str):
++            raise TypeError("hostname must be a string")
++        if not isinstance(run_state, IteratingStates):
++            raise TypeError("run_state must be an IteratingStates instance")
++        self._host_states[hostname].run_state = run_state
++
++    def set_fail_state_for_host(self, hostname: str, fail_state: FailedStates) -> None:
++        if not isinstance(hostname, str):
++            raise TypeError("hostname must be a string")
++        if not isinstance(fail_state, FailedStates):
++            raise TypeError("fail_state must be a FailedStates instance")
++        self._host_states[hostname].fail_state = fail_state
++
+     def cache_block_tasks(self, block):
+         # now a noop, we've changed the way we do caching and finding of
+         # original task entries, but just in case any 3rd party strategies
+@@ -587,4 +608,4 @@ class PlayIterator(metaclass=MetaPlayIterator):
+         return state
+ 
+     def add_tasks(self, host, task_list):
+-        self._host_states[host.name] = self._insert_tasks_into_state(self.get_host_state(host), task_list)
++        self.set_state_for_host(host.name, self._insert_tasks_into_state(self.get_host_state(host), task_list))

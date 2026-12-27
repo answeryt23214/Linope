@@ -1,0 +1,41 @@
+import { type RpcMessage } from "./protocol.js";
+export declare function consumeQueue(dir: string, name: string): Promise<void>;
+export declare function runtimeDir(root: string, epoch: string): string;
+export declare function ingressDir(root: string, epoch: string): string;
+export declare function repliesDir(root: string, epoch: string, clientKey: string): string;
+export declare function sessionDir(root: string, epoch: string, connectionId: string, toKernel: boolean): string;
+export declare function diagnosticDir(root: string, epoch: string, connectionId: string): string;
+export declare function postMessage(dir: string, message: RpcMessage): Promise<string>;
+export declare function readReady(dir: string): Promise<Array<{
+    name: string;
+    message: RpcMessage;
+}>>;
+export declare class KernelClient {
+    private root;
+    private epoch;
+    private readonly clientKey;
+    private sessionId;
+    private nextId;
+    private closed;
+    private listening;
+    private reader?;
+    private readonly pending;
+    private requestHandler?;
+    private posting;
+    diagnosticFailures: number;
+    private diagnosticQueue;
+    private diagnosticBytes;
+    private diagnosticTimer?;
+    connect(root: string, epoch: string): Promise<void>;
+    private post;
+    call(method: string, params?: unknown, timeoutMs?: number): Promise<unknown>;
+    notify(method: string, params?: unknown): void;
+    notifyDiagnostic(params?: unknown): void;
+    private flushDiagnostics;
+    onRequest(handler: (message: RpcMessage) => Promise<unknown>): void;
+    listen(): Promise<void>;
+    close(error?: Error): void;
+    private start;
+    private receive;
+    private dispatchRequest;
+}

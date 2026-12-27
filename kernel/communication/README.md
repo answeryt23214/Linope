@@ -1,36 +1,18 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
-# communication
+# Process communication
 
 English | [中文](README.cn.md)
 
-This directory builds the page a model sees, checks the model's reply, and writes that process's own notes. Who may enter a memory, and which span they may read, is [`kernel/scheduler`](../scheduler/README.md). The raw rows are [`kernel/resource/memory`](../resource/memory/README.md). This directory does not define a second admission rule.
+The scheduler sends each request through the target instance's bound `Channel`. Threads share a connection and correlate replies by request ID. Model workers and the scheduler exchange requests and completions through in-memory queues.
 
-| File | Role |
+A conversation thread reads an authorized snapshot, prepares the model input and releases its model core while tools run. The kernel pairs replies by tool call ID, restores the original order and resumes the thread once. The model can use [process_show](../hypermedia/README.md) to request more context. Private results go only to the caller.
+
+| Module | Responsibility |
 |---|---|
-| `page.rs` | One model page: the memory entry, the addresses it may read, and the commands it may run |
-| `channel.rs` | This process's notes, and `deliver` / `publish` on a channel the caller already opened |
-| `address.rs` | Forwards memory calls to `kernel.scheduler.access` |
+| [identity.rs](identity.rs) and [session.rs](session.rs) | Authentication, sessions, questions and event cursors |
+| [broker.rs](broker.rs) | Correlation, cancellation and duplicate handling |
+| [channel.rs](channel.rs) | Channel interfaces and `MemoryChannel` for process memory |
+| [page.rs](page.rs) | Links for authorized operations |
+| [Host transport](../runtime/host/transport.rs) | Local JSON-RPC over loopback TCP |
+| [Session dispatch](../runtime/rpc/transport.rs) | Connection binding, bidirectional requests and disconnects |
 
-## Contract
-
-Which command lines a page may offer is decided in [`page.rs`](page.rs) from the tools named in the process settings that have a schema. The kernel runs the one line the model writes on that page.
-
-`MemoryChannel` writes one row into this process's memory. `send` records through `remember`. These are the process's own notes. They are not a transport between two services.
-
-Another service is reached only through a channel the caller already opened. Addresses and topics are ordinary strings.
-
-```python
-from kernel.communication.channel import deliver, publish
-
-deliver(channel, "1", {"kind": "user", "content": "hello", "state": "asked"}, "2")
-publish(channel, "weather", {"kind": "user", "content": "hello", "state": "asked"})
-```
-
-The kernel does not open a port and does not choose a transport. Words that have already arrived in this window are given to that process as `load message`. Memory means the process has a notebook. The turn is that process task's program counter. A process with no memory receives the words as they arrived.
-
-Row fields and the states `asked`, `continue`, `resulted`, `rejected`, and `answered` are stored by [`kernel/resource/memory`](../resource/memory/README.md). Whether the process is sleeping or working is [`kernel/trace`](../trace/README.md).
-
-## Known Limitations and Deferred Work
-
-- **No built-in remote transport** — `deliver` and `publish` send only on the channel object the caller passed in. A missing reply from another machine is the caller's timeout.
+Administrators authenticate with a mutual challenge using the workspace secret. Plugins receive single-use credentials on standard input. Delivery requires no session directories, startup files or file polling. The archive worker writes records, the index and Git revisions asynchronously. A full queue, a write failure or an abrupt shutdown can leave gaps. Archive errors emit `archive.failed` without re-running any tool.

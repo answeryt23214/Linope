@@ -8,8 +8,8 @@ One tool process in front of a local [MCPHub](https://github.com/samanhappy/mcph
 
 | File | Role |
 |---|---|
-| `mcp_tool_manager_plugin.ts` | `load` for one tool call, and `capability_profile` for the process |
-| `hub.json` | The hub address. The default is `http://127.0.0.1:3000/mcp` |
+| `mcp_tool_manager_plugin.ts` | Lists or calls hub tools through `load` |
+| `tools.mcp_tool_manager.lp` | Requests network send and receive in `resources` and stores the default hub URL in private configuration |
 
 `load` accepts `kind: tool`. An empty name or `list` returns the tools MCPHub is serving. Any other name calls that tool. The capability name stays `tools.mcp_tool_manager`.
 

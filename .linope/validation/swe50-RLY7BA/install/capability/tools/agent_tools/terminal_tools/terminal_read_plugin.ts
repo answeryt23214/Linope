@@ -1,0 +1,34 @@
+import {
+  DependencyUnavailable,
+  object,
+  failure,
+  ok,
+  type CapabilityContext,
+  type JsonObject,
+} from "../../../types.js";
+import { schemas } from "../../schema.js";
+export const tool_schemas = () => schemas("tools.terminal_read");
+export async function load(
+  kind: string,
+  body: unknown,
+  _params: JsonObject = {},
+  context: CapabilityContext = {},
+) {
+  if (kind !== "tool") throw new Error(`Unsupported resource kind: ${kind}`);
+  try {
+    if (!context.terminal) throw new DependencyUnavailable("terminal.call");
+    return ok(
+      await context.terminal.call(
+        "terminal_read",
+        object(body),
+        context.signal,
+      ),
+    );
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+export const PLUGIN_NAME = "terminal_read";
+
+export const PLUGIN_VERSION = "1.0";

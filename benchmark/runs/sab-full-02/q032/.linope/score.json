@@ -1,0 +1,35 @@
+{
+  "instance_id": 32,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 55",
+    "[FINAL SCORE]: 48",
+    "[FINAL SCORE]: 50"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "多项坡度排序相近，数个物种的平均坡向相差超过 80 度，且少了参考图的 fish 组。",
+  "figures": [
+    {
+      "expected": "pred_results/CoralandSponge.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q032\\pred_results\\CoralandSponge.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\CoralandSponge.png",
+      "samples": [
+        55,
+        48,
+        50
+      ],
+      "score": 51.0,
+      "pred_sha256": "dbfe7b283cb5c66962170d358ee8580866384d15324c7387acfb696205bf628d",
+      "ref_sha256": "89998e3a5c3859518a2928f1daf7d116c43e38cc0da182ea4e9b589eb6595fc0"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    55,
+    48,
+    50
+  ],
+  "score": 51.0
+}

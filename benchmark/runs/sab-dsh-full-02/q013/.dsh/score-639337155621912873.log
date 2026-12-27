@@ -1,0 +1,12 @@
+Training molecules: 37014 (active: 1287); test molecules: 4108
+Extracting molecular fingerprints and descriptors...
+Training gradient boosting model...
+Training character n-gram model...
+Predicted active molecules: 200 / 4108 (4.87%)
+Saved predictions to: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q013\.dsh\eval-kdtycjs6\pred_results\hiv_test_pred.csv
+Elapsed time: 129.2s
+{
+  "instance_id": 13,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': True}"
+}

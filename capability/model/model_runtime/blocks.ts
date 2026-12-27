@@ -94,6 +94,32 @@ export function block_from_payload(raw: unknown): Block | null {
       return null;
   }
 }
+export function rpc_from_turn(turn: ModelTurn): JsonObject {
+  const calls = turn.tool_calls();
+  if (!calls.length) {
+    return {
+      jsonrpc: "2.0",
+      result: { role: "assistant", content: turn.text() },
+    };
+  }
+  return {
+    jsonrpc: "2.0",
+    method: "resource.operate",
+    params: {
+      calls: calls.map((call) => ({
+        tool_call_id: call.id,
+        method: "resource.operate",
+        params: {
+          capability: call.name,
+          operation: "call",
+          arguments: call.arguments,
+          tool_call_id: call.id,
+        },
+      })),
+    },
+  };
+}
+
 export function turn_from_payload(raw: unknown): ModelTurn | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const row = object(raw);

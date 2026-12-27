@@ -1,0 +1,19 @@
+{
+  "index": 9,
+  "instance_id": "instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+  "base_commit": "29f9ccfb633dd2bac9082fff9016b90945a77b53",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 19675,
+  "patchSource": "workspace",
+  "patchBytes": 2741,
+  "final": "Implemented the reusable selection utility and refactored the composer hook to use it.\n\n- Added `setSelection` in `src/components/views/rooms/wysiwyg_composer/utils/selection.ts`\n  - Restores a DOM selection from `anchorNode`, `anchorOffset`, `focusNode`, and `focusOffset`.\n  - Leaves the current selection unchanged when anchor or focus nodes are missing.\n- Updated `useSelection` to delegate selection restoration to `setSelection`."
+}

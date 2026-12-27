@@ -1,0 +1,49 @@
+Loaded 298 training molecules and 39 test molecules; node feature dim = 43, descriptor dim = 25
+  seed 0 fold 0: best_epoch=54 val_rmse=0.4976
+  seed 0 fold 1: best_epoch=12 val_rmse=0.4343
+  seed 0 fold 2: best_epoch=17 val_rmse=0.3888
+  seed 0 fold 3: best_epoch=35 val_rmse=0.4506
+  seed 0 fold 4: best_epoch=32 val_rmse=0.5834
+  seed 1 fold 0: best_epoch=56 val_rmse=0.5715
+  seed 1 fold 1: best_epoch=24 val_rmse=0.4326
+  seed 1 fold 2: best_epoch=91 val_rmse=0.4516
+  seed 1 fold 3: best_epoch=12 val_rmse=0.4635
+  seed 1 fold 4: best_epoch=49 val_rmse=0.3378
+  seed 2 fold 0: best_epoch=47 val_rmse=0.5186
+  seed 2 fold 1: best_epoch=18 val_rmse=0.4860
+  seed 2 fold 2: best_epoch=54 val_rmse=0.4122
+  seed 2 fold 3: best_epoch=34 val_rmse=0.4677
+  seed 2 fold 4: best_epoch=18 val_rmse=0.4978
+CV (out-of-fold) -> RMSE: 0.4464  MAE: 0.3250  R2: 0.6086
+Training 3 full-data models for 37 epochs
+Saved 39 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q051\.linope\eval-z679w2v5\pred_results\brain_blood_qsar.csv
+First 10 predictions: [ 0.8731 -0.7233  0.8342 -0.2843 -0.2697 -1.0364  0.8079 -0.7098  0.8588
+ -0.0625]
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 126, in <module>
+    result = (science if args.suite == "sab" else asi)(workspace)
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 89, in science
+    return score_science(work, row, work / ".linope")
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 81, in score_science
+    passed, detail = runpy.run_path(str(row["evaluator"]))["eval"]()
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\ScienceAgentBench\benchmark\eval_programs\eval_brain_blood_qsar.py", line 9, in eval
+    metric = balanced_accuracy_score(gold, pred)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 2930, in balanced_accuracy_score
+    C = confusion_matrix(y_true, y_pred, sample_weight=sample_weight)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 549, in confusion_matrix
+    y_type, unique_labels, y_true, y_pred, sample_weight = _check_targets(
+                                                           ~~~~~~~~~~~~~~^
+        y_true, y_pred, sample_weight, xp=np, device="cpu"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 152, in _check_targets
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Classification metrics can't handle a mix of binary and continuous targets

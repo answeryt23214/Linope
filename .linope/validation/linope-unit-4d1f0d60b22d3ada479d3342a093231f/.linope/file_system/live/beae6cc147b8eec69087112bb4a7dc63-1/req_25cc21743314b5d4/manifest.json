@@ -1,0 +1,43 @@
+{
+  "pid": 1,
+  "instance_id": "beae6cc147b8eec69087112bb4a7dc63-1",
+  "kernel_epoch": "beae6cc147b8eec69087112bb4a7dc63",
+  "task_ids": [
+    "1"
+  ],
+  "request_id": "req_25cc21743314b5d4",
+  "status": "completed",
+  "caller": {
+    "pid": 0,
+    "instance_id": "kernel",
+    "task_id": "0",
+    "request_id": "A"
+  },
+  "input": {
+    "method": "tool",
+    "options": {
+      "committed_history": false,
+      "context_limit": 0,
+      "selector": "",
+      "with_model": false
+    },
+    "params": "same",
+    "request_id": "A",
+    "target": "beae6cc147b8eec69087112bb4a7dc63-1"
+  },
+  "reads": [],
+  "calls": [],
+  "output": {
+    "error": "denied",
+    "ok": false
+  },
+  "started_at": "2026-12-23T17:00:32.317368+00:00",
+  "dispatched_at": "2026-12-23T17:00:32.317372+00:00",
+  "finished_at": "2026-12-23T17:00:32.318852+00:00",
+  "wait_ms": 0,
+  "rtt_ms": 1,
+  "duration_ms": 1,
+  "root_request_id": "A",
+  "reply_status": "received",
+  "business_status": "failed"
+}

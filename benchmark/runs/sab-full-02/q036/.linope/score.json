@@ -1,0 +1,35 @@
+{
+  "instance_id": 36,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 22",
+    "[FINAL SCORE]: 21",
+    "[FINAL SCORE]: 19"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "频带中出现 delta，缺少参考的 gamma。曲线、平滑程度和功率尺度明显不同。",
+  "figures": [
+    {
+      "expected": "./pred_results/eeg_processing_vis1_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q036\\pred_results\\eeg_processing_vis1_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\biopsykit_eeg_processing_vis1_gold.png",
+      "samples": [
+        22,
+        21,
+        19
+      ],
+      "score": 20.666666666666668,
+      "pred_sha256": "f5801243a2cd1e40b50cdc23d14a1035b0e3de78e18a07f050dc5cb0d84bdaab",
+      "ref_sha256": "e22f4fe24f25b40d22b553c03d081cb37056bad81b41ca7ea6327339c71532bc"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    22,
+    21,
+    19
+  ],
+  "score": 20.666666666666668
+}

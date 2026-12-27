@@ -21,7 +21,7 @@ export async function runProcess(
   argv: string[],
   options: {
     cwd: string;
-    timeoutMs: number;
+    timeoutMs: number | null;
     signal?: AbortSignal;
     env?: NodeJS.ProcessEnv;
   },
@@ -49,10 +49,14 @@ export async function runProcess(
       },
       abort = () => stop(new Error("Command cancelled"));
     options.signal?.addEventListener("abort", abort, { once: true });
-    const timer = setTimeout(
-      () => stop(new Error(`Command timed out after ${options.timeoutMs}ms`)),
-      options.timeoutMs,
-    );
+    const timer =
+      options.timeoutMs === null
+        ? undefined
+        : setTimeout(
+            () =>
+              stop(new Error(`Command timed out after ${options.timeoutMs}ms`)),
+            options.timeoutMs,
+          );
     const cleanup = () => {
       clearTimeout(timer);
       options.signal?.removeEventListener("abort", abort);

@@ -1,0 +1,99 @@
+diff --git a/src/components/viewmodels/roomlist/useStickyRoomList.tsx b/src/components/viewmodels/roomlist/useStickyRoomList.tsx
+index e8234d14ae..604fed5a6d 100644
+--- a/src/components/viewmodels/roomlist/useStickyRoomList.tsx
++++ b/src/components/viewmodels/roomlist/useStickyRoomList.tsx
+@@ -5,7 +5,7 @@
+  * Please see LICENSE files in the repository root for full details.
+  */
+ 
+-import { useCallback, useEffect, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ 
+ import { SdkContextClass } from "../../../contexts/SDKContext";
+ import { useDispatcher } from "../../../hooks/useDispatcher";
+@@ -13,6 +13,7 @@ import dispatcher from "../../../dispatcher/dispatcher";
+ import { Action } from "../../../dispatcher/actions";
+ import type { Room } from "matrix-js-sdk/src/matrix";
+ import type { Optional } from "matrix-events-sdk";
++import SpaceStore from "../../../stores/spaces/SpaceStore";
+ 
+ function getIndexByRoomId(rooms: Room[], roomId: Optional<string>): number | undefined {
+     const index = rooms.findIndex((room) => room.roomId === roomId);
+@@ -89,12 +90,19 @@ export function useStickyRoomList(rooms: Room[]): StickyRoomListResult {
+         index: undefined,
+         roomsWithStickyRoom: rooms,
+     });
++    const previousSpace = useRef(SpaceStore.instance.activeSpace);
+ 
+     const updateRoomsAndIndex = useCallback(
+-        (newRoomId?: string, isRoomChange: boolean = false) => {
++        (activeRoomId: Optional<string>, isRoomChange: boolean = false, isSpaceChange: boolean = false) => {
+             setListState((current) => {
+-                const activeRoomId = newRoomId ?? SdkContextClass.instance.roomViewStore.getRoomId();
+                 const newActiveIndex = getIndexByRoomId(rooms, activeRoomId);
++
++                if (isSpaceChange) {
++                    // The index belongs to the previous space, so discard it and
++                    // show the new space's room list in its own order.
++                    return { index: newActiveIndex, roomsWithStickyRoom: rooms };
++                }
++
+                 const oldIndex = current.index;
+                 const { newIndex, newRooms } = getRoomsWithStickyRoom(rooms, oldIndex, newActiveIndex, isRoomChange);
+                 return { index: newIndex, roomsWithStickyRoom: newRooms };
+@@ -105,12 +113,24 @@ export function useStickyRoomList(rooms: Room[]): StickyRoomListResult {
+ 
+     // Re-calculate the index when the active room has changed.
+     useDispatcher(dispatcher, (payload) => {
+-        if (payload.action === Action.ActiveRoomChanged) updateRoomsAndIndex(payload.newRoomId, true);
++        if (payload.action === Action.ActiveRoomChanged) {
++            updateRoomsAndIndex(payload.newRoomId ?? SdkContextClass.instance.roomViewStore.getRoomId(), true);
++        }
+     });
+ 
+     // Re-calculate the index when the list of rooms has changed.
+     useEffect(() => {
+-        updateRoomsAndIndex();
++        const newSpace = SpaceStore.instance.activeSpace;
++        const isSpaceChange = newSpace !== previousSpace.current;
++        if (isSpaceChange) {
++            previousSpace.current = newSpace;
++        }
++
++        const activeRoomId = isSpaceChange
++            ? (SpaceStore.instance.getLastSelectedRoomIdForSpace(newSpace) ??
++              SdkContextClass.instance.roomViewStore.getRoomId())
++            : SdkContextClass.instance.roomViewStore.getRoomId();
++        updateRoomsAndIndex(activeRoomId, false, isSpaceChange);
+     }, [rooms, updateRoomsAndIndex]);
+ 
+     return { activeIndex: listState.index, rooms: listState.roomsWithStickyRoom };
+diff --git a/src/stores/spaces/SpaceStore.ts b/src/stores/spaces/SpaceStore.ts
+index 690beaa0b7..291b33f9f0 100644
+--- a/src/stores/spaces/SpaceStore.ts
++++ b/src/stores/spaces/SpaceStore.ts
+@@ -207,6 +207,15 @@ export class SpaceStoreClass extends AsyncStoreWithClient<EmptyObject> {
+         return this.matrixClient?.getRoom(this._activeSpace) ?? null;
+     }
+ 
++    /**
++     * Get the room id of the last active room in a given space.
++     * @param space the space to look up.
++     * @returns the room id, or null if no room is recorded for the space.
++     */
++    public getLastSelectedRoomIdForSpace(space: SpaceKey): string | null {
++        return window.localStorage.getItem(getSpaceContextKey(space)) || null;
++    }
++
+     public get suggestedRooms(): ISuggestedRoom[] {
+         return this._suggestedRooms;
+     }
+@@ -270,7 +279,7 @@ export class SpaceStoreClass extends AsyncStoreWithClient<EmptyObject> {
+ 
+         if (contextSwitch) {
+             // view last selected room from space
+-            const roomId = window.localStorage.getItem(getSpaceContextKey(space));
++            const roomId = this.getLastSelectedRoomIdForSpace(space);
+ 
+             // if the space being selected is an invite then always view that invite
+             // else if the last viewed room in this space is joined then view that

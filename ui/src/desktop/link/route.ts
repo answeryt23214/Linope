@@ -1,8 +1,10 @@
 export type SendRoute =
-  | { kind: "loop"; appId: string; capability: string }
-  | { kind: "choose" };
+  { kind: "loop"; appId: string; capability: string } | { kind: "choose" };
 
-export function routeDraft(toolAppId: string | null, loops: Record<string, string>): SendRoute {
+export function routeDraft(
+  toolAppId: string | null,
+  loops: Record<string, string>,
+): SendRoute {
   if (toolAppId) {
     const capability = loops[toolAppId];
     if (capability) return { kind: "loop", appId: toolAppId, capability };
@@ -10,6 +12,16 @@ export function routeDraft(toolAppId: string | null, loops: Record<string, strin
   return { kind: "choose" };
 }
 
-export function loopAppId(loops: Record<string, string>, capability = "context_scheduler"): string {
-  return Object.entries(loops).find(([, name]) => name === capability)?.[0] ?? "";
+export function loopAppId(
+  loops: Record<string, string>,
+  capability = "context_scheduler",
+): string {
+  return (
+    Object.entries(loops).find(
+      ([, name]) =>
+        name === capability ||
+        (capability === "context_scheduler" &&
+          name === "context_scheduler.linope_scheduler"),
+    )?.[0] ?? ""
+  );
 }

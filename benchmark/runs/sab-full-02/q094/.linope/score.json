@@ -1,0 +1,35 @@
+{
+  "instance_id": 94,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 98",
+    "[FINAL SCORE]: 96",
+    "[FINAL SCORE]: 98"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "原子连接、弹簧布局、三类原子的颜色和标签吻合，附加了标题和图例。",
+  "figures": [
+    {
+      "expected": "pred_results/polyverse_visualize_molecules_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q094\\pred_results\\polyverse_visualize_molecules_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\polyverse_visualize_molecules_gold.png",
+      "samples": [
+        98,
+        96,
+        98
+      ],
+      "score": 97.33333333333333,
+      "pred_sha256": "56902cd695be9f6a2e10c78bf28abbc245359c0c8cf97dac8c300ebd7643b2ac",
+      "ref_sha256": "0a10709b7e04c7888395efa1bf8746e14a3773480cc1820d1eff918125bbd58d"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    98,
+    96,
+    98
+  ],
+  "score": 97.33333333333333
+}

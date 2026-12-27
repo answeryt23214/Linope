@@ -1,0 +1,19 @@
+{
+  "index": 12,
+  "instance_id": "instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+  "base_commit": "3ddd2d16f10a3a0c55c135bdcfa0d1a0307929f4",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 88955,
+  "patchSource": "workspace",
+  "patchBytes": 13790,
+  "final": "Implemented Kubernetes authentication method configuration support:\n\n- Added `Kubernetes` to `AuthenticationMethods` with the required tags and added it to `AllMethods`.\n- Added `AuthenticationMethodKubernetesConfig` with `IssuerURL`, `CAPath`, and `ServiceAccountTokenPath`, unexported `info`/`setDefaults` methods, and default values.\n- Updated `AuthenticationMethodInfoProvider`, token/OIDC configs to use `info` and empty `setDefaults`.\n- Wired method-specific defaults into configuration initialization before cleanup defaults.\n- Added `METHOD_KUBERNETES = 3` to the proto and generated Go mappings, including the raw protobuf descriptor.\n- Added `kubernetes.yml` fixture and updated `advanced.yml` with Kubernetes configuration.\n- Updated config tests and JSON/CUE schema for Kubernetes settings.\n\nTests could not be executed because Go module dependencies are not cached and network access is unavailable in the environment."
+}

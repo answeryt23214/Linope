@@ -1,0 +1,141 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-55e02719505346afd8054d1fa9956a78\\.linope/file_system\\index\\catalog.json",
+  "next_order": 5,
+  "requests": [
+    {
+      "pid": 2,
+      "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-2",
+      "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+      "task_ids": [
+        "2"
+      ],
+      "request_id": "req_604851dc456a8c11",
+      "status": "failed",
+      "archive": "pending",
+      "caller": {
+        "pid": 1,
+        "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+        "task_id": "1",
+        "request_id": "req_0357ea86147c4bb8"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 3,
+      "started_at": "2026-12-21T12:52:04.156676+00:00",
+      "dispatched_at": "2026-12-21T12:52:04.156682+00:00",
+      "finished_at": "2026-12-21T12:52:04.175493+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 18,
+      "duration_ms": 18,
+      "root_request_id": "root",
+      "reply_status": "error",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 1,
+      "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+      "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_517ae814582ee9b760e763b3",
+      "status": "failed",
+      "archive": "pending",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 2,
+          "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-2",
+          "task_id": "2",
+          "request_id": "req_604851dc456a8c11"
+        }
+      ],
+      "order": 4,
+      "started_at": "2026-12-21T12:52:03.595647+00:00",
+      "dispatched_at": "2026-12-21T12:52:04.156665+00:00",
+      "finished_at": "2026-12-21T12:52:04.186236+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 29,
+      "duration_ms": 590,
+      "input_record_id": "rec_89b9bd28bcb195f5",
+      "root_request_id": "req_517ae814582ee9b760e763b3",
+      "reply_status": "error",
+      "business_status": "failed",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_7ec202cf9292a186",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+      "request_id": "root",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "13285a6baa3147a5a0615adce7a537bc32b196d3",
+      "status": "committed",
+      "relative": "kernel/root/rec_7ec202cf9292a186.json",
+      "order": 1,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "caller",
+          "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+          "pid": 1,
+          "request_id": "root",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_89b9bd28bcb195f5",
+      "pid": 1,
+      "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+      "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+      "request_id": "req_517ae814582ee9b760e763b3",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "caller",
+      "producer_kind": "plugin",
+      "revision": "3db53fdc43683960bd5a45894d0a5fbeee1e48f5",
+      "status": "committed",
+      "relative": "de38c6d222bf5dff9ce25d8d1dd79b9b-1/req_517ae814582ee9b760e763b3/rec_89b9bd28bcb195f5.json",
+      "order": 2,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "reader",
+          "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-2",
+          "pid": 2,
+          "request_id": "req_517ae814582ee9b760e763b3",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_54ce67ed5dc96ef4",
+      "pid": 1,
+      "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-2",
+      "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+      "request_id": "req_604851dc456a8c11",
+      "task_id": "1",
+      "method": "",
+      "role": "result",
+      "capability": "reader",
+      "producer_kind": "plugin",
+      "revision": "746f4dfc056fad632d823f3da48124f678709f03",
+      "status": "committed",
+      "relative": "de38c6d222bf5dff9ce25d8d1dd79b9b-2/req_604851dc456a8c11/rec_54ce67ed5dc96ef4.json",
+      "order": 5,
+      "depends_on": []
+    }
+  ]
+}

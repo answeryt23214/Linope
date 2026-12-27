@@ -1,0 +1,35 @@
+{
+  "instance_id": 42,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 41",
+    "[FINAL SCORE]: 38",
+    "[FINAL SCORE]: 39"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "虽然都有四条呼吸曲线，但四种方法的标签、各曲线峰谷和相位与参考图不对应。",
+  "figures": [
+    {
+      "expected": "pred_results/EDR_analyze_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q042\\pred_results\\EDR_analyze_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EDR_analyze_gold.png",
+      "samples": [
+        41,
+        38,
+        39
+      ],
+      "score": 39.333333333333336,
+      "pred_sha256": "ba4bd51ede84ac77d813342f5d7ac6bce736997c7855d9f3a7b1ab0b01de2f94",
+      "ref_sha256": "de516c0503f2e796425faa6fdb51b4c2b263c6da921830681d066a8f22c0668c"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    41,
+    38,
+    39
+  ],
+  "score": 39.333333333333336
+}

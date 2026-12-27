@@ -1,0 +1,19 @@
+{
+  "index": 12,
+  "instance_id": "instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+  "base_commit": "3ddd2d16f10a3a0c55c135bdcfa0d1a0307929f4",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 109445,
+  "patchSource": "workspace",
+  "patchBytes": 12967,
+  "final": "Implemented Kubernetes authentication method configuration support:\n\n- Added `METHOD_KUBERNETES = 3` to the protobuf enum, generated Go constants/maps, and raw descriptor.\n- Added `AuthenticationMethodKubernetesConfig` with `IssuerURL`, `CAPath`, and `ServiceAccountTokenPath` fields and default values.\n- Added `Kubernetes` to `AuthenticationMethods` and `AllMethods`.\n- Updated `AuthenticationMethodInfoProvider` with `info` and `setDefaults`, and wired defaults into configuration setup before cleanup defaults.\n- Renamed token/OIDC `Info` methods to `info` and added empty `setDefaults` implementations.\n- Added `internal/config/testdata/authentication/kubernetes.yml` and updated `advanced.yml` with Kubernetes settings.\n- Updated configuration tests and JSON/CUE schemas for Kubernetes authentication.\n\nNote: I could not execute `go test` because the host rejected command execution due to unavailable sandbox backend."
+}

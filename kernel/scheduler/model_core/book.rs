@@ -1,19 +1,39 @@
 //! Logical task queue; model calls are not preempted inside inference.
-use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashMap, TryReserveError, VecDeque};
+
+pub(crate) fn try_key(key: &str) -> Result<String, TryReserveError> {
+    let mut copy = String::new();
+    copy.try_reserve_exact(key.len())?;
+    copy.push_str(key);
+    Ok(copy)
+}
 
 #[derive(Debug, Default)]
 pub struct Book {
-    ready: VecDeque<String>,
+    // Absolute slots survive a pop_front. A withdrawal leaves a hole, not
+    // a stale key that could grant a later admission with the same id.
+    ready: VecDeque<Option<String>>,
+    head: usize,
+    slots: HashMap<String, usize>,
     using: BTreeMap<String, usize>,
     waiting: BTreeSet<String>,
-    state: BTreeMap<String, String>,
+    #[cfg(test)]
+    pub(crate) fail_next_reserve: bool,
 }
 impl Book {
     pub fn state(&self, key: &str) -> &str {
-        self.state.get(key).map(String::as_str).unwrap_or("")
+        if self.slots.contains_key(key) {
+            "ready"
+        } else if self.using.contains_key(key) {
+            "using_model"
+        } else if self.waiting.contains(key) {
+            "waiting"
+        } else {
+            ""
+        }
     }
     pub fn known(&self, key: &str) -> bool {
-        self.state.contains_key(key)
+        !self.state(key).is_empty()
     }
     pub fn model_busy(&self) -> bool {
         !self.using.is_empty()
@@ -25,33 +45,70 @@ impl Book {
         self.using.get(key).copied()
     }
     pub fn ready_keys(&self) -> Vec<String> {
-        self.ready.iter().cloned().collect()
+        self.ready.iter().flatten().cloned().collect()
     }
     pub fn peek_ready(&self) -> Option<&str> {
-        self.ready.front().map(String::as_str)
+        self.ready.front()?.as_deref()
     }
     pub fn admit(&mut self, key: &str) {
+        self.try_admit(key).expect("model queue allocation failed");
+    }
+    pub(crate) fn try_admit(&mut self, key: &str) -> Result<(), TryReserveError> {
+        self.ready.try_reserve(1)?;
+        #[cfg(test)]
+        if std::mem::take(&mut self.fail_next_reserve) {
+            // Exercise the actual reserve error path without exhausting memory.
+            self.slots.try_reserve(usize::MAX)?;
+        }
+        self.slots.try_reserve(1)?;
+        let slot_key = try_key(key)?;
+        let queued = try_key(key)?;
         self.finish(key);
-        self.state.insert(key.into(), "ready".into());
-        self.ready.push_back(key.into());
+        self.slots
+            .insert(slot_key, self.head.wrapping_add(self.ready.len()));
+        self.ready.push_back(Some(queued));
+        Ok(())
+    }
+    fn remove_ready(&mut self, key: &str) -> Option<String> {
+        let slot = self.slots.remove(key)?;
+        let removed = self.ready[slot.wrapping_sub(self.head)].take();
+        self.trim_ready();
+        removed
+    }
+    fn trim_ready(&mut self) {
+        while self.ready.front().is_some_and(Option::is_none) {
+            self.ready.pop_front();
+            self.head = self.head.wrapping_add(1);
+        }
+        // Charge each linear compaction to at least as many holes as live
+        // entries. This also bounds storage if the head stays blocked.
+        if self.ready.len() / 2 >= self.slots.len() && !self.ready.is_empty() {
+            self.ready.retain(Option::is_some);
+            self.head = 0;
+            for (index, id) in self.ready.iter().flatten().enumerate() {
+                *self.slots.get_mut(id).unwrap() = index;
+            }
+        }
     }
     pub fn grant(&mut self, core: usize, key: Option<&str>) -> Option<String> {
         if self.using.values().any(|value| *value == core) {
             return None;
         }
-        let key = key
-            .map(str::to_owned)
-            .or_else(|| self.ready.front().cloned())?;
-        let position = self.ready.iter().position(|item| item == &key)?;
-        self.ready.remove(position);
+        let key = match key {
+            Some(key) => self.remove_ready(key)?,
+            None => {
+                let key = self.ready.front_mut()?.take()?;
+                self.slots.remove(&key);
+                self.trim_ready();
+                key
+            }
+        };
         self.using.insert(key.clone(), core);
-        self.state.insert(key.clone(), "using_model".into());
         Some(key)
     }
     pub fn begin_wait(&mut self, key: &str) {
         self.finish(key);
         self.waiting.insert(key.into());
-        self.state.insert(key.into(), "waiting".into());
     }
     pub fn finish_wait(&mut self, key: &str) {
         self.admit(key);
@@ -59,7 +116,6 @@ impl Book {
     pub fn finish(&mut self, key: &str) {
         self.using.remove(key);
         self.waiting.remove(key);
-        self.ready.retain(|item| item != key);
-        self.state.remove(key);
+        self.remove_ready(key);
     }
 }

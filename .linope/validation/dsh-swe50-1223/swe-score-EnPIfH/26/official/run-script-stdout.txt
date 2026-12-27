@@ -1,0 +1,303 @@
+Running selected tests: TestAuditWriter/Session TestProtoStreamer/5MB_similar_to_S3_min_size_in_bytes TestProtoStreamer TestAuditWriter/ResumeMiddle TestProtoStreamer/no_events TestProtoStreamer/one_event_using_the_whole_part TestAuditWriter/ResumeStart TestAuditLog TestAuditWriter TestProtoStreamer/small_load_test_with_some_uneven_numbers TestProtoStreamer/get_a_part_per_message
+=== RUN   TestAuditLog
+[37mDEBU[0m [AUDIT]     Session upload completed. duration:172.253µs session-id:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:347
+[37mDEBU[0m [AUDIT]     Session upload completed. duration:268.37µs session-id:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/uploader.go:265
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/7/upload/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b-0.chunks.gz. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/7/upload/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.index. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/7/upload/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.completed. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/7/upload/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b-0.events.gz. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Starting download of 0b4d5872-c1f1-41e4-9b81-ca55a34af03b. events/auditlog.go:657
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Downloaded 0b4d5872-c1f1-41e4-9b81-ca55a34af03b to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. duration:2.119172ms events/auditlog.go:669
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Uncompressed /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b-0.chunks.gz into /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b-0.chunks in 0s events/auditlog.go:837
+[37mDEBU[0m [AUDIT]     Unpacked /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar to /tmp/check-5577006791947779410/6/playbacks/sessions/default. duration:3.290099ms events/auditlog.go:719
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is already downloaded and unpacked to /tmp/check-5577006791947779410/6/playbacks/sessions/default/0b4d5872-c1f1-41e4-9b81-ca55a34af03b.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Another download is in progress for 0b4d5872-c1f1-41e4-9b81-ca55a34af03b, waiting until it gets completed. events/auditlog.go:639
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:0b4d5872-c1f1-41e4-9b81-ca55a34af03b events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is stored in legacy unpacked format, skipping download. events/auditlog.go:628
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is stored in legacy unpacked format, skipping download. events/auditlog.go:628
+[37mDEBU[0m [AUDIT]     Recording 0b4d5872-c1f1-41e4-9b81-ca55a34af03b is stored in legacy unpacked format, skipping download. events/auditlog.go:628
+[37mDEBU[0m [AUDIT]     SearchEvents(1984-04-03 23:00:00 +0000 UTC, 1984-04-04 01:00:00 +0000 UTC, query=, limit=0) events/auditlog.go:1005
+[37mDEBU[0m [AUDIT]     SearchEvents(1984-04-03 23:00:00 +0000 UTC, 1984-04-04 01:00:00 +0000 UTC, query=, limit=500) events/filelog.go:164
+[37mDEBU[0m [AUDIT]     Called findInFile(/tmp/check-5577006791947779410/8/server1/1984-04-04.00:00:00.log, map[]). events/filelog.go:433
+[37mDEBU[0m [AUDIT]     SearchEvents(1984-04-05 00:00:00 +0000 UTC, 1984-04-05 02:00:00 +0000 UTC, query=, limit=0) events/auditlog.go:1005
+[37mDEBU[0m [AUDIT]     SearchEvents(1984-04-05 00:00:00 +0000 UTC, 1984-04-05 02:00:00 +0000 UTC, query=, limit=500) events/filelog.go:164
+[37mDEBU[0m [AUDIT]     Called findInFile(/tmp/check-5577006791947779410/8/server1/1984-04-05.00:00:00.log, map[]). events/filelog.go:433
+[37mDEBU[0m [AUDIT]     Session upload completed. duration:178.975µs session-id:f66ab742-bc24-4b5b-93f9-0f7d6cd8def9 events/auditlog.go:347
+[37mDEBU[0m [AUDIT]     Session upload completed. duration:274.7µs session-id:f66ab742-bc24-4b5b-93f9-0f7d6cd8def9 events/uploader.go:265
+[37mDEBU[0m [AUDIT]     SearchEvents(2026-12-23 10:29:36 +0000 UTC, 2026-12-23 12:29:36 +0000 UTC, query=, limit=0) events/auditlog.go:1005
+[37mDEBU[0m [AUDIT]     SearchEvents(2026-12-23 10:29:36 +0000 UTC, 2026-12-23 12:29:36 +0000 UTC, query=, limit=500) events/filelog.go:164
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/11/upload/sessions/default/f66ab742-bc24-4b5b-93f9-0f7d6cd8def9.index. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Called findInFile(/tmp/check-5577006791947779410/10/server1/2026-12-23.00:00:00.log, map[]). events/filelog.go:433
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/11/upload/sessions/default/f66ab742-bc24-4b5b-93f9-0f7d6cd8def9-0.events.gz. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/11/upload/sessions/default/f66ab742-bc24-4b5b-93f9-0f7d6cd8def9.completed. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:f66ab742-bc24-4b5b-93f9-0f7d6cd8def9 events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/11/upload/sessions/default/f66ab742-bc24-4b5b-93f9-0f7d6cd8def9-2.events.gz. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Starting download of f66ab742-bc24-4b5b-93f9-0f7d6cd8def9. events/auditlog.go:657
+[37mDEBU[0m [AUDIT]     Downloaded f66ab742-bc24-4b5b-93f9-0f7d6cd8def9 to /tmp/check-5577006791947779410/10/playbacks/sessions/default/f66ab742-bc24-4b5b-93f9-0f7d6cd8def9.tar. duration:102.348µs events/auditlog.go:669
+[37mDEBU[0m [AUDIT]     Unpacked /tmp/check-5577006791947779410/10/playbacks/sessions/default/f66ab742-bc24-4b5b-93f9-0f7d6cd8def9.tar to /tmp/check-5577006791947779410/10/playbacks/sessions/default. duration:1.023159ms events/auditlog.go:719
+[37mDEBU[0m [AUDIT]     Recording f66ab742-bc24-4b5b-93f9-0f7d6cd8def9 is already downloaded and unpacked to /tmp/check-5577006791947779410/10/playbacks/sessions/default/f66ab742-bc24-4b5b-93f9-0f7d6cd8def9.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Session upload completed. duration:127.77µs session-id:ff53f144-1a18-45ec-9695-2d67d1662460 events/auditlog.go:347
+[37mDEBU[0m [AUDIT]     Session upload completed. duration:199.538µs session-id:ff53f144-1a18-45ec-9695-2d67d1662460 events/uploader.go:265
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/13/upload/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460-0.events.gz. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/13/upload/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460-0.chunks.gz. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/13/upload/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.index. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:ff53f144-1a18-45ec-9695-2d67d1662460 events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Removed /tmp/check-5577006791947779410/13/upload/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.completed. events/uploader.go:212
+[37mDEBU[0m [AUDIT]     Starting download of ff53f144-1a18-45ec-9695-2d67d1662460. events/auditlog.go:657
+[37mDEBU[0m [AUDIT]     Downloaded ff53f144-1a18-45ec-9695-2d67d1662460 to /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.tar. duration:188.926µs events/auditlog.go:669
+[37mDEBU[0m [AUDIT]     Uncompressed /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460-0.chunks.gz into /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460-0.chunks in 0s events/auditlog.go:837
+[37mDEBU[0m [AUDIT]     Unpacked /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.tar to /tmp/check-5577006791947779410/12/playbacks/sessions/default. duration:829.336µs events/auditlog.go:719
+[37mDEBU[0m [AUDIT]     Recording ff53f144-1a18-45ec-9695-2d67d1662460 is already downloaded and unpacked to /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording ff53f144-1a18-45ec-9695-2d67d1662460 is already downloaded and unpacked to /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     GetSessionEvents. afterN:0 printEvents:true sid:ff53f144-1a18-45ec-9695-2d67d1662460 events/auditlog.go:878
+[37mDEBU[0m [AUDIT]     Recording ff53f144-1a18-45ec-9695-2d67d1662460 is already downloaded and unpacked to /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording ff53f144-1a18-45ec-9695-2d67d1662460 is already downloaded and unpacked to /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.tar. events/auditlog.go:650
+[37mDEBU[0m [AUDIT]     Recording ff53f144-1a18-45ec-9695-2d67d1662460 is already downloaded and unpacked to /tmp/check-5577006791947779410/12/playbacks/sessions/default/ff53f144-1a18-45ec-9695-2d67d1662460.tar. events/auditlog.go:650
+OK: 11 passed
+--- PASS: TestAuditLog (0.08s)
+=== RUN   TestAuditWriter
+=== RUN   TestAuditWriter/Session
+[37mDEBU[0m             Complete Upload(session=10aee234-e915-4e34-ba05-54373a6c09c9, id=f452baed-d05b-471d-916b-5443b52f8df0, initiated=0001-01-01 00:00:00 +0000 UTC) with 1 parts. events/stream.go:1128
+=== RUN   TestAuditWriter/ResumeStart
+[37mDEBU[0m             Stealing status update. logrus/exported.go:117
+[37mDEBU[0m             Terminating connection at event 2 events/auditwriter_test.go:95
+[31mERRO[0m             Failed to emit audit event print(). error:connection terminated events/emitter.go:352
+[37mDEBU[0m             Failed to emit audit event, attempting to recover stream. error:connection terminated events/auditwriter.go:251
+[37mDEBU[0m             Resumed new stream on 1 attempt in 42.522µs, upload 8618560a-87bf-42f5-8e93-d0c232cb2e86. events/auditwriter.go:331
+[37mDEBU[0m             Replayed buffer of 3 events to stream in 49.746µs events/auditwriter.go:297
+[37mDEBU[0m             Recovered stream in 16.614714ms. events/auditwriter.go:244
+[37mDEBU[0m             Emitted 1026 events in 25.77011ms. events/auditwriter_test.go:135
+[37mDEBU[0m             Complete Upload(session=292f6fcf-c39f-48a3-9ed9-dac31445a052, id=8618560a-87bf-42f5-8e93-d0c232cb2e86, initiated=0001-01-01 00:00:00 +0000 UTC) with 1 parts. events/stream.go:1128
+[37mDEBU[0m             Got status update, upload 8618560a-87bf-42f5-8e93-d0c232cb2e86 in 301.594µs. events/auditwriter_test.go:259
+[37mDEBU[0m             Reader stats. out-of-order-events:0 skipped-events:0 total-events:1026 events/auditwriter_test.go:279
+=== RUN   TestAuditWriter/ResumeMiddle
+[37mDEBU[0m             Terminating connection at event 601 events/auditwriter_test.go:158
+[31mERRO[0m             Failed to emit audit event print(). error:connection terminated events/emitter.go:352
+[37mDEBU[0m             Failed to emit audit event, attempting to recover stream. error:connection terminated events/auditwriter.go:251
+[37mDEBU[0m             Resumed existing stream on 1 attempt in 40.849µs, upload 6db4c561-7a4e-47f1-9a5c-f7cd53925d8d. events/auditwriter.go:331
+[37mDEBU[0m             Replayed buffer of 602 events to stream in 3.787219ms events/auditwriter.go:297
+[37mDEBU[0m             Recovered stream in 16.600432ms. events/auditwriter.go:244
+[37mDEBU[0m             Emitted all events in 26.430337ms. events/auditwriter_test.go:190
+[37mDEBU[0m             Complete Upload(session=56ec67f1-ead8-439c-b879-e2240307e378, id=6db4c561-7a4e-47f1-9a5c-f7cd53925d8d, initiated=0001-01-01 00:00:00 +0000 UTC) with 2 parts. events/stream.go:1128
+[37mDEBU[0m             Got status update, upload 6db4c561-7a4e-47f1-9a5c-f7cd53925d8d in 1.997728ms. events/auditwriter_test.go:259
+[37mDEBU[0m             Reader stats. out-of-order-events:0 skipped-events:601 total-events:1627 events/auditwriter_test.go:279
+--- PASS: TestAuditWriter (0.19s)
+    --- PASS: TestAuditWriter/Session (0.05s)
+    --- PASS: TestAuditWriter/ResumeStart (0.07s)
+    --- PASS: TestAuditWriter/ResumeMiddle (0.07s)
+=== RUN   TestProtoStreamer
+=== RUN   TestProtoStreamer/5MB_similar_to_S3_min_size_in_bytes
+[37mDEBU[0m             Complete Upload(session=test-0, id=3dc79c24-309c-4687-80e5-8d44a34a4fa7, initiated=0001-01-01 00:00:00 +0000 UTC) with 1 parts. events/stream.go:1128
+=== RUN   TestProtoStreamer/get_a_part_per_message
+[37mDEBU[0m             Complete Upload(session=test-1, id=165c478e-70ac-4e24-b07e-7871178979e2, initiated=0001-01-01 00:00:00 +0000 UTC) with 3 parts. events/stream.go:1128
+=== RUN   TestProtoStreamer/small_load_test_with_some_uneven_numbers
+[37mDEBU[0m             Complete Upload(session=test-2, id=0448010b-3d27-49f7-95f0-211a13833a0f, initiated=0001-01-01 00:00:00 +0000 UTC) with 8 parts. events/stream.go:1128
+=== RUN   TestProtoStreamer/no_events
+[37mDEBU[0m             Complete Upload(session=test-3, id=5cd5a4f4-bfa4-468e-a265-853539466d0e, initiated=0001-01-01 00:00:00 +0000 UTC) with 0 parts. events/stream.go:1128
+=== RUN   TestProtoStreamer/one_event_using_the_whole_part
+[37mDEBU[0m             Complete Upload(session=test-4, id=75115294-7ec2-4f5b-8da4-637ccc4ec7e4, initiated=0001-01-01 00:00:00 +0000 UTC) with 1 parts. events/stream.go:1128
+--- PASS: TestProtoStreamer (0.05s)
+    --- PASS: TestProtoStreamer/5MB_similar_to_S3_min_size_in_bytes (0.00s)
+    --- PASS: TestProtoStreamer/get_a_part_per_message (0.00s)
+    --- PASS: TestProtoStreamer/small_load_test_with_some_uneven_numbers (0.05s)
+    --- PASS: TestProtoStreamer/no_events (0.00s)
+    --- PASS: TestProtoStreamer/one_event_using_the_whole_part (0.00s)
+PASS
+ok  	github.com/gravitational/teleport/lib/events	0.336s

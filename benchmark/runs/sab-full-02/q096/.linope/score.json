@@ -1,0 +1,35 @@
+{
+  "instance_id": 96,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 94",
+    "[FINAL SCORE]: 90",
+    "[FINAL SCORE]: 93"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "12 个簇的位置和主要分界吻合，颜色与簇编号有变化。",
+  "figures": [
+    {
+      "expected": "./pred_results/scatter_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q096\\pred_results\\scatter_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\scanpy_scatter_gold.png",
+      "samples": [
+        94,
+        90,
+        93
+      ],
+      "score": 92.33333333333333,
+      "pred_sha256": "673185d884f220e1c12f5b19f61c1d3dbbbd0f4da806ed0edbb54dc31b886ba5",
+      "ref_sha256": "6bf75624c0c1d97926101f06256e2375f9f473bf0f0b7c3379a7c1bb4a7f416e"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    94,
+    90,
+    93
+  ],
+  "score": 92.33333333333333
+}

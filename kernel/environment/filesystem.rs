@@ -121,6 +121,20 @@ impl FilesystemView {
         }
         Ok(resolved)
     }
+    pub fn restricted(&self, constraints: &crate::Object) -> Self {
+        let mut view = self.clone();
+        if let Some(blocked) = constraints.get("blocked") {
+            for field in ["names", "parts", "prefixes", "suffixes"] {
+                view.policy[format!("blocked_{field}")] = blocked[field].clone();
+            }
+        }
+        if constraints.get("mode").is_some_and(|v| v == "read-only") {
+            for root in &mut view.roots {
+                root.writable = false;
+            }
+        }
+        view
+    }
     pub fn local(cwd: &Path, mode: &str) -> Result<Self> {
         Self::from_policy(
             json!({"mode":mode,"scope":"workspace","cwd":cwd,"roots":[cwd],"writable_roots":if mode=="workspace-write"{json!([cwd])}else{json!([])},"temp_root":std::env::temp_dir()}),

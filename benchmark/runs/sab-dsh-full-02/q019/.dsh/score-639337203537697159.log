@@ -1,0 +1,8 @@
+[MCNC] best_params={'C': 1.0, 'gamma': 'scale'} cv_f1=0.7142 -> C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q019\.dsh\eval-pngjmbhf\pred_results\MCNC_SVM.csv
+[MCLCNC] best_params={'C': 1.0, 'gamma': 0.05} cv_f1=0.8256 -> C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q019\.dsh\eval-pngjmbhf\pred_results\MCLCNC_SVM.csv
+[all] best_params={'C': 1.0, 'gamma': 0.05} cv_f1=0.6967 -> C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q019\.dsh\eval-pngjmbhf\pred_results\all_SVM.csv
+{
+  "instance_id": 19,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': np.True_}"
+}

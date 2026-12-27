@@ -4,7 +4,7 @@
 
 [English](README.md) | 中文
 
-每个目录是一族插件。插件暴露 `load`、`capability_profile`，通常还有 `tool_schemas()`。`load` 返回的字符串是工具结果。点名这些工具的路由散文在 [`system_02_tools.md`](../../prompt/prompt_card/system/system_02_tools.md)。
+每个目录是一族插件。插件在源 LP 的 `resources` 中声明静态资源申请。TypeScript 入口提供 `load`，通常还有 `tool_schemas()`。用法说明见对应的 `*.prompt.md`。
 
 | 目录 | 职责 |
 |---|---|

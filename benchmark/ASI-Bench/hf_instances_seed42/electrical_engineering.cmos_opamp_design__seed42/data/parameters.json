@@ -1,0 +1,55 @@
+{
+  "vdd": 1.2,
+  "vcm": 0.6,
+  "load_cap_pf": 0.94,
+  "feedback_cap_pf": 1.0,
+  "input_cap_pf": 1.0,
+  "target_gain": 1751,
+  "target_slew_rate_v_per_us": 1130.1,
+  "target_settling_ns": 2.38,
+  "settling_tolerance_pct": 0.5,
+  "step_voltage": 0.2,
+  "max_power_mw": 1.484,
+  "target_output_swing_margin_v": 0.23,
+  "output_swing_gain_threshold_vv": 500.0,
+  "target_psrr_db": 40,
+  "target_cmrr_db": 40,
+  "target_noise_uv_rms": 478.9,
+  "noise_bw_low_mhz": 1.0,
+  "noise_bw_high_mhz": 500.0,
+  "technology_node_nm": 22,
+  "diffusion_rules": {
+    "AS": "W * 76nm",
+    "AD": "W * 38nm",
+    "PS": "W + 304nm",
+    "PD": "152nm",
+    "note": "Assumes gate folded once (two fingers)"
+  },
+  "body_connections": {
+    "PMOS": "VDD or source",
+    "NMOS": "ground (substrate)"
+  },
+  "tradeoff_mode": "speed",
+  "requested_targets": {
+    "target_gain": 2412.0,
+    "target_slew_rate_v_per_us": 154.3876,
+    "target_settling_ns": 3.9252,
+    "max_power_mw": 0.5679,
+    "load_cap_pf": 0.7737,
+    "target_noise_uv_rms": 483.8269,
+    "target_output_swing_margin_v": 0.2043,
+    "vdd": 1.1473
+  },
+  "normalized_targets": {
+    "target_gain": 1751,
+    "target_slew_rate_v_per_us": 1130.1,
+    "target_settling_ns": 2.38,
+    "max_power_mw": 1.484,
+    "load_cap_pf": 0.94,
+    "target_noise_uv_rms": 478.9,
+    "target_output_swing_margin_v": 0.23,
+    "vdd": 1.2,
+    "vcm": 0.6
+  },
+  "note": "VCM is always derived as VDD/2. Requested targets may be projected onto a feasible gain/speed/power tradeoff region before instance generation."
+}

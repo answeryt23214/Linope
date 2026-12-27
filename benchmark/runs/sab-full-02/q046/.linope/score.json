@@ -1,0 +1,35 @@
+{
+  "instance_id": 46,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 78",
+    "[FINAL SCORE]: 76",
+    "[FINAL SCORE]: 80"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "山脊、峡谷及南侧边界的空间细节接近，色标上限和对比度不同。",
+  "figures": [
+    {
+      "expected": "pred_results/ruggedness.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q046\\pred_results\\ruggedness.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\ruggedness_gold.png",
+      "samples": [
+        78,
+        76,
+        80
+      ],
+      "score": 78.0,
+      "pred_sha256": "1892aa6b3984e61369c6d1000a3e025cec76b638a8774baeacd44246adb8b2e9",
+      "ref_sha256": "a7ddc78bc60f0bea2de78be7210335d46fae90469f4f1b08025286f41363cb2d"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    78,
+    76,
+    80
+  ],
+  "score": 78.0
+}

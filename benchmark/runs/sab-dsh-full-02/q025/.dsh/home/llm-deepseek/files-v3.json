@@ -1,0 +1,32 @@
+{
+  "formatVersion": 3,
+  "records": [
+    {
+      "scope": "ec1bb275087b3ebaf289afb039476aebfbeb006e845e057cf3ff2b7796dc4ce6",
+      "attachmentId": "sha256:741c1e13d3f3e1dabf695067558de32be547a1788bf72ceb5e21065ee3508ab4",
+      "variantId": "sha256:379a7b878ae1b459e37fa495561d262201f25569cb6602eebf0668a90aa5617d",
+      "fileId": "file-api-cedfdcc5-2dea-4f98-9541-60d70f966c06",
+      "bytes": 123372,
+      "createdAt": 1798099138000,
+      "expiresAt": 1798703938000
+    },
+    {
+      "scope": "ec1bb275087b3ebaf289afb039476aebfbeb006e845e057cf3ff2b7796dc4ce6",
+      "attachmentId": "sha256:642f7bda3006bb5d1eb463b7e7aad8ab536da9bfa89379530c6398685a5151d4",
+      "variantId": "sha256:604c0329bc597a2a50e7c1ab03e1f8620df63a42e258f84a50a4cb15d60e37f6",
+      "fileId": "file-api-e7b1228c-008e-4227-a862-dd1b5e26e202",
+      "bytes": 260201,
+      "createdAt": 1798099214000,
+      "expiresAt": 1798704014000
+    },
+    {
+      "scope": "ec1bb275087b3ebaf289afb039476aebfbeb006e845e057cf3ff2b7796dc4ce6",
+      "attachmentId": "sha256:5bef36eb8d5fde1341c4aa1fb5d765d8288955cb478548b137817b3e05a9c3e9",
+      "variantId": "sha256:ac15242e3eaff69ce1816438cc41b7fe4421956704f1bb78ecaa10affe3683da",
+      "fileId": "file-api-26fc01bc-1fa3-41be-b0d4-14cf736ba175",
+      "bytes": 261076,
+      "createdAt": 1798099232000,
+      "expiresAt": 1798704032000
+    }
+  ]
+}

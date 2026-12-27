@@ -1,0 +1,266 @@
+Running selected tests: test/components/views/settings/tabs/user/SessionManagerTab-test.ts test/components/views/spaces/QuickThemeSwitcher-test.ts test/components/views/rooms/wysiwyg_composer/components/WysiwygComposer-test.ts test/voice-broadcast/utils/startNewVoiceBroadcastRecording-test.ts test/components/views/settings/devices/filter-test.ts test/components/views/auth/RegistrationToken-test.tsx test/components/views/settings/DevicesPanel-test.ts test/utils/device/parseUserAgent-test.ts test/components/views/settings/devices/SecurityRecommendations-test.ts test/stores/room-list/filters/VisibilityProvider-test.ts test/components/views/auth/RegistrationToken-test.ts test/utils/FixedRollingArray-test.ts test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.ts test/components/views/elements/ExternalLink-test.ts test/components/structures/ThreadPanel-test.ts test/components/views/elements/Linkify-test.ts
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+(node:2732) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS test/components/views/settings/tabs/user/SessionManagerTab-test.tsx (27.185 s)
+  <SessionManagerTab />
+    ✓ renders spinner while devices load (149 ms)
+    ✓ removes spinner when device fetch fails (40 ms)
+    ✓ removes spinner when device fetch fails (18 ms)
+    ✓ does not fail when checking device verification fails (46 ms)
+    ✓ sets device verification status correctly (68 ms)
+    ✓ extends device with client information when available (55 ms)
+    ✓ renders devices without available client information without error (48 ms)
+    ✓ does not render other sessions section when user has only one device (19 ms)
+    ✓ renders other sessions section when user has more than one device (53 ms)
+    ✓ goes to filtered list from security recommendations (58 ms)
+    ✓ lets you change the pusher state (58 ms)
+    ✓ lets you change the local notification settings state (47 ms)
+    ✓ updates the UI when another session changes the local notifications (39 ms)
+    current session section
+      ✓ disables current session context menu while devices are loading (33 ms)
+      ✓ disables current session context menu when there is no current device (11 ms)
+      ✓ renders current session section with an unverified session (36 ms)
+      ✓ opens encryption setup dialog when verifiying current session (34 ms)
+      ✓ renders current session section with a verified session (34 ms)
+      ✓ expands current session details (42 ms)
+    device detail expansion
+      ✓ renders no devices expanded by default (39 ms)
+      ✓ toggles device expansion on click (72 ms)
+    Device verification
+      ✓ does not render device verification cta when current session is not verified (45 ms)
+      ✓ renders device verification cta on other sessions when current session is verified (41 ms)
+      ✓ does not allow device verification on session that do not support encryption (48 ms)
+      ✓ refreshes devices after verifying other device (62 ms)
+    Sign out
+      ✓ Signs out of current device (26 ms)
+      ✓ Signs out of current device from kebab menu (37 ms)
+      ✓ does not render sign out other devices option when only one device (25 ms)
+      ✓ signs out of all other devices from current session context menu (206 ms)
+      ✓ removes account data events for devices after sign out (185 ms)
+      other devices
+        ✓ deletes a device when interactive auth is not required (194 ms)
+        ✓ deletes a device when interactive auth is not required (148 ms)
+        ✓ deletes a device when interactive auth is required (447 ms)
+        ✓ clears loading state when device deletion is cancelled during interactive auth (350 ms)
+        ✓ deletes multiple devices (199 ms)
+        ✓ signs out of all other devices from other sessions context menu (167 ms)
+    Rename sessions
+      ✓ renames current session (70 ms)
+      ✓ renames other session (78 ms)
+      ✓ does not rename session or refresh devices is session name is unchanged (44 ms)
+      ✓ saves an empty session display name successfully (63 ms)
+      ✓ displays an error when session display name fails to save (45 ms)
+    Multiple selection
+      ✓ toggles session selection (53 ms)
+      ✓ cancel button clears selection (53 ms)
+      ✓ changing the filter clears selection (49 ms)
+      toggling select all
+        ✓ selects all sessions when there is not existing selection (38 ms)
+        ✓ selects all sessions when some sessions are already selected (46 ms)
+        ✓ deselects all sessions when all sessions are selected (48 ms)
+        ✓ selects only sessions that are part of the active filter (192 ms)
+    QR code login
+      ✓ does not render qr code login section when disabled (23 ms)
+      ✓ renders qr code login section when enabled (26 ms)
+      ✓ enters qr code login section when show QR code button clicked (40 ms)
+
+PASS test/components/structures/ThreadPanel-test.tsx
+  ThreadPanel
+    Feedback prompt
+      ✓ should show feedback prompt if feedback is enabled (29 ms)
+      ✓ should hide feedback prompt if feedback is disabled (11 ms)
+    Header
+      ✓ expect that All filter for ThreadPanelHeader properly renders Show: All threads (20 ms)
+      ✓ expect that My filter for ThreadPanelHeader properly renders Show: My threads (10 ms)
+      ✓ expect that ThreadPanelHeader properly opens a context menu when clicked on the button (38 ms)
+      ✓ expect that ThreadPanelHeader has the correct option selected in the context menu (26 ms)
+    Filtering
+      ✓ correctly filters Thread List with multiple threads (167 ms)
+      ✓ correctly filters Thread List with a single, unparticipated thread (76 ms)
+
+PASS test/components/views/rooms/wysiwyg_composer/SendWysiwygComposer-test.tsx
+  SendWysiwygComposer
+    ✓ Should render WysiwygComposer when isRichTextEnabled is at true (1059 ms)
+    ✓ Should render PlainTextComposer when isRichTextEnabled is at false (7 ms)
+    Should focus when receiving an Action.FocusSendMessageComposer action
+      ✓ Should focus when receiving an Action.FocusSendMessageComposer action (222 ms)
+      ✓ Should focus and clear when receiving an Action.ClearAndFocusSendMessageComposer (53 ms)
+      ✓ Should focus when receiving a reply_to_event action (27 ms)
+      ✓ Should not focus when disabled (18 ms)
+      ✓ Should focus when receiving an Action.FocusSendMessageComposer action (14 ms)
+      ✓ Should focus and clear when receiving an Action.ClearAndFocusSendMessageComposer (26 ms)
+      ✓ Should focus when receiving a reply_to_event action (13 ms)
+      ✓ Should not focus when disabled (11 ms)
+    Placeholder when { isRichTextEnabled: true }
+      ✓ Should not has placeholder (27 ms)
+      ✓ Should has placeholder (25 ms)
+      ✓ Should display or not placeholder when editor content change (67 ms)
+    Placeholder when { isRichTextEnabled: false }
+      ✓ Should not has placeholder (11 ms)
+      ✓ Should has placeholder (15 ms)
+      ✓ Should display or not placeholder when editor content change (34 ms)
+    Emoji when { isRichTextEnabled: true }
+      ✓ Should add an emoji in an empty composer (33 ms)
+      ✓ Should add an emoji in the middle of a word (60 ms)
+    Emoji when { isRichTextEnabled: false }
+      ✓ Should add an emoji in an empty composer (25 ms)
+      ✓ Should add an emoji in the middle of a word (38 ms)
+
+PASS test/voice-broadcast/utils/startNewVoiceBroadcastRecording-test.ts
+  startNewVoiceBroadcastRecording
+    when trying to start a broadcast if there is no connection
+      ✓ should show an info dialog and not start a recording (5 ms)
+    when the current user is allowed to send voice broadcast info state events
+      when currently listening to a broadcast and there is no recording
+        ✓ should stop listen to the current broadcast and create a new recording (6 ms)
+      when there is already a current voice broadcast
+        ✓ should not start a voice broadcast (3 ms)
+        ✓ should show an info dialog (2 ms)
+      when there already is a live broadcast of the current user in the room
+        ✓ should not start a voice broadcast (2 ms)
+        ✓ should show an info dialog (2 ms)
+      when there already is a live broadcast of another user
+        ✓ should not start a voice broadcast (2 ms)
+        ✓ should show an info dialog (1 ms)
+    when the current user is not allowed to send voice broadcast info state events
+      ✓ should not start a voice broadcast (2 ms)
+      ✓ should show an info dialog (3 ms)
+
+PASS test/components/views/settings/DevicesPanel-test.tsx
+  <DevicesPanel />
+    ✓ renders device panel with devices (21 ms)
+    device deletion
+      ✓ deletes selected devices when interactive auth is not required (28 ms)
+      ✓ deletes selected devices when interactive auth is required (146 ms)
+      ✓ clears loading state when interactive auth fail is cancelled (123 ms)
+
+PASS test/utils/device/parseUserAgent-test.ts
+  parseUserAgent()
+    ✓ returns deviceType unknown when user agent is falsy (1 ms)
+    Android
+      ✓ Parses user agent correctly -  Element dbg/1.5.0-dev (Xiaomi Mi 9T; Android 11; RKQ1.200826.002 test-keys; Flavour GooglePlay; MatrixAndroidSdk2 1.5.2) (9 ms)
+      ✓ Parses user agent correctly -  Element/1.5.0 (Samsung SM-G960F; Android 6.0.1; RKQ1.200826.002; Flavour FDroid; MatrixAndroidSdk2 1.5.2) (3 ms)
+      ✓ Parses user agent correctly -  Element/1.5.0 (Google Nexus 5; Android 7.0; RKQ1.200826.002 test test; Flavour FDroid; MatrixAndroidSdk2 1.5.2) (1 ms)
+      ✓ Parses user agent correctly -  Element/1.5.0 (Google (Nexus) 5; Android 7.0; RKQ1.200826.002 test test; Flavour FDroid; MatrixAndroidSdk2 1.5.2) (3 ms)
+      ✓ Parses user agent correctly -  Element/1.5.0 (Google (Nexus) (5); Android 7.0; RKQ1.200826.002 test test; Flavour FDroid; MatrixAndroidSdk2 1.5.2)
+      ✓ Parses user agent correctly -  Element/1.0.0 (Linux; U; Android 6.0.1; SM-A510F Build/MMB29; Flavour GPlay; MatrixAndroidSdk2 1.0)
+      ✓ Parses user agent correctly -  Element/1.0.0 (Linux; Android 7.0; SM-G610M Build/NRD90M; Flavour GPlay; MatrixAndroidSdk2 1.0)
+    iOS
+      ✓ Parses user agent correctly -  Element/1.8.21 (iPhone; iOS 15.2; Scale/3.00) (1 ms)
+      ✓ Parses user agent correctly -  Element/1.8.21 (iPhone XS Max; iOS 15.2; Scale/3.00) (1 ms)
+      ✓ Parses user agent correctly -  Element/1.8.21 (iPad Pro (11-inch); iOS 15.2; Scale/3.00)
+      ✓ Parses user agent correctly -  Element/1.8.21 (iPad Pro (12.9-inch) (3rd generation); iOS 15.2; Scale/3.00)
+    Desktop
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ElementNightly/2022091301 Chrome/104.0.5112.102 Electron/20.1.1 Safari/537.36 (1 ms)
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) ElementNightly/2022091301 Chrome/104.0.5112.102 Electron/20.1.1 Safari/537.36
+    Web
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.102 Safari/537.36 (1 ms)
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.102 Safari/537.36
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:39.0) Gecko/20100101 Firefox/39.0
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_2) AppleWebKit/600.3.18 (KHTML, like Gecko) Version/8.0.3 Safari/600.3.18 (1 ms)
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Windows NT 6.0; rv:40.0) Gecko/20100101 Firefox/40.0
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.246
+      ✓ Parses user agent correctly -  Mozilla/5.0 (iPad; CPU OS 8_4_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12H321 Safari/600.1.4 (6 ms)
+      ✓ Parses user agent correctly -  Mozilla/5.0 (iPhone; CPU iPhone OS 8_4_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12H321 Safari/600.1.4
+      ✓ Parses user agent correctly -  Mozilla/5.0 (Linux; Android 9; SM-G973U Build/PPR1.180610.011) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36 (1 ms)
+    Misc
+      ✓ Parses user agent correctly -  AppleTV11,1/11.1
+      ✓ Parses user agent correctly -  Curl Client/1.0 (1 ms)
+      ✓ Parses user agent correctly -  banana
+      ✓ Parses user agent correctly -  
+      ✓ Parses user agent correctly -  Dart/2.18 (dart:io)
+
+PASS test/components/views/rooms/wysiwyg_composer/components/WysiwygComposer-test.tsx
+  WysiwygComposer
+    ✓ Should have contentEditable at false when disabled (779 ms)
+    Standard behavior
+      ✓ Should have contentEditable at true (219 ms)
+      ✓ Should have focus (26 ms)
+      ✓ Should call onChange handler (29 ms)
+      ✓ Should call onSend when Enter is pressed  (25 ms)
+      ✓ Should not call onSend when Shift+Enter is pressed  (49 ms)
+      ✓ Should not call onSend when ctrl+Enter is pressed  (24 ms)
+      ✓ Should not call onSend when alt+Enter is pressed  (39 ms)
+      ✓ Should not call onSend when meta+Enter is pressed  (45 ms)
+    When settings require Ctrl+Enter to send
+      ✓ Should not call onSend when Enter is pressed (28 ms)
+      ✓ Should send a message when Ctrl+Enter is pressed (26 ms)
+
+PASS test/components/views/auth/RegistrationToken-test.tsx
+  InteractiveAuthComponent
+    ✓ Should successfully complete a registration token flow (44 ms)
+    ✓ Should successfully complete an unstable registration token flow (14 ms)
+
+PASS test/components/views/spaces/QuickThemeSwitcher-test.tsx
+  <QuickThemeSwitcher />
+    ✓ renders dropdown correctly when light theme is selected (7 ms)
+    ✓ renders dropdown correctly when use system theme is truthy (2 ms)
+    ✓ updates settings when match system is selected (45 ms)
+    ✓ updates settings when a theme is selected (33 ms)
+    ✓ rechecks theme when setting theme fails (34 ms)
+
+PASS test/stores/room-list/filters/VisibilityProvider-test.ts
+  VisibilityProvider
+    instance
+      ✓ should return an instance (1 ms)
+    onNewInvitedRoom
+      ✓ should call onNewInvitedRoom on VoipUserMapper.sharedInstance (1 ms)
+    isRoomVisible
+      ✓ should return false without room
+      ✓ should return false for a space room
+      ✓ should return false for a local room (3 ms)
+      ✓ should return false if visibility customisation returns false (1 ms)
+      ✓ should return true if visibility customisation returns true
+      for a virtual room
+        ✓ should return return false (1 ms)
+
+PASS test/components/views/settings/devices/SecurityRecommendations-test.tsx
+  <SecurityRecommendations />
+    ✓ renders null when no devices (2 ms)
+    ✓ renders unverified devices section when user has unverified devices (18 ms)
+    ✓ does not render unverified devices section when only the current device is unverified (2 ms)
+    ✓ renders inactive devices section when user has inactive devices (3 ms)
+    ✓ renders both cards when user has both unverified and inactive devices (4 ms)
+    ✓ clicking view all unverified devices button works (12 ms)
+    ✓ clicking view all inactive devices button works (5 ms)
+
+PASS test/components/views/settings/devices/filter-test.ts
+  filterDevicesBySecurityRecommendation()
+    ✓ returns all devices when no securityRecommendations are passed (1 ms)
+    ✓ returns devices older than 90 days as inactive
+    ✓ returns correct devices for verified filter (1 ms)
+    ✓ returns correct devices for unverified filter
+    ✓ returns correct devices for combined verified and inactive filters
+
+PASS test/components/views/elements/Linkify-test.tsx
+  Linkify
+    ✓ linkifies the context (14 ms)
+    ✓ correctly linkifies a room alias (2 ms)
+    ✓ changes the root tag name (2 ms)
+    ✓ relinkifies on update (5 ms)
+
+PASS test/utils/FixedRollingArray-test.ts
+  FixedRollingArray
+    ✓ should seed the array with the given value (1 ms)
+    ✓ should insert at the correct end (1 ms)
+    ✓ should roll over (7 ms)
+
+PASS test/components/views/elements/ExternalLink-test.tsx
+  <ExternalLink />
+    ✓ renders link correctly (3 ms)
+    ✓ defaults target and rel (1 ms)
+    ✓ renders plain text link correctly (1 ms)
+
+Test Suites: 15 passed, 15 total
+Tests:       169 passed, 169 total
+Snapshots:   20 passed, 20 total
+Time:        39.74 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

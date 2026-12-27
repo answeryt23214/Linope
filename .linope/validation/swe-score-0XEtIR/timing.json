@@ -1,0 +1,19 @@
+{
+  "startUtc": "2026-12-22T18:35:12.168Z",
+  "started": "2026-12-22T18:35:18.992Z",
+  "ended": "2026-12-22T18:36:34.013Z",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "rc": 1,
+  "setupMs": 6824,
+  "scriptMs": 75021,
+  "includingSetupMs": 81845,
+  "requestId": "52c1d9e1-6ea0-47f1-b1b7-b858a14261c6",
+  "pid": "3",
+  "submitted": "2026-12-22T18:35:19.936Z",
+  "returned": "2026-12-22T18:36:21.535Z",
+  "solveMs": 61598,
+  "answerReceived": true,
+  "afterPredictionMs": 12466,
+  "throughScoringMs": 74250
+}

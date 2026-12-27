@@ -1,0 +1,5 @@
+ openlibrary/core/bookshelves.py        |  6 +++
+ openlibrary/core/models.py             | 19 ++++++++
+ openlibrary/core/schema.sql            | 14 ++++++
+ openlibrary/plugins/openlibrary/api.py | 84 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 123 insertions(+)

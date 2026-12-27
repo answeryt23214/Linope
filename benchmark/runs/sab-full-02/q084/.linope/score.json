@@ -1,0 +1,35 @@
+{
+  "instance_id": 84,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 74",
+    "[FINAL SCORE]: 67",
+    "[FINAL SCORE]: 77"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "北部带状及南部成片的主要烧迹区在多边形子图中对应，零散小区域和底图表现不同。",
+  "figures": [
+    {
+      "expected": "pred_results/burn_scar_analysis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q084\\pred_results\\burn_scar_analysis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\burn_scar_analysis_gold.png",
+      "samples": [
+        74,
+        67,
+        77
+      ],
+      "score": 72.66666666666667,
+      "pred_sha256": "24955f6b85f19fd080734b1d9f7e36bab89d253e2ab587677c2600b1fa5c07da",
+      "ref_sha256": "acba05c131ee04ef25ebd3c3165bde8cd29ea10594256cb85f179b1f6061818e"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    74,
+    67,
+    77
+  ],
+  "score": 72.66666666666667
+}

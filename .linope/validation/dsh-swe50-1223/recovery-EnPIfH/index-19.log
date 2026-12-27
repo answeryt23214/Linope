@@ -1,0 +1,52 @@
+{
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-tpwEle',
+  revision: '66f92766bba642462d4bbe5479e83f91f9211862',
+  replay: false
+}
+{
+  index: 19,
+  instance_id: 'instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 1038995, patchSource: 'workspace', patchBytes: 5377 }
+{
+  index: 19,
+  instance_id: 'instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010',
+  base_commit: '4c598bb9726d68b6fdef264b26fc700591b303f6',
+  repo: 'future-architect/vuls',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010',
+  agent: 'deepseek-harness',
+  version: '0.3.0-rc.4',
+  model: 'deepseek-flash',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  toolCounts: { bash: 21, read: 2, job_output: 3, write: 1 },
+  calls: 27,
+  solveMs: 1038995,
+  session: 'session-e77a2de9-2ca3-42a3-811b-d0cdc26b565d',
+  patchSource: 'workspace',
+  patchBytes: 5377,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 3, passed: 3, missing: [] },
+    passToPass: { total: 5, passed: 5, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 193405,
+  elapsedMs: 1295381
+}
+{
+  total: 1,
+  passed: 1,
+  failed: 0,
+  errors: 0,
+  accuracy: 1,
+  solveMs: 1038995,
+  totalMs: 1295968,
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-tpwEle'
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 3,
+  "task_id": "task_40465beed576",
+  "prompt_level": "b2",
+  "expected_outputs": [
+    {
+      "name": "analysis.py",
+      "type": "code"
+    },
+    {
+      "name": "results/snow_state.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/snow_summary.csv",
+      "type": "data"
+    },
+    {
+      "name": "results/snow_evolution.png",
+      "type": "figure"
+    }
+  ],
+  "timeout_seconds": 10800,
+  "instance_id": "earth_science.snow_3layer_compaction__init_density_kg_m3156.59_init_swe_mm209.80_mean_t_air_C-5.70_c04ed89f",
+  "parameters": {
+    "init_swe_mm": 209.7972,
+    "init_density_kg_m3": 156.586,
+    "n_days": 68,
+    "mean_t_air_C": -5.7019,
+    "snowfall_total_mm": 67.8384,
+    "rainfall_total_mm": 61.9705,
+    "seed": 1610416701
+  }
+}

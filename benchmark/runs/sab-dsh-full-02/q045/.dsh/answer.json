@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-a87c3181-a044-405f-9e26-fd8b630eeb89",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Created `pred_questionnaire.py` and generated `pred_results/questionnaire_pred.csv` without a header.\n\nScoring used:\n- **Perceived helplessness**: sum of PSS items 1, 2, 3, 6, 9, 10\n- **Perceived self-efficacy**: reverse-scored sum of items 4, 5, 7, 8 (`4 - value` on the 0–4 scale)\n- **Total PSS**: helplessness + self-efficacy\n\nThe CSV contains 13 subject rows in the format `subject,helplessness,self_efficacy,total`.",
+  "instance_id": 45,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

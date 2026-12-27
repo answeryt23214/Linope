@@ -44,10 +44,25 @@ export async function run_code(
       .map((t) => ({
         name: t.name,
         description: t.description,
-        inputSchema: t.parameters,
+        inputSchema: {
+          ...t.parameters,
+          properties: {
+            ...object(t.parameters.properties ?? {}),
+            pid: { type: "integer", minimum: 1 },
+          },
+          required: [
+            "pid",
+            ...(Array.isArray(t.parameters.required)
+              ? t.parameters.required
+              : []),
+          ],
+        },
         execute: async (args: unknown, { signal }: { signal: AbortSignal }) => {
           if (!tools) throw new DependencyUnavailable("tools.call");
-          const result = await tools.call(t.name, object(args), signal);
+          const { pid, ...body } = object(args);
+          if (typeof pid !== "number" || !Number.isSafeInteger(pid) || pid < 1)
+            throw new Error("Missing or invalid tool PID");
+          const result = await tools.call(pid, t.name, body, signal);
           if (typeof result === "string")
             try {
               return JSON.parse(result);

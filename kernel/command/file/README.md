@@ -1,21 +1,7 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../../docs/capability-typescript-migration.md).
-
-# file
+# Workspace files and credentials
 
 English | [中文](README.cn.md)
 
-`create` writes a file on this machine. `load env` remembers an env file for the next `process start` in the same window.
+`create <path> [-- name=value]` creates parent directories and the file if needed. Omitting the assignment preserves existing contents. A single assignment updates or appends the named value and returns the path.
 
-## Contract
-
-`create.rs` implements `linope create <path> [-- name=value]`.
-
-The path is resolved from the working directory when it is relative. Parent directories are created. With no assignment, a missing file is created empty and an existing file is left as it is. One `name=value` after `--` replaces that name in the file or appends it. The value is not returned. The command returns the resolved path as data.
-
-`env.rs` implements `linope load env <path>`. The path must already be a file. The command returns the resolved env path. When a clerk window is bound, `note_env` remembers that path. A later `process start` in the same window uses it when `--env-file` is omitted. Secret values stay in the file.
-
-In the TUI and `linope session`, `create <path>` and `linope create <path>` run in the same window.
-
-## Known Limitations and Deferred Work
-
-- **One assignment per `create`** — a line with more than one token after `--` is a usage error.
+`load env <path>` updates workspace credentials after parsing the whole file. It returns the file path. Capabilities resolve allowed names through their granted handles. Closing a client preserves credentials in the running kernel. Reload them after a kernel restart.

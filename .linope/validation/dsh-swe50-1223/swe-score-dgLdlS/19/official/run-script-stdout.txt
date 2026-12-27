@@ -1,0 +1,7 @@
+Running selected tests: TestValidate_Success TestValidate_Failure
+=== RUN   TestValidate_Success
+--- PASS: TestValidate_Success (0.00s)
+=== RUN   TestValidate_Failure
+--- PASS: TestValidate_Failure (0.00s)
+PASS
+ok  	go.flipt.io/flipt/internal/cue	0.009s

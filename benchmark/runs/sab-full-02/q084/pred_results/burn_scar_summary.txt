@@ -1,0 +1,36 @@
+BURN SCAR ASSESSMENT SUMMARY
+============================================================
+Pre-fire  scene : G_2014.tif (41855.766915127315)
+Post-fire scene : G_2015.tif (42239.766754282406)
+CRS             : EPSG:32612
+Pixel size      : 30 m
+Valid pixels    : 1,537,250 (1,383.5 km2)
+
+dNBR = NBR(2014) - NBR(2015), NBR = (NIR - SWIR2)/(NIR + SWIR2)
+Burned threshold: dNBR >= 0.10
+
+Total burned area : 412.41 km2 (41,241 ha, 458,233 pixels)
+Burn scars        : 539 connected patches, 227 larger than 10 ha
+Burn scar polygons: 1551 (burn_scar_polygons.geojson in GeoJSON)
+Vector coverage   : 400.63 km2 (97.1 % of the burned pixels)
+
+Area by burn severity class
+  Low severity (0.10-0.27)           324.36 km2  ( 78.6 % of burned)
+  Moderate-low (0.27-0.44)            33.62 km2  (  8.2 % of burned)
+  Moderate-high (0.44-0.66)           23.99 km2  (  5.8 % of burned)
+  High severity (> 0.66)              30.45 km2  (  7.4 % of burned)
+
+Largest burn scars (connected patches)
+  scar  306    9914.4 ha  mean dNBR +0.393  max dNBR +1.101
+  scar    6    6724.3 ha  mean dNBR +0.151  max dNBR +0.484
+  scar   38    2958.8 ha  mean dNBR +0.152  max dNBR +0.420
+  scar  278    2723.8 ha  mean dNBR +0.152  max dNBR +0.424
+  scar   70    2517.4 ha  mean dNBR +0.471  max dNBR +1.125
+
+Largest severity polygons (vector layer)
+  poly  715    6318.2 ha  mean dNBR +0.145  Low severity class
+  poly  499    2891.1 ha  mean dNBR +0.148  Low severity class
+  poly 1290    2693.0 ha  mean dNBR +0.151  Low severity class
+
+Vector output : C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q084\pred_results\burn_scar_polygons.geojson
+                (shapefile skipped: PermissionError)

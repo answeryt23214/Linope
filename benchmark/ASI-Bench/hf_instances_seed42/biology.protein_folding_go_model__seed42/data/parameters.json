@@ -1,0 +1,16 @@
+{
+  "n_beads": 20,
+  "friction": 0.8673,
+  "dt_reduced": 0.0028,
+  "temperature_list": [
+    0.3569815061236166,
+    0.4771577892327676,
+    0.5973340723419185,
+    0.7175103554510694,
+    0.8376866385602204
+  ],
+  "n_steps_per_T": 36717,
+  "contact_cutoff": 7.5375,
+  "min_seq_separation": 4,
+  "save_interval": 250
+}

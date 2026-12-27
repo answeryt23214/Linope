@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-c067c3cf-3a47-40a4-ab64-f3ba199f1a5f",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Completed the burn scar assessment.\n\n**Outputs**\n- Standalone program: `pred_BurnScar.py`\n- Final map: `pred_results/burn_scar_analysis.png`\n- Burn scar polygons: `pred_results/burn_scars.geojson`\n\n**Method**\n- Computed NBR from Landsat 8 NIR (band 5) and SWIR2 (band 7) for 2014 and 2015.\n- Calculated dNBR = `(NBR_2014 − NBR_2015) × 1000`.\n- Applied standard USGS dNBR severity thresholds, a pre-fire vegetation/snow screen, and a 2.25 ha minimum mapping unit.\n- Vectorized retained burn areas into polygons and rendered a cartographic map showing severity, pre/post NBR, dNBR distribution, scale, north arrow, and summary statistics.\n\n**Key results**\n- Burned area: **18,725 ha** (**13.0%** of valid scene)\n- Burn scar polygons: **625**\n- Largest scar: **5,709 ha**\n- Mean dNBR within scars: **204**",
+  "instance_id": 84,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

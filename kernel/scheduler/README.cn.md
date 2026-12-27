@@ -1,19 +1,8 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
 # scheduler
 
 [English](README.md) | 中文
 
-一个调度器，负责资源路由。模型卡片和模型调用在
-[`model_core`](model_core/README.cn.md)。原始记忆字典在
-[`kernel/resource/memory`](../resource/memory/README.cn.md)。选择哪一个
-对等进程在 [`kernel/load_balancing`](../load_balancing/README.cn.md)。
-
-## 契约
-
-| 入口 | 职责 |
-|---|---|
-| `route` | 把正文交给持有所点名资源种类和身份的对等进程。调用方提供通道和打开器。 |
+[模型调度](model_core) 管理就绪队列和核心分配。[工具投递](../runtime/process/delivery.rs) 使用调用方指定的 PID，每个请求在该进程的线程表中分配 Task。
 
 `memory_space.rs` 是指针空间。记忆授予上的 `space` 点名哪些类属于这个指针。类是 `system`、`message`、`task` 和 `artifact`。指针是进入一份记忆资源的权利。`message/0` 和 `message/0-10` 是该资源内部的选择器。
 
@@ -59,8 +48,6 @@ A 的 `message/1` 和 B 的 `message/0` 是同一行。某个类不在一个进�
 外部 capability 通过 `model use`、`model run` 使用模型，通过
 `process start` 和 `load tool` 使用工具。本目录不认识会话或 Agent；
 模型核在 `model_core`。一轮提问在 `turn`，问一次就把核还回来。
-
-`route` 拒绝缺失的通道，以及低于 1 的进程上限。它不取得租约。需要新进程时，由调用方提供的打开器启动。那个打开器是现有的协调器。
 
 ## 已知限制与暂缓事项
 

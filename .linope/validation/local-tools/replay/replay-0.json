@@ -1,0 +1,245 @@
+{
+  "data": [
+    {
+      "round": 1,
+      "ms": 20,
+      "results": [
+        {
+          "name": "process_list",
+          "args": {},
+          "elapsedMs": 20,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "ms": 190,
+      "results": [
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.read"
+          },
+          "elapsedMs": 160,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.grep"
+          },
+          "elapsedMs": 190,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "process_start",
+          "args": {
+            "capability": "tools.glob"
+          },
+          "elapsedMs": 190,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "ms": 2346,
+      "results": [
+        {
+          "name": "grep",
+          "args": {
+            "path": ".",
+            "pattern": "sortedSetsCardSum"
+          },
+          "elapsedMs": 2346,
+          "expectedError": null,
+          "count": 13,
+          "expected": 13,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/database/mongo/sorted.js"
+          },
+          "elapsedMs": 100,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/database/postgres/sorted.js"
+          },
+          "elapsedMs": 180,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/database/redis/sorted.js"
+          },
+          "elapsedMs": 260,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "ms": 446,
+      "results": [
+        {
+          "name": "read",
+          "args": {
+            "file_path": "test/database/sorted.js",
+            "limit": 100,
+            "offset": 560
+          },
+          "elapsedMs": 155,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "types/database/zset.d.ts",
+            "limit": 60,
+            "offset": 190
+          },
+          "elapsedMs": 227,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/topics/tags.js",
+            "limit": 55,
+            "offset": 185
+          },
+          "elapsedMs": 301,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/controllers/accounts/posts.js",
+            "limit": 55,
+            "offset": 225
+          },
+          "elapsedMs": 373,
+          "expectedError": null,
+          "match": true
+        },
+        {
+          "name": "read",
+          "args": {
+            "file_path": "src/controllers/accounts/helpers.js",
+            "limit": 45,
+            "offset": 170
+          },
+          "elapsedMs": 446,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "ms": 154,
+      "results": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "test/database/sorted.js",
+            "pattern": "sortedSetTest1|sortedSetTest2"
+          },
+          "elapsedMs": 154,
+          "expectedError": null,
+          "count": 45,
+          "expected": 45,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "ms": 115,
+      "results": [
+        {
+          "name": "read",
+          "args": {
+            "file_path": "types/database/zset.d.ts",
+            "limit": 195,
+            "offset": 1
+          },
+          "elapsedMs": 115,
+          "expectedError": null,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "ms": 104,
+      "results": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "types/database/index.d.ts",
+            "pattern": "type NumberTowards|type RedisStyle"
+          },
+          "elapsedMs": 104,
+          "expectedError": null,
+          "count": 5,
+          "expected": 5,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "ms": 156,
+      "results": [
+        {
+          "name": "glob",
+          "args": {
+            "path": "src/database",
+            "pattern": "**/sorted.js"
+          },
+          "elapsedMs": 156,
+          "expectedError": null,
+          "count": 3,
+          "expected": 3,
+          "match": true
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "ms": 124,
+      "results": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "package.json",
+            "pattern": "\"redis\"|ioredis"
+          },
+          "elapsedMs": 124,
+          "error": "ENOENT: no such file or directory, lstat '/tmp/linope-qa-kxWEXe/package.json'",
+          "expectedError": "No such file or directory (os error 2)",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "total": 3655
+}

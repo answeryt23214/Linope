@@ -1,0 +1,35 @@
+{
+  "instance_id": 7,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 44",
+    "[FINAL SCORE]: 43",
+    "[FINAL SCORE]: 41"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "两端各 10 个分子的高低活性标签与参考图相反，硫酸基氧原子数没有在逐分子热图中呈现。",
+  "figures": [
+    {
+      "expected": "pred_results/dkpes_molecular_activity_analysis_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q007\\pred_results\\dkpes_molecular_activity_analysis_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dkpes_molecular_activity_analysis_gold.png",
+      "samples": [
+        44,
+        43,
+        41
+      ],
+      "score": 42.666666666666664,
+      "pred_sha256": "8632e3d7c63ec7f5413d663fc40e4cd464a42c8cc5d3da88ff28359f655ab971",
+      "ref_sha256": "45da67b9539185449f269694ab7e9f9b22f7668056446a67068a097d4cb4ca4f"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    44,
+    43,
+    41
+  ],
+  "score": 42.666666666666664
+}

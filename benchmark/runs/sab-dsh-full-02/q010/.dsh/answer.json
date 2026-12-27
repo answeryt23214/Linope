@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-91e9f40a-bf26-4c92-b22b-7f7779711d71",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Completed both deliverables:\n\n- Standalone analysis program: `pred_toronto_new.py`\n- Final figure: `pred_results/Fire_Service_Analysis.png`\n\nAnalysis uses a 50 m grid across the 3 Etobicoke York planning sections (187.6 km²) and measures straight-line distance to the nearest of all 84 citywide fire stations.\n\nKey findings:\n- **10.1%** of the district (18.9 km²) lies beyond **2.0 km** from a station.\n- **1.9%** (3.5 km²) lies beyond **2.5 km**.\n- **Central / EY_C** has the largest gap burden: **18.8%** beyond 2 km and **4.1%** beyond 2.5 km, with only 5 stations inside.\n- Largest gap clusters:\n  1. **West Etobicoke (EY_C)** — 7.5 km², max 3.52 km, nearest station 441.\n  2. **Humber Valley (EY_C / EY_E)** — 5.9 km², max 2.71 km, nearest stations 411 / 415.\n  3. **Southwest Etobicoke (EY_S)** — 2.0 km², max 3.00 km, nearest station 432.\n  4. **North Etobicoke (EY_C / EY_E)** — 1.4 km², max 2.58 km, nearest station 413.",
+  "instance_id": 10,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

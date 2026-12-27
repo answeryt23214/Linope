@@ -1,0 +1,35 @@
+{
+  "instance_id": 80,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 99",
+    "[FINAL SCORE]: 96",
+    "[FINAL SCORE]: 98"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "点云各分支、离群点坐标以及线粒体比例颜色分布高度一致。",
+  "figures": [
+    {
+      "expected": "pred_results/genes_scatter.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q080\\pred_results\\genes_scatter.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\genes_scatter_gold.png",
+      "samples": [
+        99,
+        96,
+        98
+      ],
+      "score": 97.66666666666667,
+      "pred_sha256": "a3c72ba40cfa9bdfdbde676ed739a0907ec3b94a393a54c4b263377d3e7bd9d8",
+      "ref_sha256": "afe775c5d9e6879309c17534380c7088f6cfdc3c14ce34ec91a7af5ab6fe6895"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    99,
+    96,
+    98
+  ],
+  "score": 97.66666666666667
+}

@@ -1,0 +1,45 @@
+{
+  "id": "rec_e551b160229713b7",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_5660370d4871c871",
+    "params": null,
+    "result": {
+      "blocks": [
+        {
+          "text": "answer",
+          "type": "text"
+        }
+      ],
+      "type": "model_turn"
+    },
+    "kernel_epoch": "ed0dc98654a04e80caf2e71248baa2d1",
+    "pid": 1,
+    "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+    "task_id": "1",
+    "request_id": "req_5660370d4871c871",
+    "producer": {
+      "kind": "model",
+      "capability": "provider",
+      "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+      "pid": 1,
+      "request_id": "req_5660370d4871c871",
+      "revision": "6fca044187d41502e515f247477add44fc175607",
+      "policy": "allow"
+    },
+    "revision": "6fca044187d41502e515f247477add44fc175607"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "provider",
+    "instance_id": "ed0dc98654a04e80caf2e71248baa2d1-1",
+    "pid": 1,
+    "request_id": "req_5660370d4871c871",
+    "revision": "6fca044187d41502e515f247477add44fc175607",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "6fca044187d41502e515f247477add44fc175607",
+  "relative": "batch_be161f535040cb98/00000002/rec_e551b160229713b7.json"
+}

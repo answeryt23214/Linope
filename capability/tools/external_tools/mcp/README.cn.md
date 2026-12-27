@@ -8,8 +8,8 @@
 
 | 文件 | 职责 |
 |---|---|
-| `mcp_tool_manager_plugin.ts` | 一次工具调用的 `load`，以及进程声明 `capability_profile` |
-| `hub.json` | 网关地址。默认是 `http://127.0.0.1:3000/mcp` |
+| `mcp_tool_manager_plugin.ts` | 通过 `load` 列出或调用网关工具 |
+| `tools.mcp_tool_manager.lp` | 在 `resources` 中申请网络收发权限，在私有配置中保存默认网关地址 |
 
 `load` 只接受 `kind: tool`。名字为空或 `list` 时，返回 MCPHub 正在提供的工具。其他名字则调用那个工具。能力名仍是 `tools.mcp_tool_manager`。
 

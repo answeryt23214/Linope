@@ -1,0 +1,15 @@
+{
+  "index": 2,
+  "sub": "Q3",
+  "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+  "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+  "repo": "ansible/ansible",
+  "request_id": "586f421f-4512-428f-be6f-c668eabb580c",
+  "pid": 5,
+  "sent": 21095.618,
+  "intervalMs": 1003.292,
+  "returned": 120626.403,
+  "solveMs": 99530.785,
+  "answerLength": 475,
+  "final": "Implemented public host-state accessors in `lib/ansible/executor/play_iterator.py`:\n\n- Added `PlayIterator.set_state_for_host(hostname, state)` with `HostState` validation.\n- Added `PlayIterator.set_run_state_for_host(hostname, run_state)` with `IteratingStates` validation.\n- Added `PlayIterator.set_fail_state_for_host(hostname, fail_state)` with `FailedStates` validation.\n- Updated `PlayIterator.add_tasks()` to assign inserted task states through `set_state_for_host()`."
+}

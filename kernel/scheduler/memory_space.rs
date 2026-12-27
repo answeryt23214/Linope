@@ -1,6 +1,6 @@
 use crate::resource::definition::ResourceGrant;
 use crate::{KernelError, Result};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 pub const CLASSES: [&str; 4] = ["system", "message", "task", "artifact"];
 pub fn outside() -> KernelError {
@@ -85,6 +85,20 @@ pub fn authorize_resource(grants: &[ResourceGrant], id: &str) -> Result<MemoryPo
         .find(|pointer| !pointer.resource_id.is_empty() && pointer.resource_id == id)
         .ok_or_else(outside)
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ContextRef {
+    pub resource_id: String,
+    pub real_record_id: String,
+    pub version: u64,
+    pub address: String,
+    pub pid: i64,
+    pub instance_id: String,
+    pub task_id: String,
+    pub request_id: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub content: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Selector {
     pub scope: Option<String>,

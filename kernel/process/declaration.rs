@@ -2,15 +2,23 @@ use crate::resource::{definition::ResourceDefinition, resource_contract::Resourc
 use crate::scheduler::memory_space::CLASSES;
 use crate::{KernelError, Object, Result};
 use serde::{Deserialize, Serialize};
-use serde_json::json;
+use serde_json::{Value, json};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ResourceClaim {
     pub kind: String,
     #[serde(default)]
+    pub alias: String,
+    #[serde(default)]
     pub identity: Object,
     #[serde(default)]
     pub call_params: Object,
+    #[serde(default)]
+    pub operations: Vec<String>,
+    #[serde(default)]
+    pub constraints: Object,
+    #[serde(default)]
+    pub share: bool,
 }
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ProcessDeclaration {
@@ -24,7 +32,13 @@ impl ProcessDeclaration {
     pub fn resource_definitions(&self) -> Vec<ResourceDefinition> {
         self.resources
             .iter()
-            .map(|claim| ResourceDefinition::new(&claim.kind))
+            .map(|claim| {
+                let mut need = ResourceDefinition::new(&claim.kind);
+                need.alias = claim.alias.clone();
+                need.operations = claim.operations.clone();
+                need.constraints = claim.constraints.clone();
+                need
+            })
             .collect()
     }
     pub fn stamp_memory_scope(&mut self, changes: &[(String, String)]) -> Result<()> {
@@ -97,13 +111,53 @@ impl ProcessDeclaration {
             }
             resources.push(ResourceClaim {
                 kind: kind.into(),
+                alias: String::new(),
                 identity: [(contract.required_identity_keys[0].clone(), json!(value))]
                     .into_iter()
                     .collect(),
                 call_params: Object::new(),
+                operations: Vec::new(),
+                constraints: Object::new(),
+                share: false,
             });
         }
         self.resources = resources;
         Ok(())
     }
+}
+
+pub fn from_params(params: &Value, capability: &str) -> Result<ProcessDeclaration> {
+    if let Some(resources) = params["resources"].as_array() {
+        let resources = resources
+            .iter()
+            .map(|item| {
+                Ok(ResourceClaim {
+                    kind: item["kind"].as_str().unwrap_or("").into(),
+                    alias: item["alias"].as_str().unwrap_or("").into(),
+                    identity: item["identity"].as_object().cloned().unwrap_or_default(),
+                    call_params: item["call_params"].as_object().cloned().unwrap_or_default(),
+                    operations: item["operations"]
+                        .as_array()
+                        .map(|ops| {
+                            ops.iter()
+                                .filter_map(|op| op.as_str().map(str::to_owned))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                    constraints: item["constraints"].as_object().cloned().unwrap_or_default(),
+                    share: item["share"].as_bool().unwrap_or(false),
+                })
+            })
+            .collect::<Result<Vec<_>>>()?;
+        return Ok(ProcessDeclaration {
+            capability: capability.into(),
+            resources,
+            settings: Object::new(),
+        });
+    }
+    Ok(ProcessDeclaration {
+        capability: capability.into(),
+        resources: Vec::new(),
+        settings: Object::new(),
+    })
 }

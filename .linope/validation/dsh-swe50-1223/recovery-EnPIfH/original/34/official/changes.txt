@@ -1,0 +1,5 @@
+ openlibrary/catalog/marc/marc_base.py   |  78 +++++++++++-
+ openlibrary/catalog/marc/marc_binary.py |  41 ++----
+ openlibrary/catalog/marc/marc_xml.py    |  52 +++-----
+ openlibrary/catalog/marc/parse.py       | 219 ++++++++++++++++++++++----------
+ 4 files changed, 257 insertions(+), 133 deletions(-)

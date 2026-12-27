@@ -1,0 +1,31 @@
+{
+  "id": "rec_0c2b941229d929b0",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "params": null,
+    "result": {
+      "stopped": "6cfc6b59040d133120b57561ae5246a1-1"
+    },
+    "kernel_epoch": "6cfc6b59040d133120b57561ae5246a1",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "6",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "6",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "6",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/6/rec_0c2b941229d929b0.json"
+}

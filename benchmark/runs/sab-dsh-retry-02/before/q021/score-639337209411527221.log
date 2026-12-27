@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q021\.dsh\eval-dp_z8mh9\pred_deforestation.py", line 42, in load_spatial
+    con.execute("LOAD spatial")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Extension "\.duckdb\extensions\v2.0.1\windows_amd64\spatial.duckdb_extension" not found.
+Extension "spatial" is an existing extension.
+
+Install it first using "INSTALL spatial".
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q021\.dsh\eval-dp_z8mh9\pred_deforestation.py", line 277, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q021\.dsh\eval-dp_z8mh9\pred_deforestation.py", line 133, in main
+    load_spatial(con)
+    ~~~~~~~~~~~~^^^^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q021\.dsh\eval-dp_z8mh9\pred_deforestation.py", line 44, in load_spatial
+    con.execute("INSTALL spatial")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Failed to get length for normalized path "": 文件名、目录名或卷标语法不正确。
+
+
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 181, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 175, in main
+    result = score_science(work, row, meta)
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 76, in score_science
+    subprocess.run([sys.executable, "-I", program], cwd=replay, env=env, check=True, timeout=900)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe', '-I', 'pred_deforestation.py']' returned non-zero exit status 1.

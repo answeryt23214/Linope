@@ -1,0 +1,25 @@
+{
+  "index": 17,
+  "instance_id": "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+  "base_commit": "9e469bf851c6519616c2b220f946138b71fab047",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 45,
+    "job_output": 2
+  },
+  "calls": 47,
+  "solveMs": 602051,
+  "session": "session-f8434bc1-d994-4d3c-901a-b4f0e3f39039",
+  "patchSource": "workspace",
+  "patchBytes": 39035,
+  "final": "Implemented the configuration/schema alignment:\n\n- Exported `DefaultConfig()` with the canonical defaults used by config loading.\n- Exported `DecodeHooks` for reusable mapstructure decoding.\n- Fixed `fieldKey` handling for comma-separated mapstructure options like `omitempty` and `squash`.\n- Aligned mapstructure tags with schema field names and added `omitempty` where appropriate.\n- Changed `StorageConfig.Local` and `StorageConfig.Git` to `*Local` and `*Git`, updating validation and usage.\n- Extended `advanced.yml` with audit, OTLP tracing, and git storage configuration.\n- Updated the CUE `#FliptSpec` schema:\n  - Added `experimental` and `storage` definitions, including local/git/basic/token auth.\n  - Added Go-compatible duration validation across all duration fields.\n  - Accepted string or list CORS origins.\n  - Added missing authentication, database, storage, and audit fields while keeping optional fields optional.\n  - Fixed `boolean` → `bool`.\n\nValidated with:\n- `go test ./internal/config ./internal/cue ./internal/cmd/...`\n- Additional CUE concrete validation of decoded `DefaultConfig()` and configuration fixtures."
+}

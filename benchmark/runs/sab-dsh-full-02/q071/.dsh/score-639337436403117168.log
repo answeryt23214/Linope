@@ -1,0 +1,7 @@
+Saved predicted Sub 03 EEG to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q071\.dsh\eval-cx4j5rst\pred_results\linear_sub01tosub03_pred.npy
+Prediction shape: (17, 200, 200), dtype: float64
+{
+  "instance_id": 71,
+  "success": 1,
+  "detail": "0.6353386124591729"
+}

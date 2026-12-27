@@ -1,0 +1,8 @@
+{
+  "index": 9,
+  "instance_id": "instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+  "base_commit": "29f9ccfb633dd2bac9082fff9016b90945a77b53",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+  "final": "Implemented the reusable selection utility.\n\n- Added `src/components/views/rooms/wysiwyg_composer/utils/selection.ts` exporting `setSelection`.\n- It restores the document selection from anchor/focus nodes and offsets using a DOM `Range`.\n- If either node is missing, it leaves the current selection unchanged.\n- Updated `useSelection` to reuse `setSelection`, removing duplicated range-manipulation logic."
+}

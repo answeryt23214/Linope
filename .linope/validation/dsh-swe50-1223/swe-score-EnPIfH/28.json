@@ -1,0 +1,25 @@
+{
+  "index": 27,
+  "instance_id": "instance_internetarchive__openlibrary-0d13e6b4bf80bced6c0946b969b9a1b6963f6bce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "base_commit": "fe6c160d3f2afd9fd70bea62195337fad15c6535",
+  "repo": "internetarchive/openlibrary",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-0d13e6b4bf80bced6c0946b969b9a1b6963f6bce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 5,
+    "glob": 1
+  },
+  "calls": 6,
+  "solveMs": 26637,
+  "session": "session-f1f42770-a93e-4faa-a41d-f841931a4cec",
+  "patchSource": "workspace",
+  "patchBytes": 1964,
+  "final": "Implemented `remove_author_honorifics` in `openlibrary/catalog/add_book/load_book.py` and integrated it into `import_author` so imported authors are normalized before matching and record creation.\n\nBehavior includes:\n- Strips leading case-insensitive honorifics (`m.`, `mr`, `mr.`, `monsieur`, `doctor`, `dr`, `dr.`), including trailing periods and following whitespace.\n- Preserves the rest of the name, including internal punctuation and quoted nicknames.\n- Leaves configured exceptions `Dr. Seuss` and `Dr Seuss` unchanged.\n- Only matches honorifics at the start of the name.\n- Returns a new dictionary without mutating the input.\n\nAll 10 existing `test_load_book.py` tests pass, along with manual verification of the new normalization cases."
+}

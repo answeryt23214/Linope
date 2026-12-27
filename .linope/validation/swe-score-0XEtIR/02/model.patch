@@ -1,0 +1,11 @@
+Implemented validation for the admin file upload target directory.
+
+### Changes
+- Updated `uploadsController.uploadFile` in `src/controllers/admin/uploads.js` to:
+  - Resolve the requested folder against `nconf.get('upload_path')`.
+  - Reject traversal outside the configured upload path.
+  - Verify the target directory exists before saving the uploaded file.
+  - Return `[[error:invalid-path]]` for invalid or missing directories.
+  - Ensure the temporary uploaded file is still cleaned up.
+
+Validated the edited file with `node --check`; full tests were not run because `node_modules` is not present in the workspace.

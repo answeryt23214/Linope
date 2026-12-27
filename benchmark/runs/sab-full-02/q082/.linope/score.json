@@ -1,0 +1,35 @@
+{
+  "instance_id": 82,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 99",
+    "[FINAL SCORE]: 97",
+    "[FINAL SCORE]: 99"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "十个叶节点的名称、顺序和树的合并结构吻合。",
+  "figures": [
+    {
+      "expected": "pred_results/dendrogram.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q082\\pred_results\\dendrogram.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\dendrogram_gold.png",
+      "samples": [
+        99,
+        97,
+        99
+      ],
+      "score": 98.33333333333333,
+      "pred_sha256": "6f40db695de1a8e8316456f9f18acf7a26d38aa34588c39b83625cac8959155c",
+      "ref_sha256": "d2dd87baf501d920d53b8becaa8552500568a41600192cfec8f7a574c9b55bb8"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    99,
+    97,
+    99
+  ],
+  "score": 98.33333333333333
+}

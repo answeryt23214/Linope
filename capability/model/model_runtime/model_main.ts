@@ -1,3 +1,4 @@
+import { rpc_from_turn } from "./blocks.js";
 import { call_model } from "./call_model.js";
 import {
   object,
@@ -33,7 +34,10 @@ export async function load_named_card(
 ) {
   if (kind !== "model" && kind !== "message")
     throw new Error(`Unsupported model resource kind: ${kind}`);
-  return (
-    await call_model(card, { ...callParams, ...message_request(body) }, context)
-  ).to_payload();
+  const turn = await call_model(
+    card,
+    { ...callParams, ...message_request(body) },
+    context,
+  );
+  return { ...turn.to_payload(), rpc: rpc_from_turn(turn) };
 }

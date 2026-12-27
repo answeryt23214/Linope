@@ -1,0 +1,14 @@
+import { type CapabilityContext, type JsonObject } from "../../../types.js";
+export declare function target(value: unknown, write: boolean, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function lines(text: string): string[];
+export declare function read(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function write(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function edit(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function list_dir(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function globRegex(pattern: string): RegExp;
+export declare function glob(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function grep(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function read_image(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare function str_replace_editor(args: JsonObject, params: JsonObject, context: CapabilityContext): Promise<string>;
+export declare const handlers: Record<string, (a: JsonObject, p: JsonObject, c: CapabilityContext) => Promise<string>>;
+export declare function dispatch(name: string, args: JsonObject, params?: JsonObject, context?: CapabilityContext): Promise<string>;

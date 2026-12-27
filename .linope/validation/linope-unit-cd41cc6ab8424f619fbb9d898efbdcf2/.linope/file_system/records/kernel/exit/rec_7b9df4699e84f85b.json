@@ -1,0 +1,32 @@
+{
+  "id": "rec_7b9df4699e84f85b",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "exit",
+    "method": "model.run",
+    "params": "same",
+    "kernel_epoch": "c9c6e723cb3c208733d73b2850facf96",
+    "request_id": "exit",
+    "producer": {
+      "kind": "model",
+      "capability": "c9c6e723cb3c208733d73b2850facf96-1",
+      "instance_id": "kernel",
+      "request_id": "exit",
+      "revision": "892893d246da9305f98315b581b74089bfb8cc69",
+      "policy": "allow"
+    },
+    "revision": "892893d246da9305f98315b581b74089bfb8cc69"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "c9c6e723cb3c208733d73b2850facf96-1",
+    "instance_id": "kernel",
+    "request_id": "exit",
+    "revision": "892893d246da9305f98315b581b74089bfb8cc69",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "892893d246da9305f98315b581b74089bfb8cc69",
+  "relative": "kernel/exit/rec_7b9df4699e84f85b.json"
+}

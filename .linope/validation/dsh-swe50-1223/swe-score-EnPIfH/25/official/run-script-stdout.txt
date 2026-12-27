@@ -1,0 +1,27 @@
+Running selected tests: TestMigrateOSS/User TestMigrateOSS TestMigrateOSS/EmptyCluster TestMigrateOSS/TrustedCluster
+=== RUN   TestMigrateOSS
+=== RUN   TestMigrateOSS/EmptyCluster
+2026-12-23T11:25:07Z DEBU [KEYGEN]    SSH cert authority started with no keys pre-compute. native/native.go:103
+2026-12-23T11:25:07Z INFO [AUTH]      Enabling RBAC in OSS Teleport. Migrating users, roles and trusted clusters. auth/init.go:535
+2026-12-23T11:25:07Z INFO [AUTH]      Migration completed. Created 1 roles, updated 0 users, 0 trusted clusters and 0 Github connectors. auth/init.go:552
+=== RUN   TestMigrateOSS/User
+2026-12-23T11:25:07Z DEBU [KEYGEN]    SSH cert authority started with no keys pre-compute. native/native.go:103
+2026-12-23T11:25:07Z DEBU             Dicarding event: Metadata:<Type:"user.create" Code:"T1002I" Time:<seconds:-62135596800 > > User:<User:"alice" > Resource:<Name:"alice" Expires:<seconds:-62135596800 > > Roles:"user:alice" Connector:"local"  events/emitter.go:240
+2026-12-23T11:25:07Z INFO [AUTH]      Enabling RBAC in OSS Teleport. Migrating users, roles and trusted clusters. auth/init.go:535
+2026-12-23T11:25:07Z DEBU             Dicarding event: Metadata:<Type:"user.create" Code:"T1002I" Time:<seconds:-62135596800 > > User:<User:"alice" > Resource:<Name:"alice" Expires:<seconds:-62135596800 > > Roles:"admin" Connector:"local"  events/emitter.go:240
+2026-12-23T11:25:07Z INFO [AUTH]      Migration completed. Created 1 roles, updated 1 users, 0 trusted clusters and 0 Github connectors. auth/init.go:552
+=== RUN   TestMigrateOSS/TrustedCluster
+2026-12-23T11:25:07Z DEBU [KEYGEN]    SSH cert authority started with no keys pre-compute. native/native.go:103
+2026-12-23T11:25:08Z INFO [AUTH]      Enabling RBAC in OSS Teleport. Migrating users, roles and trusted clusters. auth/init.go:535
+2026-12-23T11:25:08Z INFO [AUTH]      Migration completed. Created 1 roles, updated 0 users, 1 trusted clusters and 0 Github connectors. auth/init.go:552
+=== RUN   TestMigrateOSS/GithubConnector
+2026-12-23T11:25:08Z DEBU [KEYGEN]    SSH cert authority started with no keys pre-compute. native/native.go:103
+2026-12-23T11:25:08Z INFO [AUTH]      Enabling RBAC in OSS Teleport. Migrating users, roles and trusted clusters. auth/init.go:535
+2026-12-23T11:25:08Z INFO [AUTH]      Migration completed. Created 1 roles, updated 0 users, 0 trusted clusters and 1 Github connectors. auth/init.go:552
+--- PASS: TestMigrateOSS (0.86s)
+    --- PASS: TestMigrateOSS/EmptyCluster (0.01s)
+    --- PASS: TestMigrateOSS/User (0.01s)
+    --- PASS: TestMigrateOSS/TrustedCluster (0.84s)
+    --- PASS: TestMigrateOSS/GithubConnector (0.01s)
+PASS
+ok  	github.com/gravitational/teleport/lib/auth	0.900s

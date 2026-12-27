@@ -1,0 +1,35 @@
+{
+  "instance_id": 4,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 54",
+    "[FINAL SCORE]: 47",
+    "[FINAL SCORE]: 56"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "鹿群聚集区和外围轮廓有对应关系，但密度、凸包和聚类分散在多张图中，密度覆盖与参考叠加图差异较大。",
+  "figures": [
+    {
+      "expected": "pred_results/Elk_Analysis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q004\\pred_results\\Elk_Analysis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\Elk_Analysis_gold.png",
+      "samples": [
+        54,
+        47,
+        56
+      ],
+      "score": 52.333333333333336,
+      "pred_sha256": "3d2df72b87a6981b69528db24f1bcdeb7edd47f21cb3543952ee31dc9b333c93",
+      "ref_sha256": "7ae3a05984a9f58891c9bc44a83cfe47ecb4220afd0a9b76f637512d2a6161f8"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    54,
+    47,
+    56
+  ],
+  "score": 52.333333333333336
+}

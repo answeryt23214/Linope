@@ -1,0 +1,75 @@
+{
+  "id": 95,
+  "attempt": 1,
+  "start": "2026-12-25T03:05:18.608135+08:00",
+  "program": "pred_synthetic_feasibility_modeling.py",
+  "sha256": "5b275fd03ddab697caffcb3474663d58c7e60fbc16db54e57a4ab292c7f92d9c",
+  "answer_sha256": "e32a5b578adf14b05a84ca3ff334212602204733be856651788d12108afa5026",
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "deepchem": "2.8.0",
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "rdkit": "2026.9.3"
+    }
+  },
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\sab97\\Scripts\\python.exe",
+  "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "settings": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "DGLBACKEND": "pytorch",
+    "DGLDEFAULTDIR": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\q095-1\\eval-retry1\\.dgl"
+  },
+  "eval_folder": "eval-retry1",
+  "log": "score-639337359181658880.log",
+  "evaluator": "eval_synthetic_feasibility_modeling.py",
+  "eval_script_sha256": "35e0c5ef3a92fa58b9d6ee6100652f2ea4f1057bbfaab725af5dd175cbaab34f",
+  "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff",
+  "pid": 50484,
+  "program_returncode": 0,
+  "program_s": 186.913,
+  "status": "scored",
+  "success": 1,
+  "end": "2026-12-25T03:08:26.327658+08:00",
+  "score_s": 187.72,
+  "metrics": {
+    "predictions": 1567,
+    "mse": 0.2192983776330948,
+    "threshold": 0.4
+  },
+  "reason_zh": "使用 DeepChem 环境重放原程序，得到 1,567 条有效预测。均方误差为 0.219298，上限为 0.4。",
+  "output_sha256": {
+    "tox21_mol_scscores_pred.npy": "138646b7e9b23a4d8ae16071ebb0f199caeafe73cef1af9da64bb68d016552f3"
+  },
+  "previous_timing": {
+    "id": "95",
+    "status": "score_error",
+    "success": "",
+    "start": "2026-12-25T00:26:18.3326581+08:00",
+    "end": "2026-12-25T00:33:51.7510621+08:00",
+    "answer_s": "447.234",
+    "score_s": "6.182",
+    "total_s": "453.418",
+    "workspace": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-full-02\\q095"
+  },
+  "current_timing": {
+    "id": "95",
+    "status": "scored",
+    "success": "1",
+    "start": "2026-12-25T00:26:18.3326581+08:00",
+    "end": "2026-12-25T03:08:26.327658+08:00",
+    "answer_s": "447.234",
+    "score_s": "187.72",
+    "total_s": "634.956",
+    "workspace": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-full-02\\q095"
+  },
+  "previous_log": "score-639337551783326581.log",
+  "previous_eval": "eval-unv2vc6u",
+  "original_submission": true,
+  "score_log_sha256": "7aa825902d097cfdf2a9444ecbdd583a2993e474f31a79aeac69fe347f0c324e",
+  "score_sha256": "f1fd3870dfb96b424234f09bd84945b22179da9eb3c38130964d52a601e5c921",
+  "timing_note": "Start and answer_s refer to the original submission. End and score_s refer to the completed replay. Total excludes the superseded score and idle interval."
+}

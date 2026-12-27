@@ -1,0 +1,44 @@
+{
+  "pid": 1,
+  "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+  "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+  "task_ids": [
+    "1"
+  ],
+  "request_id": "req_A1",
+  "status": "completed",
+  "input": {
+    "method": "tool",
+    "params": {
+      "text": "ping"
+    },
+    "request_id": "req_A1",
+    "target": "052c9cb7f3a947432d5d77530e33a1d3-2"
+  },
+  "reads": [],
+  "calls": [
+    {
+      "pid": 2,
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+      "task_id": "2",
+      "request_id": "req_63340941e698f15c"
+    }
+  ],
+  "output": {
+    "completed": true,
+    "request_id": "req_A1",
+    "result": {
+      "text": "pong"
+    }
+  },
+  "started_at": "2026-12-23T17:00:31.477546+00:00",
+  "dispatched_at": "2026-12-23T17:00:31.477933+00:00",
+  "finished_at": "2026-12-23T17:00:31.478353+00:00",
+  "wait_ms": 0,
+  "rtt_ms": 0,
+  "duration_ms": 0,
+  "input_record_id": "rec_843a857f76784189",
+  "root_request_id": "req_A1",
+  "reply_status": "received",
+  "business_status": "ok"
+}

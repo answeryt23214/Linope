@@ -1,0 +1,41 @@
+Dataset directory : C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q053\.linope\eval-yfi75gsr\benchmark\datasets\MountainLionNew
+Output directory  : C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q053\.linope\eval-yfi75gsr\pred_results
+
+landCover.tif  ->  landCover_reclassified.tif
+  landCover_reclassified.tif  (11 classes, 7636628 cells)
+    code   label                                           cells        km2        %
+    0      Background                                     160768     144.69    2.11%
+    1      Evergreen Forest                               311867     280.68    4.08%
+    2      Deciduous / Mixed Forest                       322251     290.03    4.22%
+    3      Shrub-Scrub / Herbaceous                      4048965    3644.07   53.02%
+    4      Hay-Pasture / Wetlands                          99788      89.81    1.31%
+    6      Barren / Cultivated                            234499     211.05    3.07%
+    7      Developed, Low Intensity                       641523     577.37    8.40%
+    8      Developed, Open Space / Medium Intensity      1447851    1303.07   18.96%
+    9      Developed, High Intensity                      176973     159.28    2.32%
+    10     Open Water                                      34171      30.75    0.45%
+    255    NoData                                         157972     142.17    2.07%
+
+Protected_Status.tif  ->  protected_status_reclassified.tif
+  protected_status_reclassified.tif  (5 classes, 7636628 cells)
+    code   label                                           cells        km2        %
+    1      Unlabelled / outside inventory                 721920     649.73    9.45%
+    3      Very high protection                           810037     729.03   10.61%
+    6      High protection                                354610     319.15    4.64%
+    9      Medium protection                             1770781    1593.70   23.19%
+    10     Not protected / NoData                        3979280    3581.35   52.11%
+
+Common grid (identical for both outputs):
+  shape     : (2494, 3062)
+  crs       : EPSG:26911
+  cell size : 30.0 m
+  dtype     : uint8
+
+Done. Wrote:
+  C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q053\.linope\eval-yfi75gsr\pred_results\landCover_reclassified.tif
+  C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q053\.linope\eval-yfi75gsr\pred_results\protected_status_reclassified.tif
+{
+  "instance_id": 53,
+  "success": 1,
+  "detail": "land cover: 1.0; protected status: 1.0"
+}

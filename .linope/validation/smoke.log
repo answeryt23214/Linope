@@ -1,0 +1,18 @@
+{
+  success: true,
+  path: 'src',
+  matches: { 'demo.txt': [ [Object] ] },
+  count: 1,
+  truncated: false
+} {
+  success: true,
+  path: 'src',
+  files: [ 'demo.txt' ],
+  count: 1,
+  total: 1,
+  truncated: false
+}
+PASS release kernel, authorized search, plain process with model, alias and restricted catalog
+{
+  workspace: 'C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-qa-gwtAQ7'
+}

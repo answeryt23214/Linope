@@ -1,0 +1,28 @@
+{
+  "tests": [
+    {
+      "name": "TestImport",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestImport_Export",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestImport_InvalidVersion",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestImport_Namespaces",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestImport_CreateNamespace",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestExport_Metadata",
+      "status": "PASSED"
+    }
+  ]
+}

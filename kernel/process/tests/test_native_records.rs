@@ -59,3 +59,14 @@ fn receipt_waits_are_quiet_until_the_result_arrives() {
     worker.join().unwrap();
     assert!(receipt.ready());
 }
+
+#[test]
+fn logical_pid_is_never_checked_as_a_host_process_id() {
+    let mut book = ProcessResourceBook::new(None).unwrap();
+    book.open_instance(1, "live", "current", "current-1", 1)
+        .unwrap();
+    book.attach(1, vec![], vec![], Default::default()).unwrap();
+    book.note_os(1, "unrelated host id".into()).unwrap();
+    liveness::reap_dead(&mut book).unwrap();
+    assert_eq!(book.records[&1].status, RecordStatus::Ready);
+}

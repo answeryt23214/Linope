@@ -1,0 +1,8 @@
+ cmd/flipt/import.go                | 14 +++++--
+ internal/ext/common.go             |  6 ++-
+ internal/ext/exporter.go           |  7 +++-
+ internal/ext/importer.go           | 77 +++++++++++++++++++++++++++-----------
+ internal/ext/importer_fuzz_test.go |  2 +-
+ internal/ext/importer_test.go      |  2 +-
+ internal/ext/testdata/export.yml   |  2 +
+ 7 files changed, 78 insertions(+), 32 deletions(-)

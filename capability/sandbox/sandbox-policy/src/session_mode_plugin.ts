@@ -1,5 +1,5 @@
 import { object, type JsonObject } from "../../../types.js";
-import { SANDBOX_MODES } from "../../access.js";
+import { FILE_MODES as SANDBOX_MODES } from "../../contracts.js";
 export const MODE_EVENT = "sandbox/mode";
 export function require_sandbox_mode(mode: string): string {
   if (!SANDBOX_MODES.some((m) => m === mode))

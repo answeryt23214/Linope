@@ -1,0 +1,59 @@
+{
+  "id": "rec_843a857f76784189",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "params": {
+        "text": "ping"
+      },
+      "request_id": "req_A1",
+      "target": "052c9cb7f3a947432d5d77530e33a1d3-2"
+    },
+    "kernel_epoch": "052c9cb7f3a947432d5d77530e33a1d3",
+    "pid": 1,
+    "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+    "request_id": "req_A1",
+    "producer": {
+      "kind": "plugin",
+      "capability": "alpha",
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+      "pid": 1,
+      "request_id": "req_A1",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "beta",
+        "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+        "pid": 2,
+        "request_id": "req_A1",
+        "policy": "allow"
+      }
+    ]
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "alpha",
+    "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-1",
+    "pid": 1,
+    "request_id": "req_A1",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "beta",
+      "instance_id": "052c9cb7f3a947432d5d77530e33a1d3-2",
+      "pid": 2,
+      "request_id": "req_A1",
+      "policy": "allow"
+    }
+  ],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_f902063683d49172/00000000/rec_843a857f76784189.json"
+}

@@ -1,0 +1,18 @@
+{
+  "instance_id": 38,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 84",
+    "[FINAL SCORE]: 79",
+    "[FINAL SCORE]: 82"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "samples": [
+    84,
+    79,
+    82
+  ],
+  "score": 81.66666666666667,
+  "reason": "10×10 对称矩阵和对角线均吻合，第 3、7 帧等高相似度位置对应。部分非对角单元的相似度有差异，配色和数值标注也不同。",
+  "reviewed_at": "2026-12-24T20:12:57+08:00"
+}

@@ -1,0 +1,68 @@
+RUN memory backend local --path memory-store
+OK {"backend":"local","path":"memory-store"}
+RUN create from-command.txt
+OK {"path":"C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-e2e-wjerto\\from-command.txt"}
+RUN process start context_scheduler
+OK {"processes":[{"capability":"context_scheduler","instance_id":"e5e7912dad9d045a928fbda72daa0a82-2","pid":2}]}
+RUN load tool 2 with model
+RUN load tool 2 no model
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN process stop 2
+OK {"stopped":"e5e7912dad9d045a928fbda72daa0a82-2"}
+RUN load env test.env
+OK {"env_file":"C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\tmp\\linope-e2e-wjerto\\test.env"}
+RUN model use model.openai_chat_model --change base_url=http://127.0.0.1:49857
+OK {"capability":"model.openai_chat_model","card":"openai_chat_model","configured":true,"context_limit":1048576,"cores":1,"model":"deepseek-flash","provider":"open
+RUN model run -- {"messages":[{"role":"user","content":"独立模型"}]}
+OK {"blocks":[{"text":"你好，Linope","type":"text"}],"finish_reason":"stop","rpc":{"jsonrpc":"2.0","result":{"content":"你好，Linope","role":"assistant"}},"type":"model_
+RUN process start tools.list_dir
+OK {"processes":[{"capability":"tools.list_dir","instance_id":"e5e7912dad9d045a928fbda72daa0a82-4","pid":4}]}
+RUN load tool 4 -- {"path":"."}
+OK "{\"success\":true,\"path\":\".\",\"entries\":[{\"name\":\"from-command.txt\"},{\"name\":\"hello.txt\"},{\"name\":\"memory-store\"},{\"name\":\"test.env\"}]}"
+RUN load tool 4 forever --
+RUN process stop 4
+OK {"stopped":"e5e7912dad9d045a928fbda72daa0a82-4"}
+RUN process start context_scheduler.linope_scheduler
+OK {"processes":[{"capability":"context_scheduler.linope_scheduler","instance_id":"e5e7912dad9d045a928fbda72daa0a82-5","pid":5}]}
+RUN process start context_scheduler
+OK {"processes":[{"capability":"context_scheduler","instance_id":"e5e7912dad9d045a928fbda72daa0a82-6","pid":6}]}
+RUN load tool 5 for 30m
+OK {"loaded":true,"name":"rules.md","pid":5,"until":"2026-12-21T13:24:23.513185900+00:00"}
+RUN load tool 5 forever --
+OK {"loaded":true,"name":"rules.md","pid":5,"until":""}
+RUN load tool 5 -- {"question":"process start tools.read","extra_prompt":"THIS_QUERY_ONLY"}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 5 -- load tool 999 -- {}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 5 -- {"operation":"advance"}
+RUN load tool 6 for 30m
+OK {"loaded":true,"name":"rules.md","pid":6,"until":"2026-12-21T13:24:40.250000300+00:00"}
+RUN load tool 6 forever --
+OK {"loaded":true,"name":"rules.md","pid":6,"until":""}
+RUN load tool 6 -- {"question":"process start tools.read","extra_prompt":"THIS_QUERY_ONLY"}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 6 -- load tool 999 -- {}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 6 -- {"operation":"advance"}
+RUN process start tools.read
+OK {"processes":[{"capability":"tools.read","instance_id":"e5e7912dad9d045a928fbda72daa0a82-7","pid":7}]}
+RUN load tool 5 -- {"question":"Read","disclosed":["tools.read"],"catalog":[{"id":"tools.read"},{"id":"tools.write"}]}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN process stop 7
+OK {"stopped":"e5e7912dad9d045a928fbda72daa0a82-7"}
+RUN load tool 5 -- {"question":"Read","disclosed":["tools.read"],"catalog":[{"id":"tools.read"},{"id":"tools.write"}]}
+OK [{"content":"# Identity\r\n\r\n你是接入 linope 终端的 linope 助手。\r\n\r\n需要操作时使用接口提供的工具调用。普通回复只用于回答用户。先用 process_list 查进程，或用 process_start 启动所需能力。根据返回的真实 pid 选择对应的就绪工具。
+RUN load tool 5 with model
+RUN model run -- native-only
+OK {"blocks":[{"arguments":{},"id":"only","index":0,"name":"process_list","type":"tool-call"}],"finish_reason":"tool_calls","rpc":{"jsonrpc":"2.0","method":"resour
+RUN load tool 5 with model
+<anonymous_script>:1
+来源缺失，已替换为说明
+^
+
+SyntaxError: Unexpected token '来', "来源缺失，已替换为说明" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/86182/Desktop/Linope/scripts/check-scheduler.mjs:47:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v24.12.0

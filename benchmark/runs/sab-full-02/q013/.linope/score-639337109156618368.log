@@ -1,0 +1,69 @@
+Replay: {"id": 13, "start": "2026-12-24T20:08:35.661306+08:00", "program": "pred_drug_property_model.py", "evaluator": "drug_property_eval.py", "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\python\\Scripts\\python.exe", "mode": "original submission, verified feature cache, no replay timeout", "log": "score-639337109156618368.log", "sha256": "88872960a82f4ae7b1427ec58033937fc356c51cc0ec0f30737c55bf3b5778f3"}
+[1/5] Loading data
+  train: (32901, 3)  dev: (4113, 3)  test: (4108, 3)
+  positives in train: 1146, dev: 141
+[2/5] Featurising molecules
+  loaded cached features from .hiv_feature_cache.npz
+  feature matrix: (37014, 4480) (train+dev), (4108, 4480) (test)
+[3/5] TF-IDF features from SMILES
+  tf-idf matrix: (37014, 51541)
+[4/5] Training 5-fold ensemble
+  fold 1/5: val AUC  lgbm_a=0.8226  lgbm_b=0.8210  ngram_lr=0.8018  mlp=0.8145  (385s)
+  fold 2/5: val AUC  lgbm_a=0.8353  lgbm_b=0.8473  ngram_lr=0.8276  mlp=0.8229  (230s)
+  fold 3/5: val AUC  lgbm_a=0.8715  lgbm_b=0.8789  ngram_lr=0.8302  mlp=0.8624  (239s)
+  fold 4/5: val AUC  lgbm_a=0.8554  lgbm_b=0.8542  ngram_lr=0.8261  mlp=0.8419  (294s)
+  fold 5/5: val AUC  lgbm_a=0.8394  lgbm_b=0.8421  ngram_lr=0.8269  mlp=0.8292  (276s)
+  out-of-fold performance (5-fold CV on train+dev):
+    lgbm_a    AUC=0.8444 AP=0.4980
+    lgbm_b    AUC=0.8483 AP=0.5004
+    ngram_lr  AUC=0.8225 AP=0.4172
+    mlp       AUC=0.8242 AP=0.4039
+    BLEND     AUC=0.8518 AP=0.5099
+[5/5] Writing predictions
+  wrote 4108 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-retry-02\q013-1\eval-retry1\pred_results\hiv_test_pred.csv
+  predicted actives (activity='CA'): 143
+  HIV_active range: [0.003164, 0.999440]
+Done in 1432s
+Program finished. Running drug_property_eval.py
+Traceback (most recent call last):
+  File "<stdin>", line 46, in <module>
+  File "C:\Users\86182\Desktop\Linope\benchmark\ScienceAgentBench\benchmark\eval_programs\drug_property_eval.py", line 12, in eval
+    metric = f1_score(gold['HIV_active'].values, pred['HIV_active'].values)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 1613, in f1_score
+    return fbeta_score(
+        y_true,
+    ...<6 lines>...
+        zero_division=zero_division,
+    )
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 1830, in fbeta_score
+    _, _, f, _ = precision_recall_fscore_support(
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        y_true,
+        ^^^^^^^
+    ...<7 lines>...
+        zero_division=zero_division,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 2156, in precision_recall_fscore_support
+    labels = _check_set_wise_labels(
+        y_true, y_pred, average, labels, pos_label, xp=xp, device=device
+    )
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 1910, in _check_set_wise_labels
+    y_type, present_labels, y_true, y_pred, _ = _check_targets(
+                                                ~~~~~~~~~~~~~~^
+        y_true, y_pred, xp=xp, device=device
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\python\Lib\site-packages\sklearn\metrics\_classification.py", line 152, in _check_targets
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Classification metrics can't handle a mix of binary and continuous targets

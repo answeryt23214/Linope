@@ -1,0 +1,116 @@
+diff --git a/src/database/mongo/sorted.js b/src/database/mongo/sorted.js
+index 1111111..2222222 100644
+--- a/src/database/mongo/sorted.js
++++ b/src/database/mongo/sorted.js
+@@ -180,8 +180,22 @@ module.exports = function (module) {
+-	module.sortedSetsCardSum = async function (keys) {
++	module.sortedSetsCardSum = async function (keys, min = '-inf', max = '+inf') {
+ 		if (!keys || (Array.isArray(keys) && !keys.length)) {
+ 			return 0;
+ 		}
++		if (min === undefined || min === null) {
++			min = '-inf';
++		}
++		if (max === undefined || max === null) {
++			max = '+inf';
++		}
+ 
+-		const count = await module.client.collection('objects').countDocuments({ _key: Array.isArray(keys) ? { $in: keys } : keys });
++		const query = { _key: Array.isArray(keys) ? { $in: keys } : keys };
++		if (min !== '-inf') {
++			query.score = { $gte: parseFloat(min) };
++		}
++		if (max !== '+inf') {
++			query.score = query.score || {};
++			query.score.$lte = parseFloat(max);
++		}
++		const count = await module.client.collection('objects').countDocuments(query);
+ 		return parseInt(count, 10) || 0;
+ 	};
+diff --git a/src/database/postgres/sorted.js b/src/database/postgres/sorted.js
+index 1111111..2222222 100644
+--- a/src/database/postgres/sorted.js
++++ b/src/database/postgres/sorted.js
+@@ -224,11 +224,30 @@ module.exports = function (module) {
+-	module.sortedSetsCardSum = async function (keys) {
++	module.sortedSetsCardSum = async function (keys, min = '-inf', max = '+inf') {
+ 		if (!keys || (Array.isArray(keys) && !keys.length)) {
+ 			return 0;
+ 		}
+ 		if (!Array.isArray(keys)) {
+ 			keys = [keys];
+ 		}
+-		const counts = await module.sortedSetsCard(keys);
+-		const sum = counts.reduce((acc, val) => acc + val, 0);
+-		return sum;
++		if (min === undefined || min === null || min === '-inf') {
++			min = null;
++		}
++		if (max === undefined || max === null || max === '+inf') {
++			max = null;
++		}
++
++		const res = await module.pool.query({
++			name: 'sortedSetsCardSum',
++			text: `
++SELECT COUNT(*) c
++  FROM "legacy_object_live" o
++ INNER JOIN "legacy_zset" z
++         ON o."_key" = z."_key"
++        AND o."type" = z."type"
++ WHERE o."_key" = ANY($1::TEXT[])
++   AND (z."score" >= $2::NUMERIC OR $2::NUMERIC IS NULL)
++   AND (z."score" <= $3::NUMERIC OR $3::NUMERIC IS NULL)`,
++			values: [keys, min, max],
++		});
++
++		return parseInt(res.rows[0].c, 10);
+ 	};
+diff --git a/src/database/redis/sorted.js b/src/database/redis/sorted.js
+index 1111111..2222222 100644
+--- a/src/database/redis/sorted.js
++++ b/src/database/redis/sorted.js
+@@ -119,11 +119,24 @@ module.exports = function (module) {
+-	module.sortedSetsCardSum = async function (keys) {
++	module.sortedSetsCardSum = async function (keys, min = '-inf', max = '+inf') {
+ 		if (!keys || (Array.isArray(keys) && !keys.length)) {
+ 			return 0;
+ 		}
+ 		if (!Array.isArray(keys)) {
+ 			keys = [keys];
+ 		}
+-		const counts = await module.sortedSetsCard(keys);
++		if (min === undefined || min === null) {
++			min = '-inf';
++		}
++		if (max === undefined || max === null) {
++			max = '+inf';
++		}
++		let counts;
++		if (min !== '-inf' || max !== '+inf') {
++			const batch = module.client.batch();
++			keys.forEach(k => batch.zcount(String(k), min, max));
++			counts = await helpers.execBatch(batch);
++		} else {
++			counts = await module.sortedSetsCard(keys);
++		}
+ 		const sum = counts.reduce((acc, val) => acc + val, 0);
+ 		return sum;
+ 	};
+diff --git a/types/database/zset.d.ts b/types/database/zset.d.ts
+index 1111111..2222222 100644
+--- a/types/database/zset.d.ts
++++ b/types/database/zset.d.ts
+@@ -225,7 +225,11 @@ export interface SortedSet {
+   sortedSetsCard(keys: string[]): Promise<number[]>
+ 
+-  sortedSetsCardSum(keys: string[]): Promise<number>
++  sortedSetsCardSum(
++    keys: string[],
++    min?: NumberTowardsMinima,
++    max?: NumberTowardsMaxima,
++  ): Promise<number>
+ 
+   sortedSetsRanks<T extends readonly [] | readonly string[]>(
+     keys: T,
+     values: { [K in keyof T]: string },

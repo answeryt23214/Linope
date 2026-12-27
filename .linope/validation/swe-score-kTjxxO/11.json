@@ -1,0 +1,19 @@
+{
+  "index": 10,
+  "instance_id": "instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan",
+  "base_commit": "6bc4523cf7c2c48bdf76b7a22e12e078f2c53f7f",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 145038,
+  "patchSource": "workspace",
+  "patchBytes": 4651,
+  "final": "Implemented the voice broadcast liveness fix.\n\n### Changes\n- Added `determineVoiceBroadcastLiveness.ts` with mapping:\n  - `started` / `resumed` → `\"live\"`\n  - `paused` → `\"grey\"`\n  - `stopped`, unknown, or undefined → `\"not-live\"`\n- Exported the new utility from `src/voice-broadcast/index.ts`.\n- Updated `VoiceBroadcastPlayback`:\n  - `getLiveness()` now derives directly from the current broadcast info state via `determineVoiceBroadcastLiveness`.\n  - `updateLiveness()` no longer considers listener playback state, buffering, seeking, or position.\n- Updated the existing playback test expectation for a resumed broadcast without chunks to expect `\"live\"`.\n\n### Validation\n- `VoiceBroadcastPlayback-test.ts`: **40/40 passed**\n- ESLint and Prettier checks passed for changed files.\n- Project-wide TypeScript check reports only pre-existing unrelated `MatrixClient` typing errors in `MatrixChat.tsx`, `clientInformation.ts`, and `DeviceListener-test.ts`."
+}

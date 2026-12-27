@@ -51,6 +51,7 @@ fn local_format_is_compatible_with_python_in_both_directions() {
                         content: action["content"].as_str().unwrap(),
                         row_state: action["row_state"].as_str().unwrap(),
                         when,
+                        trace: None,
                     },
                 )
                 .unwrap();
@@ -111,6 +112,7 @@ fn concurrent_appends_do_not_lose_or_reuse_addresses() {
                                 content: &format!("{worker}:{index}"),
                                 row_state: "",
                                 when: &now(),
+                                trace: None,
                             },
                         )
                         .unwrap();
@@ -153,7 +155,7 @@ fn open(
     pid: i64,
     classes: &str,
 ) -> Vec<crate::resource::definition::ResourceGrant> {
-    let declaration: ProcessDeclaration = serde_json::from_value(json!({"capability":"test","resources":[{"kind":"memory","identity":{"scope":"chat"},"call_params":{"space":classes}}]})).unwrap();
+    let declaration: ProcessDeclaration = serde_json::from_value(json!({"capability":"test","resources":[{"kind":"memory","identity":{"scope":"chat"},"operations":["read","append"],"call_params":{"space":classes}}]})).unwrap();
     let compiled =
         compile_declaration(&declaration, pid, &["memory".into()], &pool.registry).unwrap();
     pool.bind(pid, "test", &compiled).unwrap()
@@ -171,6 +173,9 @@ fn joining_a_shared_memory_does_not_backfill_local_addresses() {
     );
     let b = open(&mut pool, 42, "message");
     remember(&mut pool, &a, "user", "second", "").unwrap();
+    let mut write_only = a.clone();
+    write_only[0].operations = vec!["append".into()];
+    assert!(memory_contents(&mut pool, &write_only, "message/0").is_err());
     let av = memory_contents(&mut pool, &a, "").unwrap().unwrap();
     let bv = memory_contents(&mut pool, &b, "").unwrap().unwrap();
     assert_eq!(av["items"][0]["address"], bv["items"][0]["address"]);
@@ -222,6 +227,7 @@ fn local_reopen_keeps_rows_but_drops_page_tables() {
                 content: "retained",
                 row_state: "asked",
                 when: &now(),
+                trace: None,
             },
         )
         .unwrap();
@@ -281,40 +287,58 @@ fn local_reopen_keeps_rows_but_drops_page_tables() {
 fn expiration_order_and_replacement_match_existing_storage() {
     let temp = Temp::new();
     let mut store = LocalStore::new(&temp.0).unwrap();
-    let write = |store: &mut LocalStore, name, text, place, replace, until| {
-        store
-            .write_system(
-                "shared",
-                SystemWrite {
-                    scope: "chat",
-                    name,
-                    text,
-                    place,
-                    replace,
-                    when: "2026-01-01T00:00:00+00:00",
-                    until,
-                },
-            )
-            .unwrap()
-    };
-    write(&mut store, "one", "first", None, false, "");
-    write(&mut store, "two", "second", Some(1), false, "");
-    write(&mut store, "one", "updated", None, false, "");
-    assert_eq!(store.system_text("shared").unwrap(), "second\n\nupdated");
-    write(
-        &mut store,
-        "expired",
-        "old",
-        Some(2),
-        false,
-        "2000-01-01T00:00:00+00:00",
-    );
-    assert_eq!(store.system_text("shared").unwrap(), "second\n\nupdated");
-    assert_eq!(store.take_expired("shared")[0].name, "expired");
-    assert!(store.take_expired("shared").is_empty());
+    exercise_prompt_sections(&mut store);
+    let mut volatile = crate::resource::memory::backends::InMemoryStore::default();
+    exercise_prompt_sections(&mut volatile);
+    fn exercise_prompt_sections(store: &mut dyn MemoryStore) {
+        let write = |store: &mut dyn MemoryStore, name, text, place, replace, until| {
+            store
+                .write_system(
+                    "shared",
+                    SystemWrite {
+                        scope: "chat",
+                        name,
+                        text,
+                        place,
+                        replace,
+                        when: "2026-01-01T00:00:00+00:00",
+                        until,
+                    },
+                )
+                .unwrap()
+        };
+        write(store, "one", "first", None, false, "");
+        write(store, "two", "second", Some(1), false, "");
+        write(store, "one", "updated", None, false, "");
+        assert_eq!(store.system_text("shared").unwrap(), "second\n\nupdated");
+        write(
+            store,
+            "expired",
+            "old",
+            Some(2),
+            false,
+            "2000-01-01T00:00:00+00:00",
+        );
+        assert_eq!(store.system_text("shared").unwrap(), "second\n\nupdated");
+        assert_eq!(store.take_expired("shared")[0].name, "expired");
+        assert!(store.take_expired("shared").is_empty());
+    }
     let mut reopened = LocalStore::new(&temp.0).unwrap();
     assert_eq!(reopened.system_text("shared").unwrap(), "second\n\nupdated");
-    write(&mut reopened, "replace", "only", None, true, "");
+    reopened
+        .write_system(
+            "shared",
+            SystemWrite {
+                scope: "chat",
+                name: "replace",
+                text: "only",
+                place: None,
+                replace: true,
+                until: "",
+                when: "2026-01-01T00:00:00+00:00",
+            },
+        )
+        .unwrap();
     assert_eq!(reopened.system_text("shared").unwrap(), "only");
     assert_eq!(
         reopened.row("shared", "system").unwrap().unwrap().state,
@@ -358,6 +382,7 @@ fn cache_eviction_does_not_change_stored_content() {
                     content: value,
                     row_state: "",
                     when: &now(),
+                    trace: None,
                 },
             )
             .unwrap();

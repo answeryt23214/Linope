@@ -1,0 +1,1237 @@
+[
+  {
+    "index": 0,
+    "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+    "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+    "repo": "NodeBB/NodeBB",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 8,
+      "apply_patch": 1
+    },
+    "calls": 9,
+    "solveMs": 21048,
+    "session": "session-8dad1ef5-ce41-4f23-b69a-729f5c057ce6",
+    "patchSource": "workspace",
+    "patchBytes": 3512,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 1,
+        "passed": 1,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 277,
+        "passed": 277,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 36147,
+    "elapsedMs": 101180
+  },
+  {
+    "index": 1,
+    "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+    "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+    "repo": "NodeBB/NodeBB",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 15,
+      "grep": 1,
+      "read": 6,
+      "apply_patch": 1
+    },
+    "calls": 23,
+    "solveMs": 46910,
+    "session": "session-13ea41d3-74a8-4d3f-ba4d-4689cd6b387d",
+    "patchSource": "workspace",
+    "patchBytes": 1057,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 1,
+        "passed": 1,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 34,
+        "passed": 34,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 9780,
+    "elapsedMs": 105858
+  },
+  {
+    "index": 2,
+    "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+    "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+    "repo": "ansible/ansible",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "read": 1,
+      "bash": 4,
+      "apply_patch": 1
+    },
+    "calls": 6,
+    "solveMs": 20726,
+    "session": "session-7a5655cf-baea-44a1-ae17-47295596f9de",
+    "patchSource": "workspace",
+    "patchBytes": 1626,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 1,
+        "passed": 1,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 7,
+        "passed": 7,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 40904,
+    "elapsedMs": 107055
+  },
+  {
+    "index": 3,
+    "instance_id": "instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+    "base_commit": "db2d5b09eff918e981c9e10787a5f2c500d1784f",
+    "repo": "ansible/ansible",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-77658704217d5f166404fc67997203c25381cb6e-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 13,
+      "read": 2,
+      "grep": 1,
+      "apply_patch": 1
+    },
+    "calls": 17,
+    "solveMs": 47260,
+    "session": "session-d5b017c3-7ad6-49a6-808d-cd997461d2f5",
+    "patchSource": "workspace",
+    "patchBytes": 4348,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 33,
+        "passed": 33,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 8,
+        "passed": 8,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 431506,
+    "elapsedMs": 526546
+  },
+  {
+    "index": 4,
+    "instance_id": "instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+    "base_commit": "43300e22798e4c9bd8ec2e321d28c5e8d2018aeb",
+    "repo": "ansible/ansible",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 51,
+      "read": 2,
+      "apply_patch": 4
+    },
+    "calls": 57,
+    "solveMs": 258537,
+    "session": "session-d606cbce-2b87-43cb-adf1-955e6d408c40",
+    "patchSource": "workspace",
+    "patchBytes": 11354,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 8,
+        "passed": 8,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 10,
+        "passed": 10,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 83847,
+    "elapsedMs": 448900
+  },
+  {
+    "index": 5,
+    "instance_id": "instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59",
+    "base_commit": "375d3889de9f437bc120ade623c170198629375d",
+    "repo": "ansible/ansible",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 52,
+      "grep": 1,
+      "apply_patch": 2,
+      "job_output": 1
+    },
+    "calls": 56,
+    "solveMs": 310150,
+    "session": "session-c702afc7-ad36-4350-a5a8-88cb5bb54ac7",
+    "patchSource": "workspace",
+    "patchBytes": 9732,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 8,
+        "passed": 8,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 66,
+        "passed": 66,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 36264,
+    "elapsedMs": 400538
+  },
+  {
+    "index": 6,
+    "instance_id": "instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+    "base_commit": "6d34eb88d95c02013d781a29dfffaaf2901cd81f",
+    "repo": "ansible/ansible",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 3719
+  },
+  {
+    "index": 7,
+    "instance_id": "instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+    "base_commit": "fc8197e32675dd0343939f107b5f017993e36f62",
+    "repo": "ansible/ansible",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 7
+    },
+    "calls": 7,
+    "solveMs": 40751,
+    "session": "session-10c91df6-fd7c-49a8-b891-02d251fffdb9",
+    "patchSource": "workspace",
+    "patchBytes": 4483,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 7,
+        "passed": 7,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 3,
+        "passed": 3,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 35812,
+    "elapsedMs": 121209
+  },
+  {
+    "index": 8,
+    "instance_id": "instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+    "base_commit": "4f32727829c1087e9d3d9955785d8a6255457c7d",
+    "repo": "element-hq/element-web",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 2085
+  },
+  {
+    "index": 9,
+    "instance_id": "instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+    "base_commit": "29f9ccfb633dd2bac9082fff9016b90945a77b53",
+    "repo": "element-hq/element-web",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 1910
+  },
+  {
+    "index": 10,
+    "instance_id": "instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan",
+    "base_commit": "6bc4523cf7c2c48bdf76b7a22e12e078f2c53f7f",
+    "repo": "element-hq/element-web",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 12,
+      "glob": 2,
+      "read": 4,
+      "grep": 2,
+      "apply_patch": 3
+    },
+    "calls": 23,
+    "solveMs": 144377,
+    "session": "session-bcdabe7c-8972-47d1-ab8f-287710dfa966",
+    "patchSource": "workspace",
+    "patchBytes": 5524,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 42,
+        "passed": 42,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 108,
+        "passed": 108,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 34876,
+    "elapsedMs": 227504
+  },
+  {
+    "index": 11,
+    "instance_id": "instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan",
+    "base_commit": "29c193210fc5297f0839f02eddea36aa63977516",
+    "repo": "element-hq/element-web",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 24,
+      "read": 3,
+      "job_kill": 1,
+      "apply_patch": 1
+    },
+    "calls": 29,
+    "solveMs": 143992,
+    "session": "session-91aea6fb-57b3-4b74-893b-394e3073cc9e",
+    "patchSource": "workspace",
+    "patchBytes": 3407,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 2,
+        "passed": 2,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 161,
+        "passed": 161,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 46362,
+    "elapsedMs": 237676
+  },
+  {
+    "index": 12,
+    "instance_id": "instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+    "base_commit": "3ddd2d16f10a3a0c55c135bdcfa0d1a0307929f4",
+    "repo": "flipt-io/flipt",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 27,
+      "glob": 2,
+      "grep": 1,
+      "read": 4,
+      "apply_patch": 3,
+      "job_output": 1
+    },
+    "calls": 38,
+    "solveMs": 221932,
+    "session": "session-11ea1507-cbe1-4b68-84f9-0f3e50b991c2",
+    "patchSource": "workspace",
+    "patchBytes": 37956,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 2,
+        "passed": 2,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 15834,
+    "elapsedMs": 320764
+  },
+  {
+    "index": 13,
+    "instance_id": "instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63",
+    "base_commit": "f3421c143953d2a2e3f4373f8ec366e0904f9bdd",
+    "repo": "flipt-io/flipt",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 12,
+      "apply_patch": 1,
+      "job_output": 1
+    },
+    "calls": 14,
+    "solveMs": 197364,
+    "session": "session-b9a827e9-eb07-4214-96a4-bd7169461899",
+    "patchSource": "workspace",
+    "patchBytes": 6884,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 1,
+        "passed": 1,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 23226,
+    "elapsedMs": 471632
+  },
+  {
+    "index": 14,
+    "instance_id": "instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6",
+    "base_commit": "25a5f278e1116ca22f86d86b4a5259ca05ef2623",
+    "repo": "flipt-io/flipt",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 23,
+      "read": 10,
+      "write": 1,
+      "edit": 7,
+      "job_output": 2
+    },
+    "calls": 43,
+    "solveMs": 555450,
+    "session": "session-fc5adc9e-7946-4775-9cfd-a7881f7116ae",
+    "patchSource": "workspace",
+    "patchBytes": 5964,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 7,
+        "passed": 7,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 37406,
+    "elapsedMs": 933578
+  },
+  {
+    "index": 15,
+    "instance_id": "instance_flipt-io__flipt-af7a0be46d15f0b63f16a868d13f3b48a838e7ce",
+    "base_commit": "165ba79a44732208147f516fa6fa4d1dc72b7008",
+    "repo": "flipt-io/flipt",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-af7a0be46d15f0b63f16a868d13f3b48a838e7ce",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 17,
+      "job_output": 1
+    },
+    "calls": 18,
+    "solveMs": 245929,
+    "session": "session-d5e3a01c-a0b7-4813-add9-5817d0603fba",
+    "patchSource": "workspace",
+    "patchBytes": 8631,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 2,
+        "passed": 2,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 20436,
+    "elapsedMs": 351629
+  },
+  {
+    "index": 16,
+    "instance_id": "instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1",
+    "base_commit": "dc07fbbd64b05a6f14cc16aa5bcbade2863f9d53",
+    "repo": "flipt-io/flipt",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 10,
+      "read": 7,
+      "apply_patch": 1,
+      "job_kill": 1
+    },
+    "calls": 19,
+    "solveMs": 216040,
+    "session": "session-0af04f28-85ef-4565-97b3-56befad56ccd",
+    "patchSource": "workspace",
+    "patchBytes": 7152,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 6,
+        "passed": 6,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 16745,
+    "elapsedMs": 517610
+  },
+  {
+    "index": 17,
+    "instance_id": "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+    "base_commit": "9e469bf851c6519616c2b220f946138b71fab047",
+    "repo": "flipt-io/flipt",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 1934
+  },
+  {
+    "index": 18,
+    "instance_id": "instance_flipt-io__flipt-f36bd61fb1cee4669de1f00e59da462bfeae8765",
+    "base_commit": "54e188b64f0dda5a1ab9caf8425f94dac3d08f40",
+    "repo": "flipt-io/flipt",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-f36bd61fb1cee4669de1f00e59da462bfeae8765",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 1414
+  },
+  {
+    "index": 19,
+    "instance_id": "instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010",
+    "base_commit": "4c598bb9726d68b6fdef264b26fc700591b303f6",
+    "repo": "future-architect/vuls",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 721
+  },
+  {
+    "index": 20,
+    "instance_id": "instance_future-architect__vuls-878c25bf5a9c9fd88ac32eb843f5636834d5712d",
+    "base_commit": "e4728e388120b311c4ed469e4f942e0347a2689b",
+    "repo": "future-architect/vuls",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-878c25bf5a9c9fd88ac32eb843f5636834d5712d",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 1963
+  },
+  {
+    "index": 21,
+    "instance_id": "instance_gravitational__teleport-3ff19cf7c41f396ae468797d3aeb61515517edc9-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+    "base_commit": "e3a8fb7a0fa7e32504a714c370c3a8dbf71b1d6f",
+    "repo": "gravitational/teleport",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-3ff19cf7c41f396ae468797d3aeb61515517edc9-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 306
+  },
+  {
+    "index": 22,
+    "instance_id": "instance_gravitational__teleport-769b4b5eec7286b7b14e179f2cc52e6b15d2d9f3-v626ec2a48416b10a88641359a169d99e935ff037",
+    "base_commit": "1879807d3c30626ec02a730133ac5592cece310c",
+    "repo": "gravitational/teleport",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-769b4b5eec7286b7b14e179f2cc52e6b15d2d9f3-v626ec2a48416b10a88641359a169d99e935ff037",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 1434
+  },
+  {
+    "index": 23,
+    "instance_id": "instance_gravitational__teleport-af5e2517de7d18406b614e413aca61c319312171-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+    "base_commit": "a60d1c0f43d5b1baaa3ed98ec19d69181b294f94",
+    "repo": "gravitational/teleport",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-af5e2517de7d18406b614e413aca61c319312171-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 269003
+  },
+  {
+    "index": 24,
+    "instance_id": "instance_gravitational__teleport-b5d8169fc0a5e43fee2616c905c6d32164654dc6",
+    "base_commit": "103f3de22f3986d4f73d931b1e433e011b26a488",
+    "repo": "gravitational/teleport",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-b5d8169fc0a5e43fee2616c905c6d32164654dc6",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 48,
+      "job_output": 1
+    },
+    "calls": 49,
+    "solveMs": 334222,
+    "session": "session-bdcc4b6d-6933-4a01-b898-1fc8ba901f5c",
+    "patchSource": "workspace",
+    "patchBytes": 4992,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 4,
+        "passed": 4,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 1,
+        "passed": 1,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 23549,
+    "elapsedMs": 610876
+  },
+  {
+    "index": 25,
+    "instance_id": "instance_gravitational__teleport-c1b1c6a1541c478d7777a48fca993cc8206c73b9",
+    "base_commit": "b37b02cd6203f1e32d471acfcec8a7675c0a8664",
+    "repo": "gravitational/teleport",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-c1b1c6a1541c478d7777a48fca993cc8206c73b9",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 9,
+      "read": 9,
+      "grep": 1,
+      "apply_patch": 1
+    },
+    "calls": 20,
+    "solveMs": 70171,
+    "session": "session-7d52afd4-3a53-42be-b394-8648dff855cf",
+    "patchSource": "workspace",
+    "patchBytes": 2903,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 11,
+        "passed": 11,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 11681,
+    "elapsedMs": 266570
+  },
+  {
+    "index": 26,
+    "instance_id": "instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+    "base_commit": "02f647f7d525286b6e3a661133c3772649e585cd",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 828
+  },
+  {
+    "index": 27,
+    "instance_id": "instance_internetarchive__openlibrary-0d13e6b4bf80bced6c0946b969b9a1b6963f6bce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+    "base_commit": "fe6c160d3f2afd9fd70bea62195337fad15c6535",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-0d13e6b4bf80bced6c0946b969b9a1b6963f6bce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 5,
+      "glob": 1
+    },
+    "calls": 6,
+    "solveMs": 26637,
+    "session": "session-f1f42770-a93e-4faa-a41d-f841931a4cec",
+    "patchSource": "workspace",
+    "patchBytes": 1964,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 10,
+        "passed": 10,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 7299,
+    "elapsedMs": 223256
+  },
+  {
+    "index": 28,
+    "instance_id": "instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+    "base_commit": "c9795319b19c60e884f34df3eaf7e3e7f2bfd58c",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 33,
+      "read": 10,
+      "apply_patch": 2
+    },
+    "calls": 45,
+    "solveMs": 154252,
+    "session": "session-633d93ac-0d17-4b04-9d35-fa4bd8c0a582",
+    "patchSource": "workspace",
+    "patchBytes": 8775,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 2,
+        "passed": 2,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 57,
+        "passed": 57,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 4480,
+    "elapsedMs": 306700
+  },
+  {
+    "index": 29,
+    "instance_id": "instance_internetarchive__openlibrary-30bc73a1395fba2300087c7f307e54bb5372b60a-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+    "base_commit": "540853735859789920caf9ee78a762ebe14f6103",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-30bc73a1395fba2300087c7f307e54bb5372b60a-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 3204
+  },
+  {
+    "index": 30,
+    "instance_id": "instance_internetarchive__openlibrary-3f7db6bbbcc7c418b3db72d157c6aed1d45b2ccf-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+    "base_commit": "c46e5170e93bbfac133dd1e2e1e3b56882f2519f",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-3f7db6bbbcc7c418b3db72d157c6aed1d45b2ccf-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 3
+    },
+    "calls": 3,
+    "solveMs": 11029,
+    "session": "session-b10e59be-ad1c-4f59-9505-1135e6074bf3",
+    "patchSource": "workspace",
+    "patchBytes": 1067,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 8,
+        "passed": 8,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 4570,
+    "elapsedMs": 232124
+  },
+  {
+    "index": 31,
+    "instance_id": "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6",
+    "base_commit": "247986f00311d9ee34009b0bb02d0d3bd7497ebd",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 29,
+      "read": 1
+    },
+    "calls": 30,
+    "solveMs": 129070,
+    "session": "session-eca39bb9-1601-4323-9f58-f35643a0ffcc",
+    "patchSource": "workspace",
+    "patchBytes": 12560,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 9,
+        "passed": 9,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 6168,
+    "elapsedMs": 279458
+  },
+  {
+    "index": 32,
+    "instance_id": "instance_internetarchive__openlibrary-92db3454aeaa02f89b4cdbc3103f7e95c9759f92-v2c55207218fb8a0138425cbf7d9675272e240b90",
+    "base_commit": "4d2c696773853ee7fb4ec0ceb773351a52257447",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-92db3454aeaa02f89b4cdbc3103f7e95c9759f92-v2c55207218fb8a0138425cbf7d9675272e240b90",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 1995
+  },
+  {
+    "index": 33,
+    "instance_id": "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+    "base_commit": "d8518f64d954113c9363335eb25201befa2de6f2",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 47,
+      "read": 11
+    },
+    "calls": 58,
+    "solveMs": 371311,
+    "session": "session-873d7020-b3c3-4be7-8a9f-ba010d1843d8",
+    "patchSource": "workspace",
+    "patchBytes": 24747,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 11,
+        "passed": 11,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 53,
+        "passed": 53,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 4067,
+    "elapsedMs": 502088
+  },
+  {
+    "index": 34,
+    "instance_id": "instance_internetarchive__openlibrary-f8cc11d9c1575fdba5ac66aee0befca970da8d64-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+    "base_commit": "3677dd20bcdd17aa0fa0f202f4ea50c46936bdc5",
+    "repo": "internetarchive/openlibrary",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-f8cc11d9c1575fdba5ac66aee0befca970da8d64-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 5,
+      "write": 1,
+      "edit": 1
+    },
+    "calls": 7,
+    "solveMs": 27041,
+    "session": "session-01e8df36-ae50-46ac-826e-d253b284de54",
+    "patchSource": "workspace",
+    "patchBytes": 2911,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 4,
+        "passed": 4,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 4623,
+    "elapsedMs": 222161
+  },
+  {
+    "index": 35,
+    "instance_id": "instance_navidrome__navidrome-c90468b895f6171e33e937ff20dc915c995274f0",
+    "base_commit": "69e0a266f48bae24a11312e9efbe495a337e4c84",
+    "repo": "navidrome/navidrome",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_navidrome__navidrome-c90468b895f6171e33e937ff20dc915c995274f0",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 909
+  },
+  {
+    "index": 36,
+    "instance_id": "instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e",
+    "base_commit": "a118161e912592cc084945157b713050ca7ea4ba",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 5590929
+  },
+  {
+    "index": 37,
+    "instance_id": "instance_protonmail__webclients-09fcf0dbdb87fa4f4a27700800ee4a3caed8b413",
+    "base_commit": "41f29d1c8dad68d693d2e3e10e5c65b6fb780142",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-09fcf0dbdb87fa4f4a27700800ee4a3caed8b413",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 4026
+  },
+  {
+    "index": 38,
+    "instance_id": "instance_protonmail__webclients-1501eb765873b2884b6f1944fd242ecfc9d6b103",
+    "base_commit": "9b35b414f77c6165550550fdda8b25bbc74aac7b",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-1501eb765873b2884b6f1944fd242ecfc9d6b103",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 129588
+  },
+  {
+    "index": 39,
+    "instance_id": "instance_protonmail__webclients-3f22e2172cbdfd7b9abb2b1d8fd80c16d38b4bbe",
+    "base_commit": "8f58c5dd5ea6e1b87a8ea6786d99f3eb7014a7b6",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-3f22e2172cbdfd7b9abb2b1d8fd80c16d38b4bbe",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 15960
+  },
+  {
+    "index": 40,
+    "instance_id": "instance_protonmail__webclients-51742625834d3bd0d10fe0c7e76b8739a59c6b9f",
+    "base_commit": "8472bc64099be00753167dbb516a1187e0ce9b69",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-51742625834d3bd0d10fe0c7e76b8739a59c6b9f",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 7198
+  },
+  {
+    "index": 41,
+    "instance_id": "instance_protonmail__webclients-5d2576632037d655c3b6a28e98cd157f7e9a5ce1",
+    "base_commit": "7d863f89768bf19207c19af1b2e0c78d0b56a716",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-5d2576632037d655c3b6a28e98cd157f7e9a5ce1",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 7072
+  },
+  {
+    "index": 42,
+    "instance_id": "instance_protonmail__webclients-6e1873b06df6529a469599aa1d69d3b18f7d9d37",
+    "base_commit": "2ea4c94b420367d482a72cff1471d40568d2b7a3",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-6e1873b06df6529a469599aa1d69d3b18f7d9d37",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 7106
+  },
+  {
+    "index": 43,
+    "instance_id": "instance_protonmail__webclients-708ed4a299711f0fa79a907cc5847cfd39c0fc71",
+    "base_commit": "3f9771dd682247118e66e9e27bc6ef677ef5214d",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-708ed4a299711f0fa79a907cc5847cfd39c0fc71",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 482
+  },
+  {
+    "index": 44,
+    "instance_id": "instance_protonmail__webclients-8142704f447df6e108d53cab25451c8a94976b92",
+    "base_commit": "b63f2ef3157bdfb8b3ff46d9097f9e65b00a4c3a",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-8142704f447df6e108d53cab25451c8a94976b92",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 28837
+  },
+  {
+    "index": 45,
+    "instance_id": "instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c",
+    "base_commit": "83c2b47478a5224db61c6557ad326c2bbda18645",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 2",
+    "elapsedMs": 2459
+  },
+  {
+    "index": 46,
+    "instance_id": "instance_protonmail__webclients-c8117f446c3d1d7e117adc6e0e46b0ece9b0b90e",
+    "base_commit": "fc4c6e035e04f1bb44d57b3094f074b16ef2a0b2",
+    "repo": "protonmail/webclients",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-c8117f446c3d1d7e117adc6e0e46b0ece9b0b90e",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 135822
+  },
+  {
+    "index": 47,
+    "instance_id": "instance_qutebrowser__qutebrowser-1a9e74bfaf9a9db2a510dc14572d33ded6040a57-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+    "base_commit": "ebf4b987ecb6c239af91bb44235567c30e288d71",
+    "repo": "qutebrowser/qutebrowser",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-1a9e74bfaf9a9db2a510dc14572d33ded6040a57-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 135167
+  },
+  {
+    "index": 48,
+    "instance_id": "instance_qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f184",
+    "base_commit": "08604f5a871e7bf2332f24552895a11b7295cee9",
+    "repo": "qutebrowser/qutebrowser",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f184",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 135231
+  },
+  {
+    "index": 49,
+    "instance_id": "instance_qutebrowser__qutebrowser-ef5ba1a0360b39f9eff027fbdc57f363597c3c3b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "base_commit": "9c056f288aefebbb95734fa3dc46a2405862405b",
+    "repo": "qutebrowser/qutebrowser",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-ef5ba1a0360b39f9eff027fbdc57f363597c3c3b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "correct": null,
+    "verifyMs": null,
+    "error": "Error: Harbor failed with exit code 1",
+    "elapsedMs": 36308
+  }
+]

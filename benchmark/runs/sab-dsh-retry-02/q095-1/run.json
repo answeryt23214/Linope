@@ -1,0 +1,38 @@
+{
+  "id": 95,
+  "attempt": 1,
+  "start": "2026-12-25T03:05:18.608135+08:00",
+  "program": "pred_synthetic_feasibility_modeling.py",
+  "sha256": "5b275fd03ddab697caffcb3474663d58c7e60fbc16db54e57a4ab292c7f92d9c",
+  "answer_sha256": "e32a5b578adf14b05a84ca3ff334212602204733be856651788d12108afa5026",
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "deepchem": "2.8.0",
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "rdkit": "2026.9.3"
+    }
+  },
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\sab97\\Scripts\\python.exe",
+  "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "settings": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "DGLBACKEND": "pytorch",
+    "DGLDEFAULTDIR": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\q095-1\\eval-retry1\\.dgl"
+  },
+  "eval_folder": "eval-retry1",
+  "log": "score-639337359181658880.log",
+  "evaluator": "eval_synthetic_feasibility_modeling.py",
+  "eval_script_sha256": "35e0c5ef3a92fa58b9d6ee6100652f2ea4f1057bbfaab725af5dd175cbaab34f",
+  "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff",
+  "pid": 50484,
+  "program_returncode": 0,
+  "program_s": 186.913,
+  "status": "scored",
+  "success": 1,
+  "end": "2026-12-25T03:08:26.327658+08:00",
+  "score_s": 187.72
+}

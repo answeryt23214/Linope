@@ -1,0 +1,49 @@
+{
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-smTQSW',
+  revision: '66f92766bba642462d4bbe5479e83f91f9211862',
+  replay: false
+}
+{
+  index: 36,
+  instance_id: 'instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e'
+}
+Traceback (most recent call last):
+  File "<string>", line 84, in <module>
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<string>", line 55, in run
+  File "<string>", line 49, in checked
+RuntimeError: HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+{
+  index: 36,
+  instance_id: 'instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e',
+  base_commit: 'a118161e912592cc084945157b713050ca7ea4ba',
+  repo: 'protonmail/webclients',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e',
+  correct: null,
+  solveMs: undefined,
+  verifyMs: null,
+  error: 'Error: Harbor failed with exit code 1',
+  elapsedMs: 10609
+}
+{
+  total: 1,
+  passed: 0,
+  failed: 0,
+  errors: 1,
+  accuracy: null,
+  solveMs: 0,
+  totalMs: 10977,
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-smTQSW'
+}

@@ -1,0 +1,35 @@
+{
+  "instance_id": 73,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 98",
+    "[FINAL SCORE]: 96",
+    "[FINAL SCORE]: 98"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "两条信号的峰、谷、交点、振幅和时间位置吻合，主要区别是宽高比。",
+  "figures": [
+    {
+      "expected": "pred_results/eeg2eeg_vis_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q073\\pred_results\\eeg2eeg_vis_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\eeg2eeg_vis_gold.png",
+      "samples": [
+        98,
+        96,
+        98
+      ],
+      "score": 97.33333333333333,
+      "pred_sha256": "c455ce6c384707b410d6a5cb1e22394e7f86ecac8c260fd15eff219746b0f536",
+      "ref_sha256": "fbd7452afb8bbb81c58222e50b85d311ae26ca1a2dad22114450aced203010ca"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    98,
+    96,
+    98
+  ],
+  "score": 97.33333333333333
+}

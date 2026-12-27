@@ -1,0 +1,44 @@
+{
+  "id": "rec_f5c25dead0ade7b2",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "resource.operate",
+    "params": {
+      "arguments": {
+        "path": "demo/check.js"
+      },
+      "handle": "eccb4ad5cf9b709fa5020070c5e5f7af",
+      "operation": "read",
+      "request_id": "req_878f8bb86faa0a65"
+    },
+    "kernel_epoch": "e0e4b080675f4d3906c86628b9feb01f",
+    "pid": 2,
+    "instance_id": "e0e4b080675f4d3906c86628b9feb01f-2",
+    "task_id": "2",
+    "request_id": "req_878f8bb86faa0a65",
+    "producer": {
+      "kind": "plugin",
+      "capability": "tools.edit",
+      "instance_id": "e0e4b080675f4d3906c86628b9feb01f-2",
+      "pid": 2,
+      "request_id": "req_878f8bb86faa0a65",
+      "revision": "3361409ef191855c966047642d2967f0d84b8fa8",
+      "policy": "allow"
+    },
+    "revision": "3361409ef191855c966047642d2967f0d84b8fa8"
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "tools.edit",
+    "instance_id": "e0e4b080675f4d3906c86628b9feb01f-2",
+    "pid": 2,
+    "request_id": "req_878f8bb86faa0a65",
+    "revision": "3361409ef191855c966047642d2967f0d84b8fa8",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "3361409ef191855c966047642d2967f0d84b8fa8",
+  "relative": "e0e4b080675f4d3906c86628b9feb01f-2/req_878f8bb86faa0a65/rec_f5c25dead0ade7b2.json"
+}

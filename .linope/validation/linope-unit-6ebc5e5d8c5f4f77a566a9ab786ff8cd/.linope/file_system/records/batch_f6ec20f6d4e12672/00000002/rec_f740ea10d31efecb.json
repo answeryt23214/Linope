@@ -1,0 +1,68 @@
+{
+  "id": "rec_f740ea10d31efecb",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_6902a716dd3617a60007712a",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "context_limit": 0,
+        "selector": "",
+        "with_model": false
+      },
+      "params": {
+        "command": "echo ok"
+      },
+      "request_id": "req_6902a716dd3617a60007712a",
+      "target": "86ee7781bc688e3ffed5bea77d3ead76-3"
+    },
+    "kernel_epoch": "86ee7781bc688e3ffed5bea77d3ead76",
+    "pid": 1,
+    "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-1",
+    "request_id": "req_6902a716dd3617a60007712a",
+    "producer": {
+      "kind": "model",
+      "capability": "assembler",
+      "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-1",
+      "pid": 1,
+      "request_id": "req_6902a716dd3617a60007712a",
+      "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "tools.bash_persistent",
+        "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-3",
+        "pid": 3,
+        "request_id": "req_6902a716dd3617a60007712a",
+        "policy": "allow"
+      }
+    ],
+    "revision": "cefbdf2be527658f63a1e7956617af922e360c26"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "assembler",
+    "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-1",
+    "pid": 1,
+    "request_id": "req_6902a716dd3617a60007712a",
+    "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "tools.bash_persistent",
+      "instance_id": "86ee7781bc688e3ffed5bea77d3ead76-3",
+      "pid": 3,
+      "request_id": "req_6902a716dd3617a60007712a",
+      "policy": "allow"
+    }
+  ],
+  "status": "committed",
+  "revision": "cefbdf2be527658f63a1e7956617af922e360c26",
+  "relative": "batch_f6ec20f6d4e12672/00000002/rec_f740ea10d31efecb.json"
+}

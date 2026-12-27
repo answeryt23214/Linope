@@ -75,7 +75,10 @@ test("canonical roots and private temp boundaries preserve path identity", async
     assert.doesNotThrow(() => assertTempRootOutsideWorkspace(nested, root));
     assert.throws(() => assertPrivateTempDisjoint([root], nested));
     assert.equal(await canonical_path(root), await realpath(root));
-    assert.equal(await canonical_path(root + "/missing"), root + "/missing");
+    assert.equal(
+      await canonical_path(root + "/missing"),
+      path.join(await realpath(root), "missing"),
+    );
     assert.deepEqual(await writable_roots({ mode: "read-only" }), []);
     assert.deepEqual(await writable_roots({ mode: "danger-full-access" }), []);
     assert.deepEqual(
@@ -92,7 +95,7 @@ test("canonical roots and private temp boundaries preserve path identity", async
 test("host scope preserves cwd as a hint and workspace scope enforces roots and secrets", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "linope-policy-"));
   try {
-    const host = await resolve_policy({ cwd: root });
+    const host = await resolve_policy({ cwd: root, scope: "host" });
     assert(host.roots.includes(path.parse(root).root));
     await assert.rejects(
       resolve_path(path.join(root, ".env"), host),
@@ -136,19 +139,30 @@ test("platform profiles, explicit runner contract and host execution", async () 
   };
   assert(bwrap_profile_args(policy).includes("--tmpfs"));
   assert(landlock_profile_args(policy).includes("/project"));
-  assert((await seatbelt_profile_args(policy)).join(" ").includes("/project"));
+  assert(
+    (await seatbelt_profile_args(policy))
+      .join(" ")
+      .includes(JSON.stringify(await canonical_path("/project"))),
+  );
   assert.throws(() => new LocalSandbox({ runner_command: ["runner"] }));
   const wrapped = await new LocalSandbox({
     runner_command: ["runner"],
     runner_failure_signatures: ["runner failed"],
   }).confine(["echo", "ok"], policy);
   assert.equal(wrapped.argv[0], "runner");
-  const host = await new LocalSandbox().confine(["echo"], {
-    mode: "workspace-write",
-    scope: "host",
-  });
-  assert.equal(host.enforcement, "host");
-  assert.deepEqual(host.argv, ["echo"]);
+  await assert.rejects(
+    new LocalSandbox().confine(["echo"], {
+      mode: "workspace-write",
+      scope: "host",
+    }),
+    SandboxUnavailableError,
+  );
+  assert.deepEqual(await writable_roots({ ...policy, writable_roots: [] }), []);
+  assert(
+    !landlock_profile_args({ ...policy, writable_roots: [] }).includes(
+      "/project",
+    ),
+  );
 });
 test("policy precedence is per-call approval then session event then deployment default", async () => {
   const cwd = process.cwd(),
@@ -159,6 +173,10 @@ test("policy precedence is per-call approval then session event then deployment 
     };
   const policy = new SandboxPolicy({ workspace_root: cwd });
   assert.equal((await policy.resolve()).mode, "read-only");
+  assert.equal(
+    (await policy.resolve({ mode: "danger-full-access" })).mode,
+    "read-only",
+  );
   set_sandbox_mode(session, "workspace-write");
   assert.equal(session.events.length, 1);
   assert.equal(effective_sandbox_mode(session.events), "workspace-write");

@@ -1,0 +1,65 @@
+{
+  "id": "rec_1ef6638378c88e36",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_c7ad3f6a81773df4615412be",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "context_limit": 0,
+        "selector": "",
+        "with_model": false
+      },
+      "params": {
+        "command": "echo ok"
+      },
+      "request_id": "req_c7ad3f6a81773df4615412be",
+      "target": "e17c0be9a3cdd311474b7d6ac0d77471-3"
+    },
+    "kernel_epoch": "e17c0be9a3cdd311474b7d6ac0d77471",
+    "pid": 1,
+    "instance_id": "e17c0be9a3cdd311474b7d6ac0d77471-1",
+    "request_id": "req_c7ad3f6a81773df4615412be",
+    "producer": {
+      "kind": "model",
+      "capability": "assembler",
+      "instance_id": "e17c0be9a3cdd311474b7d6ac0d77471-1",
+      "pid": 1,
+      "request_id": "req_c7ad3f6a81773df4615412be",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "tools.bash_persistent",
+        "instance_id": "e17c0be9a3cdd311474b7d6ac0d77471-3",
+        "pid": 3,
+        "request_id": "req_c7ad3f6a81773df4615412be",
+        "policy": "allow"
+      }
+    ]
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "assembler",
+    "instance_id": "e17c0be9a3cdd311474b7d6ac0d77471-1",
+    "pid": 1,
+    "request_id": "req_c7ad3f6a81773df4615412be",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "tools.bash_persistent",
+      "instance_id": "e17c0be9a3cdd311474b7d6ac0d77471-3",
+      "pid": 3,
+      "request_id": "req_c7ad3f6a81773df4615412be",
+      "policy": "allow"
+    }
+  ],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_86f21dd73900a186/00000002/rec_1ef6638378c88e36.json"
+}

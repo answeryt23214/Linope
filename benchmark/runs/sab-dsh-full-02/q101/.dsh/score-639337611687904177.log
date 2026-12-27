@@ -1,0 +1,13 @@
+Using 150 input features
+Train shape: (4143, 150), Test shape: (461, 150)
+Finished fold 1/5
+Finished fold 2/5
+Finished fold 3/5
+Finished fold 4/5
+Finished fold 5/5
+Saved predictions to pred_results\experimental_band_gap_prediction_pred.csv
+{
+  "instance_id": 101,
+  "success": 1,
+  "detail": "MAE: 0.37668026512197816"
+}

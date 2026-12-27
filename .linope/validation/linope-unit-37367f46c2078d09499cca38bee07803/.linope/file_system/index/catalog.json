@@ -1,0 +1,344 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-37367f46c2078d09499cca38bee07803\\.linope/file_system\\index\\catalog.json",
+  "next_order": 12,
+  "requests": [
+    {
+      "pid": 3,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-3",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "task_ids": [
+        "3"
+      ],
+      "request_id": "req_9a615fb0867557e2",
+      "status": "completed",
+      "archive": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "caller": {
+        "pid": 1,
+        "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+        "task_id": "1",
+        "request_id": "req_ffa4bd50ab47e73c"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 7,
+      "started_at": "2026-12-23T17:00:42.267566+00:00",
+      "dispatched_at": "2026-12-23T17:00:42.267569+00:00",
+      "finished_at": "2026-12-23T17:00:42.268491+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 0,
+      "output_record_id": "rec_315cab61a61c45a2",
+      "root_request_id": "auto",
+      "reply_status": "received",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 1,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_cf27dd8b3cb6f145467b43eb",
+      "status": "completed",
+      "archive": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 3,
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-3",
+          "task_id": "3",
+          "request_id": "req_9a615fb0867557e2"
+        }
+      ],
+      "order": 8,
+      "started_at": "2026-12-23T17:00:42.266967+00:00",
+      "dispatched_at": "2026-12-23T17:00:42.267563+00:00",
+      "finished_at": "2026-12-23T17:00:42.268739+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 1,
+      "duration_ms": 1,
+      "input_record_id": "rec_c5dbe14693b1b4e3",
+      "root_request_id": "auto",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 4,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-4",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "task_ids": [
+        "4"
+      ],
+      "request_id": "req_728ac89c295c5d31",
+      "status": "completed",
+      "archive": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "caller": {
+        "pid": 1,
+        "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+        "task_id": "1",
+        "request_id": "req_ffa4bd50ab47e73c"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 9,
+      "started_at": "2026-12-23T17:00:42.268321+00:00",
+      "dispatched_at": "2026-12-23T17:00:42.268324+00:00",
+      "finished_at": "2026-12-23T17:00:42.268942+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 0,
+      "output_record_id": "rec_1d2548fd60a4af8f",
+      "root_request_id": "auto",
+      "reply_status": "received",
+      "business_status": "unknown",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 1,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_ca6f7249c9b9db2e5c8f8107",
+      "status": "completed",
+      "archive": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 4,
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-4",
+          "task_id": "4",
+          "request_id": "req_728ac89c295c5d31"
+        }
+      ],
+      "order": 10,
+      "started_at": "2026-12-23T17:00:42.267735+00:00",
+      "dispatched_at": "2026-12-23T17:00:42.268316+00:00",
+      "finished_at": "2026-12-23T17:00:42.269243+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 0,
+      "duration_ms": 1,
+      "input_record_id": "rec_eeeb15ed88434bc5",
+      "root_request_id": "auto",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 1,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_ffa4bd50ab47e73c",
+      "status": "completed",
+      "archive": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "auto"
+      },
+      "reads": [],
+      "calls": [
+        {
+          "pid": 3,
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-3",
+          "task_id": "3",
+          "request_id": "req_9a615fb0867557e2"
+        },
+        {
+          "pid": 4,
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-4",
+          "task_id": "4",
+          "request_id": "req_728ac89c295c5d31"
+        }
+      ],
+      "order": 11,
+      "started_at": "2026-12-23T17:00:42.263808+00:00",
+      "dispatched_at": "2026-12-23T17:00:42.263813+00:00",
+      "finished_at": "2026-12-23T17:00:42.269420+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 5,
+      "duration_ms": 5,
+      "root_request_id": "req_ffa4bd50ab47e73c",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "auto",
+      "status": "completed",
+      "archive": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 1,
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+          "task_id": "1",
+          "request_id": "req_ffa4bd50ab47e73c"
+        }
+      ],
+      "order": 12,
+      "started_at": "2026-12-23T17:00:42.262760+00:00",
+      "dispatched_at": "2026-12-23T17:00:42.263803+00:00",
+      "finished_at": "2026-12-23T17:00:42.269629+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 5,
+      "duration_ms": 6,
+      "input_record_id": "rec_6d23200e4b114bd4",
+      "root_request_id": "auto",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "rec_d09bcc4f257846cb",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "request_id": "auto",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "status": "committed",
+      "relative": "batch_d1e48157da7eb8ca/00000000/rec_d09bcc4f257846cb.json",
+      "order": 1,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "assembler",
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+          "pid": 1,
+          "request_id": "auto",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_6d23200e4b114bd4",
+      "pid": 1,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "request_id": "auto",
+      "task_id": "",
+      "method": "model.run",
+      "role": "request",
+      "capability": "b12d4c6135c6c85e7b30075d03d4804c-5",
+      "producer_kind": "model",
+      "revision": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "status": "committed",
+      "relative": "batch_d1e48157da7eb8ca/00000001/rec_6d23200e4b114bd4.json",
+      "order": 2,
+      "depends_on": []
+    },
+    {
+      "id": "rec_c5dbe14693b1b4e3",
+      "pid": 1,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "request_id": "req_cf27dd8b3cb6f145467b43eb",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "assembler",
+      "producer_kind": "model",
+      "revision": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "status": "committed",
+      "relative": "batch_d1e48157da7eb8ca/00000002/rec_c5dbe14693b1b4e3.json",
+      "order": 3,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "tools.bash_persistent",
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-3",
+          "pid": 3,
+          "request_id": "req_cf27dd8b3cb6f145467b43eb",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_eeeb15ed88434bc5",
+      "pid": 1,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "request_id": "req_ca6f7249c9b9db2e5c8f8107",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "assembler",
+      "producer_kind": "model",
+      "revision": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "status": "committed",
+      "relative": "batch_d1e48157da7eb8ca/00000003/rec_eeeb15ed88434bc5.json",
+      "order": 4,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "tools.bash_persistent",
+          "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-4",
+          "pid": 4,
+          "request_id": "req_ca6f7249c9b9db2e5c8f8107",
+          "policy": "allow"
+        }
+      ]
+    },
+    {
+      "id": "rec_315cab61a61c45a2",
+      "pid": 3,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-3",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "request_id": "req_9a615fb0867557e2",
+      "task_id": "3",
+      "method": "",
+      "role": "result",
+      "capability": "tools.bash_persistent",
+      "producer_kind": "plugin",
+      "revision": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "status": "committed",
+      "relative": "batch_d1e48157da7eb8ca/00000004/rec_315cab61a61c45a2.json",
+      "order": 5,
+      "depends_on": []
+    },
+    {
+      "id": "rec_1d2548fd60a4af8f",
+      "pid": 4,
+      "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-4",
+      "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+      "request_id": "req_728ac89c295c5d31",
+      "task_id": "4",
+      "method": "",
+      "role": "result",
+      "capability": "tools.bash_persistent",
+      "producer_kind": "plugin",
+      "revision": "3513bf07655b67ba12470c2457e32a112d3909b1",
+      "status": "committed",
+      "relative": "batch_d1e48157da7eb8ca/00000005/rec_1d2548fd60a4af8f.json",
+      "order": 6,
+      "depends_on": []
+    }
+  ]
+}

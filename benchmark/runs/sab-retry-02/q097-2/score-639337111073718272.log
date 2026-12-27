@@ -1,0 +1,128 @@
+Isolated CPython 3.11, DeepChem 2.8.0, DGL 1.1.2 (Windows wheel), PyTorch 2.5.1. No _vendor directory.
+Replay: {"id": 97, "start": "2026-12-24T20:11:47.371643+08:00", "program": "pred_formation_energy_prediction.py", "evaluator": "eval_formation_energy_prediction.py", "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\sab97\\Scripts\\python.exe", "mode": "official DGL in isolated virtual environment", "log": "score-639337111073718272.log", "sha256": "7715a11c63e0e7d265ec0e432bdcb981a07c7204f244ed5adce69b967345ebcf"}
+No normalization for SPS. Feature removed!
+No normalization for AvgIpc. Feature removed!
+No normalization for NumAmideBonds. Feature removed!
+No normalization for NumAtomStereoCenters. Feature removed!
+No normalization for NumBridgeheadAtoms. Feature removed!
+No normalization for NumHeterocycles. Feature removed!
+No normalization for NumSpiroAtoms. Feature removed!
+No normalization for NumUnspecifiedAtomStereoCenters. Feature removed!
+No normalization for Phi. Feature removed!
+Skipped loading some Tensorflow models, missing a dependency. No module named 'tensorflow'
+Skipped loading modules with pytorch-geometric dependency, missing a dependency. No module named 'torch_geometric'
+Skipped loading modules with transformers dependency. No module named 'transformers'
+cannot import name 'HuggingFaceModel' from 'deepchem.models.torch_models' (C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\deepchem\models\torch_models\__init__.py)
+Skipped loading modules with pytorch-geometric dependency, missing a dependency. cannot import name 'DMPNN' from 'deepchem.models.torch_models' (C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\deepchem\models\torch_models\__init__.py)
+Skipped loading modules with pytorch-lightning dependency, missing a dependency. No module named 'lightning'
+Skipped loading some Jax models, missing a dependency. No module named 'jax'
+Skipped loading some PyTorch models, missing a dependency. No module named 'tensorflow'
+2026-12-24 20:12:22,483 INFO loaded perovskite_train.pkl: 15142 samples, 92 node features, 41 edge features
+2026-12-24 20:12:22,678 INFO loaded perovskite_test.pkl: 1893 samples, 92 node features, 41 edge features
+2026-12-24 20:12:22,693 INFO training DeepChem CGCNNModel for 100 epochs on 15142 structures (474 steps/epoch)
+OMP: Warning #96: Cannot form a team with 16 threads, using 3 instead.
+OMP: Hint Consider unsetting KMP_DEVICE_THREAD_LIMIT (KMP_ALL_THREADS), KMP_TEAMS_THREAD_LIMIT, and OMP_THREAD_LIMIT (if any are set).
+epoch   1/100  train MSE=0.0699  (84.8s)
+epoch   2/100  train MSE=0.0375  (65.3s)
+epoch   3/100  train MSE=0.0312  (54.9s)
+epoch   4/100  train MSE=0.0277  (53.4s)
+epoch   5/100  train MSE=0.0261  (49.3s)
+epoch   6/100  train MSE=0.0282  (48.1s)
+epoch   7/100  train MSE=0.0191  (60.5s)
+epoch   8/100  train MSE=0.0207  (58.7s)
+epoch   9/100  train MSE=0.0167  (54.3s)
+epoch  10/100  train MSE=0.0187  (50.5s)
+epoch  11/100  train MSE=0.0215  (51.1s)
+epoch  12/100  train MSE=0.0153  (47.2s)
+epoch  13/100  train MSE=0.0120  (51.1s)
+epoch  14/100  train MSE=0.0179  (56.7s)
+epoch  15/100  train MSE=0.0130  (58.2s)
+epoch  16/100  train MSE=0.0119  (62.2s)
+epoch  17/100  train MSE=0.0105  (62.5s)
+epoch  18/100  train MSE=0.0116  (62.0s)
+epoch  19/100  train MSE=0.0113  (57.4s)
+epoch  20/100  train MSE=0.0102  (56.1s)
+epoch  21/100  train MSE=0.0087  (60.5s)
+epoch  22/100  train MSE=0.0094  (54.8s)
+epoch  23/100  train MSE=0.0077  (50.7s)
+epoch  24/100  train MSE=0.0109  (51.5s)
+epoch  25/100  train MSE=0.0094  (48.3s)
+epoch  26/100  train MSE=0.0077  (49.0s)
+epoch  27/100  train MSE=0.0076  (48.2s)
+epoch  28/100  train MSE=0.0072  (50.6s)
+epoch  29/100  train MSE=0.0061  (49.3s)
+epoch  30/100  train MSE=0.0085  (49.9s)
+epoch  31/100  train MSE=0.0063  (47.8s)
+epoch  32/100  train MSE=0.0071  (47.8s)
+epoch  33/100  train MSE=0.0074  (47.6s)
+epoch  34/100  train MSE=0.0063  (51.0s)
+epoch  35/100  train MSE=0.0058  (51.8s)
+epoch  36/100  train MSE=0.0057  (49.3s)
+epoch  37/100  train MSE=0.0052  (48.5s)
+epoch  38/100  train MSE=0.0046  (48.4s)
+epoch  39/100  train MSE=0.0059  (48.9s)
+epoch  40/100  train MSE=0.0050  (48.8s)
+epoch  41/100  train MSE=0.0047  (50.6s)
+epoch  42/100  train MSE=0.0053  (48.1s)
+epoch  43/100  train MSE=0.0044  (50.5s)
+epoch  44/100  train MSE=0.0050  (50.0s)
+epoch  45/100  train MSE=0.0035  (49.3s)
+epoch  46/100  train MSE=0.0040  (53.5s)
+epoch  47/100  train MSE=0.0040  (55.4s)
+epoch  48/100  train MSE=0.0040  (55.4s)
+epoch  49/100  train MSE=0.0037  (54.5s)
+epoch  50/100  train MSE=0.0041  (54.8s)
+epoch  51/100  train MSE=0.0035  (55.0s)
+epoch  52/100  train MSE=0.0038  (53.3s)
+epoch  53/100  train MSE=0.0037  (50.8s)
+epoch  54/100  train MSE=0.0040  (52.5s)
+epoch  55/100  train MSE=0.0035  (51.3s)
+epoch  56/100  train MSE=0.0029  (48.8s)
+epoch  57/100  train MSE=0.0039  (51.0s)
+epoch  58/100  train MSE=0.0032  (54.3s)
+epoch  59/100  train MSE=0.0032  (55.2s)
+epoch  60/100  train MSE=0.0030  (56.3s)
+epoch  61/100  train MSE=0.0033  (53.7s)
+epoch  62/100  train MSE=0.0031  (54.1s)
+epoch  63/100  train MSE=0.0034  (53.8s)
+epoch  64/100  train MSE=0.0030  (54.8s)
+epoch  65/100  train MSE=0.0036  (57.3s)
+epoch  66/100  train MSE=0.0030  (55.1s)
+epoch  67/100  train MSE=0.0027  (53.2s)
+epoch  68/100  train MSE=0.0026  (55.2s)
+epoch  69/100  train MSE=0.0024  (56.0s)
+epoch  70/100  train MSE=0.0029  (56.3s)
+epoch  71/100  train MSE=0.0025  (77.5s)
+epoch  72/100  train MSE=0.0021  (64.3s)
+epoch  73/100  train MSE=0.0021  (84.6s)
+epoch  74/100  train MSE=0.0025  (86.2s)
+epoch  75/100  train MSE=0.0026  (83.4s)
+epoch  76/100  train MSE=0.0022  (80.8s)
+epoch  77/100  train MSE=0.0023  (91.3s)
+epoch  78/100  train MSE=0.0021  (98.6s)
+epoch  79/100  train MSE=0.0020  (137.1s)
+epoch  80/100  train MSE=0.0022  (146.3s)
+epoch  81/100  train MSE=0.0024  (130.2s)
+epoch  82/100  train MSE=0.0021  (100.4s)
+epoch  83/100  train MSE=0.0022  (92.0s)
+epoch  84/100  train MSE=0.0022  (101.5s)
+epoch  85/100  train MSE=0.0021  (92.8s)
+epoch  86/100  train MSE=0.0021  (77.9s)
+epoch  87/100  train MSE=0.0019  (56.1s)
+epoch  88/100  train MSE=0.0029  (63.8s)
+epoch  89/100  train MSE=0.0021  (62.1s)
+epoch  90/100  train MSE=0.0019  (64.0s)
+epoch  91/100  train MSE=0.0018  (64.7s)
+epoch  92/100  train MSE=0.0017  (78.0s)
+epoch  93/100  train MSE=0.0022  (79.9s)
+epoch  94/100  train MSE=0.0018  (59.4s)
+epoch  95/100  train MSE=0.0018  (58.6s)
+epoch  96/100  train MSE=0.0010  (62.8s)
+epoch  97/100  train MSE=0.0020  (64.3s)
+epoch  98/100  train MSE=0.0018  (59.1s)
+epoch  99/100  train MSE=0.0017  (58.3s)
+epoch 100/100  train MSE=0.0019  (57.3s)
+2026-12-24 21:55:26,977 INFO predicted 1893 test structures: min=-0.3149 max=4.6723 mean=1.4752
+2026-12-24 21:55:26,988 INFO saved predicted formation energies to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-retry-02\q097-2\eval-retry2\pred_results\formation_energy_prediction_pred.txt
+Program finished. Running eval_formation_energy_prediction.py
+{"instance_id": 97, "success": 1, "detail": "MSE: 0.00397277373355309"}

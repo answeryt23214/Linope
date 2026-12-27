@@ -1,0 +1,35 @@
+{
+  "instance_id": 50,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 100",
+    "[FINAL SCORE]: 100",
+    "[FINAL SCORE]: 100"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "PC1 折线各年峰谷、刻度、标题和零线均一致。",
+  "figures": [
+    {
+      "expected": "pred_results/EOF_xarray_sst.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q050\\pred_results\\EOF_xarray_sst.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EOF_xarray_sst_plot_gold.png",
+      "samples": [
+        100,
+        100,
+        100
+      ],
+      "score": 100.0,
+      "pred_sha256": "7f68e4c6c6c4aa32a61b4ec5898fafa52423b416c528f3a84f8bb19ef553b22f",
+      "ref_sha256": "6b28d938444977cb69d8c291e89da174a13be4555e0f0713e0f4974e9f8cf28a"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    100,
+    100,
+    100
+  ],
+  "score": 100.0
+}

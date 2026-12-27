@@ -1,0 +1,14 @@
+sheet            : MIST3
+samples          : 350
+resting level    : 95.55 bpm (sigma 4.91)
+onset threshold  : 107.82 bpm
+onset at sample  : 331 (2019-10-22 12:00:27.141000)
+baseline_hr      : 95.4 bpm
+onset_hr         : 109.59 bpm
+onset_hr_percent : 114.87 %
+written          : C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q037\.linope\eval-_sp60ofn\pred_results\cft_pred_results.json
+{
+  "instance_id": 37,
+  "success": 0,
+  "detail": "0 / 3"
+}

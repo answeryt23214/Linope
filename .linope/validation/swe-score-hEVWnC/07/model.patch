@@ -1,0 +1,8 @@
+Implemented the requested ansible-doc changes:
+
+- Updated `DocCLI.tty_ify()` so `I(text)` renders as symmetric backticks: `` `text` ``.
+- Extended `RoleMixin._build_summary(role, collection, meta, argspec)` to read `meta['galaxy_info']['description']` and fall back to `UNDOCUMENTED`.
+- Added role metadata loading for both standalone and collection roles when building role lists.
+- Preserved existing collection, entry-point summaries, and all other markup rendering behavior.
+
+`lib/ansible/cli/doc.py` compiles successfully.

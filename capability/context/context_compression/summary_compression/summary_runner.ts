@@ -28,6 +28,8 @@ export async function run_summary_generation(
       response,
       error: null,
       error_type: null,
+      sources: (o as { sources?: unknown }).sources ?? null,
+      producer: { kind: "model" },
     };
   } catch (error) {
     return {

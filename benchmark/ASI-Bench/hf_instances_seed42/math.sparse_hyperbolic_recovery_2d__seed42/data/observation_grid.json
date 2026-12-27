@@ -1,0 +1,33 @@
+{
+  "domain": {
+    "x_min": -1.6537,
+    "x_max": 1.6537,
+    "y_min": -1.6537,
+    "y_max": 1.6537
+  },
+  "time_range": {
+    "t_min": 0.0,
+    "t_max": 0.3419
+  },
+  "evaluation_times": [
+    0.03419,
+    0.095732,
+    0.157274,
+    0.218816,
+    0.280358,
+    0.3419
+  ],
+  "evaluation_grid_shape": [
+    128,
+    128
+  ],
+  "evaluation_grid_x": [
+    -1.6537,
+    1.6537
+  ],
+  "evaluation_grid_y": [
+    -1.6537,
+    1.6537
+  ],
+  "n_observations": 2416
+}

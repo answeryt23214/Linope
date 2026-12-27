@@ -1,0 +1,11 @@
+*.lp binary
+/_archive/request-history.tar.zst filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/MountainLionNew/ruggedness.tif filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/filtered_peak_bc_matrix/matrix.mtx filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/lymph/lymph_node.h5ad filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/perovskite/perovskite_train.pkl filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/rna_ge/rna_ge_data.h5ad filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/sleep_imu_data/sleep_data.pkl filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/thingseeg2/train/sub01.npy filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/thingseeg2/train/sub03.npy filter=lfs diff=lfs merge=lfs -text
+/benchmark/ScienceAgentBench/benchmark/datasets/violin/violin.h5ad filter=lfs diff=lfs merge=lfs -text

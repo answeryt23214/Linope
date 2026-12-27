@@ -1,0 +1,56 @@
+[
+  {
+    "dir": "01-NodeBB-ye2kxa",
+    "file": "01-NodeBB.json",
+    "model": "deepseek-flash",
+    "version": "0.3.0-rc.4",
+    "index": 0,
+    "session": "session-4c95ce9e-48e0-4fbc-b0d4-c254e025bcab",
+    "steps": 3,
+    "tools": 7,
+    "usage": {
+      "inputTokens": 24010,
+      "outputTokens": 3610,
+      "cacheReadTokens": 25984,
+      "cacheWriteTokens": 0,
+      "totalTokens": 53604
+    },
+    "formatTags": false
+  },
+  {
+    "dir": "02-NodeBB-cECZTG",
+    "file": "02-NodeBB.json",
+    "model": "deepseek-flash",
+    "version": "0.3.0-rc.4",
+    "index": 1,
+    "session": "session-768f37af-090d-4a47-b113-3c605db2feaf",
+    "steps": 7,
+    "tools": 14,
+    "usage": {
+      "inputTokens": 18846,
+      "outputTokens": 2873,
+      "cacheReadTokens": 70272,
+      "cacheWriteTokens": 0,
+      "totalTokens": 91991
+    },
+    "formatTags": false
+  },
+  {
+    "dir": "03-Ansible-IRL1qg",
+    "file": "03-Ansible.json",
+    "model": "deepseek-flash",
+    "version": "0.3.0-rc.4",
+    "index": 2,
+    "session": "session-c6939618-67a9-47b9-b1c3-44f147a2f965",
+    "steps": 5,
+    "tools": 8,
+    "usage": {
+      "inputTokens": 11774,
+      "outputTokens": 3992,
+      "cacheReadTokens": 44544,
+      "cacheWriteTokens": 0,
+      "totalTokens": 60310
+    },
+    "formatTags": false
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "index": 13,
+  "instance_id": "instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63",
+  "base_commit": "f3421c143953d2a2e3f4373f8ec366e0904f9bdd",
+  "repo": "flipt-io/flipt",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-2ce8a0331e8a8f63f2c1b555db8277ffe5aa2e63",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 12,
+    "apply_patch": 1,
+    "job_output": 1
+  },
+  "calls": 14,
+  "solveMs": 197364,
+  "session": "session-b9a827e9-eb07-4214-96a4-bd7169461899",
+  "patchSource": "workspace",
+  "patchBytes": 6884,
+  "final": "Implemented client-side version header handling in `internal/server/middleware/grpc/middleware.go`:\n\n- Added `FliptAcceptServerVersionUnaryInterceptor`, which:\n  - Reads `x-flipt-accept-server-version` from incoming gRPC metadata.\n  - Tolerantly parses versions via `semver.ParseTolerant`, supporting leading `v`.\n  - Stores valid versions in the request context.\n  - Invokes the handler exactly once with the original context when metadata/header is missing, empty, or invalid.\n- Added `WithFliptAcceptServerVersion` and `FliptAcceptServerVersionFromContext`.\n- Added package-level `preFliptAcceptServerVersion` default (`1.37.1`).\n\nFormatting and middleware tests pass."
+}

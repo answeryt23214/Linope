@@ -1,0 +1,484 @@
+{
+  "schema_version": "conservative_mass_action_candidate_library_v1",
+  "species_order": [
+    "E",
+    "S",
+    "ES",
+    "P"
+  ],
+  "propensity_convention": "For reactant stoichiometry nu, the unit stochastic mass-action propensity is the product over species of binomial(copy_number, nu).",
+  "candidate_reactions": [
+    {
+      "candidate_id": "rx_d6d83a8ec1a47e72",
+      "reactants": {
+        "E": 1,
+        "S": 1
+      },
+      "products": {
+        "E": 1,
+        "P": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_1d2d44a7ae78ee34",
+      "reactants": {
+        "E": 2,
+        "S": 1
+      },
+      "products": {
+        "E": 1,
+        "ES": 1
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_c0acdfdf9651302c",
+      "reactants": {
+        "ES": 1
+      },
+      "products": {
+        "E": 1,
+        "S": 1
+      },
+      "molecularity": 1,
+      "rate_bounds": [
+        0.002,
+        0.8
+      ]
+    },
+    {
+      "candidate_id": "rx_a20a776069d9caf3",
+      "reactants": {
+        "ES": 1,
+        "E": 1
+      },
+      "products": {
+        "E": 2,
+        "S": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_58281671f34eac81",
+      "reactants": {
+        "E": 1,
+        "S": 1
+      },
+      "products": {
+        "ES": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_a2ccb418c3aec5f5",
+      "reactants": {
+        "E": 1,
+        "P": 1
+      },
+      "products": {
+        "E": 1,
+        "S": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_30ec321e905b599a",
+      "reactants": {
+        "E": 1,
+        "S": 1,
+        "P": 1
+      },
+      "products": {
+        "ES": 1,
+        "P": 1
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_b9303e9c085e7b31",
+      "reactants": {
+        "ES": 1,
+        "S": 1
+      },
+      "products": {
+        "E": 1,
+        "S": 2
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_6dc1792889aa6ea6",
+      "reactants": {
+        "E": 1,
+        "P": 1,
+        "ES": 1
+      },
+      "products": {
+        "ES": 2
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_3af03eacaac16266",
+      "reactants": {
+        "ES": 1,
+        "P": 1
+      },
+      "products": {
+        "E": 1,
+        "P": 2
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_815478e52d9d0e5a",
+      "reactants": {
+        "E": 1,
+        "P": 2
+      },
+      "products": {
+        "ES": 1,
+        "P": 1
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_4d11ffc09cd4f8af",
+      "reactants": {
+        "E": 2,
+        "P": 1
+      },
+      "products": {
+        "E": 1,
+        "ES": 1
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_e0a100c7e0ad14c3",
+      "reactants": {
+        "S": 1,
+        "P": 1
+      },
+      "products": {
+        "S": 2
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_48569a8edebe727c",
+      "reactants": {
+        "ES": 1,
+        "P": 1
+      },
+      "products": {
+        "E": 1,
+        "S": 1,
+        "P": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_9d04acc00903597e",
+      "reactants": {
+        "ES": 2
+      },
+      "products": {
+        "E": 1,
+        "ES": 1,
+        "P": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_502bf81e44a69a8c",
+      "reactants": {
+        "ES": 1,
+        "S": 1
+      },
+      "products": {
+        "E": 1,
+        "S": 1,
+        "P": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_b4be8bed2b9818ba",
+      "reactants": {
+        "ES": 2
+      },
+      "products": {
+        "E": 1,
+        "S": 1,
+        "ES": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_bd003726cb670a67",
+      "reactants": {
+        "P": 2
+      },
+      "products": {
+        "P": 1,
+        "S": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_e4438d662afc0c5a",
+      "reactants": {
+        "E": 1,
+        "S": 2
+      },
+      "products": {
+        "ES": 1,
+        "S": 1
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_04dd8e5adb7b4d77",
+      "reactants": {
+        "ES": 1,
+        "P": 1
+      },
+      "products": {
+        "ES": 1,
+        "S": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_360207d50da5e41e",
+      "reactants": {
+        "S": 1,
+        "P": 1
+      },
+      "products": {
+        "P": 2
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_f1f1e772762bf68c",
+      "reactants": {
+        "P": 1
+      },
+      "products": {
+        "S": 1
+      },
+      "molecularity": 1,
+      "rate_bounds": [
+        0.002,
+        0.8
+      ]
+    },
+    {
+      "candidate_id": "rx_c25f1e309f0465f2",
+      "reactants": {
+        "S": 2
+      },
+      "products": {
+        "S": 1,
+        "P": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_fb526ec6f4a64de5",
+      "reactants": {
+        "ES": 1
+      },
+      "products": {
+        "E": 1,
+        "P": 1
+      },
+      "molecularity": 1,
+      "rate_bounds": [
+        0.002,
+        0.8
+      ]
+    },
+    {
+      "candidate_id": "rx_8fb12d1c597abfa9",
+      "reactants": {
+        "S": 1
+      },
+      "products": {
+        "P": 1
+      },
+      "molecularity": 1,
+      "rate_bounds": [
+        0.002,
+        0.8
+      ]
+    },
+    {
+      "candidate_id": "rx_a13a9ccaad138bcc",
+      "reactants": {
+        "E": 1,
+        "S": 1,
+        "ES": 1
+      },
+      "products": {
+        "ES": 2
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_4b52305b06048ab4",
+      "reactants": {
+        "E": 1,
+        "P": 1,
+        "S": 1
+      },
+      "products": {
+        "ES": 1,
+        "S": 1
+      },
+      "molecularity": 3,
+      "rate_bounds": [
+        5e-05,
+        0.08
+      ]
+    },
+    {
+      "candidate_id": "rx_a8427e7db3182926",
+      "reactants": {
+        "ES": 1,
+        "E": 1
+      },
+      "products": {
+        "E": 2,
+        "P": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_c6679b11497e0dd6",
+      "reactants": {
+        "ES": 1,
+        "S": 1
+      },
+      "products": {
+        "ES": 1,
+        "P": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    },
+    {
+      "candidate_id": "rx_ab1a4348ee85a07d",
+      "reactants": {
+        "E": 1,
+        "P": 1
+      },
+      "products": {
+        "ES": 1
+      },
+      "molecularity": 2,
+      "rate_bounds": [
+        0.0005,
+        0.35
+      ]
+    }
+  ]
+}

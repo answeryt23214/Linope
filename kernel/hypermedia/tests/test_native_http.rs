@@ -4,7 +4,6 @@ use crate::{
         handle::opaque,
         http_server::ResourceServer,
         link::Link,
-        link_selector,
         memory_page::{memory_page, page_document},
         representation_json::links_for_state,
         uri,
@@ -72,17 +71,63 @@ fn memory_pages_select_rows_and_expose_commands_without_executing_them() {
     assert_eq!(document["rows"].as_array().unwrap().len(), 1);
     assert_eq!(document["state"], "resulted");
     assert_eq!(
+        document["_links"]["tool:tools.read"]["method"],
+        "resource.operate"
+    );
+    assert_eq!(
         document["_links"]["tool:tools.read"]["pointer"],
-        "load tool 7 -- "
+        "tools.read"
+    );
+    assert!(
+        !document["_links"]["tool:tools.read"]["handle"]
+            .as_str()
+            .unwrap()
+            .is_empty()
     );
     assert_eq!(document["_links"]["tool:tools.read"]["pid"], 7);
     assert!(document["_links"].get("message/0").is_none());
     assert!(document["_links"]["answer"].get("time").is_none());
     let plain = page_document(&memory_page(&rows, 2, None, None));
     assert_eq!(plain["_links"], json!({}));
-    let selected = link_selector::select_links(&page, &["load tool 7 -- ".into()]);
-    assert_eq!(selected.followed.len(), 1);
-    assert!(!selected.left.is_empty());
+    let link =
+        crate::hypermedia::memory_page::read_link(6, "message/3", 4, "message/3", 1, "hello");
+    assert_eq!(link["tool"], "process_show");
+    assert_eq!(link["pid"], 6);
+    assert_eq!(link["selector"], "message/3");
+    assert_eq!(link["version"], 4);
+}
+
+#[test]
+fn preview_and_read_offsets_use_unicode_characters() {
+    use crate::command::process::show::Show;
+    use crate::hypermedia::memory_page::{fragment, read_link};
+    for ch in ["a", "中", "🚀", "fn f() { let s = \"a\"; }"] {
+        for size in [39999, 40000, 40001, 199999, 200000, 200001] {
+            let text: String = ch.chars().cycle().take(size).collect();
+            let link = read_link(6, "message/3", 4, "message/3", 1, &text);
+            assert_eq!(
+                link["preview"],
+                text.chars().take(40000).collect::<String>()
+            );
+            let mut show = Show::default();
+            let first = fragment(&text, &show).unwrap();
+            if size <= 200000 {
+                assert_eq!(first, text);
+            } else {
+                let part: serde_json::Value = serde_json::from_str(&first).unwrap();
+                assert_eq!(part["next_offset"], 200000);
+                show.offset = part["next_offset"].as_u64().unwrap() as usize;
+                assert_eq!(
+                    format!(
+                        "{}{}",
+                        part["content"].as_str().unwrap(),
+                        fragment(&text, &show).unwrap()
+                    ),
+                    text
+                );
+            }
+        }
+    }
 }
 
 fn request(port: u16, method: &str, target: &str, json: bool) -> (u16, Vec<u8>) {
@@ -173,12 +218,71 @@ fn invalid_ledger_rows_are_ignored_and_missing_body_reports_404() {
     let path = temp.0.join("resources.json");
     crate::resource::memory::backends::replace_json(&path,&json!({"sections":{"resource":{"pages":{"bad":{"page":{"address":"x","size":-1,"state":"resident"},"link":{"relation":"self","resource_id":"x","handle":"aa"}},"ok":{"page":{"address":temp.0.join("missing"),"size":0,"state":"resident"},"link":{"relation":"self","resource_id":"x","handle":"bb"}}}}}})).unwrap();
     let server = ResourceServer::bind(&temp.0, "file:resources.json", "127.0.0.1", 0).unwrap();
-    assert_eq!(server.respond("GET", "/resources/aa", true).unwrap().0, 404);
+    assert_eq!(
+        server.respond("GET", "/resources/aa", true, "").unwrap().0,
+        404
+    );
     assert_eq!(
         server
-            .respond("GET", "/resources/bb/content", false)
+            .respond("GET", "/resources/bb/content", false, "")
             .unwrap()
             .0,
         404
+    );
+}
+
+#[test]
+fn process_page_requires_current_session_and_live_handle() {
+    use crate::{file_system::message::FileMessage, runtime::KernelRuntime};
+    let temp = Temp::new();
+    let mut k = KernelRuntime::open(temp.0.clone(), temp.0.clone()).unwrap();
+    let path = temp.0.join("owned.txt");
+    std::fs::write(&path, "owned").unwrap();
+    let launch=k.launch_record(&json!({"capability":"reader","authority":"admin","resources":[{"kind":"file","alias":"workspace","identity":{"root":temp.0},"operations":["read"]}]})).unwrap();
+    let who = k
+        .hello(&FileMessage::request(
+            json!(1),
+            "hello",
+            json!({"protocol":2,"role":"capability","credential":launch["credential"]}),
+        ))
+        .unwrap();
+    let grant = k.pool.grants_for(who.pid).unwrap()[0].clone();
+    let row = json!({"instance_id":who.instance_id,"page":{"address":path,"state":"resident"},"link":{"relation":"self","resource_id":grant.resource_id,"handle":grant.handle}});
+    crate::resource::memory::backends::replace_json(
+        &temp.0.join("pages.json"),
+        &json!({"sections":{"resource":{"pages":{"owned":row}}}}),
+    )
+    .unwrap();
+    let mut server = ResourceServer::bind(&temp.0, "file:pages.json", "127.0.0.1", 0).unwrap();
+    k.link_server(&mut server);
+    let url = format!("/resources/{}/content", grant.handle);
+    let code = |session: &str| server.respond("GET", &url, false, session).unwrap().0;
+    assert_eq!(code(""), 401);
+    assert_eq!(code(&who.connection_id), 200);
+    k.pool.revoke(&grant.handle).unwrap();
+    k.book.drop_handle(who.pid, &grant.handle).unwrap();
+    k.refresh_resource_access();
+    assert_eq!(code(&who.connection_id), 403);
+    k.sessions.close_session(&who.connection_id);
+    k.refresh_resource_access();
+    assert_eq!(code(&who.connection_id), 401);
+}
+
+#[test]
+fn context_fragments_check_the_whole_range_before_paginating() {
+    use crate::command::process::show::parse;
+    use crate::hypermedia::memory_page::fragment;
+    let show = |args: &str| {
+        let words = crate::command::grammar::parser::tokenize(args).unwrap();
+        parse("6", &words)
+    };
+    let long = "x".repeat(9000);
+    assert!(fragment(&long, &show("message/0 --start 1 --end 2").unwrap()).is_err());
+    assert!(show("message/0 --start 0 --end 1").is_err());
+    assert!(show("message/0 --start 1").is_err());
+    assert!(fragment(&long, &show("message/0 --offset 9100").unwrap()).is_err());
+    assert_eq!(
+        fragment("a\nb\nc", &show("message/0 --start 2 --end 2").unwrap()).unwrap(),
+        "b"
     );
 }

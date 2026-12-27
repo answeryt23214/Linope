@@ -1,0 +1,25 @@
+{
+  "index": 24,
+  "instance_id": "instance_gravitational__teleport-b5d8169fc0a5e43fee2616c905c6d32164654dc6",
+  "base_commit": "103f3de22f3986d4f73d931b1e433e011b26a488",
+  "repo": "gravitational/teleport",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-b5d8169fc0a5e43fee2616c905c6d32164654dc6",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 48,
+    "job_output": 1
+  },
+  "calls": 49,
+  "solveMs": 334222,
+  "session": "session-bdcc4b6d-6933-4a01-b898-1fc8ba901f5c",
+  "patchSource": "workspace",
+  "patchBytes": 4992,
+  "final": "Implemented the OSS migration fix.\n\nChanges:\n- Added `services.NewDowngradedOSSAdminRole()` in `lib/services/role.go`:\n  - Uses `teleport.AdminRoleName`.\n  - Sets `teleport.OSSMigratedV6: types.True` metadata label.\n  - Uses the reduced OSS user permissions.\n- Updated `migrateOSS` in `lib/auth/init.go`:\n  - Replaces the built-in `admin` role with the downgraded admin role.\n  - Detects an already-migrated admin role and exits successfully.\n  - Migrates existing users to `admin`.\n  - Keeps the legacy `ossuser` role available.\n- Updated trusted-cluster and leaf CA role mappings to `admin` → `admin`, leaving root CAs untouched."
+}

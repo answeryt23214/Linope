@@ -1,0 +1,41 @@
+{
+  "id": "rec_2613fda4d5bb64c6",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "command.execute",
+    "params": {
+      "argv": [
+        "load",
+        "tool",
+        "1",
+        "with",
+        "model",
+        "--",
+        "offline"
+      ],
+      "deadline_ms": 1797866966155,
+      "request_id": "e9ae6fb3-7981-4f76-a977-e91608a9efa0"
+    },
+    "kernel_epoch": "6cfc6b59040d133120b57561ae5246a1",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "e9ae6fb3-7981-4f76-a977-e91608a9efa0",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "e9ae6fb3-7981-4f76-a977-e91608a9efa0",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "e9ae6fb3-7981-4f76-a977-e91608a9efa0",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/e9ae6fb3-7981-4f76-a977-e91608a9efa0/rec_2613fda4d5bb64c6.json"
+}

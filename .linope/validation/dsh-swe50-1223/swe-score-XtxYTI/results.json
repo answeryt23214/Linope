@@ -1,0 +1,44 @@
+[
+  {
+    "index": 20,
+    "instance_id": "instance_future-architect__vuls-878c25bf5a9c9fd88ac32eb843f5636834d5712d",
+    "base_commit": "e4728e388120b311c4ed469e4f942e0347a2689b",
+    "repo": "future-architect/vuls",
+    "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-878c25bf5a9c9fd88ac32eb843f5636834d5712d",
+    "agent": "deepseek-harness",
+    "version": "0.3.0-rc.4",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "port": 443,
+    "network": "none+socket",
+    "tls": true,
+    "blocked": true,
+    "toolCounts": {
+      "bash": 28,
+      "read": 1,
+      "apply_patch": 3
+    },
+    "calls": 32,
+    "solveMs": 181898,
+    "session": "session-deabceef-7826-49d0-9887-f0efb8e03e2f",
+    "patchSource": "workspace",
+    "patchBytes": 15507,
+    "official": {
+      "reward": 1,
+      "applies": true,
+      "failToPass": {
+        "total": 1,
+        "passed": 1,
+        "missing": []
+      },
+      "passToPass": {
+        "total": 0,
+        "passed": 0,
+        "missing": []
+      }
+    },
+    "correct": true,
+    "verifyMs": 24337,
+    "elapsedMs": 265212
+  }
+]

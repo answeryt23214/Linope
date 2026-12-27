@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-069a4084-3f7c-4952-99f7-380f4df2bbca",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Completed the tin–tungsten prospectivity analysis for Tasmania.\n\n**Results**\n- 199 mineral occurrences and 7 aligned geophysical/radiometric evidence rasters loaded at 50 m resolution\n- Random forest trained on 199 positives and 5,000 background cells with a 3 km exclusion buffer around known occurrences\n- **Hold-out test ROC AUC: 0.9596**\n- **5-fold cross-validated ROC AUC: 0.9791**\n- Full valid raster footprint predicted: 4,002,948 cells\n\n**Deliverables**\n- Standalone script: `pred_mineral_prospectivity_pred.py`\n- Final prospectivity map: `pred_results/mineral_prospectivity.png`\n\nThe script is deterministic, runs end-to-end in about 27 seconds, and prints evaluation metrics and feature importances when executed.",
+  "instance_id": 76,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

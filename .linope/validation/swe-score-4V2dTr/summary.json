@@ -1,0 +1,79 @@
+{
+  "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "errors": 0,
+  "accuracy": 1,
+  "results": [
+    {
+      "index": 0,
+      "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+      "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+      "repo": "NodeBB/NodeBB",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+      "official": {
+        "reward": 1,
+        "applies": true,
+        "failToPass": {
+          "total": 1,
+          "passed": 1,
+          "missing": []
+        },
+        "passToPass": {
+          "total": 277,
+          "passed": 277,
+          "missing": []
+        }
+      },
+      "correct": true,
+      "elapsedMs": 46980
+    },
+    {
+      "index": 1,
+      "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+      "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+      "repo": "NodeBB/NodeBB",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+      "official": {
+        "reward": 1,
+        "applies": true,
+        "failToPass": {
+          "total": 1,
+          "passed": 1,
+          "missing": []
+        },
+        "passToPass": {
+          "total": 34,
+          "passed": 34,
+          "missing": []
+        }
+      },
+      "correct": true,
+      "elapsedMs": 12022
+    },
+    {
+      "index": 2,
+      "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+      "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+      "repo": "ansible/ansible",
+      "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+      "official": {
+        "reward": 1,
+        "applies": true,
+        "failToPass": {
+          "total": 1,
+          "passed": 1,
+          "missing": []
+        },
+        "passToPass": {
+          "total": 7,
+          "passed": 7,
+          "missing": []
+        }
+      },
+      "correct": true,
+      "elapsedMs": 38787
+    }
+  ]
+}

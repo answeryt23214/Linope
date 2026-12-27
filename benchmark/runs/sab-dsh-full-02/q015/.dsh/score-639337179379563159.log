@@ -1,0 +1,15 @@
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+hgb: oof_auc=0.9053 oof_logloss=0.4005
+et: oof_auc=0.9055 oof_logloss=0.4091
+svc: oof_auc=0.8909 oof_logloss=0.4176
+ensemble: oof_auc=0.9145 oof_logloss=0.3700
+saved 1457 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q015\.dsh\eval-8ewx4m9m\pred_results\aai_preds.csv
+{
+  "instance_id": 15,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': True}"
+}

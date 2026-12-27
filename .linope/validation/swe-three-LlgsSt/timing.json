@@ -1,0 +1,88 @@
+{
+  "wall": "2026-12-22T18:46:08.907Z",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "binary": "C:\\Users\\86182\\Desktop\\Linope\\kernel\\target\\release\\linope-kernel.exe",
+  "runs": [
+    {
+      "label": "first",
+      "begin": 134.884,
+      "jobs": [
+        {
+          "index": 0,
+          "sub": "Q1",
+          "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+          "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+          "repo": "NodeBB/NodeBB",
+          "request_id": "366390da-c983-4f9e-ac30-db3b0309c551",
+          "pid": 3,
+          "sent": 19084.021,
+          "intervalMs": null,
+          "returned": 94906.216,
+          "solveMs": 75822.195,
+          "answerLength": 803
+        },
+        {
+          "index": 1,
+          "sub": "Q2",
+          "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+          "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+          "repo": "NodeBB/NodeBB",
+          "request_id": "f173ff34-bcdf-42f1-ab27-cd5a0b068496",
+          "pid": 4,
+          "sent": 20092.326,
+          "intervalMs": 1008.305,
+          "returned": 103889.911,
+          "solveMs": 83797.585,
+          "answerLength": 534
+        },
+        {
+          "index": 2,
+          "sub": "Q3",
+          "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+          "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+          "repo": "ansible/ansible",
+          "request_id": "586f421f-4512-428f-be6f-c668eabb580c",
+          "pid": 5,
+          "sent": 21095.618,
+          "intervalMs": 1003.292,
+          "returned": 120626.403,
+          "solveMs": 99530.785,
+          "answerLength": 475
+        }
+      ],
+      "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-qa-Uqb0rF",
+      "epoch": "48a39ef23970471562a4ec5d2ae2fe01",
+      "cores": 1,
+      "solveMs": 101542.382,
+      "end": 120631.368
+    },
+    {
+      "label": "repeat",
+      "begin": 120632.471,
+      "jobs": [
+        {
+          "index": 0,
+          "sub": "Q1",
+          "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+          "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+          "repo": "NodeBB/NodeBB",
+          "request_id": "0daa9900-bca3-46fc-9448-4b6021896edf",
+          "pid": 3,
+          "sent": 126966.684,
+          "intervalMs": null,
+          "returned": 205085.145,
+          "solveMs": 78118.461,
+          "answerLength": 489
+        }
+      ],
+      "workspace": "C:\\Users\\86182\\AppData\\Local\\Temp\\linope-qa-wypXfH",
+      "epoch": "ca081617792fae511afc195861ee6c9a",
+      "cores": 1,
+      "solveMs": 78118.461,
+      "end": 205089.844
+    }
+  ],
+  "totalMs": 205090.663,
+  "firstToLastMs": 186001.124
+}

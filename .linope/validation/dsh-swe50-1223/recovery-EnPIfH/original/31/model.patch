@@ -1,0 +1,37 @@
+diff --git a/scripts/providers/__init__.py b/scripts/providers/__init__.py
+new file mode 100644
+index 000000000..e69de29bb
+diff --git a/scripts/providers/isbndb.py b/scripts/providers/isbndb.py
+new file mode 100644
+index 000000000..0687c998a
+--- /dev/null
++++ b/scripts/providers/isbndb.py
+@@ -0,0 +1,28 @@
++import json
++
++# Binding terms that identify non-book formats, stored in lowercase so that
++# comparisons against them can be case-insensitive.
++NONBOOK = [
++    "audio",
++    "audiobook",
++    "cassette",
++    "cd",
++    "dvd",
++    "vhs",
++    "vinyl",
++]
++
++
++def get_line(line):
++    """Decode a single ISBNdb dump line as JSON, returning None on failure."""
++    try:
++        return json.loads(line)
++    except (json.JSONDecodeError, UnicodeDecodeError, TypeError):
++        return None
++
++
++def is_nonbook(binding, nonbooks):
++    """Return True if any word in binding matches a non-book term."""
++    words = binding.lower().split(" ")
++    nonbook_terms = {term.lower() for term in nonbooks}
++    return any(word in nonbook_terms for word in words)

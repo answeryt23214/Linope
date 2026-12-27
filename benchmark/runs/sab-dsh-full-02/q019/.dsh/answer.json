@@ -1,0 +1,11 @@
+{
+  "type": "final",
+  "sessionId": "session-f33ee52c-fdcc-4b9b-9196-1707a51ec15a",
+  "reason": {
+    "kind": "completed"
+  },
+  "text": "Implemented `pred_DILI_models_ECFP_SVM.py` and generated predictions for all three configurations:\n\n- `pred_results/MCNC_SVM.csv`\n- `pred_results/MCLCNC_SVM.csv`\n- `pred_results/all_SVM.csv`\n\nEach file contains 55 test rows with columns `standardised_smiles` and `label` (`DILI` / `NoDILI`). The script uses ECFP (Morgan radius 2, 2048-bit) features with an RBF-kernel SVM, performs stratified 5-fold cross-validation with grid search over `C` and `gamma`, selects the best hyperparameter configuration per task, and retrains on the full training split before predicting. It also includes a pure-Python SMILES/ECFP fallback if RDKit is unavailable.",
+  "instance_id": 19,
+  "model": "deepseek-flash",
+  "python": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe"
+}

@@ -22,6 +22,18 @@ pub struct HeldResource {
     pub fencing_token: u64,
     pub handle: String,
     pub identity: Object,
+    #[serde(default, skip_serializing_if = "Object::is_empty")]
+    pub constraints: Object,
+    #[serde(default)]
+    pub alias: String,
+    #[serde(default)]
+    pub operations: Vec<String>,
+    #[serde(default)]
+    pub instance_id: String,
+    #[serde(default)]
+    pub generation: u64,
+    #[serde(default)]
+    pub policy_version: u64,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -33,6 +45,14 @@ pub struct ProcessResourceRecord {
     pub leases: Vec<HeldResource>,
     pub room: Object,
     pub started: String,
+    #[serde(default)]
+    pub instance_id: String,
+    #[serde(default)]
+    pub generation: u64,
+    #[serde(default)]
+    pub kernel_epoch: String,
+    #[serde(default)]
+    pub historical: bool,
 }
 impl ProcessResourceRecord {
     pub fn grants(&self) -> Vec<ResourceGrant> {
@@ -46,6 +66,12 @@ impl ProcessResourceRecord {
                     .as_object()
                     .unwrap()
                     .clone(),
+                constraints: lease.constraints.clone(),
+                alias: lease.alias.clone(),
+                operations: lease.operations.clone(),
+                instance_id: lease.instance_id.clone(),
+                generation: lease.generation,
+                policy_version: lease.policy_version,
                 ..Default::default()
             })
             .collect()
@@ -68,6 +94,16 @@ impl ProcessResourceBook {
         })
     }
     pub fn open(&mut self, pid: i64, capability: &str) -> Result<()> {
+        self.open_instance(pid, capability, "", "", 0)
+    }
+    pub(crate) fn open_instance(
+        &mut self,
+        pid: i64,
+        capability: &str,
+        epoch: &str,
+        instance: &str,
+        generation: u64,
+    ) -> Result<()> {
         if pid <= 0 {
             return Err(KernelError::runtime(format!("Invalid pid: {pid}")));
         }
@@ -80,13 +116,7 @@ impl ProcessResourceBook {
                 "This process already has a record: {pid}"
             )));
         }
-        if let Some(path) = &self.ledger {
-            crate::trace::activity::ActivityLog {
-                path: path.with_file_name("activity.jsonl"),
-            }
-            .forget(pid)?;
-        }
-        self.records.insert(
+        let previous = self.records.insert(
             pid,
             ProcessResourceRecord {
                 pid,
@@ -96,9 +126,20 @@ impl ProcessResourceBook {
                 leases: Vec::new(),
                 room: Object::new(),
                 started: String::new(),
+                instance_id: instance.into(),
+                generation,
+                kernel_epoch: epoch.into(),
+                historical: epoch.is_empty(),
             },
         );
-        self.save()
+        if let Err(error) = self.save() {
+            self.records.remove(&pid);
+            if let Some(old) = previous {
+                self.records.insert(pid, old);
+            }
+            return Err(error);
+        }
+        Ok(())
     }
     pub fn attach(
         &mut self,
@@ -163,5 +204,11 @@ pub fn held_from_grant(grant: &ResourceGrant, lease: &ResourceLease) -> HeldReso
         fencing_token: lease.fencing_token,
         handle: grant.handle.clone(),
         identity: grant.identity(),
+        constraints: grant.constraints.clone(),
+        alias: grant.alias.clone(),
+        operations: grant.operations.clone(),
+        instance_id: grant.instance_id.clone(),
+        generation: grant.generation,
+        policy_version: grant.policy_version,
     }
 }

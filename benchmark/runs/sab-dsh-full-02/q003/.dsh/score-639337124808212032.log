@@ -1,0 +1,8 @@
+Validation RMSE: 0.0556, MAE: 0.0100, R2: 1.0000
+Saved 232 predictions to pred_results\compound_bulk_modulus.csv
+0.03287676703871179
+{
+  "instance_id": 3,
+  "success": 1,
+  "detail": "{'data_correctness': True, 'func_correctness': True}"
+}

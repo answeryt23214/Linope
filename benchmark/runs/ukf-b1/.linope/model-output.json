@@ -1,0 +1,353 @@
+[
+  {
+    "turn": 1,
+    "request_id": "req_41836935a5753865",
+    "record": "file_system/records/batch_656ab907e272d958/00000000/rec_e9a21422fd131108.json",
+    "output": {
+      "blocks": [
+        {
+          "text": "我会先查看工作区及可用工具。",
+          "type": "text"
+        },
+        {
+          "arguments": {},
+          "id": "call_00_ET_LtTl3LYUQBcbT48ntjZj4397",
+          "index": 0,
+          "name": "process_list",
+          "type": "tool-call"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "method": "resource.operate",
+        "params": {
+          "calls": [
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {},
+                "capability": "process_list",
+                "operation": "call",
+                "tool_call_id": "call_00_ET_LtTl3LYUQBcbT48ntjZj4397"
+              },
+              "tool_call_id": "call_00_ET_LtTl3LYUQBcbT48ntjZj4397"
+            }
+          ]
+        }
+      },
+      "type": "model_turn",
+      "usage": {
+        "input": 2896,
+        "output": 30
+      }
+    }
+  },
+  {
+    "turn": 2,
+    "request_id": "req_b421b1e62efed1cd",
+    "record": "file_system/records/batch_805376db4fad4e22/00000000/rec_0322c15f0cb54846.json",
+    "output": {
+      "blocks": [
+        {
+          "arguments": {
+            "capability": "tools.read"
+          },
+          "id": "call_00_R1qhhlMXeqVkpjLqhZzc9369",
+          "index": 0,
+          "name": "process_start",
+          "type": "tool-call"
+        },
+        {
+          "arguments": {
+            "capability": "tools.write"
+          },
+          "id": "call_01_zOjXDYIegRMygKzly1fP9277",
+          "index": 1,
+          "name": "process_start",
+          "type": "tool-call"
+        },
+        {
+          "arguments": {
+            "capability": "tools.run_code"
+          },
+          "id": "call_02_crTGljB40ZGqWfuBwXvH7931",
+          "index": 2,
+          "name": "process_start",
+          "type": "tool-call"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "method": "resource.operate",
+        "params": {
+          "calls": [
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "capability": "tools.read"
+                },
+                "capability": "process_start",
+                "operation": "call",
+                "tool_call_id": "call_00_R1qhhlMXeqVkpjLqhZzc9369"
+              },
+              "tool_call_id": "call_00_R1qhhlMXeqVkpjLqhZzc9369"
+            },
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "capability": "tools.write"
+                },
+                "capability": "process_start",
+                "operation": "call",
+                "tool_call_id": "call_01_zOjXDYIegRMygKzly1fP9277"
+              },
+              "tool_call_id": "call_01_zOjXDYIegRMygKzly1fP9277"
+            },
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "capability": "tools.run_code"
+                },
+                "capability": "process_start",
+                "operation": "call",
+                "tool_call_id": "call_02_crTGljB40ZGqWfuBwXvH7931"
+              },
+              "tool_call_id": "call_02_crTGljB40ZGqWfuBwXvH7931"
+            }
+          ]
+        }
+      },
+      "type": "model_turn",
+      "usage": {
+        "input": 2994,
+        "output": 176
+      }
+    }
+  },
+  {
+    "turn": 3,
+    "request_id": "req_e62807b3ad25f018",
+    "record": "file_system/records/batch_05401ef2231e2170/00000000/rec_1ee8688c34299b78.json",
+    "output": {
+      "blocks": [
+        {
+          "arguments": {
+            "file_path": "data/task_info.json",
+            "pid": 4,
+            "with_model": true
+          },
+          "id": "call_00_ET_pE6Z1EzCbUCRRdOWqxuv3554",
+          "index": 0,
+          "name": "read",
+          "type": "tool-call"
+        },
+        {
+          "arguments": {
+            "code": "const r = await tools.run_code({pid:6, with_model:false, code:\"\", description:\"noop\"});\n",
+            "description": "Check workspace layout and data files",
+            "pid": 6,
+            "with_model": true
+          },
+          "id": "call_01_ET_iAfhiY32NwnHHLA14Hkg2984",
+          "index": 1,
+          "name": "run_code",
+          "type": "tool-call"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "method": "resource.operate",
+        "params": {
+          "calls": [
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "file_path": "data/task_info.json",
+                  "pid": 4,
+                  "with_model": true
+                },
+                "capability": "read",
+                "operation": "call",
+                "tool_call_id": "call_00_ET_pE6Z1EzCbUCRRdOWqxuv3554"
+              },
+              "tool_call_id": "call_00_ET_pE6Z1EzCbUCRRdOWqxuv3554"
+            },
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "code": "const r = await tools.run_code({pid:6, with_model:false, code:\"\", description:\"noop\"});\n",
+                  "description": "Check workspace layout and data files",
+                  "pid": 6,
+                  "with_model": true
+                },
+                "capability": "run_code",
+                "operation": "call",
+                "tool_call_id": "call_01_ET_iAfhiY32NwnHHLA14Hkg2984"
+              },
+              "tool_call_id": "call_01_ET_iAfhiY32NwnHHLA14Hkg2984"
+            }
+          ]
+        }
+      },
+      "type": "model_turn",
+      "usage": {
+        "input": 4019,
+        "output": 182
+      }
+    }
+  },
+  {
+    "turn": 4,
+    "request_id": "req_775b7e1a45513f0e",
+    "record": "file_system/records/batch_2ee3d368aa27bf8a/00000000/rec_2f61f14bdd19a83e.json",
+    "output": {
+      "blocks": [
+        {
+          "arguments": {
+            "capability": "tools.pwsh"
+          },
+          "id": "call_00_hYA8huJIz0Kyr25EAFb89967",
+          "index": 0,
+          "name": "process_start",
+          "type": "tool-call"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "method": "resource.operate",
+        "params": {
+          "calls": [
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "capability": "tools.pwsh"
+                },
+                "capability": "process_start",
+                "operation": "call",
+                "tool_call_id": "call_00_hYA8huJIz0Kyr25EAFb89967"
+              },
+              "tool_call_id": "call_00_hYA8huJIz0Kyr25EAFb89967"
+            }
+          ]
+        }
+      },
+      "type": "model_turn",
+      "usage": {
+        "input": 4704,
+        "output": 105
+      }
+    }
+  },
+  {
+    "turn": 5,
+    "request_id": "req_ef0f6c9dbd04c9b6",
+    "record": "file_system/records/batch_312225b670758831/00000000/rec_97ef71dbf074ce2a.json",
+    "output": {
+      "blocks": [
+        {
+          "arguments": {
+            "command": "Get-ChildItem -Force | Select-Object Mode,Length,Name; Write-Output '---'; Get-ChildItem data | Select-Object Length,Name; Write-Output '---'; python -c \"import numpy as np; z=np.load('data/bearing_obs.npy'); print(z.shape, z.dtype, z[:6]); x0=np.load('data/x0.npy'); P0=np.load('data/P0.npy'); print(x0.shape, x0, P0.shape); print(P0)\"",
+            "description": "Inspect workspace and data arrays",
+            "pid": 7,
+            "with_model": true
+          },
+          "id": "call_00_ET_fRnCVBnXtoTribMEUyXC1714",
+          "index": 0,
+          "name": "pwsh",
+          "type": "tool-call"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "method": "resource.operate",
+        "params": {
+          "calls": [
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "command": "Get-ChildItem -Force | Select-Object Mode,Length,Name; Write-Output '---'; Get-ChildItem data | Select-Object Length,Name; Write-Output '---'; python -c \"import numpy as np; z=np.load('data/bearing_obs.npy'); print(z.shape, z.dtype, z[:6]); x0=np.load('data/x0.npy'); P0=np.load('data/P0.npy'); print(x0.shape, x0, P0.shape); print(P0)\"",
+                  "description": "Inspect workspace and data arrays",
+                  "pid": 7,
+                  "with_model": true
+                },
+                "capability": "pwsh",
+                "operation": "call",
+                "tool_call_id": "call_00_ET_fRnCVBnXtoTribMEUyXC1714"
+              },
+              "tool_call_id": "call_00_ET_fRnCVBnXtoTribMEUyXC1714"
+            }
+          ]
+        }
+      },
+      "type": "model_turn",
+      "usage": {
+        "input": 5207,
+        "output": 203
+      }
+    }
+  },
+  {
+    "turn": 6,
+    "request_id": "req_d531f081d6851e66",
+    "record": "file_system/history/objects/a17beed282f166088ec58c7026f3d58ce3feddeaa7bd1e68705e4f26c8c7b7b2.json",
+    "output": {
+      "blocks": [
+        {
+          "text": "现在我会按规定的 UKF 实现写入 `analysis.py`。",
+          "type": "text"
+        },
+        {
+          "arguments": {
+            "content": "\"\"\"Robust bearing-only UKF for a coordinated-turn target.\n\nReads data/ and writes:\n  state_history.npy               [T+1, 4]\n  covariance_history.npy          [T+1, 4, 4]\n  measurement_outlier_prob.npy    [T]\n\nUses only numpy + the standard library. Run with no CLI arguments.\n\"\"\"\n\nimport json\nimport os\n\nimport numpy as np\n\n# ----------------------------------------------------------------------\n# Configuration (values fixed by the task statement)\n# ----------------------------------------------------------------------\nDT = 0.142\nOMEGA = 0.2455\nPROCESS_POS_STD = 0.05\nPROCESS_VEL_STD = 0.3485\nBEARING_STD = 0.0471\nR_MEAS = 0.00221841\nALPHA = 0.001\nBETA = 2.0\nKAPPA = 0.0\nOUTLIER_GATE_NIS = 27.2907\nOBSERVER_X = 0.0\nOBSERVER_Y = 0.0\n\nDATA_DIR = \"data\"\nN = 4  # state dimension\n\n\ndef wrap_pi(a):\n    \"\"\"Wrap angle(s) to (-pi, pi].\"\"\"\n    return (np.asarray(a) + np.pi) % (2.0 * np.pi) - np.pi\n\n\ndef motion(x):\n    \"\"\"Coordinated-turn state transition for a single state vector.\"\"\"\n    omega = OMEGA\n    dt = DT\n    theta = omega * dt\n    c, s = np.cos(theta), np.sin(theta)\n\n    px, py, vx, vy = x\n    if abs(omega) < 1e-12:\n        p_next = np.array([px + dt * vx, py + dt * vy])\n        v_next = np.array([vx, vy])\n    else:\n        A = np.array([[s / omega, -(1.0 - c) / omega],\n                      [(1.0 - c) / omega, s / omega]])\n        p = np.array([px, py]) + A @ np.array([vx, vy])\n        Rot = np.array([[c, -s], [s, c]])\n        v_next = Rot @ np.array([vx, vy])\n        p_next = p\n    return np.array([p_next[0], p_next[1], v_next[0], v_next[1]])\n\n\ndef measurement(x):\n    \"\"\"Bearing measurement function h(x).\"\"\"\n    return np.arctan2(x[1] - OBSERVER_Y, x[0] - OBSERVER_X)\n\n\ndef unscented_weights():\n    n = N\n    lam = ALPHA ** 2 * (n + KAPPA) - n\n    Wm = np.full(2 * n + 1, 1.0 / (2.0 * (n + lam)))\n    Wc = np.full(2 * n + 1, 1.0 / (2.0 * (n + lam)))\n    Wm[0] = lam / (n + lam)\n    Wc[0] = lam / (n + lam) + (1.0 - ALPHA ** 2 + BETA)\n    return lam, Wm, Wc\n\n\ndef make_sigma_points(mean, cov, lam):\n    \"\"\"Scaled unscented sigma points via Cholesky of (n+lam)*P.\"\"\"\n    n = N\n    P = 0.5 * (cov + cov.T)\n    scale = (n + lam) * P\n    # Ensure the scaled covariance is positive semidefinite.\n    jitter = 0.0\n    L = None\n    for _ in range(12):\n        try:\n            L = np.linalg.cholesky(scale + jitter * np.eye(n))\n            break\n        except np.linalg.LinAlgError:\n            # try progressively larger jitter (relative to problem scale)\n            base = max(1.0, float(np.max(np.abs(np.diag(scale)))))\n            jitter = 1e-12 * base if jitter == 0.0 else jitter * 10.0\n    if L is None:\n        # Last resort: eigen-decomposition based square root.\n        w, V = np.linalg.eigh(scale)\n        w = np.clip(w, 0.0, None)\n        L = V @ np.diag(np.sqrt(w))\n\n    mean = np.asarray(mean, dtype=float).reshape(n)\n    sigmas = np.empty((2 * n + 1, n))\n    sigmas[0] = mean\n    for i in range(n):\n        d = L[:, i]\n        sigmas[1 + i] = mean + d\n        sigmas[1 + n + i] = mean - d\n    return sigmas\n\n\ndef psd_symmetrize(P, floor=1e-12):\n    \"\"\"Symmetrize and project to PSD (small eigenvalue floor).\"\"\"\n    P = 0.5 * (P + P.T)\n    w, V = np.linalg.eigh(P)\n    if np.min(w) < floor:\n        w = np.clip(w, floor, None)\n        P = V @ np.diag(w) @ V.T\n        P = 0.5 * (P + P.T)\n    return P\n\n\ndef main():\n    # ------------------------------------------------------------------\n    # Load inputs\n    # ------------------------------------------------------------------\n    info_path = os.path.join(DATA_DIR, \"task_info.json\")\n    if os.path.exists(info_path):\n        with open(info_path, \"r\") as f:\n            info = json.load(f)\n    else:\n        info = {}\n\n    bearing = np.load(os.path.join(DATA_DIR, \"bearing_obs.npy\")).astype(float).reshape(-1)\n    x0 = np.load(os.path.join(DATA_DIR, \"x0.npy\")).astype(float).reshape(N)\n    P0 = np.load(os.path.join(DATA_DIR, \"P0.npy\")).astype(float).reshape(N, N)\n\n    T = bearing.shape[0]\n\n    lam, Wm, Wc = unscented_weights()\n\n    Q = np.diag([PROCESS_POS_STD ** 2, PROCESS_POS_STD ** 2,\n                 PROCESS_VEL_STD ** 2, PROCESS_VEL_STD ** 2]) * DT\n    R = R_MEAS\n\n    state_hist = np.zeros((T + 1, N))\n    cov_hist = np.zeros((T + 1, N, N))\n    outlier_prob = np.zeros(T)\n\n    x = x0.copy()\n    P = psd_symmetrize(P0.copy())\n\n    state_hist[0] = x\n    cov_hist[0] = P\n\n    for k in range(T):\n        # ---------------- Predict ----------------\n        sig = make_sigma_points(x, P, lam)\n        sig_f = np.empty_like(sig)\n        for i in range(sig.shape[0]):\n            sig_f[i] = motion(sig[i])\n\n        x_pred = Wm @ sig_f\n        dX = sig_f - x_pred\n        P_pred = (dX * Wc[:, None]).T @ dX + Q\n        P_pred = psd_symmetrize(P_pred)\n\n        # ---------------- Update ----------------\n        # Regenerate sigma points around the predicted moments.\n        sig_p = make_sigma_points(x_pred, P_pred, lam)\n\n        z_sig = np.empty(sig_p.shape[0])\n        for i in range(sig_p.shape[0]):\n            z_sig[i] = measurement(sig_p[i])\n\n        # Circular mean of predicted measurements.\n        sin_sum = float(np.sum(Wm * np.sin(z_sig)))\n        cos_sum = float(np.sum(Wm * np.cos(z_sig)))\n        z_pred = float(np.arctan2(sin_sum, cos_sum))\n\n        dz = wrap_pi(z_sig - z_pred)\n        S = float(np.sum(Wc * dz * dz)) + R\n        if not np.isfinite(S) or S <= 0.0:\n            S = R\n\n        y = float(wrap_pi(bearing[k] - z_pred))\n        nis = (y * y) / S\n\n        if nis > OUTLIER_GATE_NIS:\n            # Transient false return: skip the measurement update.\n            x = x_pred\n            P = P_pred\n            outlier_prob[k] = 1.0\n        else:\n            # Cross-covariance between state and measurement.\n            dXp = sig_p - x_pred\n            Pxz = (dXp * Wc[:, None]).T @ dz  # (N,)\n            K = Pxz / S\n            x = x_pred + K * y\n            P = P_pred - np.outer(K, K) * S\n            P = psd_symmetrize(P)\n            outlier_prob[k] = 0.0\n\n        state_hist[k + 1] = x\n        cov_hist[k + 1] = P\n\n    # ------------------------------------------------------------------\n    # Save outputs\n    # ------------------------------------------------------------------\n    np.save(\"state_history.npy\", state_hist)\n    np.save(\"covariance_history.npy\", cov_hist)\n    np.save(\"measurement_outlier_prob.npy\", outlier_prob)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+            "pid": 5,
+            "with_model": false
+          },
+          "id": "call_00_HZcaRx72cfLD3fp3Fu706238",
+          "index": 0,
+          "name": "write",
+          "type": "tool-call"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "rpc": {
+        "jsonrpc": "2.0",
+        "method": "resource.operate",
+        "params": {
+          "calls": [
+            {
+              "method": "resource.operate",
+              "params": {
+                "arguments": {
+                  "content": "\"\"\"Robust bearing-only UKF for a coordinated-turn target.\n\nReads data/ and writes:\n  state_history.npy               [T+1, 4]\n  covariance_history.npy          [T+1, 4, 4]\n  measurement_outlier_prob.npy    [T]\n\nUses only numpy + the standard library. Run with no CLI arguments.\n\"\"\"\n\nimport json\nimport os\n\nimport numpy as np\n\n# ----------------------------------------------------------------------\n# Configuration (values fixed by the task statement)\n# ----------------------------------------------------------------------\nDT = 0.142\nOMEGA = 0.2455\nPROCESS_POS_STD = 0.05\nPROCESS_VEL_STD = 0.3485\nBEARING_STD = 0.0471\nR_MEAS = 0.00221841\nALPHA = 0.001\nBETA = 2.0\nKAPPA = 0.0\nOUTLIER_GATE_NIS = 27.2907\nOBSERVER_X = 0.0\nOBSERVER_Y = 0.0\n\nDATA_DIR = \"data\"\nN = 4  # state dimension\n\n\ndef wrap_pi(a):\n    \"\"\"Wrap angle(s) to (-pi, pi].\"\"\"\n    return (np.asarray(a) + np.pi) % (2.0 * np.pi) - np.pi\n\n\ndef motion(x):\n    \"\"\"Coordinated-turn state transition for a single state vector.\"\"\"\n    omega = OMEGA\n    dt = DT\n    theta = omega * dt\n    c, s = np.cos(theta), np.sin(theta)\n\n    px, py, vx, vy = x\n    if abs(omega) < 1e-12:\n        p_next = np.array([px + dt * vx, py + dt * vy])\n        v_next = np.array([vx, vy])\n    else:\n        A = np.array([[s / omega, -(1.0 - c) / omega],\n                      [(1.0 - c) / omega, s / omega]])\n        p = np.array([px, py]) + A @ np.array([vx, vy])\n        Rot = np.array([[c, -s], [s, c]])\n        v_next = Rot @ np.array([vx, vy])\n        p_next = p\n    return np.array([p_next[0], p_next[1], v_next[0], v_next[1]])\n\n\ndef measurement(x):\n    \"\"\"Bearing measurement function h(x).\"\"\"\n    return np.arctan2(x[1] - OBSERVER_Y, x[0] - OBSERVER_X)\n\n\ndef unscented_weights():\n    n = N\n    lam = ALPHA ** 2 * (n + KAPPA) - n\n    Wm = np.full(2 * n + 1, 1.0 / (2.0 * (n + lam)))\n    Wc = np.full(2 * n + 1, 1.0 / (2.0 * (n + lam)))\n    Wm[0] = lam / (n + lam)\n    Wc[0] = lam / (n + lam) + (1.0 - ALPHA ** 2 + BETA)\n    return lam, Wm, Wc\n\n\ndef make_sigma_points(mean, cov, lam):\n    \"\"\"Scaled unscented sigma points via Cholesky of (n+lam)*P.\"\"\"\n    n = N\n    P = 0.5 * (cov + cov.T)\n    scale = (n + lam) * P\n    # Ensure the scaled covariance is positive semidefinite.\n    jitter = 0.0\n    L = None\n    for _ in range(12):\n        try:\n            L = np.linalg.cholesky(scale + jitter * np.eye(n))\n            break\n        except np.linalg.LinAlgError:\n            # try progressively larger jitter (relative to problem scale)\n            base = max(1.0, float(np.max(np.abs(np.diag(scale)))))\n            jitter = 1e-12 * base if jitter == 0.0 else jitter * 10.0\n    if L is None:\n        # Last resort: eigen-decomposition based square root.\n        w, V = np.linalg.eigh(scale)\n        w = np.clip(w, 0.0, None)\n        L = V @ np.diag(np.sqrt(w))\n\n    mean = np.asarray(mean, dtype=float).reshape(n)\n    sigmas = np.empty((2 * n + 1, n))\n    sigmas[0] = mean\n    for i in range(n):\n        d = L[:, i]\n        sigmas[1 + i] = mean + d\n        sigmas[1 + n + i] = mean - d\n    return sigmas\n\n\ndef psd_symmetrize(P, floor=1e-12):\n    \"\"\"Symmetrize and project to PSD (small eigenvalue floor).\"\"\"\n    P = 0.5 * (P + P.T)\n    w, V = np.linalg.eigh(P)\n    if np.min(w) < floor:\n        w = np.clip(w, floor, None)\n        P = V @ np.diag(w) @ V.T\n        P = 0.5 * (P + P.T)\n    return P\n\n\ndef main():\n    # ------------------------------------------------------------------\n    # Load inputs\n    # ------------------------------------------------------------------\n    info_path = os.path.join(DATA_DIR, \"task_info.json\")\n    if os.path.exists(info_path):\n        with open(info_path, \"r\") as f:\n            info = json.load(f)\n    else:\n        info = {}\n\n    bearing = np.load(os.path.join(DATA_DIR, \"bearing_obs.npy\")).astype(float).reshape(-1)\n    x0 = np.load(os.path.join(DATA_DIR, \"x0.npy\")).astype(float).reshape(N)\n    P0 = np.load(os.path.join(DATA_DIR, \"P0.npy\")).astype(float).reshape(N, N)\n\n    T = bearing.shape[0]\n\n    lam, Wm, Wc = unscented_weights()\n\n    Q = np.diag([PROCESS_POS_STD ** 2, PROCESS_POS_STD ** 2,\n                 PROCESS_VEL_STD ** 2, PROCESS_VEL_STD ** 2]) * DT\n    R = R_MEAS\n\n    state_hist = np.zeros((T + 1, N))\n    cov_hist = np.zeros((T + 1, N, N))\n    outlier_prob = np.zeros(T)\n\n    x = x0.copy()\n    P = psd_symmetrize(P0.copy())\n\n    state_hist[0] = x\n    cov_hist[0] = P\n\n    for k in range(T):\n        # ---------------- Predict ----------------\n        sig = make_sigma_points(x, P, lam)\n        sig_f = np.empty_like(sig)\n        for i in range(sig.shape[0]):\n            sig_f[i] = motion(sig[i])\n\n        x_pred = Wm @ sig_f\n        dX = sig_f - x_pred\n        P_pred = (dX * Wc[:, None]).T @ dX + Q\n        P_pred = psd_symmetrize(P_pred)\n\n        # ---------------- Update ----------------\n        # Regenerate sigma points around the predicted moments.\n        sig_p = make_sigma_points(x_pred, P_pred, lam)\n\n        z_sig = np.empty(sig_p.shape[0])\n        for i in range(sig_p.shape[0]):\n            z_sig[i] = measurement(sig_p[i])\n\n        # Circular mean of predicted measurements.\n        sin_sum = float(np.sum(Wm * np.sin(z_sig)))\n        cos_sum = float(np.sum(Wm * np.cos(z_sig)))\n        z_pred = float(np.arctan2(sin_sum, cos_sum))\n\n        dz = wrap_pi(z_sig - z_pred)\n        S = float(np.sum(Wc * dz * dz)) + R\n        if not np.isfinite(S) or S <= 0.0:\n            S = R\n\n        y = float(wrap_pi(bearing[k] - z_pred))\n        nis = (y * y) / S\n\n        if nis > OUTLIER_GATE_NIS:\n            # Transient false return: skip the measurement update.\n            x = x_pred\n            P = P_pred\n            outlier_prob[k] = 1.0\n        else:\n            # Cross-covariance between state and measurement.\n            dXp = sig_p - x_pred\n            Pxz = (dXp * Wc[:, None]).T @ dz  # (N,)\n            K = Pxz / S\n            x = x_pred + K * y\n            P = P_pred - np.outer(K, K) * S\n            P = psd_symmetrize(P)\n            outlier_prob[k] = 0.0\n\n        state_hist[k + 1] = x\n        cov_hist[k + 1] = P\n\n    # ------------------------------------------------------------------\n    # Save outputs\n    # ------------------------------------------------------------------\n    np.save(\"state_history.npy\", state_hist)\n    np.save(\"covariance_history.npy\", cov_hist)\n    np.save(\"measurement_outlier_prob.npy\", outlier_prob)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+                  "pid": 5,
+                  "with_model": false
+                },
+                "capability": "write",
+                "operation": "call",
+                "tool_call_id": "call_00_HZcaRx72cfLD3fp3Fu706238"
+              },
+              "tool_call_id": "call_00_HZcaRx72cfLD3fp3Fu706238"
+            }
+          ]
+        }
+      },
+      "type": "model_turn",
+      "usage": {
+        "input": 5661,
+        "output": 3498
+      }
+    }
+  }
+]

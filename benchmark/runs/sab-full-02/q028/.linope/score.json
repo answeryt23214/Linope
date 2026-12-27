@@ -1,0 +1,35 @@
+{
+  "instance_id": 28,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 72",
+    "[FINAL SCORE]: 69",
+    "[FINAL SCORE]: 73"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "差分密度曲线的峰谷位置、符号和趋零区间高度一致。纵轴量级不同，缺少累计积分曲线。",
+  "figures": [
+    {
+      "expected": "pred_results/charge_density_difference.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q028\\pred_results\\charge_density_difference.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\charge_density_difference_gold.png",
+      "samples": [
+        72,
+        69,
+        73
+      ],
+      "score": 71.33333333333333,
+      "pred_sha256": "f00ee22ffa7fc694a774d1faa0c4f1b544a36b4567186814b88eec6aeae9af57",
+      "ref_sha256": "328516658b751acffc9f414b4e7de4e38ece0a25b26e3f7effe8da5632b403a6"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    72,
+    69,
+    73
+  ],
+  "score": 71.33333333333333
+}

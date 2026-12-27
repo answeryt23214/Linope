@@ -1,0 +1,6 @@
+Wrote 10 predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q011\.dsh\eval-hbou3aj_\pred_results\cell-count_pred.csv
+{
+  "instance_id": 11,
+  "success": 1,
+  "detail": "MAE: 2.9"
+}

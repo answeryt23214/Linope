@@ -1,0 +1,19 @@
+{
+  "index": 0,
+  "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+  "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+  "repo": "NodeBB/NodeBB",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 34927,
+  "patchSource": "workspace",
+  "patchBytes": 3532,
+  "final": "Implemented score-range support for `sortedSetsCardSum(keys, min, max)` across all database adapters:\n\n- **MongoDB** (`src/database/mongo/sorted.js`): Added inclusive `$gte` / `$lte` score filters using numeric parsing, while preserving total-count behavior when bounds are omitted or use `-inf` / `+inf`.\n- **PostgreSQL** (`src/database/postgres/sorted.js`): Replaced the multi-step card lookup with a single filtered `COUNT(*)` query across all keys, handling optional bounds and infinities.\n- **Redis** (`src/database/redis/sorted.js`): Uses batched `zcount` calls when either bound is provided, and the existing batched `zcard` path otherwise.\n\nAll implementations support multiple keys, single-key input, inclusive bounds, and partial ranges."
+}

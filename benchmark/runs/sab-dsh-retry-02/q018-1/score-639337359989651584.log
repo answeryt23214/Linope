@@ -1,0 +1,12 @@
+Replay: {"id": 18, "attempt": 1, "start": "2026-12-25T03:06:39.465943+08:00", "program": "pred_DILI_models_ECFP_RF.py", "sha256": "f52d9d42718d57c3b9ec9f5a4a4d808e48f14c2b78987933167e9a63669880b9", "answer_sha256": "907ad37f85b0fa25823ff799c2b2b5035d1579a27e33664c05c80a248ccc2056", "environment": {"python": "3.13.2", "packages": {"rdkit": "2026.9.3", "numpy": "2.2.6", "scikit-learn": "1.10.0", "pandas": "2.3.3"}}, "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-rdkit\\Scripts\\python.exe", "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe", "settings": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "DGLBACKEND": "pytorch"}, "eval_folder": "eval-retry1", "log": "score-639337359989651584.log", "evaluator": "eval_DILI_RF.py", "eval_script_sha256": "dde640c8f94430eaa7b2ba2cb3b3d1be4bc4726ac98f73d69c1ef3ffaeebd03e", "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff"}
+[MCNC] best CV ROC-AUC=0.8574 params={'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 300}
+[MCNC] predicted DILI=28, NoDILI=27
+[MCNC] saved predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-retry-02\q018-1\eval-retry1\pred_results\MCNC_RF.csv
+[MCLCNC] best CV ROC-AUC=0.8103 params={'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 300}
+[MCLCNC] predicted DILI=43, NoDILI=12
+[MCLCNC] saved predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-retry-02\q018-1\eval-retry1\pred_results\MCLCNC_RF.csv
+[all] best CV ROC-AUC=0.7815 params={'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 2, 'n_estimators': 300}
+[all] predicted DILI=34, NoDILI=21
+[all] saved predictions to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-retry-02\q018-1\eval-retry1\pred_results\all_RF.csv
+Program completed. Running eval_DILI_RF.py
+{"instance_id": 18, "success": 1, "detail": "{'data_correctness': True, 'func_correctness': np.True_}"}

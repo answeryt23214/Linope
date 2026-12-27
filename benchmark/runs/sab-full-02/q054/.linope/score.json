@@ -1,0 +1,35 @@
+{
+  "instance_id": 54,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 49",
+    "[FINAL SCORE]: 50",
+    "[FINAL SCORE]: 46"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "可辨认相同的区域和保护区边界，但多个区域的明暗关系反转，缺少数值图例，无法确认成本分布一致。",
+  "figures": [
+    {
+      "expected": "pred_results/mountainLionCorridor.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q054\\pred_results\\mountainLionCorridor.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\mountainLionCorridor_gold.png",
+      "samples": [
+        49,
+        50,
+        46
+      ],
+      "score": 48.333333333333336,
+      "pred_sha256": "b387408398c5c01394a5e448e19200c65cc34f9f914cdcb67312573110091014",
+      "ref_sha256": "7552a91361099792cd1bd6cef4839c3b8b02c9504bdbf1428f1183f7b77d7a0d"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    49,
+    50,
+    46
+  ],
+  "score": 48.333333333333336
+}

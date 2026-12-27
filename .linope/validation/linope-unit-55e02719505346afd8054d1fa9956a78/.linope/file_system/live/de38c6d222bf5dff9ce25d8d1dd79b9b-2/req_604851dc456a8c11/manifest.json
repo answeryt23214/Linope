@@ -1,0 +1,37 @@
+{
+  "pid": 2,
+  "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-2",
+  "kernel_epoch": "de38c6d222bf5dff9ce25d8d1dd79b9b",
+  "task_ids": [
+    "2"
+  ],
+  "request_id": "req_604851dc456a8c11",
+  "status": "failed",
+  "caller": {
+    "pid": 1,
+    "instance_id": "de38c6d222bf5dff9ce25d8d1dd79b9b-1",
+    "task_id": "1",
+    "request_id": "req_0357ea86147c4bb8"
+  },
+  "input": {
+    "method": "tool",
+    "origin": "req_0357ea86147c4bb8",
+    "params": {
+      "file_path": "a.txt"
+    },
+    "request_id": "req_517ae814582ee9b760e763b3",
+    "target": "de38c6d222bf5dff9ce25d8d1dd79b9b-2"
+  },
+  "reads": [],
+  "calls": [],
+  "output": null,
+  "started_at": "2026-12-21T12:52:04.156676+00:00",
+  "dispatched_at": "2026-12-21T12:52:04.156682+00:00",
+  "finished_at": "2026-12-21T12:52:04.175493+00:00",
+  "wait_ms": 0,
+  "rtt_ms": 18,
+  "duration_ms": 18,
+  "root_request_id": "root",
+  "reply_status": "error",
+  "business_status": "unknown"
+}

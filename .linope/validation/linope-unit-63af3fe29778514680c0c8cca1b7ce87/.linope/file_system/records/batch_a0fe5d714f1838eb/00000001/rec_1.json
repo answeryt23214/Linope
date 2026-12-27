@@ -1,0 +1,28 @@
+{
+  "id": "rec_1",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "params": null,
+    "result": {
+      "body_ref": "cc326cc1a08b4bdb83c6fb1235de71ec1c0cc3b17fa96083d666e3520f16fa5a"
+    },
+    "kernel_epoch": "e22f08c11d50e37efd1ccdf0c81266b3",
+    "pid": 1,
+    "instance_id": "reader",
+    "task_id": "task",
+    "request_id": "result",
+    "revision": "0318a8afa9bfbe6fe46aae30fb4f955c21ba19e3",
+    "body_ref": "cc326cc1a08b4bdb83c6fb1235de71ec1c0cc3b17fa96083d666e3520f16fa5a"
+  },
+  "producer": {
+    "instance_id": "reader",
+    "pid": 1,
+    "request_id": "result",
+    "revision": "0318a8afa9bfbe6fe46aae30fb4f955c21ba19e3"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "0318a8afa9bfbe6fe46aae30fb4f955c21ba19e3",
+  "relative": "batch_a0fe5d714f1838eb/00000001/rec_1.json"
+}

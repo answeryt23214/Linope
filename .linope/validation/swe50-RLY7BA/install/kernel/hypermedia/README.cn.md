@@ -1,0 +1,96 @@
+# hypermedia
+
+[English](README.md) | 中文
+
+设计思想来自 HATEOAS，全称 hypermedia as the engine of application state，超媒体作为应用状态的引擎。
+
+出处是 Roy Thomas Fielding 的博士论文 *Architectural Styles and the Design of Network-based Software Architectures*（加州大学欧文分校，2000；导师 Richard N. Taylor）。第 5 章定义 REST。第 5.1.5 节把统一接口收成四条约束，第四条就是这句话：用资源标识认出资源，用表示去操作资源，消息自己把语义带全，以及超媒体作为应用状态的引擎。第 5.3.3 节把后一条说具体：应用是一台引擎，它查看当前这一组表示里有哪些可选的状态转移，从中选一个，从而走到下一步。这和浏览器点链接一样。论文不假定使用它的一定是浏览器，自动化程序也可以当这个用户代理。论文章节页：<https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm>。全文 PDF：<https://ics.uci.edu/~fielding/pubs/dissertation/fielding_dissertation.pdf>。
+
+同一论述的期刊版是 Fielding 与 Taylor 的 *Principled Design of the Modern Web Architecture*，*ACM Transactions on Internet Technology* 2(2)，2002 年 5 月，115–150 页，<https://doi.org/10.1145/514183.514185>。更早的会议稿是 ICSE 2000。命名和展开都在学位论文里，期刊版是同一模型的同行评审文本。
+
+落到本目录：一页就是当前状态。事实写现在是什么样，链接写此刻能转移到哪。下一步只能从这些链接里选。页上没有的关系不能走。
+
+## linope怎么用
+
+调用方不用另记一份「现在允许做什么」。当前页就是这份名单。走完一步，服务返回下一页，新的链接跟着新状态一起换掉。状态因此不会和菜单脱节：菜单过期了，转移就被拒绝。
+
+文件页有三种状态，转移写在 `representation_json.rs`，由 `http_server.rs` 执行：
+
+| 现在 | 页上的转移 | 走完之后 |
+|---|---|---|
+| `resident` | `pin`、`swap`，以及读 `content` | `pin` 到 `pinned`，`swap` 到 `swapped` |
+| `pinned` | 只留 `self` 和 `content` | 还能读正文，不能再钉住或换出 |
+| `swapped` | 只留 `self` 和 `admit` | `admit` 回到 `resident` |
+
+换出之后页上没有 `content`。再去读正文会得到 `409`，正文是 `relation not offered`。钉住之后页上没有 `swap`，再换出同样被拒绝。成功的 POST 把新状态写回账本，响应就是新的一页。
+
+进程页在 `process_page.rs`。`activity` 是当前状态，链接是此刻允许的下一步：
+
+| 状态 | 多出来的链接 |
+|---|---|
+| `sleeping` | `stop`，句柄里带上这次启动的标记，启动标记变了旧的停就不能用 |
+| `with` | `with`，指向正在一起工作的那个进程 |
+| 有共享记忆的活进程 | `share`，指向还持有同一份记忆的进程 |
+| 记录上有记忆范围 | `memory`，指向那份记忆 |
+
+`closed` 不再提供 `stop`。`show` 打出的就是这一页：事实、句柄，加上这些链接。链接说明下一步的 RPC 方法和参数，不写裸命令。
+
+## 模型按需补读
+
+进程消息从授权记忆读取。`message/0` 查本进程页表，`chat/message/0` 查有权访问的共享资源。显式历史归档查询使用 `context.read` 和记录 ID 或版本。
+
+[记忆页](memory_page.rs) 为省略的历史和较长的工具结果提供只读链接。模型用链接中的 `pid`、`selector` 和 `version` 发出 `process_show` 调用。内核通过现有命令解析器执行 `process show 6 message/3-5` 读取编号 3 至 5 的消息，或执行 `process show 6 result/<引用> --version 1 --start 500 --end 500` 读取结果正文第 500 行。行号从 1 开始，包含两端。内核复核实例、权限和版本，按原 `tool_call_id` 返回片段或错误。本次可见的工具输出完整返回。历史链接最多预览 10,000 个估算 Token（40,000 个字符）。历史工具链接总预算为上下文上限除以 4，按字节累计，范围为 160 至 256 KiB。从最新的链接开始收录，遇到第一条放不下的链接就停止。每次补读最多返回 50,000 个估算 Token（200,000 个字符）。使用返回的 `next_offset` 作为下次的 `offset`。
+
+工具原文归发起调用的对话进程所有。当前每个进程的工具结果预算为 16 MiB。线程正在读取的结果与未提交结果受保护。回收、撤权或进程退出后，补读失败，内核不会重新打开文件、查询归档或请求网页。
+
+## 每个脚本
+
+`link.rs`
+
+一条链接：关系名、指向的资源、句柄。没有句柄的链接不能走。
+
+`representation.rs`
+
+一页文档。`facts` 是事实，`links` 是链接。链接只点名别的资源，不把那些资源的正文夹进来。
+
+`handle.rs`
+
+把若干部分收成一个十六进制句柄。pid 或地址本身不是跟随的权利。序号这类部分变了，句柄就变。
+
+`uri.rs`
+
+把句柄写成只在本机用的 URI：资源是 `/resources/<句柄>`，正文和动作各有自己的路径。基址必须是 `http` 或 `https`。解析时只认回环主机 `127.0.0.1`、`localhost`、`::1`。URI 里看不到文件系统路径。
+
+`representation_json.rs`
+
+把一页收成 JSON。`self` 和 `content` 是 GET，`pin`、`swap`、`admit` 是 POST。文件页按状态只给这些关系：
+
+| 状态 | 关系 |
+|---|---|
+| `resident` | `self`、`content`、`pin`、`swap` |
+| `pinned` | `self`、`content` |
+| `swapped` | `self`、`admit` |
+
+`file_link.rs`
+
+磁盘上的一个文件收成一页，只有一条 `self`。句柄为空就不能跟随。
+
+`memory_page.rs`
+
+把记忆行收成一页。这一页只有这次点名的行，更早的行不在页上。这一页不授权进入那些地址。指针空间仍在 [`kernel/scheduler`](../scheduler/README.cn.md)。
+
+`process_page.rs`
+
+`show` 打印的进程页。事实是这个进程现在在做什么。链接只列此刻允许的下一步。
+
+`http_server.rs`
+
+本机 HTTP。`serve_resources` 只听 `127.0.0.1`、`localhost`、`::1`。空的存储路径用 `file:.linope/resources.json`。`memory:` 存储不能单独起这个服务。同一份存储已经有服务在跑，就拒绝。页上没有的关系返回 `409`，正文是 `relation not offered`。
+
+`mod.rs`
+
+标明这个包是本地的 HATEOAS 表示。
+
+## 已知限制与暂缓事项
+
+- **HTTP 默认只听回环** — 文件账本仍走原来的 pin、swap、admit。上下文记录要带会话凭据，Git 版本不能代替授权。`node_base` 只预留节点基址，没有私网绑定、自动发现或集群调度。

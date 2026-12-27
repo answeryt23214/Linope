@@ -1,0 +1,35 @@
+{
+  "instance_id": 93,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 83",
+    "[FINAL SCORE]: 76",
+    "[FINAL SCORE]: 83"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "三组顺序、样本数、归一化范围和峰值区间一致，分箱宽度及纵轴尺度不同。",
+  "figures": [
+    {
+      "expected": "pred_results/H_distribution_conscientiousness.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q093\\pred_results\\H_distribution_conscientiousness.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\H_distribution_conscientiousness_gold.png",
+      "samples": [
+        83,
+        76,
+        83
+      ],
+      "score": 80.66666666666667,
+      "pred_sha256": "d420776890bc575e41ce9d56479029ac252b08100e75ae487cfea5bad974985d",
+      "ref_sha256": "17bace7ad008579bf94f4b058911818f0ada68bb2f947862e8188289c577e1aa"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    83,
+    76,
+    83
+  ],
+  "score": 80.66666666666667
+}

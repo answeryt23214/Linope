@@ -1,0 +1,35 @@
+{
+  "id": "rec_41be7b2f5c46da75",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "rec_one_more",
+    "params": null,
+    "result": {
+      "body_ref": "728621a24f0fce61e538e3a94ff0b1fdb8c3b7bf6010a31ec94e690afd502d59"
+    },
+    "kernel_epoch": "c0dffdd85a39c0e38a5f718c1bdf2047",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "rec_one_more",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "rec_one_more",
+      "revision": "c7fd7f94c374464159db580b66a696ed57e2a734",
+      "policy": "allow"
+    },
+    "revision": "c7fd7f94c374464159db580b66a696ed57e2a734",
+    "body_ref": "728621a24f0fce61e538e3a94ff0b1fdb8c3b7bf6010a31ec94e690afd502d59"
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "rec_one_more",
+    "revision": "c7fd7f94c374464159db580b66a696ed57e2a734",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "c7fd7f94c374464159db580b66a696ed57e2a734",
+  "relative": "batch_53df88f27c7ac69c/00000001/rec_41be7b2f5c46da75.json"
+}

@@ -1,0 +1,10 @@
+{
+  "dt": 0.0525,
+  "observer_x": 0.0,
+  "observer_y": 0.0,
+  "state_layout": "xy_vxvy",
+  "T_steps": 208,
+  "process_pos_std": 0.05,
+  "process_vel_std": 0.323,
+  "bearing_std": 0.0421
+}

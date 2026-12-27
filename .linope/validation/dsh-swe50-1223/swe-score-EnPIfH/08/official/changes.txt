@@ -1,0 +1,2 @@
+ lib/ansible/modules/pip.py | 55 +++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 40 insertions(+), 15 deletions(-)

@@ -1,0 +1,52 @@
+Matplotlib created a temporary cache directory at C:\Users\86182\AppData\Local\Temp\matplotlib-bv4rc09z because there was an issue with resolving the home directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[data]   benchmark\datasets\mat_diffusion\diffusion_data_nofeatures_new.xlsx
+[data]   rows=403  target=E_regression  unique compositions=403
+[feats]  generated 90 composition descriptors from 403 compositions
+[feats]  dropped 3 constant descriptors: n_f_electrons_min, stoich_fraction_range, stoich_fraction_std
+[feats]  modelling matrix: 403 x 87
+[model]  5-fold CV with all 87 features: R2=0.3680  MAE=0.2380
+[shap]   TreeExplainer on RandomForest, train R2=0.8252, expected_value=0.0940
+[select] kept top 20 of 87 descriptors (SHAP rank <= 24); 4 collinear candidates skipped
+[model]  5-fold CV with top 20 SHAP features: R2=0.3754  MAE=0.2344
+[shap]   selected features retain 61.3% of the total mean|SHAP| importance
+
+[top-20 features selected by SHAP]
+ rank  shap_rank                     feature  shap_importance  shap_importance_normalized
+    1          1           melting_point_max           0.0681                      0.1241
+    2          2           melting_point_avg           0.0481                      0.0876
+    3          3           atomic_number_min           0.0473                      0.0860
+    4          5           melting_point_min           0.0302                      0.0550
+    5          6         atomic_radius_range           0.0198                      0.0361
+    6          8                 density_max           0.0185                      0.0336
+    7          9           melting_point_std           0.0169                      0.0307
+    8         11           boiling_point_max           0.0087                      0.0159
+    9         12           atomic_radius_min           0.0087                      0.0158
+   10         13           n_d_electrons_avg           0.0086                      0.0157
+   11         14                  period_min           0.0086                      0.0157
+   12         15         covalent_radius_max           0.0075                      0.0136
+   13         16    thermal_conductivity_max           0.0071                      0.0129
+   14         17       electron_affinity_avg           0.0066                      0.0121
+   15         18                 density_min           0.0064                      0.0116
+   16         19                 density_std           0.0055                      0.0101
+   17         20           boiling_point_avg           0.0054                      0.0098
+   18         21             atomic_mass_avg           0.0053                      0.0096
+   19         23 first_ionization_energy_max           0.0048                      0.0088
+   20         24           n_d_electrons_std           0.0046                      0.0084
+
+[collinear candidates skipped]
+ shap_rank             feature     correlated_with  correlation
+         4     atomic_mass_min   atomic_number_min       0.9981
+         7   atomic_radius_std atomic_radius_range       1.0000
+        10 melting_point_range   melting_point_std       1.0000
+        22       density_range         density_std       1.0000
+
+[saved]
+  - pred_results\mat_diffusion_features.csv
+  - pred_results\mat_diffusion_features_values.csv
+  - pred_results\mat_diffusion_shap_ranking_all.csv
+  - pred_results\mat_diffusion_feature_select_metrics.json
+{
+  "instance_id": 2,
+  "success": 0,
+  "detail": "N/A"
+}

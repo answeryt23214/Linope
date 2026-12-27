@@ -1,0 +1,6 @@
+Saved predictions with shape (17, 200, 200) to C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q071\.linope\eval-sae53co7\pred_results\linear_sub01tosub03_pred.npy
+{
+  "instance_id": 71,
+  "success": 1,
+  "detail": "0.6154051332091939"
+}

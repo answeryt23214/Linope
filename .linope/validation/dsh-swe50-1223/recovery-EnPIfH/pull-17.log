@@ -1,0 +1,54 @@
+instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1: Pulling from scaleapi/swe-bench_pro-v2
+23a3d1c53811: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+9989a3f59ba8: Pulling fs layer
+d74dd89453a0: Pulling fs layer
+51dcf31ead73: Pulling fs layer
+758fe077e1fe: Pulling fs layer
+f3982fb5be41: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+7cdce1de7560: Pulling fs layer
+4f4fb700ef54: Already exists
+559a8eabb450: Download complete
+51dcf31ead73: Download complete
+f3982fb5be41: Download complete
+23a3d1c53811: Download complete
+23a3d1c53811: Pull complete
+7cdce1de7560: Download complete
+7cdce1de7560: Pull complete
+9989a3f59ba8: Download complete
+9989a3f59ba8: Pull complete
+51dcf31ead73: Pull complete
+f3982fb5be41: Pull complete
+758fe077e1fe: Download complete
+short read: expected 1116059255 bytes but got 888278656: unexpected EOF
+instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1: Pulling from scaleapi/swe-bench_pro-v2
+758fe077e1fe: Pulling fs layer
+9989a3f59ba8: Pulling fs layer
+f3982fb5be41: Pulling fs layer
+51dcf31ead73: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+23a3d1c53811: Pulling fs layer
+7cdce1de7560: Pulling fs layer
+d74dd89453a0: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+559a8eabb450: Download complete
+23a3d1c53811: Download complete
+23a3d1c53811: Pull complete
+f3982fb5be41: Download complete
+7cdce1de7560: Download complete
+51dcf31ead73: Download complete
+7cdce1de7560: Pull complete
+9989a3f59ba8: Download complete
+9989a3f59ba8: Pull complete
+51dcf31ead73: Pull complete
+f3982fb5be41: Pull complete
+758fe077e1fe: Download complete
+d74dd89453a0: Download complete
+d74dd89453a0: Pull complete
+4f4fb700ef54: Pull complete
+758fe077e1fe: Pull complete
+Digest: sha256:1ce633a2fdcfdf5e73d2edef59ce2c45d1cc9671e4bbfd7bd041187e5851974f
+Status: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1
+ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1

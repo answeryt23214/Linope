@@ -1,0 +1,2 @@
+ lib/ansible/plugins/connection/ssh.py | 112 ++++++++++++++++++++--------------
+ 1 file changed, 67 insertions(+), 45 deletions(-)

@@ -1,0 +1,272 @@
+Running selected tests: test/useTopic-test.ts test/components/views/typography/Caption-test.ts test/voice-broadcast/utils/determineVoiceBroadcastLiveness-test.ts test/utils/location/parseGeoUri-test.ts test/components/views/settings/devices/DeviceDetails-test.ts test/voice-broadcast/models/VoiceBroadcastPlayback-test.ts test/stores/room-list/algorithms/Algorithm-test.ts test/utils/beacon/bounds-test.ts test/components/views/context_menus/EmbeddedPage-test.ts test/components/structures/auth/ForgotPassword-test.ts test/toasts/IncomingCallToast-test.ts test/components/views/dialogs/ChangelogDialog-test.ts test/theme-test.ts test/components/views/settings/tabs/user/SessionManagerTab-test.ts
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+(node:2571) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS test/components/views/settings/tabs/user/SessionManagerTab-test.tsx (20.33 s)
+  <SessionManagerTab />
+    ✓ renders spinner while devices load (96 ms)
+    ✓ removes spinner when device fetch fails (27 ms)
+    ✓ removes spinner when device fetch fails (8 ms)
+    ✓ does not fail when checking device verification fails (36 ms)
+    ✓ sets device verification status correctly (42 ms)
+    ✓ extends device with client information when available (40 ms)
+    ✓ renders devices without available client information without error (36 ms)
+    ✓ does not render other sessions section when user has only one device (16 ms)
+    ✓ renders other sessions section when user has more than one device (36 ms)
+    ✓ goes to filtered list from security recommendations (40 ms)
+    ✓ lets you change the pusher state (39 ms)
+    ✓ lets you change the local notification settings state (34 ms)
+    ✓ updates the UI when another session changes the local notifications (22 ms)
+    current session section
+      ✓ disables current session context menu while devices are loading (29 ms)
+      ✓ disables current session context menu when there is no current device (16 ms)
+      ✓ renders current session section with an unverified session (28 ms)
+      ✓ opens encryption setup dialog when verifiying current session (30 ms)
+      ✓ renders current session section with a verified session (25 ms)
+    device detail expansion
+      ✓ renders no devices expanded by default (29 ms)
+      ✓ toggles device expansion on click (53 ms)
+    Device verification
+      ✓ does not render device verification cta when current session is not verified (37 ms)
+      ✓ renders device verification cta on other sessions when current session is verified (33 ms)
+      ✓ does not allow device verification on session that do not support encryption (30 ms)
+      ✓ refreshes devices after verifying other device (49 ms)
+    Sign out
+      ✓ Signs out of current device (15 ms)
+      ✓ Signs out of current device from kebab menu (31 ms)
+      ✓ does not render sign out other devices option when only one device (16 ms)
+      ✓ signs out of all other devices from current session context menu (174 ms)
+      other devices
+        ✓ deletes a device when interactive auth is not required (165 ms)
+        ✓ deletes a device when interactive auth is not required (132 ms)
+        ✓ deletes a device when interactive auth is required (371 ms)
+        ✓ clears loading state when device deletion is cancelled during interactive auth (288 ms)
+        ✓ deletes multiple devices (173 ms)
+    Rename sessions
+      ✓ renames current session (49 ms)
+      ✓ renames other session (51 ms)
+      ✓ does not rename session or refresh devices is session name is unchanged (29 ms)
+      ✓ saves an empty session display name successfully (59 ms)
+      ✓ displays an error when session display name fails to save (35 ms)
+    Multiple selection
+      ✓ toggles session selection (36 ms)
+      ✓ cancel button clears selection (40 ms)
+      ✓ changing the filter clears selection (35 ms)
+      toggling select all
+        ✓ selects all sessions when there is not existing selection (29 ms)
+        ✓ selects all sessions when some sessions are already selected (31 ms)
+        ✓ deselects all sessions when all sessions are selected (32 ms)
+        ✓ selects only sessions that are part of the active filter (150 ms)
+    QR code login
+      ✓ does not render qr code login section when disabled (16 ms)
+      ✓ renders qr code login section when enabled (21 ms)
+      ✓ enters qr code login section when show QR code button clicked (22 ms)
+
+(node:2571) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 update listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:2571) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 update listeners added to [EventEmitter]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+PASS test/voice-broadcast/models/VoiceBroadcastPlayback-test.ts
+  VoiceBroadcastPlayback
+    when there is a resumed broadcast without chunks yet
+      and calling start
+        ✓ should have liveness live (3 ms)
+        ✓ should be in buffering state (2 ms)
+        ✓ should have duration 0 (1 ms)
+        ✓ should be at time 0 (2 ms)
+        and calling stop
+          ✓ should set the state to 2 (1 ms)
+          and calling pause
+            ✓ should set the state to 2 (2 ms)
+        and calling pause
+          ✓ should set the state to 0 (3 ms)
+        and receiving the first chunk
+          ✓ should set the state to 1 (3 ms)
+          ✓ should have liveness live (6 ms)
+          ✓ should update the duration (2 ms)
+          ✓ should play the first chunk (1 ms)
+    when there is a resumed voice broadcast with some chunks
+      ✓ durationSeconds should have the length of the known chunks (2 ms)
+      and an event with the same transaction Id occurs
+        ✓ durationSeconds should not change (3 ms)
+      and calling start
+        ✓ should play the last chunk (1 ms)
+        and the playback of the last chunk ended
+          ✓ should set the state to 3 (2 ms)
+          and the next chunk arrived
+            ✓ should set the state to 1 (1 ms)
+            ✓ should play the next chunk (2 ms)
+        and the info event is deleted
+          ✓ should stop and destroy the playback (3 ms)
+    when there is a stopped voice broadcast
+      ✓ should expose the info event (2 ms)
+      ✓ should set the state to 2 (2 ms)
+      and calling start
+        ✓ should set the state to 1 (2 ms)
+        ✓ should play the chunks beginning with the first one (2 ms)
+        and the chunk playback progresses
+          ✓ should update the time (3 ms)
+        and skipping to the middle of the second chunk
+          ✓ should play the second chunk (2 ms)
+          ✓ should update the time (3 ms)
+          and skipping to the start
+            ✓ should play the second chunk (2 ms)
+            ✓ should update the time (6 ms)
+        and the first chunk ends
+          ✓ should play until the end (2 ms)
+        and calling pause
+          ✓ should set the state to 0 (2 ms)
+          ✓ should emit a 0 state changed event (2 ms)
+        and calling stop
+          ✓ should set the state to 2 (3 ms)
+          and skipping to somewhere in the middle of the first chunk
+            ✓ should not start the playback (2 ms)
+        and calling destroy
+          ✓ should call removeAllListeners (2 ms)
+          ✓ should call destroy on the playbacks (2 ms)
+      and calling toggle for the first time
+        ✓ should set the state to 1 (2 ms)
+        and calling toggle a second time
+          ✓ should set the state to 0 (3 ms)
+          and calling toggle a third time
+            ✓ should set the state to 1 (2 ms)
+      and calling stop
+        ✓ should set the state to 2 (2 ms)
+        and calling toggle
+          ✓ should set the state to 1 (2 ms)
+          ✓ should emit a 1 state changed event (2 ms)
+
+PASS test/components/structures/auth/ForgotPassword-test.tsx
+  <ForgotPassword>
+    when starting a password reset flow
+      ✓ should show the email input and mention the homeserver (21 ms)
+      and updating the server config
+        ✓ should show the new homeserver server name (12 ms)
+      when clicking »Sign in instead«
+        ✓ should call onLoginClick() (58 ms)
+      when entering a non-email value
+        ✓ should show a message about the wrong format (76 ms)
+      when submitting an unknown email
+        ✓ should show an email not found message (101 ms)
+      when a connection error occurs
+        ✓ should show an info about that (85 ms)
+      when the server liveness check fails
+        ✓ should show the server error (96 ms)
+      when submitting an known email
+        ✓ should send the mail and show the check email view (78 ms)
+        when clicking re-enter email
+          ✓ go back to the email input (103 ms)
+        when clicking resend email
+          ✓ should should resend the mail and show the tooltip (94 ms)
+        when clicking next
+          ✓ should show the password input view (94 ms)
+          when entering different passwords
+            ✓ should show an info about that (327 ms)
+          when entering a new password
+            and submitting it running into rate limiting
+              ✓ should show the rate limit error message (188 ms)
+            and submitting it
+              ✓ should send the new password and show the click validation link dialog (193 ms)
+              and dismissing the dialog by clicking the background
+                ✓ should close the dialog and show the password input (197 ms)
+              and dismissing the dialog
+                ✓ should close the dialog and show the password input (198 ms)
+              when clicking re-enter email
+                ✓ should close the dialog and go back to the email input (186 ms)
+              when validating the link from the mail
+                ✓ should display the confirm reset view and now show the dialog (174 ms)
+
+PASS test/toasts/IncomingCallToast-test.tsx
+  IncomingCallEvent
+    ✓ correctly shows all the information (32 ms)
+    ✓ correctly renders toast without a call (12 ms)
+    ✓ joins the call and closes the toast (63 ms)
+    ✓ closes the toast (12 ms)
+    ✓ closes toast when the call lobby is viewed (6 ms)
+
+PASS test/components/views/settings/devices/DeviceDetails-test.tsx
+  <DeviceDetails />
+    ✓ renders device without metadata (19 ms)
+    ✓ renders device with metadata (8 ms)
+    ✓ renders a verified device (4 ms)
+    ✓ disables sign out button while sign out is pending (4 ms)
+    ✓ renders the push notification section when a pusher exists (4 ms)
+    ✓ hides the push notification section when no pusher (12 ms)
+    ✓ disables the checkbox when there is no server support (4 ms)
+    ✓ changes the pusher status when clicked (4 ms)
+    ✓ changes the local notifications settings status when clicked (4 ms)
+
+PASS test/components/views/dialogs/ChangelogDialog-test.tsx
+  <ChangelogDialog />
+    ✓ should fetch github proxy url for each repo with old and new version strings (100 ms)
+
+PASS test/utils/location/parseGeoUri-test.ts
+  parseGeoUri
+    ✓ fails if the supplied URI is empty (1 ms)
+    ✓ rfc5870 6.1 Simple 3-dimensional (1 ms)
+    ✓ rfc5870 6.2 Explicit CRS and accuracy
+    ✓ rfc5870 6.4 Negative longitude and explicit CRS
+    ✓ rfc5870 6.4 Integer lat and lon
+    ✓ rfc5870 6.4 Percent-encoded param value
+    ✓ rfc5870 6.4 Unknown param
+    ✓ rfc5870 6.4 Multiple unknown params (1 ms)
+    ✓ Negative latitude
+    ✓ Zero altitude is not unknown
+
+PASS test/stores/room-list/algorithms/Algorithm-test.ts
+  Algorithm
+    ✓ sticks rooms with calls to the top when they're connected (6 ms)
+
+PASS test/utils/beacon/bounds-test.ts
+  getBeaconBounds()
+    ✓ should return undefined when there are no beacons
+    ✓ should return undefined when no beacons have locations
+    ✓ gets correct bounds for one beacon
+    ✓ gets correct bounds for beacons in the northern hemisphere, west of meridian
+    ✓ gets correct bounds for beacons in the northern hemisphere, both sides of meridian
+    ✓ gets correct bounds for beacons in the southern hemisphere
+    ✓ gets correct bounds for beacons in both hemispheres (1 ms)
+
+PASS test/theme-test.ts
+  theme
+    setTheme
+      ✓ should switch theme on onload call (10 ms)
+      ✓ should reject promise on onerror call (1 ms)
+      ✓ should switch theme if CSS are preloaded (1 ms)
+      ✓ should switch theme if CSS is loaded during pooling (1 ms)
+      ✓ should reject promise if pooling maximum value is reached (1 ms)
+
+PASS test/components/views/context_menus/EmbeddedPage-test.tsx
+  <EmbeddedPage />
+    ✓ should translate _t strings (15 ms)
+    ✓ should show error if unable to load (5 ms)
+    ✓ should render nothing if no url given (2 ms)
+
+PASS test/useTopic-test.tsx
+  useTopic
+    ✓ should display the room topic (7 ms)
+
+PASS test/voice-broadcast/utils/determineVoiceBroadcastLiveness-test.ts
+  determineVoiceBroadcastLiveness
+    ✓ should return the expected value for a { state: 'started', expected: 'live' } broadcast
+    ✓ should return the expected value for a { state: 'resumed', expected: 'live' } broadcast
+    ✓ should return the expected value for a { state: 'paused', expected: 'grey' } broadcast
+    ✓ should return the expected value for a { state: 'stopped', expected: 'not-live' } broadcast
+    ✓ should return »non-live« for an undefined state
+    ✓ should return »non-live« for an unknown state
+
+PASS test/components/views/typography/Caption-test.tsx
+  <Caption />
+    ✓ renders plain text children (3 ms)
+    ✓ renders react children (2 ms)
+
+Test Suites: 14 passed, 14 total
+Tests:       156 passed, 156 total
+Snapshots:   14 passed, 14 total
+Time:        29.109 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

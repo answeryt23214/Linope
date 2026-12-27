@@ -1,0 +1,14 @@
+Training split: MCNC
+    n_train=401 best_params={'knn__metric': 'cosine', 'knn__n_neighbors': 15, 'knn__weights': 'distance'} threshold=0.45 DILI=27/55
+    saved C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q041\.linope\eval-4mlmzcbt\pred_results\MD_MCNC_KNN.csv
+Training split: MCLCNC
+    n_train=661 best_params={'knn__metric': 'euclidean', 'knn__n_neighbors': 15, 'knn__weights': 'distance'} threshold=0.65 DILI=34/55
+    saved C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q041\.linope\eval-4mlmzcbt\pred_results\MD_MCLCNC_KNN.csv
+Training split: all
+    n_train=923 best_params={'knn__metric': 'euclidean', 'knn__n_neighbors': 21, 'knn__weights': 'distance'} threshold=0.45 DILI=37/55
+    saved C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q041\.linope\eval-4mlmzcbt\pred_results\MD_all_KNN.csv
+{
+  "instance_id": 41,
+  "success": 1,
+  "detail": "Mean F1: 0.7435342435342435"
+}

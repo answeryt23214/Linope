@@ -1,0 +1,35 @@
+{
+  "instance_id": 43,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 15",
+    "[FINAL SCORE]: 12",
+    "[FINAL SCORE]: 15"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "给出整段记录的眨眼峰值时间，参考图将眨眼事件对齐后叠加并展示平均波形。",
+  "figures": [
+    {
+      "expected": "pred_results/EOG_analyze_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q043\\pred_results\\EOG_analyze_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\EOG_analyze_gold.png",
+      "samples": [
+        15,
+        12,
+        15
+      ],
+      "score": 14.0,
+      "pred_sha256": "e8bd7cd2eca24a0433db15cb054db7534e8e14bb18612e0781a42a9c98df38ad",
+      "ref_sha256": "fcc43261bcf5226809a24562f414cd3810aba8f22215d4025fe151bad94a933a"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    15,
+    12,
+    15
+  ],
+  "score": 14.0
+}

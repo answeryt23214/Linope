@@ -1,0 +1,37 @@
+{
+  "id": "rec_0eda4932212482c9",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "req_13fad7002298ecd0",
+    "params": null,
+    "error": {
+      "code": -32000,
+      "message": "request failed"
+    },
+    "kernel_epoch": "7a430f851e85bec9df84f1146fb4dfc6",
+    "pid": 3,
+    "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-3",
+    "task_id": "3",
+    "request_id": "req_13fad7002298ecd0",
+    "producer": {
+      "kind": "plugin",
+      "capability": "tools.bash_persistent",
+      "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-3",
+      "pid": 3,
+      "request_id": "req_13fad7002298ecd0",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "tools.bash_persistent",
+    "instance_id": "7a430f851e85bec9df84f1146fb4dfc6-3",
+    "pid": 3,
+    "request_id": "req_13fad7002298ecd0",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_97de6098b980cd10/00000005/rec_0eda4932212482c9.json"
+}

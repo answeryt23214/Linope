@@ -1,0 +1,35 @@
+{
+  "instance_id": 64,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 95",
+    "[FINAL SCORE]: 90",
+    "[FINAL SCORE]: 93"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "两个年份的高低顺序、端点和上升趋势吻合，颜色互换，散点改为折线。",
+  "figures": [
+    {
+      "expected": "pred_results/plotting_flowline_mb_elevation_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q064\\pred_results\\plotting_flowline_mb_elevation_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\oggm_plotting_flowline_mb_elevation_gold.png",
+      "samples": [
+        95,
+        90,
+        93
+      ],
+      "score": 92.66666666666667,
+      "pred_sha256": "c786d9579a9a0b47ebda9d987a6157d28becdbdec2187d30f2bae480ce7e6504",
+      "ref_sha256": "2bf80224b786159845f13b6a7220966ce7869c33096f16a3d273956896808f8d"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    95,
+    90,
+    93
+  ],
+  "score": 92.66666666666667
+}

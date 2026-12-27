@@ -1,41 +1,10 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
 # load_balancing
 
 English | [中文](README.cn.md)
 
-A request names a resource kind and an identity. It does not name a pid. This directory reads the ledger for who still holds that resource and who can still take new work, then picks one. It does not take a lease. The call that sends the request is `route` in [`kernel/scheduler`](../scheduler/README.md). That function uses the choice and the new process from here. A process leader or thread is a task in [`kernel/thread`](../thread/README.md).
+Users and models discover authorized instances with `process list` and request new ones with `process start <capability>`. Tool calls require an explicit ready PID. The kernel checks the caller's grant for that instance and the tool's own resource grants.
 
-## Each script
-
-`hints.rs`
-
-Lists the processes that still hold this resource, read from the ledger. The code calls one such row a `Seat`. It is that process's load right now: how many items are waiting, how many are already claimed, whether the context window is full, how long the last round trip took, and whether this resource may be shared. There is no second busy table. `one_resource` requires these processes to hold the same resource. Separate copies cannot be treated as one pool of work.
-
-`pick.rs`
-
-Picks one process that can still take new work. Two or fewer candidates keep the one with less work on hand. More than two draws two at random and keeps the one with less work on hand. The order is claimed items, waiting items, latest round-trip time, then process id.
-
-`process_scale.rs`
-
-Opens another peer process, or asks an idle peer to stop. `open_peer` calls the reconciler to open one, and refuses once the process count is at the ceiling. `close_idle` asks idle processes to stop and leaves at least the floor count. A process that still has work stays. A process that belongs to a service stays. `reconciler_opener` wraps one `reconciler.start` as the function that opens another process.
-
-`inflight.rs`
-
-How many model replies may be waited on at once. `sample` records one round trip and keeps the next allowance between the minimum and the maximum. A longer round trip tightens it. A shorter one lets it rise.
-
-`relieve.rs`
-
-When [`kernel/calculate`](../calculate/README.md) reports pressure, opens one more thread for that process. Several reasons at once still add only one thread. A missing record stays at 1.
-
-`route.rs`
-
-Re-exports `kernel.scheduler.route`. The choice is not written in this file.
-
-`mod.rs`
-
-Exports `route` only.
-
-## Known Limitations and Deferred Work
-
-- **`relieve` has no helper cap of its own** — each time pressure holds, it adds one. The worker ceiling is enforced by `workers.raise_on_process` and `scheduler.route`.
+- [hints.rs](hints.rs) reads the LP scheduling declaration. Processes run serially by default. Setting `thread_safe: true` without `capacity` permits concurrent requests in one process. Explicit limits, context budgets and resource conflicts still apply.
+- [routing.rs](../runtime/invocation/routing.rs) queues each call on its selected instance and checks authorization again before delivery. Losing the instance or authorization fails the request.
+- [relieve.rs](relieve.rs) can add a Task to a process's thread table under pressure.
+- [inflight.rs](inflight.rs) estimates an in-flight limit from round-trip times. The [model scheduler](../scheduler/model_core) assigns ready inference requests to available cores.

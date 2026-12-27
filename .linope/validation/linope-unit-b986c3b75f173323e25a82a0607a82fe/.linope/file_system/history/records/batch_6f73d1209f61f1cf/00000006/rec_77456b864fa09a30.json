@@ -1,0 +1,34 @@
+{
+  "id": "rec_77456b864fa09a30",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "auto",
+    "method": "model.run",
+    "params": {
+      "body_ref": "43a12e9abba580f25db9dda8257e8e97f2ef41264a482165d0c8d617b761bc9d"
+    },
+    "kernel_epoch": "492ef4760514234dac3890848ac13b1e",
+    "request_id": "auto",
+    "producer": {
+      "kind": "model",
+      "capability": "492ef4760514234dac3890848ac13b1e-5",
+      "instance_id": "492ef4760514234dac3890848ac13b1e-1",
+      "pid": 1,
+      "request_id": "auto",
+      "policy": "allow"
+    },
+    "body_ref": "43a12e9abba580f25db9dda8257e8e97f2ef41264a482165d0c8d617b761bc9d"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "492ef4760514234dac3890848ac13b1e-5",
+    "instance_id": "492ef4760514234dac3890848ac13b1e-1",
+    "pid": 1,
+    "request_id": "auto",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_6f73d1209f61f1cf/00000006/rec_77456b864fa09a30.json"
+}

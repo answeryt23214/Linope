@@ -1,0 +1,32 @@
+{
+  "id": "rec_f11ee2bab359da66",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "expired",
+    "method": "model.run",
+    "params": "same",
+    "kernel_epoch": "c9c6e723cb3c208733d73b2850facf96",
+    "request_id": "expired",
+    "producer": {
+      "kind": "model",
+      "capability": "c9c6e723cb3c208733d73b2850facf96-1",
+      "instance_id": "kernel",
+      "request_id": "expired",
+      "revision": "a862798df529c186434edc09d936984470fc2997",
+      "policy": "allow"
+    },
+    "revision": "a862798df529c186434edc09d936984470fc2997"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "c9c6e723cb3c208733d73b2850facf96-1",
+    "instance_id": "kernel",
+    "request_id": "expired",
+    "revision": "a862798df529c186434edc09d936984470fc2997",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "a862798df529c186434edc09d936984470fc2997",
+  "relative": "kernel/expired/rec_f11ee2bab359da66.json"
+}

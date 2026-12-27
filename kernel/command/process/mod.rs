@@ -1,7 +1,7 @@
-pub mod clerk;
+pub mod ask;
+pub mod list;
 pub mod listen;
-// Keep the approved Python directory/file names in place.
-#[allow(clippy::module_inception)]
-pub mod process;
+pub mod ping;
+pub mod show;
 pub mod start;
-pub mod talk;
+pub mod stop;

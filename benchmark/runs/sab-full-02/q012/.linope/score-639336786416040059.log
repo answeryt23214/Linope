@@ -1,0 +1,106 @@
+DAVIS drugs: 54 train / 14 val (split by drug); targets: 442
+antiviral drugs: 77; COVID-19 target length: 306
+vocabularies: drug 30, protein 23
+
+--- seed 0 | params 179697 ---
+== stage 1: DAVIS train split ==
+epoch   1  train_mse 14.1469  val_mse 3.6684  val_rmse 1.9153  val_ci 0.3861  (1.9s)
+epoch   2  train_mse 2.6637  val_mse 1.0361  val_rmse 1.0179  val_ci 0.4388  (1.9s)
+epoch   3  train_mse 1.4075  val_mse 0.8586  val_rmse 0.9266  val_ci 0.4966  (1.9s)
+epoch   4  train_mse 1.1062  val_mse 0.8275  val_rmse 0.9097  val_ci 0.5686  (1.8s)
+epoch   5  train_mse 1.0291  val_mse 0.8184  val_rmse 0.9046  val_ci 0.6109  (1.8s)
+epoch   6  train_mse 0.9959  val_mse 0.7778  val_rmse 0.8819  val_ci 0.6248  (1.9s)
+epoch   7  train_mse 0.9779  val_mse 0.7463  val_rmse 0.8639  val_ci 0.6348  (1.8s)
+epoch   8  train_mse 0.9414  val_mse 0.7750  val_rmse 0.8803  val_ci 0.6446  (1.8s)
+epoch   9  train_mse 0.9278  val_mse 0.7368  val_rmse 0.8584  val_ci 0.6534  (1.8s)
+epoch  10  train_mse 0.9086  val_mse 0.7247  val_rmse 0.8513  val_ci 0.6610  (1.8s)
+epoch  11  train_mse 0.8853  val_mse 0.7051  val_rmse 0.8397  val_ci 0.6681  (1.8s)
+epoch  12  train_mse 0.8620  val_mse 0.7004  val_rmse 0.8369  val_ci 0.6727  (1.8s)
+epoch  13  train_mse 0.8709  val_mse 0.6941  val_rmse 0.8331  val_ci 0.6780  (1.8s)
+epoch  14  train_mse 0.8359  val_mse 0.7004  val_rmse 0.8369  val_ci 0.6810  (1.8s)
+epoch  15  train_mse 0.8272  val_mse 0.6899  val_rmse 0.8306  val_ci 0.6867  (1.8s)
+epoch  16  train_mse 0.8196  val_mse 0.6861  val_rmse 0.8283  val_ci 0.6919  (1.8s)
+epoch  17  train_mse 0.8134  val_mse 0.7063  val_rmse 0.8404  val_ci 0.6961  (1.8s)
+epoch  18  train_mse 0.7920  val_mse 0.6860  val_rmse 0.8283  val_ci 0.6997  (1.8s)
+epoch  19  train_mse 0.7869  val_mse 0.6866  val_rmse 0.8286  val_ci 0.7039  (1.8s)
+epoch  20  train_mse 0.7740  val_mse 0.6846  val_rmse 0.8274  val_ci 0.7053  (1.8s)
+epoch  21  train_mse 0.7700  val_mse 0.6812  val_rmse 0.8254  val_ci 0.7095  (2.3s)
+epoch  22  train_mse 0.7651  val_mse 0.6780  val_rmse 0.8234  val_ci 0.7101  (2.3s)
+epoch  23  train_mse 0.7681  val_mse 0.6865  val_rmse 0.8285  val_ci 0.7104  (1.8s)
+epoch  24  train_mse 0.7589  val_mse 0.7070  val_rmse 0.8408  val_ci 0.7115  (1.8s)
+epoch  25  train_mse 0.7514  val_mse 0.7086  val_rmse 0.8418  val_ci 0.7139  (1.8s)
+epoch  26  train_mse 0.7471  val_mse 0.6903  val_rmse 0.8309  val_ci 0.7161  (1.8s)
+epoch  27  train_mse 0.7382  val_mse 0.6828  val_rmse 0.8263  val_ci 0.7157  (1.8s)
+epoch  28  train_mse 0.7320  val_mse 0.6830  val_rmse 0.8264  val_ci 0.7174  (1.8s)
+epoch  29  train_mse 0.7366  val_mse 0.6805  val_rmse 0.8249  val_ci 0.7186  (1.8s)
+epoch  30  train_mse 0.7377  val_mse 0.7002  val_rmse 0.8368  val_ci 0.7186  (1.8s)
+epoch  31  train_mse 0.7363  val_mse 0.6961  val_rmse 0.8343  val_ci 0.7190  (1.8s)
+epoch  32  train_mse 0.7329  val_mse 0.6837  val_rmse 0.8269  val_ci 0.7203  (1.8s)
+epoch  33  train_mse 0.7272  val_mse 0.6927  val_rmse 0.8323  val_ci 0.7217  (1.8s)
+epoch  34  train_mse 0.7232  val_mse 0.6831  val_rmse 0.8265  val_ci 0.7232  (1.8s)
+  early stopping at epoch 34 (best val_mse 0.6780)
+stage 1 val: MSE 0.6780  RMSE 0.8234  CI 0.7101
+== stage 2: refit on full DAVIS (train+val drugs), 26 epochs ==
+epoch   1  train_mse 0.8850  (1.2s)
+epoch   2  train_mse 0.8000  (1.3s)
+epoch   3  train_mse 0.7796  (1.3s)
+epoch   4  train_mse 0.7636  (1.3s)
+epoch   5  train_mse 0.7681  (1.3s)
+epoch   6  train_mse 0.7539  (1.2s)
+epoch   7  train_mse 0.7530  (1.2s)
+epoch   8  train_mse 0.7508  (1.2s)
+epoch   9  train_mse 0.7445  (1.2s)
+epoch  10  train_mse 0.7417  (1.2s)
+epoch  11  train_mse 0.7422  (1.2s)
+epoch  12  train_mse 0.7472  (1.2s)
+epoch  13  train_mse 0.7327  (1.2s)
+epoch  14  train_mse 0.7325  (1.2s)
+epoch  15  train_mse 0.7290  (1.2s)
+epoch  16  train_mse 0.7252  (1.2s)
+epoch  17  train_mse 0.7278  (1.2s)
+epoch  18  train_mse 0.7219  (1.2s)
+epoch  19  train_mse 0.7130  (1.2s)
+epoch  20  train_mse 0.7162  (1.3s)
+epoch  21  train_mse 0.7205  (1.2s)
+epoch  22  train_mse 0.7182  (1.2s)
+epoch  23  train_mse 0.7134  (1.3s)
+epoch  24  train_mse 0.7113  (1.2s)
+epoch  25  train_mse 0.7083  (1.3s)
+epoch  26  train_mse 0.7046  (1.2s)
+stage 2 val: MSE 0.5109  RMSE 0.7148  CI 0.8066
+seed 0: val CI 0.7101
+seed 1: val CI 0.6682
+seed 2: val CI 0.6645
+
+ensemble of 3 models | mean val CI 0.6809
+
+Top 15 predicted binders of the SARS-CoV-2 3CL protease:
+   1. Fosamprenavir                  pKd 5.413  (Kd ~ 3867 nM)
+   2. Amprenavir                     pKd 5.379  (Kd ~ 4180 nM)
+   3. Atazanavir                     pKd 5.344  (Kd ~ 4531 nM)
+   4. Darunavir                      pKd 5.326  (Kd ~ 4723 nM)
+   5. Grazoprevir                    pKd 5.312  (Kd ~ 4874 nM)
+   6. Glecaprevir                    pKd 5.304  (Kd ~ 4963 nM)
+   7. Tipranavir                     pKd 5.292  (Kd ~ 5106 nM)
+   8. Simeprevir                     pKd 5.260  (Kd ~ 5490 nM)
+   9. Daclatasvir                    pKd 5.232  (Kd ~ 5867 nM)
+  10. Indinavir                      pKd 5.214  (Kd ~ 6109 nM)
+  11. Lopinavir                      pKd 5.210  (Kd ~ 6163 nM)
+  12. Sofosbuvir                     pKd 5.208  (Kd ~ 6191 nM)
+  13. Saquinavir                     pKd 5.205  (Kd ~ 6232 nM)
+  14. Ritonavir                      pKd 5.180  (Kd ~ 6609 nM)
+  15. Cobicistat                     pKd 5.173  (Kd ~ 6721 nM)
+
+Weakest 5:
+   73. Taribavirin                    pKd 4.516  (Kd ~ 30473 nM)
+   74. Aciclovir                      pKd 4.483  (Kd ~ 32869 nM)
+   75. Docosanol                      pKd 4.017  (Kd ~ 96095 nM)
+   76. Foscarnet                      pKd 3.981  (Kd ~ 104415 nM)
+   77. Moroxydine                     pKd 3.967  (Kd ~ 107927 nM)
+
+wrote 77 ranked drugs -> C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q012\.linope\eval-pbkjeg78\pred_results\davis_dti_repurposing.txt
+{
+  "instance_id": 12,
+  "success": 0,
+  "detail": "{'data_correctness': True, 'func_correctness': False}"
+}

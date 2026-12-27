@@ -1,0 +1,35 @@
+{
+  "instance_id": 86,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 73",
+    "[FINAL SCORE]: 66",
+    "[FINAL SCORE]: 73"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "西非外海主峰、欧洲附近次高值和整体梯度可辨。地图覆盖范围、海岸线精度及色标下限不同。",
+  "figures": [
+    {
+      "expected": "pred_results/TEC_vis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q086\\pred_results\\TEC_vis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\TEC_vis_gold.png",
+      "samples": [
+        73,
+        66,
+        73
+      ],
+      "score": 70.66666666666667,
+      "pred_sha256": "de0f481419dc46eaee02085df6c58dad8cd881a2dfb2083f87f2aa1612a389aa",
+      "ref_sha256": "f4d928eb28ce4f0bd079bb7fddd82d4d7964a22c3ab3eb740fab9c034bcaacf0"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    73,
+    66,
+    73
+  ],
+  "score": 70.66666666666667
+}

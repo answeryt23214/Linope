@@ -1,0 +1,19 @@
+{
+  "index": 2,
+  "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+  "base_commit": "d7fbb209b403e782c6e2b7883a106e6dca15b330",
+  "repo": "ansible/ansible",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+  "model": "deepseek-flash",
+  "card": "model.openai_chat_model",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "pid": 3,
+  "solveMs": 28885,
+  "patchSource": "workspace",
+  "patchBytes": 2437,
+  "final": "Implemented the public host-state accessors in `lib/ansible/executor/play_iterator.py`:\n\n- Added `set_state_for_host(hostname, state)` with validation that `hostname` is a `str` and `state` is a `HostState`, raising `AnsibleError` otherwise.\n- Added `set_run_state_for_host(hostname, run_state)` and `set_fail_state_for_host(hostname, fail_state)` with corresponding type validation.\n- Updated `add_tasks()` to assign inserted task state through `set_state_for_host()`.\n- Imported `AnsibleError` for validation failures."
+}

@@ -1,0 +1,35 @@
+{
+  "instance_id": 68,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 72",
+    "[FINAL SCORE]: 67",
+    "[FINAL SCORE]: 73"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "高、低和共同模式的主要高值区对应。第二和第三张图顺序互换，局部分布与标注有差异。",
+  "figures": [
+    {
+      "expected": "pred_results/CogSci_pattern_high_com_low_plot_data_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q068\\pred_results\\CogSci_pattern_high_com_low_plot_data_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\CogSci_pattern_high_com_low_plot_data_gold.png",
+      "samples": [
+        72,
+        67,
+        73
+      ],
+      "score": 70.66666666666667,
+      "pred_sha256": "f0a46d9788f3fa512d9dc4cdb30fc858d67369ec34bd1c8ba83b7132aa01c664",
+      "ref_sha256": "de43da5878acc9e33e85a65392d61e5dea07a5d92a0bfa4e5167a95b24e7864a"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    72,
+    67,
+    73
+  ],
+  "score": 70.66666666666667
+}

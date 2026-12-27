@@ -1,0 +1,62 @@
+{
+  "id": "rec_5ef41e02d59273c1",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "selector": "",
+        "with_model": false
+      },
+      "params": {
+        "file_path": "demo/check.js",
+        "new_string": "after",
+        "old_string": "before"
+      },
+      "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+      "target": "e0e4b080675f4d3906c86628b9feb01f-2"
+    },
+    "kernel_epoch": "e0e4b080675f4d3906c86628b9feb01f",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "tools.edit",
+        "instance_id": "e0e4b080675f4d3906c86628b9feb01f-2",
+        "pid": 2,
+        "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+        "policy": "allow"
+      }
+    ]
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "tools.edit",
+      "instance_id": "e0e4b080675f4d3906c86628b9feb01f-2",
+      "pid": 2,
+      "request_id": "84a73a58-13df-45bb-8f5e-abbaceaab09a",
+      "policy": "allow"
+    }
+  ],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/84a73a58-13df-45bb-8f5e-abbaceaab09a/rec_5ef41e02d59273c1.json"
+}

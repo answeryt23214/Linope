@@ -1,0 +1,4 @@
+case_index,case_id,isotopologue,longitudinal_mass_scale,transverse_mass_scale
+0,light,H_reference,1.000000000,1.000000000
+1,transfer_D,D_substituted_reaction_coordinate,2.030000000,1.124000000
+2,framework_D,D_substituted_transverse_framework,1.183000000,1.715000000

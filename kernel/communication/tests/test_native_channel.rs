@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 fn memory_channel_reads_all_rows_after_a_sequence_and_preserves_address_strings() {
     let mut pool = ResourcePool::default();
     let declaration: ProcessDeclaration = serde_json::from_value(
-        json!({"capability":"peer","resources":[{"kind":"memory","identity":{"scope":"chat"}}]}),
+        json!({"capability":"peer","resources":[{"kind":"memory","identity":{"scope":"chat"},"operations":["read","append"]}]}),
     )
     .unwrap();
     let compiled = compile_declaration(&declaration, 7, &[], &pool.registry).unwrap();
@@ -17,12 +17,12 @@ fn memory_channel_reads_all_rows_after_a_sequence_and_preserves_address_strings(
     let mut channel = MemoryChannel { pool: &mut pool };
     assert_eq!(
         channel
-            .send("7", json!({"kind":"user","content":"one"}), "sender")
+            .send("7", json!({"kind":"user","content":"one"}), "7")
             .unwrap(),
         "1"
     );
     channel
-        .send("7", json!({"kind":"model","content":"two"}), "sender")
+        .send("7", json!({"kind":"model","content":"two"}), "7")
         .unwrap();
     let rows = channel.receive("7", 1).unwrap();
     assert_eq!(rows.len(), 1);
@@ -41,14 +41,9 @@ fn command_offers_only_advertise_explicit_catalog_schemas() {
         &Default::default(),
     );
     assert_eq!(offers.len(), 1);
-    assert_eq!(offers[0].pointer(), "process start tools.read");
-    assert!(looks_like_command("process start tools.read"));
-    assert!(!looks_like_command("ordinary answer"));
-    assert_eq!(
-        pointer_payload("{\"pointer\":\"show 7\"}").unwrap()["pointer"],
-        "show 7"
-    );
-    assert!(pointer_payload("prose").is_none());
+    assert_eq!(offers[0].method(), "process.launch");
+    assert_eq!(offers[0].pointer(), "tools.read");
+    assert_eq!(offers[0].rpc_params()["capability"], "tools.read");
 }
 
 #[test]

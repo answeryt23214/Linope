@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "task_id": "task_da64c162583f",
+  "prompt_level": "b2",
+  "expected_outputs": [
+    {
+      "name": "analysis.py",
+      "type": "code"
+    },
+    {
+      "name": "results/aligned_displacement_mw.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/vibrational_basis_mw.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/mode_overlap.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/projected_displacement_mw.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/transported_mode_projection.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/lambda_summary.csv",
+      "type": "data"
+    },
+    {
+      "name": "results/mode_projection.npy",
+      "type": "data"
+    },
+    {
+      "name": "results/rate_curve.csv",
+      "type": "data"
+    },
+    {
+      "name": "results/diagnostics.json",
+      "type": "data"
+    },
+    {
+      "name": "results/overview.png",
+      "type": "figure"
+    }
+  ],
+  "timeout_seconds": 10800,
+  "instance_id": "chemistry.marcus_et_reorganization_energy__center_separation_A9.25_deltaG_max_eV0.27_deltaG_min_eV-1.51_6a83f92b",
+  "parameters": {
+    "target_lambda_in_effective_eV": 0.518,
+    "center_separation_A": 9.2503,
+    "deltaG_min_eV": -1.5138,
+    "deltaG_max_eV": 0.2692,
+    "seed": 1802620927
+  }
+}

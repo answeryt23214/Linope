@@ -1,0 +1,35 @@
+{
+  "instance_id": 75,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 74",
+    "[FINAL SCORE]: 65",
+    "[FINAL SCORE]: 71"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "十个主题均以相同嵌入中的连续色值展示。随机模型的各主题位置和强度有差别，另有主导主题总图。",
+  "figures": [
+    {
+      "expected": "pred_results/topic_modeling_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q075\\pred_results\\topic_modeling_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\topic_modeling_gold.png",
+      "samples": [
+        74,
+        65,
+        71
+      ],
+      "score": 70.0,
+      "pred_sha256": "919e73b9eb5758e071c0062baf117153d87c85861fd6595c6e2e4b85ecf57397",
+      "ref_sha256": "2261f858753679a2e5962fd0c4224cd727971a99ce5c08bbe5e3a0828057f7c2"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    74,
+    65,
+    71
+  ],
+  "score": 70.0
+}

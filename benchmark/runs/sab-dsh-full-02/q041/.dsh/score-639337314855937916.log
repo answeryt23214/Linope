@@ -1,0 +1,8 @@
+[MCNC] n_train=401 best_cv_accuracy=0.7556 best_params={'knn__metric': 'manhattan', 'knn__n_neighbors': 5, 'knn__weights': 'distance', 'selector__k': 100} pred_counts={np.str_('DILI'): np.int64(25), np.str_('NoDILI'): np.int64(30)} -> C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q041\.dsh\eval-r59s3qhc\pred_results\MD_MCNC_KNN.csv
+[MCLCNC] n_train=661 best_cv_accuracy=0.7398 best_params={'knn__metric': 'euclidean', 'knn__n_neighbors': 11, 'knn__weights': 'distance', 'selector__k': 200} pred_counts={np.str_('DILI'): np.int64(42), np.str_('NoDILI'): np.int64(13)} -> C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q041\.dsh\eval-r59s3qhc\pred_results\MD_MCLCNC_KNN.csv
+[all] n_train=923 best_cv_accuracy=0.6978 best_params={'knn__metric': 'euclidean', 'knn__n_neighbors': 9, 'knn__weights': 'distance', 'selector__k': 50} pred_counts={np.str_('DILI'): np.int64(26), np.str_('NoDILI'): np.int64(29)} -> C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q041\.dsh\eval-r59s3qhc\pred_results\MD_all_KNN.csv
+{
+  "instance_id": 41,
+  "success": 0,
+  "detail": "Mean F1: 0.7109704641350211"
+}

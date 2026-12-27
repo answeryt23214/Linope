@@ -1,0 +1,10 @@
+   Compiling linope-kernel v0.1.2 (C:\Users\86182\Desktop\Linope\kernel)
+    Finished `release` profile [optimized] target(s) in 32.08s
+     Running command\tests\test_offline.rs (kernel\target\release\build\linope-kernel/fbfc26088b5093a2\out\offline_command-fbfc26088b5093a2.exe)
+
+running 2 tests
+test invalid_command_and_missing_capability_fail_without_fallback ... ok
+test native_cli_without_a_manifest_starts_and_reuses_the_workspace_kernel ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.33s
+

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "task_id": "task_9ae3c31d63bd",
+  "prompt_level": "b2",
+  "expected_outputs": [
+    {
+      "name": "analysis.py",
+      "type": "code"
+    },
+    {
+      "name": "results/leaf_fluxes.csv",
+      "type": "data"
+    },
+    {
+      "name": "results/case_convergence.csv",
+      "type": "data"
+    },
+    {
+      "name": "results/diurnal.png",
+      "type": "figure"
+    }
+  ],
+  "timeout_seconds": 10800,
+  "instance_id": "earth_science.farquhar_ballberry_photosynthesis__bb_slope7.57_btran0.62_co2_ppm632.27_daily_max_par_wm21792.7_99e3d8bf",
+  "parameters": {
+    "pathway": "C4",
+    "vcmax25": 103.5864,
+    "bb_slope": 7.567,
+    "n_days": 5,
+    "daily_max_t_C": 20.3236,
+    "daily_max_par_wm2": 1792.7204,
+    "co2_ppm": 632.2683,
+    "btran": 0.625,
+    "seed": 753799080
+  }
+}

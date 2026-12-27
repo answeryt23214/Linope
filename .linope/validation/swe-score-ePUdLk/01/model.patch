@@ -1,0 +1,7 @@
+Implemented optional score-range support for `sortedSetsCardSum` across all database adapters:
+
+- **MongoDB** (`src/database/mongo/sorted.js`): added optional `min`/`max` score bounds to the count query using inclusive `$gte`/`$lte`.
+- **PostgreSQL** (`src/database/postgres/sorted.js`): replaced per-set counting with a single ranged `COUNT(*)` query across all supplied keys.
+- **Redis** (`src/database/redis/sorted.js`): uses a single batched `zcount` call when bounds are provided, falling back to batched `zcard` for unbounded totals.
+- Updated TypeScript definitions in `types/database/zset.d.ts`.
+- Updated account post statistic callers to use ranged `sortedSetsCardSum` instead of multiple individual `sortedSetCount` calls.

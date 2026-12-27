@@ -1,0 +1,28 @@
+{
+  "index": 10,
+  "instance_id": "instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan",
+  "base_commit": "6bc4523cf7c2c48bdf76b7a22e12e078f2c53f7f",
+  "repo": "element-hq/element-web",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan",
+  "agent": "deepseek-harness",
+  "version": "0.3.0-rc.4",
+  "model": "deepseek-flash",
+  "host": "api.deepseek.com",
+  "port": 443,
+  "network": "none+socket",
+  "tls": true,
+  "blocked": true,
+  "toolCounts": {
+    "bash": 12,
+    "glob": 2,
+    "read": 4,
+    "grep": 2,
+    "apply_patch": 3
+  },
+  "calls": 23,
+  "solveMs": 144377,
+  "session": "session-bcdabe7c-8972-47d1-ab8f-287710dfa966",
+  "patchSource": "workspace",
+  "patchBytes": 5524,
+  "final": "Implemented the broadcaster lifecycle-based liveness indicator.\n\nChanges:\n- Added `src/voice-broadcast/utils/determineVoiceBroadcastLiveness.ts` mapping:\n  - `started` / `resumed` → `\"live\"`\n  - `paused` → `\"grey\"`\n  - `stopped` / unknown / undefined → `\"not-live\"`\n- Exported it from `src/voice-broadcast/index.ts`.\n- Updated `VoiceBroadcastPlayback` so:\n  - `getLiveness()` always derives from the broadcaster’s current info state.\n  - Listener playback, buffering, seeking, and playback state no longer affect liveness.\n  - Liveness updates through info-state changes only.\n- Updated the existing buffering test expectation from `\"grey\"` to `\"live\"`.\n\nValidation:\n- All 28 voice-broadcast test suites pass (250 tests).\n- ESLint passes for the changed files."
+}

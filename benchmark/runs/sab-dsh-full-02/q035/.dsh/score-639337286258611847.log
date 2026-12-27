@@ -1,0 +1,32 @@
+RRV analysis complete. Results written to: C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q035\.dsh\eval-5fdo_cvp\pred_results\rrv_analysis_pred.csv
+Detected 41 inhalation peaks, 38 valid breath intervals.
+Mean RR = 3324.2 ms, SDNN = 451.6 ms, RMSSD = 597.3 ms, mean respiratory rate = 18.3 breaths/min
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'RRV_RMSSD'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 181, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\run_dsh.py", line 175, in main
+    result = score_science(work, row, meta)
+  File "C:\Users\86182\Desktop\Linope\benchmark\run.py", line 81, in score_science
+    passed, detail = runpy.run_path(str(row["evaluator"]))["eval"]()
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\ScienceAgentBench\benchmark\eval_programs\eval_RRV_analyze.py", line 12, in eval
+    abs((pred[series_name] - (series)).sum()) <= 1.0
+         ~~~~^^^^^^^^^^^^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\dsh-python\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'RRV_RMSSD'

@@ -1,0 +1,35 @@
+{
+  "instance_id": 48,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 83",
+    "[FINAL SCORE]: 77",
+    "[FINAL SCORE]: 84"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "赤道东太平洋正值带及北太平洋负值区吻合。幅度色标与参考的相关系数色标不同。",
+  "figures": [
+    {
+      "expected": "pred_results/sst_visualization_pred.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q048\\pred_results\\sst_visualization_pred.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\sst_visualization_gold.png",
+      "samples": [
+        83,
+        77,
+        84
+      ],
+      "score": 81.33333333333333,
+      "pred_sha256": "0fe96926929ed4a6782d702595070e2a0aae4e3545b5d9de0f55323d4afdfb2a",
+      "ref_sha256": "f9fa7138a3dcd0060fc7ec6a024938b21fd4350d92b34da04226bf96d72bb0e4"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    83,
+    77,
+    84
+  ],
+  "score": 81.33333333333333
+}

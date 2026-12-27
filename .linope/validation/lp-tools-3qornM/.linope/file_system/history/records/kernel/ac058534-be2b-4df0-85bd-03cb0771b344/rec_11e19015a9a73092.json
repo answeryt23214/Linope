@@ -1,0 +1,39 @@
+{
+  "id": "rec_11e19015a9a73092",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "command.execute",
+    "params": {
+      "argv": [
+        "load",
+        "tool",
+        "1",
+        "--",
+        "{\"file_path\":\"demo/check.js\",\"content\":\"console.log('before')\"}"
+      ],
+      "deadline_ms": 1797919924093,
+      "request_id": "ac058534-be2b-4df0-85bd-03cb0771b344"
+    },
+    "kernel_epoch": "e0e4b080675f4d3906c86628b9feb01f",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "ac058534-be2b-4df0-85bd-03cb0771b344",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "ac058534-be2b-4df0-85bd-03cb0771b344",
+      "policy": "allow"
+    }
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "ac058534-be2b-4df0-85bd-03cb0771b344",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/ac058534-be2b-4df0-85bd-03cb0771b344/rec_11e19015a9a73092.json"
+}

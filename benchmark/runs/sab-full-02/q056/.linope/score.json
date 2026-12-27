@@ -1,0 +1,35 @@
+{
+  "instance_id": 56,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 81",
+    "[FINAL SCORE]: 76",
+    "[FINAL SCORE]: 80"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "南北分界线及西部低值区域相近，色阶分组不同，缺少海岸线并增加两张统计图。",
+  "figures": [
+    {
+      "expected": "pred_results/temperature_statistic_vis.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q056\\pred_results\\temperature_statistic_vis.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\temperature_statistic_vis_gold.png",
+      "samples": [
+        81,
+        76,
+        80
+      ],
+      "score": 79.0,
+      "pred_sha256": "137b5deb6596eb2486df1d9859f0f9cfd89e3b785c20c34a473f7f7f043a6340",
+      "ref_sha256": "8c823640cdfa2ad5d7ae70cbddc8f1e9dc66abc3601c3d7c31afa3fd9c3bdcf8"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    81,
+    76,
+    80
+  ],
+  "score": 79.0
+}

@@ -1,0 +1,87 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 423B 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/node:24-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [runtime 1/6] FROM docker.io/library/node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#5 resolve docker.io/library/node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f 0.1s done
+#5 DONE 0.1s
+
+#6 [runtime 2/6] WORKDIR /opt/linope
+#6 CACHED
+
+#4 [internal] load build context
+#4 transferring context: 474.41kB 0.1s done
+#4 DONE 0.2s
+
+#7 [runtime 3/6] COPY package*.json ./
+#7 DONE 0.2s
+
+#8 [runtime 4/6] RUN npm ci --no-audit --no-fund --ignore-scripts --fetch-retries=2
+#8 5.377 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+#8 27.90 
+#8 27.90 added 668 packages in 27s
+#8 27.91 npm notice
+#8 27.91 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#8 27.91 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 27.91 npm notice To update run: npm install -g npm@12.2.3
+#8 27.91 npm notice
+#8 DONE 30.2s
+
+#9 [runtime 5/6] COPY headless.yml ./
+#9 DONE 0.5s
+
+#10 [runtime 6/6] RUN mkdir -p dist && cp /usr/local/bin/node dist/node && ./dist/node node_modules/@deepseek-ai/dsh/lib/bin.js headless --help && tar -czf /runtime.tar.gz -C /opt linope
+#10 2.178 Usage: dsh --profile headless [options] [task...]
+#10 2.178 
+#10 2.178 Answer one task and exit; the answer goes to stdout and diagnostics to stderr.
+#10 2.178 
+#10 2.178 Arguments:
+#10 2.178   task                        the task text; multiple words are joined by
+#10 2.178                               spaces, and `-` reads stdin
+#10 2.178 
+#10 2.178 Options:
+#10 2.178   --json                      write newline-delimited run events to stdout
+#10 2.178                               instead of the final message
+#10 2.178   --session-id <id>           adopt the persisted Session with this id; an
+#10 2.178                               unknown id is an error
+#10 2.178   --permission-mode <preset>  select a configured permission preset for this
+#10 2.178                               task, including on resume
+#10 2.178   --approval-policy <policy>  set approval behavior after selecting the
+#10 2.178                               permission preset (choices: "ask", "never")
+#10 2.178   --add-dir <path>            allow an additional physical absolute directory
+#10 2.178                               under workspace-write (repeatable)
+#10 2.178   -h, --help                  show this help
+#10 2.178 
+#10 2.178 Examples:
+#10 2.178   dsh --profile headless "run the tests"          answer one task and exit
+#10 2.178   echo "run the tests" | dsh --profile headless   read the task from stdin
+#10 2.178   dsh --profile headless --json "run the tests"   emit machine-readable run events
+#10 2.178   dsh --profile headless --session-id session-… "continue"   resume an existing Session
+#10 2.178   dsh --profile headless --permission-mode workspace-write --add-dir /repo/.git "commit the fix"
+#10 2.178                                                         grant shared Git metadata for this task
+#10 2.178 
+#10 DONE 51.1s
+
+#11 [stage-1 1/1] COPY --from=runtime /runtime.tar.gz /
+#11 DONE 0.5s
+
+#12 exporting to client directory
+#12 copying files 10.82MB 0.1s
+#12 copying files 278.71MB 5.2s
+#12 copying files 284.57MB 5.3s done
+#12 DONE 5.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ief8ldjdbk0qbmskp77kj083q

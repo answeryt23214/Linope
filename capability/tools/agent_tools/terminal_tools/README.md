@@ -22,7 +22,7 @@ Persistent terminal sessions, plus desktop pane tools that run only when the hos
 | `terminal_focus_plugin.ts` | Focus a desktop pane when the host injects an emitter. |
 | `terminal_close_plugin.ts` | Close a background-process tab when the host injects a closer. |
 
-A sandbox or persistent terminal resource is the `sandbox` kind in [`kernel/resource`](../../../../kernel/resource/README.md). These plugins do not open that lease themselves. `capability_profile` does.
+Terminal tools request built-in `terminal` operations in the source LP's `resources` array. The kernel supports `open`, `send`, `read`, and `close`. The LPs for `terminal_list` and `terminal_signal` request no resources because the kernel lacks corresponding operations. Session ownership and action mapping remain with the existing runtime.
 
 ## Model Experience
 

@@ -1,0 +1,26 @@
+{
+  "id": "rec_0",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 0,
+    "params": null,
+    "result": {
+      "body_ref": "cdc3e81cc7cea4419c70023371527c7467985fa8747ffd197187286eee91defc"
+    },
+    "kernel_epoch": "e22f08c11d50e37efd1ccdf0c81266b3",
+    "pid": 1,
+    "instance_id": "reader",
+    "task_id": "task",
+    "request_id": "result",
+    "body_ref": "cdc3e81cc7cea4419c70023371527c7467985fa8747ffd197187286eee91defc"
+  },
+  "producer": {
+    "instance_id": "reader",
+    "pid": 1,
+    "request_id": "result"
+  },
+  "depends_on": [],
+  "status": "pending",
+  "revision": "",
+  "relative": "batch_a0fe5d714f1838eb/00000000/rec_0.json"
+}

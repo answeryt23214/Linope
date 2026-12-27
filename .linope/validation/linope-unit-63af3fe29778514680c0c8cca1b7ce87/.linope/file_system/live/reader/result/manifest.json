@@ -1,0 +1,14 @@
+{
+  "pid": 1,
+  "instance_id": "reader",
+  "kernel_epoch": "e22f08c11d50e37efd1ccdf0c81266b3",
+  "task_ids": [
+    "task"
+  ],
+  "request_id": "result",
+  "status": "completed",
+  "input": "query",
+  "reads": [],
+  "calls": [],
+  "output": "ok"
+}

@@ -1,0 +1,4 @@
+split,n_train,n_train_DILI,n_train_NoDILI,n_features,best_params,cv_roc_auc,cv_balanced_accuracy,oof_roc_auc,oof_balanced_accuracy_at_0.5,threshold,oof_balanced_accuracy_at_threshold,n_test_DILI,n_test_NoDILI
+MCNC,401,174,227,1033,"{'criterion': 'gini', 'max_depth': None, 'max_features': 0.1, 'min_samples_leaf': 1, 'n_estimators': 400}",0.8195538099297689,0.7340689319205943,0.8157248468276876,0.7337333535875235,0.42999999999999994,0.7515570408628285,30,25
+MCLCNC,661,434,227,1033,"{'criterion': 'entropy', 'max_depth': None, 'max_features': 0.1, 'min_samples_leaf': 1, 'n_estimators': 400}",0.7781104538170192,0.6728898728930108,0.7745640390588522,0.6728262855518788,0.7,0.7113979171318947,29,26
+all,923,434,489,1037,"{'criterion': 'entropy', 'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 2, 'n_estimators': 800}",0.7765795297029021,0.716912016007223,0.7745940648176943,0.7168018998614685,0.49999999999999994,0.7168018998614685,33,22

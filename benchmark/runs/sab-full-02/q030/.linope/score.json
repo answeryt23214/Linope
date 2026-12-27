@@ -1,0 +1,35 @@
+{
+  "instance_id": 30,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 40",
+    "[FINAL SCORE]: 42",
+    "[FINAL SCORE]: 39"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "中部有一致的零频交点，但波矢路径、频率范围和多处分支走向不符。",
+  "figures": [
+    {
+      "expected": "pred_results/phonon_bandstructure.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q030\\pred_results\\phonon_bandstructure.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\phonon_bandstructure_gold.png",
+      "samples": [
+        40,
+        42,
+        39
+      ],
+      "score": 40.333333333333336,
+      "pred_sha256": "f998fb8aeae264d5ea29666c967e3abddbeaa778a4a53dbd3a5274824e8b7a17",
+      "ref_sha256": "8c097608e7a25ca7f8d48dd79791fb5b722382a19cd752766cd0d70ff29100cc"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    40,
+    42,
+    39
+  ],
+  "score": 40.333333333333336
+}

@@ -1,0 +1,32 @@
+{
+  "id": "rec_7e71be0d5e39fa42",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 58,
+    "params": null,
+    "result": 58,
+    "kernel_epoch": "1e1d5062f1ba658580b9229a56d718c2",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "58",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "58",
+      "revision": "993fc329b2225481812b0679946df06c68be3d06",
+      "policy": "allow"
+    },
+    "revision": "993fc329b2225481812b0679946df06c68be3d06"
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "58",
+    "revision": "993fc329b2225481812b0679946df06c68be3d06",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "993fc329b2225481812b0679946df06c68be3d06",
+  "relative": "batch_91453665e37d8c97/00000058/rec_7e71be0d5e39fa42.json"
+}

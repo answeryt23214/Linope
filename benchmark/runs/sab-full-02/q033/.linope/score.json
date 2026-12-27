@@ -1,0 +1,35 @@
+{
+  "instance_id": 33,
+  "success": 1,
+  "detail": [
+    "[FINAL SCORE]: 72",
+    "[FINAL SCORE]: 69",
+    "[FINAL SCORE]: 76"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "县界及南部公交服务范围吻合，人口密度、贫困和车辆可及性拆成了分图。",
+  "figures": [
+    {
+      "expected": "pred_results/transit_access.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q033\\pred_results\\transit_access.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\transit_access.png",
+      "samples": [
+        72,
+        69,
+        76
+      ],
+      "score": 72.33333333333333,
+      "pred_sha256": "0543f6f1d12788db83834556c7a451b9e2359348133c9dd7351a9dd3f7c52c53",
+      "ref_sha256": "64b30de3071f415c3789b1e7498c9d0fa50de2b539cae5f3b2de790dfcf8b45a"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    72,
+    69,
+    76
+  ],
+  "score": 72.33333333333333
+}

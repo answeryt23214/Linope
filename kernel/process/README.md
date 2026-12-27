@@ -1,15 +1,8 @@
-> Current migration: no frontend or capability transport is attached. External-capability commands report CapabilityNotConnected. Resource/memory/scheduler mechanisms remain. See [migration notes](../../docs/capability-typescript-migration.md).
-
 # process/ — one pid, one resource record
 
 English | [中文](README.cn.md)
 
-Capability processes are peers. There is no process tree: a process and the processes it started are not stopped as one group. One operating-system `pid` has one resource record. The process is the thread-group leader task; sibling threads share its resources, and a service is not a resource owner. Each task's program counter and registers live on the task, not in this ledger.
-
-The operating system still records the creator at creation. This directory does not inherit pipes, place the process in a job object or a process group, or signal the process from that relationship. A new process still receives the environment variables from creation, so it can start on Windows. Isolation is the handles on this record.
-
-One non-model capability process loads one plugin. The model is managed by
-`kernel/scheduler/model_core`; it has no pid or process record.
+`pid.rs` allocates logical PIDs for the workspace. PID 0 belongs to the kernel. Business processes and internal providers, tools and sandbox services share one increasing sequence starting at 1. Failed starts may leave gaps. A restart begins at 1 with a new epoch in every instance ID, keeping private grants and messages separate. Child handles and OS PIDs manage host processes.
 
 | Directory | Role |
 |---|---|
@@ -35,6 +28,6 @@ A folder under [`capability/tools`](../../capability/tools/README.md) only place
 
 Sandbox policy lives in [`capability/sandbox`](../../capability/sandbox/README.md). Capability declarations select the mode; the external gate resolves roots/scope and `reconcile.rs` passes the resulting policy in activation. [`kernel/environment`](../environment/README.md) enforces the mode on the room: a read-only room rejects file writes, and a confined mode wraps external commands.
 
-Creation order is: take the operating-system pid, open an empty record, write leases from the claims, build the room, then mark the record ready.
+The kernel reserves the logical PID, instance ID, grants and bootstrap credential before spawning the host child. Authentication and readiness precede business commands.
 
 `compile_declaration` in `kernel/resource` hashes kind and identity into the entity key. Call parameters stay in `call_params` and do not become another entity. A kind stays exclusive until this launch names it in `shared`. Closing the record returns every lease on it. The pool unloads an entity when no record still occupies it.

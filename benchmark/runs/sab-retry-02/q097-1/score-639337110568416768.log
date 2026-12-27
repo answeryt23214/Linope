@@ -1,0 +1,39 @@
+Isolated CPython 3.11, DeepChem 2.8.0, DGL 1.1.2 (Windows wheel), PyTorch 2.5.1. No _vendor directory.
+Replay: {"id": 97, "start": "2026-12-24T20:10:56.841541+08:00", "program": "pred_formation_energy_prediction.py", "evaluator": "eval_formation_energy_prediction.py", "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\sab97\\Scripts\\python.exe", "mode": "official DGL in isolated virtual environment", "log": "score-639337110568416768.log", "sha256": "7715a11c63e0e7d265ec0e432bdcb981a07c7204f244ed5adce69b967345ebcf"}
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\utils\__init__.py", line 11, in <module>
+    from packaging import version
+ModuleNotFoundError: No module named 'packaging'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\86182\Desktop\Linope\benchmark\runs\sab-retry-02\q097-1\eval-retry1\pred_formation_energy_prediction.py", line 57, in <module>
+    import dgl  # noqa: E402,F401  (needed before CGCNNModel builds a CGCNN)
+    ^^^^^^^^^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\__init__.py", line 14, in <module>
+    from .backend import backend_name, load_backend  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\backend\__init__.py", line 122, in <module>
+    load_backend(get_preferred_backend())
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\backend\__init__.py", line 57, in load_backend
+    mod = importlib.import_module(".%s" % mod_name, __name__)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\backend\pytorch\__init__.py", line 1, in <module>
+    from .sparse import *
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\backend\pytorch\sparse.py", line 24, in <module>
+    from ...heterograph_index import create_unitgraph_from_csr
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\heterograph_index.py", line 10, in <module>
+    from . import backend as F, utils
+  File "C:\Users\86182\Desktop\Linope\benchmark\.venv\sab97\Lib\site-packages\dgl\utils\__init__.py", line 14, in <module>
+    from setuptools.extern.packaging import version
+ModuleNotFoundError: No module named 'setuptools.extern'
+Traceback (most recent call last):
+  File "<stdin>", line 39, in <module>
+  File "C:\Users\86182\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 510, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\sab97\\Scripts\\python.exe', '-I', '-u', 'pred_formation_energy_prediction.py']' returned non-zero exit status 1.

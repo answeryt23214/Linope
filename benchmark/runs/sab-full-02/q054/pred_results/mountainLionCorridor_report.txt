@@ -1,0 +1,54 @@
+Mountain lion corridor / habitat-suitability cost surface
+==============================================================
+
+Dataset                      : C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q054\benchmark\datasets\MountainLionNew
+Grid                         : 3062 cols x 2494 rows
+CRS                          : EPSG:26911
+Cell size                    : 30.0 m
+Valid cells                  : 7317888 (95.8% of grid)
+
+Scale: 1 = least suitable / highest resistance, 10 = most suitable
+
+Criteria (all harmonised to 1-10, 10 = most suitable)
+--------------------------------------------------------------
+  criterion          weight  source / transformation
+  land cover         0.35    landcover_reclassified.tif, cost rank inverted
+  road distance      0.25    distance.tif (0-10) rescaled 1-10, farther = better
+  protected status   0.20    protected_status_reclassified.tif, rank inverted
+  ruggedness         0.20    ruggedness.tif reclassified (peaked response)
+  total              1.00   
+
+Ruggedness reclassification (raw -> suitability)
+--------------------------------------------------------------
+  0->6  1->9  2->10  3->8  4->6  5->5  6->4  7->3  8->3  9->2  >=10->1
+
+Composite surface statistics
+--------------------------------------------------------------
+  cells        : 7317888
+  min          : 1.900
+  mean         : 5.890
+  max          : 9.150
+  std          : 1.191
+  percentiles  : 5%=4.05 25%=4.78 50%=6.07 75%=6.80 95%=7.75
+
+Criterion contribution (mean suitability inside the valid extent)
+--------------------------------------------------------------
+  land cover        mean=6.502  min=1.0  max=10.0
+  road distance     mean=5.817  min=1.0  max=10.0
+  protected status  mean=2.900  min=1.0  max=10.0
+  ruggedness        mean=7.898  min=1.0  max=10.0
+
+Validation against Mountain_Lion_Habitat.geojson cores
+--------------------------------------------------------------
+  core cells               : 26112
+  mean composite in cores  : 7.544
+  mean composite elsewhere : 5.884
+  mean land cover rank     : 2.402 (landscape 4.506)
+  mean protected rank      : 3.681 (landscape 8.116)
+  AUC (cores vs landscape) : 0.890
+
+Outputs
+--------------------------------------------------------------
+  C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q054\pred_results\mountainLionCorridor.png  (3062 x 2494, 8-bit greyscale PNG)
+    brightness = habitat suitability (0 = nodata, 255 = suitability 10)
+  C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q054\pred_results\mountainLionCorridor.tif  (float32 GeoTIFF, nodata -9999, suitability 1-10)

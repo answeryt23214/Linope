@@ -1,0 +1,17 @@
+{
+  "id": 38,
+  "start": "2026-12-24T20:11:53.769677+08:00",
+  "program": "pred_fingerprint_similarity_vis.py",
+  "evaluator": "fingerprint_similarity_vis_eval.py",
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\python\\Scripts\\python.exe",
+  "mode": "independent replay, visual assessment offline",
+  "log": "score-639337111137698304.log",
+  "sha256": "3e9071a5dcc7dea06993bbfd56087bb0f4303d562dd97f6c792e1ec1098fafa0",
+  "program_returncode": 0,
+  "program_s": 31.856,
+  "status": "scored",
+  "end": "2026-12-24T20:12:25.639126+08:00",
+  "score_s": 31.87,
+  "success": 1,
+  "reviewed_at": "2026-12-24T20:12:57+08:00"
+}

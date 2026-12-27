@@ -1,0 +1,597 @@
+{
+  "schema_version": "sparse_time_varying_cme_discovery_v1",
+  "species_order": [
+    "E",
+    "S",
+    "ES",
+    "P"
+  ],
+  "conserved_totals": {
+    "enzyme_total": 4,
+    "substrate_total": 6
+  },
+  "state_enumeration": "P ascending, then ES ascending; E=E_total-ES and S=S_total-ES-P.",
+  "knot_times": [
+    0.0,
+    2.0,
+    8.0,
+    22.0
+  ],
+  "rate_interpolation": "For every selected candidate independently, log(rate(t)) is linear between adjacent knot_times and constant outside them.",
+  "support_limit": 6,
+  "support_definition": "The support is the set of distinct candidate_id values present in selected_mechanism.csv.",
+  "conditions": [
+    {
+      "condition_id": "train_a",
+      "role": "training",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      }
+    },
+    {
+      "condition_id": "train_b",
+      "role": "training",
+      "initial_state": {
+        "E": 3,
+        "S": 4,
+        "ES": 1,
+        "P": 1
+      }
+    },
+    {
+      "condition_id": "train_c",
+      "role": "training",
+      "initial_state": {
+        "E": 2,
+        "S": 2,
+        "ES": 2,
+        "P": 2
+      }
+    },
+    {
+      "condition_id": "intervention_a",
+      "role": "intervention_query",
+      "intervention_kind": "unseen_initial_state",
+      "initial_state": {
+        "E": 4,
+        "S": 2,
+        "ES": 0,
+        "P": 4
+      }
+    },
+    {
+      "condition_id": "intervention_b",
+      "role": "intervention_query",
+      "intervention_kind": "unseen_initial_state",
+      "initial_state": {
+        "E": 1,
+        "S": 2,
+        "ES": 3,
+        "P": 1
+      }
+    },
+    {
+      "condition_id": "singleton_activation_00",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_04dd8e5adb7b4d77": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_01",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_1d2d44a7ae78ee34": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_02",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_30ec321e905b599a": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_03",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_360207d50da5e41e": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_04",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_3af03eacaac16266": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_05",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_48569a8edebe727c": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_06",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_4b52305b06048ab4": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_07",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_4d11ffc09cd4f8af": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_08",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_502bf81e44a69a8c": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_09",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_58281671f34eac81": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_10",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_6dc1792889aa6ea6": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_11",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_815478e52d9d0e5a": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_12",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_8fb12d1c597abfa9": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_13",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_9d04acc00903597e": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_14",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_a13a9ccaad138bcc": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_15",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_a20a776069d9caf3": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_16",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_a2ccb418c3aec5f5": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_17",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_a8427e7db3182926": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_18",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_ab1a4348ee85a07d": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_19",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_b4be8bed2b9818ba": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_20",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_b9303e9c085e7b31": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_21",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_bd003726cb670a67": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_22",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_c0acdfdf9651302c": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_23",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_c25f1e309f0465f2": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_24",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_c6679b11497e0dd6": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_25",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_d6d83a8ec1a47e72": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_26",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_e0a100c7e0ad14c3": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_27",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_e4438d662afc0c5a": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_28",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_f1f1e772762bf68c": 256.0
+      }
+    },
+    {
+      "condition_id": "singleton_activation_29",
+      "role": "intervention_query",
+      "intervention_kind": "singleton_activation",
+      "initial_state": {
+        "E": 4,
+        "S": 6,
+        "ES": 0,
+        "P": 0
+      },
+      "rate_multipliers": {
+        "rx_fb526ec6f4a64de5": 256.0
+      }
+    }
+  ],
+  "training_condition_ids": [
+    "train_a",
+    "train_b",
+    "train_c"
+  ],
+  "intervention_condition_ids": [
+    "intervention_a",
+    "intervention_b",
+    "singleton_activation_00",
+    "singleton_activation_01",
+    "singleton_activation_02",
+    "singleton_activation_03",
+    "singleton_activation_04",
+    "singleton_activation_05",
+    "singleton_activation_06",
+    "singleton_activation_07",
+    "singleton_activation_08",
+    "singleton_activation_09",
+    "singleton_activation_10",
+    "singleton_activation_11",
+    "singleton_activation_12",
+    "singleton_activation_13",
+    "singleton_activation_14",
+    "singleton_activation_15",
+    "singleton_activation_16",
+    "singleton_activation_17",
+    "singleton_activation_18",
+    "singleton_activation_19",
+    "singleton_activation_20",
+    "singleton_activation_21",
+    "singleton_activation_22",
+    "singleton_activation_23",
+    "singleton_activation_24",
+    "singleton_activation_25",
+    "singleton_activation_26",
+    "singleton_activation_27",
+    "singleton_activation_28",
+    "singleton_activation_29"
+  ],
+  "partial_observation": {
+    "observed_fields": [
+      "P",
+      "bound_class"
+    ],
+    "bound_class_rule": {
+      "0": "ES == 0",
+      "1": "ES == 1",
+      "2": "ES >= 2"
+    },
+    "cohort_interpretation": "Each condition/time pair is an independent multinomial cohort."
+  },
+  "public_likelihood": "Sum full-state CME probabilities into the public (P, bound_class) categories, then use the independent-cohort multinomial likelihood.",
+  "model_selection_objective": "BIC = 2*negative_log_likelihood + n_free_parameters*log(total_snapshot_count), where n_free_parameters = support_size*len(knot_times).",
+  "intervention_semantics": "For a condition with rate_multipliers, multiply each listed candidate's interpolated rate by its public nonnegative factor; unlisted candidates have factor 1. The 30 singleton-activation panels each apply a 256-fold gain to exactly one public candidate. The panel construction is symmetric across the complete library and does not identify which candidates are selected.",
+  "intervention_evaluation": "For each singleton-activation condition, average full-state Hellinger distance over its public query times. Robust intervention error is the maximum of those 30 condition means.",
+  "histogram_columns": [
+    "mechanism_hist_row_id",
+    "condition_id",
+    "time_index",
+    "time",
+    "P",
+    "bound_class",
+    "count"
+  ],
+  "query_columns": [
+    "mechanism_query_id",
+    "query_family",
+    "condition_id",
+    "time_index",
+    "time",
+    "E",
+    "S",
+    "ES",
+    "P"
+  ],
+  "query_family_meaning": {
+    "temporal": "Held-out times under the training initial conditions and unperturbed selected mechanism.",
+    "initial_condition": "Held-out full-state probabilities from unseen public initial conditions without rate perturbations.",
+    "intervention": "Held-out full-state probabilities under the condition's public singleton-activation rate_multipliers."
+  },
+  "model_output_columns": [
+    "candidate_id",
+    "knot_id",
+    "knot_time",
+    "rate"
+  ],
+  "public_fit_output_columns": [
+    "mechanism_hist_row_id",
+    "probability"
+  ],
+  "prediction_output_columns": [
+    "mechanism_query_id",
+    "probability"
+  ],
+  "zero_probability_floor": 1e-300,
+  "notes": [
+    "Candidate ids are opaque; reactants, products, and rate bounds in candidate_reactions.json are normative.",
+    "The scorer reconstructs the submitted CME from selected_mechanism.csv and does not trust a reported likelihood.",
+    "No reaction-selection algorithm, optimizer, initialization, or ODE integrator is prescribed."
+  ]
+}

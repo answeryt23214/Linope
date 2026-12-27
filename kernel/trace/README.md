@@ -22,3 +22,8 @@ Two append-only files. The scheduler and the model page do not read either of th
 ## Known Limitations and Deferred Work
 
 - **No span tree** — a diagnostic record is optional and holds `trace_id`, the error text, and where the error is. It is not a second completion status and it does not persist task state.
+
+## 运行日志
+
+`log runtime` 和桌面「设置 → 运行日志」共用 `context.search` 的诊断视图。查询按请求合并计时、调用关系和诊断事件，不把结果写回业务归档。诊断分卷位于 `.linope/file_system/diagnostics/<kernel_epoch>/`，只轮转、不自动删除。旧的 `log`、`log <pid>` 和 `trace <pid>` 保持原语义。
+

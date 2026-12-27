@@ -1,0 +1,12 @@
+ DEPRECATIONS.md                       | 20 +++++++++++
+ config/default.yml                    |  3 +-
+ config/flipt.schema.cue               |  5 ++-
+ config/flipt.schema.json              | 12 ++++++-
+ examples/tracing/docker-compose.yml   |  3 +-
+ internal/cmd/grpc.go                  |  2 +-
+ internal/config/config.go             |  1 +
+ internal/config/config_test.go        | 18 +++++-----
+ internal/config/deprecations.go       |  7 ++--
+ internal/config/testdata/advanced.yml |  4 +--
+ internal/config/tracing.go            | 68 ++++++++++++++++++++++++++++++-----
+ 11 files changed, 117 insertions(+), 26 deletions(-)

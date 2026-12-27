@@ -1,0 +1,44 @@
+{
+  "id": "rec_ac0714d1b692c70f",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "params": null,
+    "result": {
+      "completed": true,
+      "request_id": "req_clock",
+      "result": {
+        "error": "读取失败",
+        "ok": false
+      }
+    },
+    "kernel_epoch": "b1d75acbde655c108d7e8ce4c47fda43",
+    "pid": 1,
+    "instance_id": "b1d75acbde655c108d7e8ce4c47fda43-1",
+    "task_id": "1",
+    "request_id": "req_clock",
+    "producer": {
+      "kind": "plugin",
+      "capability": "beta",
+      "instance_id": "b1d75acbde655c108d7e8ce4c47fda43-2",
+      "pid": 2,
+      "request_id": "req_17fe834b915d9143",
+      "revision": "cf0e461c06642e87ab60cfaba3b277b3e5c08496",
+      "policy": "allow"
+    },
+    "revision": "cf0e461c06642e87ab60cfaba3b277b3e5c08496"
+  },
+  "producer": {
+    "kind": "plugin",
+    "capability": "beta",
+    "instance_id": "b1d75acbde655c108d7e8ce4c47fda43-2",
+    "pid": 2,
+    "request_id": "req_17fe834b915d9143",
+    "revision": "cf0e461c06642e87ab60cfaba3b277b3e5c08496",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "cf0e461c06642e87ab60cfaba3b277b3e5c08496",
+  "relative": "batch_7b35e031a828ca0c/00000002/rec_ac0714d1b692c70f.json"
+}

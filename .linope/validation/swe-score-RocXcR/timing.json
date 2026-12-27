@@ -1,0 +1,14 @@
+{
+  "started": "2026-12-22T17:03:11.280Z",
+  "ended": "2026-12-22T17:05:23.587Z",
+  "rc": 1,
+  "setupMs": 5136,
+  "scriptMs": 132306,
+  "throughScoringMs": 132286,
+  "solveMs": 84167,
+  "questionToPredictionMs": 84346,
+  "afterPredictionMs": 47439,
+  "includingSetupMs": 137442,
+  "model": "deepseek-flash",
+  "requestId": "7b168428-350f-4257-bd45-5416e7bdb844"
+}

@@ -1,0 +1,33 @@
+{
+  "path": "C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\linope-unit-1c1176f39932951c7be5fb8297edd868\\.linope/file_system\\index\\catalog.json",
+  "next_order": 1,
+  "requests": [],
+  "messages": [
+    {
+      "id": "rec_6b59ca602a0c30d5",
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "1333d276bd1d6bfe838cd8d34108513e",
+      "request_id": "root",
+      "task_id": "",
+      "method": "tool",
+      "role": "request",
+      "capability": "",
+      "producer_kind": "kernel",
+      "revision": "6a4f83e2bbbb6752250d8e21c198c1f365d84a6b",
+      "status": "committed",
+      "relative": "kernel/root/rec_6b59ca602a0c30d5.json",
+      "order": 1,
+      "depends_on": [
+        {
+          "kind": "plugin",
+          "capability": "caller",
+          "instance_id": "1333d276bd1d6bfe838cd8d34108513e-1",
+          "pid": 1,
+          "request_id": "root",
+          "policy": "allow"
+        }
+      ]
+    }
+  ]
+}

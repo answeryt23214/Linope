@@ -1,0 +1,52 @@
+{
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-8yqTM7',
+  revision: '66f92766bba642462d4bbe5479e83f91f9211862',
+  replay: false
+}
+{
+  index: 36,
+  instance_id: 'instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e'
+}
+Harbor Docker: /app network: none + socket api.deepseek.com 443
+{ solveMs: 184185, patchSource: 'workspace', patchBytes: 4775 }
+{
+  index: 36,
+  instance_id: 'instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e',
+  base_commit: 'a118161e912592cc084945157b713050ca7ea4ba',
+  repo: 'protonmail/webclients',
+  docker_image: 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e',
+  agent: 'deepseek-harness',
+  version: '0.3.0-rc.4',
+  model: 'deepseek-flash',
+  host: 'api.deepseek.com',
+  port: 443,
+  network: 'none+socket',
+  tls: true,
+  blocked: true,
+  toolCounts: { bash: 15, read: 8 },
+  calls: 23,
+  solveMs: 184185,
+  session: 'session-04bda730-730d-4d4e-9d49-661550afef51',
+  patchSource: 'workspace',
+  patchBytes: 4775,
+  official: {
+    reward: 1,
+    applies: true,
+    failToPass: { total: 2, passed: 2, missing: [] },
+    passToPass: { total: 3, passed: 3, missing: [] }
+  },
+  diagnostic: undefined,
+  correct: true,
+  verifyMs: 61534,
+  elapsedMs: 292086
+}
+{
+  total: 1,
+  passed: 1,
+  failed: 0,
+  errors: 0,
+  accuracy: 1,
+  solveMs: 184185,
+  totalMs: 292608,
+  output: 'C:\\Users\\86182\\Desktop\\Linope\\.linope\\validation\\dsh-swe50-1223\\swe-score-8yqTM7'
+}

@@ -104,7 +104,7 @@ fn grant_payload_does_not_disclose_entity_identity() {
     };
     assert_eq!(
         grant.process_payload(),
-        json!({"kind":"memory","handle":"handle","call_params":{}})
+        json!({"alias":"","kind":"memory","handle":"handle","operations":[],"call_params":{}})
     );
     let context = ResourceContext::create(
         41,
@@ -178,9 +178,9 @@ fn custom_kind_and_failed_loader_roll_back_leases() {
         "load failed"
     );
     assert!(pool.store.active_for(41).is_empty());
-    // The Python pool retains its grant view after release; active leases and
-    // handle authorization, rather than this snapshot, express validity.
-    assert!(pool.grants_for(41).is_ok());
+    // Failed activation leaves no live PID entry, even in the grant view.
+    assert!(pool.grants_for(41).is_err());
+    assert!(!pool.all_grants().contains_key(&41));
     assert_eq!(
         pool.store.entity(&compiled[0].resource_id).unwrap().status,
         "unloaded"

@@ -16,20 +16,44 @@ pub fn process_page(
         activity
     };
     let pid = record.pid.to_string();
-    let mut links = vec![Link::new("self", &pid, &pid)];
+    let mut links = vec![Link::rpc(
+        "self",
+        &pid,
+        &pid,
+        "process.show",
+        &json!({"pid": record.pid}).to_string(),
+        "",
+    )];
     if state == "with" && !counterpart.is_empty() {
-        links.push(Link::new("with", counterpart, counterpart));
+        links.push(Link::rpc(
+            "with",
+            counterpart,
+            counterpart,
+            "process.show",
+            &json!({"pid": counterpart}).to_string(),
+            "",
+        ));
     }
     if state == "sleeping" {
-        links.push(Link::new(
+        links.push(Link::rpc(
             "stop",
             &pid,
             &opaque(&["stop", &pid, &record.started]),
+            "process.stop",
+            &json!({"instance_id": record.instance_id, "started": record.started, "pid": record.pid}).to_string(),
+            "",
         ));
     }
     for peer in shares {
         if !peer.is_empty() && peer != &pid {
-            links.push(Link::new("share", peer, peer));
+            links.push(Link::rpc(
+                "share",
+                peer,
+                peer,
+                "process.show",
+                &json!({"pid": peer}).to_string(),
+                "",
+            ));
         }
     }
     let memory = record.leases.iter().find(|r| r.kind == "memory");
@@ -38,7 +62,14 @@ pub fn process_page(
         .and_then(Value::as_str)
         .filter(|s| !s.is_empty())
     {
-        links.push(Link::new("memory", scope, scope));
+        links.push(Link::rpc(
+            "memory",
+            scope,
+            scope,
+            "process.show",
+            &json!({"pid":record.pid,"selector":format!("{scope}/message")}).to_string(),
+            "",
+        ));
     }
     let mut facts = json!({"activity":state,"capability_id":record.capability_id,"pid":record.pid});
     if let Some(memory) = memory {
@@ -51,7 +82,4 @@ pub fn process_page(
         facts: facts.as_object().unwrap().clone(),
         links,
     }
-}
-pub fn page_document(page: &Representation) -> Value {
-    json!({"facts":page.facts,"links":page.links.iter().map(|link|json!({"rel":link.relation,"resource":link.resource_id})).collect::<Vec<_>>()})
 }

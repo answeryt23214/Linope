@@ -1,0 +1,8 @@
+{
+  "index": 1,
+  "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "base_commit": "61d17c95e573f91ab5c65d25218451e9afd07d77",
+  "repo": "NodeBB/NodeBB",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+  "final": "Implemented validation for the admin file upload target directory.\n\n### Changes\n- Updated `uploadsController.uploadFile` in `src/controllers/admin/uploads.js` to:\n  - Resolve the requested folder against `nconf.get('upload_path')`.\n  - Reject traversal outside the configured upload path.\n  - Verify the target directory exists before saving the uploaded file.\n  - Return `[[error:invalid-path]]` for invalid or missing directories.\n  - Ensure the temporary uploaded file is still cleaned up.\n\nValidated the edited file with `node --check`; full tests were not run because `node_modules` is not present in the workspace."
+}

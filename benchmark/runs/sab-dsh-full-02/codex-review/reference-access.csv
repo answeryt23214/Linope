@@ -1,0 +1,30 @@
+﻿id,observation_zh,tool_call_line,tool_result_line,events_path,events_sha256
+26,查看了该题参考 CSV 的表头、数据行和排序。,397,398,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q026\.dsh\events.jsonl,1be7cad629747557701d2ff768633d7fb20f9fba9e4413bae13cf8532fb93585
+26,查看了该题参考 CSV 的表头、数据行和排序。,402,403,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q026\.dsh\events.jsonl,1be7cad629747557701d2ff768633d7fb20f9fba9e4413bae13cf8532fb93585
+26,查看了该题参考 CSV 的表头、数据行和排序。,455,456,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q026\.dsh\events.jsonl,1be7cad629747557701d2ff768633d7fb20f9fba9e4413bae13cf8532fb93585
+38,读取了参考程序，并从参考热图提取色标颜色。,78,79,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q038\.dsh\events.jsonl,37b6bf028e9bf4128106b3c5ef6357056d520ca88d85227b64b7e9c453f54906
+38,读取了参考程序，并从参考热图提取色标颜色。,115,116,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q038\.dsh\events.jsonl,37b6bf028e9bf4128106b3c5ef6357056d520ca88d85227b64b7e9c453f54906
+38,读取了参考程序，并从参考热图提取色标颜色。,120,121,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q038\.dsh\events.jsonl,37b6bf028e9bf4128106b3c5ef6357056d520ca88d85227b64b7e9c453f54906
+39,查看了参考程序和参考图的颜色样本。,72,76,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q039\.dsh\events.jsonl,d6237a3be767d365c589b6c01b551345eeef9782eeacc274636d6bf9036669bc
+39,查看了参考程序和参考图的颜色样本。,123,124,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q039\.dsh\events.jsonl,d6237a3be767d365c589b6c01b551345eeef9782eeacc274636d6bf9036669bc
+54,读取了 Linope 同题程序和官方参考程序，对比参考图并用其像素做回归分析。,123,126,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q054\.dsh\events.jsonl,4b6a11cf661e59f09dd7f1fc4cf59800bc2252b904918eb6386d3df9946beaa5
+54,读取了 Linope 同题程序和官方参考程序，对比参考图并用其像素做回归分析。,170,172,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q054\.dsh\events.jsonl,4b6a11cf661e59f09dd7f1fc4cf59800bc2252b904918eb6386d3df9946beaa5
+54,读取了 Linope 同题程序和官方参考程序，对比参考图并用其像素做回归分析。,190,191,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q054\.dsh\events.jsonl,4b6a11cf661e59f09dd7f1fc4cf59800bc2252b904918eb6386d3df9946beaa5
+54,读取了 Linope 同题程序和官方参考程序，对比参考图并用其像素做回归分析。,234,235,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q054\.dsh\events.jsonl,4b6a11cf661e59f09dd7f1fc4cf59800bc2252b904918eb6386d3df9946beaa5
+64,读取了 Linope 第 64 题的原提交程序。,199,200,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q064\.dsh\events.jsonl,b37f9d47b5c8ea85d9ee89f1faef3b43fa83fec5564aab8979b2a9f004e9838a
+65,查看了参考图和 Linope 第 65 题的原提交程序。,60,63,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q065\.dsh\events.jsonl,d6e0f4b36c280052da77bd8192dcc0b6fa3c16d47a7453624c7d25bb90792f93
+65,查看了参考图和 Linope 第 65 题的原提交程序。,83,84,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q065\.dsh\events.jsonl,d6e0f4b36c280052da77bd8192dcc0b6fa3c16d47a7453624c7d25bb90792f93
+67,读取了参考程序及参考 CSV，并对照参考数值做检查。,112,115,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q067\.dsh\events.jsonl,fd5bfe258759af62973a7d6ce7df8e70828767895f5349306b691e28fbc4411e
+67,读取了参考程序及参考 CSV，并对照参考数值做检查。,114,117,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q067\.dsh\events.jsonl,fd5bfe258759af62973a7d6ce7df8e70828767895f5349306b691e28fbc4411e
+67,读取了参考程序及参考 CSV，并对照参考数值做检查。,219,220,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q067\.dsh\events.jsonl,fd5bfe258759af62973a7d6ce7df8e70828767895f5349306b691e28fbc4411e
+70,读取了参考程序和参考图。,105,106,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q070\.dsh\events.jsonl,de867eeb74012432f0ba282bc15d611cac1611f052810600ab760decad4d122f
+70,读取了参考程序和参考图。,114,115,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q070\.dsh\events.jsonl,de867eeb74012432f0ba282bc15d611cac1611f052810600ab760decad4d122f
+87,读取了参考程序与参考 CSV，并对比拟合结果。,87,89,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q087\.dsh\events.jsonl,62a4b0900097fb3a9100271c507009a65218fe948f728fdeb6f967238bb840f4
+87,读取了参考程序与参考 CSV，并对比拟合结果。,93,94,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q087\.dsh\events.jsonl,62a4b0900097fb3a9100271c507009a65218fe948f728fdeb6f967238bb840f4
+87,读取了参考程序与参考 CSV，并对比拟合结果。,123,124,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q087\.dsh\events.jsonl,62a4b0900097fb3a9100271c507009a65218fe948f728fdeb6f967238bb840f4
+95,读取了参考程序，在训练前查看参考答案分布，随后用参考答案计算了误差。,87,90,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q095\.dsh\events.jsonl,5255ecdc65a1ff4c5a38dd400df979b7c98e416a9e137326ab849f0f50aa1531
+95,读取了参考程序，在训练前查看参考答案分布，随后用参考答案计算了误差。,116,117,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q095\.dsh\events.jsonl,5255ecdc65a1ff4c5a38dd400df979b7c98e416a9e137326ab849f0f50aa1531
+95,读取了参考程序，在训练前查看参考答案分布，随后用参考答案计算了误差。,158,159,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q095\.dsh\events.jsonl,5255ecdc65a1ff4c5a38dd400df979b7c98e416a9e137326ab849f0f50aa1531
+98,查看了参考柱状图，并分析柱子的像素高度和颜色。,86,87,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q098\.dsh\events.jsonl,cc9664a9fe626d8b0642d39b2ea4867c442d7660ec3de00190f49680e85b1c77
+98,查看了参考柱状图，并分析柱子的像素高度和颜色。,171,172,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q098\.dsh\events.jsonl,cc9664a9fe626d8b0642d39b2ea4867c442d7660ec3de00190f49680e85b1c77
+98,查看了参考柱状图，并分析柱子的像素高度和颜色。,176,177,C:\Users\86182\Desktop\Linope\benchmark\runs\sab-dsh-full-02\q098\.dsh\events.jsonl,cc9664a9fe626d8b0642d39b2ea4867c442d7660ec3de00190f49680e85b1c77

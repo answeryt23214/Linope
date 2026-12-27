@@ -1,0 +1,58 @@
+{
+  "id": "rec_a6c8dee1969834b1",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "A",
+    "method": "tool",
+    "params": {
+      "method": "tool",
+      "options": {
+        "committed_history": false,
+        "selector": "",
+        "with_model": false
+      },
+      "params": "same",
+      "request_id": "A",
+      "target": "e0b16138133195cd9a8ef3598388d680-1"
+    },
+    "kernel_epoch": "e0b16138133195cd9a8ef3598388d680",
+    "pid": 0,
+    "instance_id": "kernel",
+    "request_id": "A",
+    "producer": {
+      "kind": "kernel",
+      "instance_id": "kernel",
+      "request_id": "A",
+      "policy": "allow"
+    },
+    "depends_on": [
+      {
+        "kind": "plugin",
+        "capability": "scheduler",
+        "instance_id": "e0b16138133195cd9a8ef3598388d680-1",
+        "pid": 1,
+        "request_id": "A",
+        "policy": "allow"
+      }
+    ]
+  },
+  "producer": {
+    "kind": "kernel",
+    "instance_id": "kernel",
+    "request_id": "A",
+    "policy": "allow"
+  },
+  "depends_on": [
+    {
+      "kind": "plugin",
+      "capability": "scheduler",
+      "instance_id": "e0b16138133195cd9a8ef3598388d680-1",
+      "pid": 1,
+      "request_id": "A",
+      "policy": "allow"
+    }
+  ],
+  "status": "pending",
+  "revision": "",
+  "relative": "kernel/A/rec_a6c8dee1969834b1.json"
+}

@@ -1,0 +1,3 @@
+ contrib/trivy/parser/v2/parser_test.go | 153 +++++++++++++++++++++++++++------
+ contrib/trivy/pkg/converter.go         |  39 ++++++++-
+ 2 files changed, 161 insertions(+), 31 deletions(-)

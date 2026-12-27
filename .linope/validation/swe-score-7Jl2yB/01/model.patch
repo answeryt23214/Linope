@@ -1,0 +1,17 @@
+Implemented `min`/`max` score-range support for `sortedSetsCardSum` across all database adapters:
+
+- **MongoDB** (`src/database/mongo/sorted.js`)
+  - Adds inclusive `$gte` / `$lte` score filtering to the existing single count query.
+  - Keeps total-count behavior when `min`/`max` are omitted or `-inf`/`+inf`.
+
+- **PostgreSQL** (`src/database/postgres/sorted.js`)
+  - Replaces the per-set counting path with a single filtered `COUNT(*)` query across all keys.
+  - Applies inclusive range bounds using `z."score" >= $min` and `<= $max`.
+
+- **Redis** (`src/database/redis/sorted.js`)
+  - Uses batched `zcount` when score bounds are provided, and keeps batched `zcard` for unfiltered counts.
+
+- **Types** (`types/database/zset.d.ts`)
+  - Updated `sortedSetsCardSum` signature with optional `min` and `max` parameters.
+
+Multiple keys and single-key string inputs remain supported, and filtering is applied across all specified sorted sets.

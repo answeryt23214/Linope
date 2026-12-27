@@ -1,0 +1,72 @@
+{
+  "original": {
+    "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "accuracy": 0,
+    "results": [
+      {
+        "index": 0,
+        "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+        "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+        "repo": "NodeBB/NodeBB",
+        "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+        "official": {
+          "reward": 0,
+          "applies": false,
+          "failToPass": {
+            "total": 1,
+            "passed": 0,
+            "missing": [
+              "test/database/sorted.js | Test database | Sorted Set methods | sortedSetsCardSum() | should work with min/max"
+            ]
+          },
+          "passToPass": {
+            "total": 277,
+            "passed": 277,
+            "missing": []
+          }
+        },
+        "correct": false,
+        "elapsedMs": 94323
+      }
+    ]
+  },
+  "apply_log": "error: No valid patches in input (allow with \"--allow-empty\")\nerror: No valid patches in input (allow with \"--allow-empty\")\npatch: **** Only garbage was found in the patch input.\n",
+  "workspace_replay": {
+    "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "accuracy": 1,
+    "results": [
+      {
+        "index": 0,
+        "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+        "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+        "repo": "NodeBB/NodeBB",
+        "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+        "official": {
+          "reward": 1,
+          "applies": true,
+          "failToPass": {
+            "total": 1,
+            "passed": 1,
+            "missing": []
+          },
+          "passToPass": {
+            "total": 277,
+            "passed": 277,
+            "missing": []
+          }
+        },
+        "correct": true,
+        "elapsedMs": 46095
+      }
+    ]
+  },
+  "actual_patch": "diff --git a/src/database/mongo/sorted.js b/src/database/mongo/sorted.js\nindex 0b5036b..16590cc 100644\n--- a/src/database/mongo/sorted.js\n+++ b/src/database/mongo/sorted.js\n@@ -177,12 +177,21 @@ module.exports = function (module) {\n \t\treturn await Promise.all(promises);\n \t};\n \n-\tmodule.sortedSetsCardSum = async function (keys) {\n+\tmodule.sortedSetsCardSum = async function (keys, min = '-inf', max = '+inf') {\n \t\tif (!keys || (Array.isArray(keys) && !keys.length)) {\n \t\t\treturn 0;\n \t\t}\n \n-\t\tconst count = await module.client.collection('objects').countDocuments({ _key: Array.isArray(keys) ? { $in: keys } : keys });\n+\t\tconst query = { _key: Array.isArray(keys) ? { $in: keys } : keys };\n+\t\tif (min !== '-inf') {\n+\t\t\tquery.score = { $gte: parseFloat(min) };\n+\t\t}\n+\t\tif (max !== '+inf') {\n+\t\t\tquery.score = query.score || {};\n+\t\t\tquery.score.$lte = parseFloat(max);\n+\t\t}\n+\n+\t\tconst count = await module.client.collection('objects').countDocuments(query);\n \t\treturn parseInt(count, 10) || 0;\n \t};\n \ndiff --git a/src/database/postgres/sorted.js b/src/database/postgres/sorted.js\nindex 5e3b6a6..f41c9ec 100644\n--- a/src/database/postgres/sorted.js\n+++ b/src/database/postgres/sorted.js\n@@ -221,16 +221,35 @@ SELECT o.\"_key\" k,\n \t\treturn keys.map(k => parseInt((res.rows.find(r => r.k === k) || { c: 0 }).c, 10));\n \t};\n \n-\tmodule.sortedSetsCardSum = async function (keys) {\n+\tmodule.sortedSetsCardSum = async function (keys, min = '-inf', max = '+inf') {\n \t\tif (!keys || (Array.isArray(keys) && !keys.length)) {\n \t\t\treturn 0;\n \t\t}\n \t\tif (!Array.isArray(keys)) {\n \t\t\tkeys = [keys];\n \t\t}\n-\t\tconst counts = await module.sortedSetsCard(keys);\n-\t\tconst sum = counts.reduce((acc, val) => acc + val, 0);\n-\t\treturn sum;\n+\t\tif (min === '-inf') {\n+\t\t\tmin = null;\n+\t\t}\n+\t\tif (max === '+inf') {\n+\t\t\tmax = null;\n+\t\t}\n+\n+\t\tconst res = await module.pool.query({\n+\t\t\tname: 'sortedSetsCardSum',\n+\t\t\ttext: `\n+SELECT COUNT(*) c\n+  FROM \"legacy_object_live\" o\n+ INNER JOIN \"legacy_zset\" z\n+         ON o.\"_key\" = z.\"_key\"\n+        AND o.\"type\" = z.\"type\"\n+ WHERE o.\"_key\" = ANY($1::TEXT[])\n+   AND (z.\"score\" >= $2::NUMERIC OR $2::NUMERIC IS NULL)\n+   AND (z.\"score\" <= $3::NUMERIC OR $3::NUMERIC IS NULL)`,\n+\t\t\tvalues: [keys, min, max],\n+\t\t});\n+\n+\t\treturn parseInt(res.rows[0].c, 10);\n \t};\n \n \tmodule.sortedSetRank = async function (key, value) {\ndiff --git a/src/database/redis/sorted.js b/src/database/redis/sorted.js\nindex 07a30ba..b92d831 100644\n--- a/src/database/redis/sorted.js\n+++ b/src/database/redis/sorted.js\n@@ -116,14 +116,20 @@ module.exports = function (module) {\n \t\treturn await helpers.execBatch(batch);\n \t};\n \n-\tmodule.sortedSetsCardSum = async function (keys) {\n+\tmodule.sortedSetsCardSum = async function (keys, min = '-inf', max = '+inf') {\n \t\tif (!keys || (Array.isArray(keys) && !keys.length)) {\n \t\t\treturn 0;\n \t\t}\n \t\tif (!Array.isArray(keys)) {\n \t\t\tkeys = [keys];\n \t\t}\n-\t\tconst counts = await module.sortedSetsCard(keys);\n+\t\tconst batch = module.client.batch();\n+\t\tif (min === '-inf' && max === '+inf') {\n+\t\t\tkeys.forEach(k => batch.zcard(String(k)));\n+\t\t} else {\n+\t\t\tkeys.forEach(k => batch.zcount(String(k), min, max));\n+\t\t}\n+\t\tconst counts = await helpers.execBatch(batch);\n \t\tconst sum = counts.reduce((acc, val) => acc + val, 0);\n \t\treturn sum;\n \t};\ndiff --git a/types/database/zset.d.ts b/types/database/zset.d.ts\nindex b3b5e71..18f4f2e 100644\n--- a/types/database/zset.d.ts\n+++ b/types/database/zset.d.ts\n@@ -224,7 +224,11 @@ export interface SortedSet {\n \n   sortedSetsCard(keys: string[]): Promise<number[]>\n \n-  sortedSetsCardSum(keys: string[]): Promise<number>\n+  sortedSetsCardSum(\n+    keys: string[],\n+    min?: NumberTowardsMinima,\n+    max?: NumberTowardsMaxima,\n+  ): Promise<number>\n \n   sortedSetsRanks<T extends readonly [] | readonly string[]>(\n     keys: T,\n"
+}

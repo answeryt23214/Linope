@@ -4,7 +4,7 @@
 
 English | [中文](README.cn.md)
 
-Each directory is one family of plugins. A plugin exposes `load`, `capability_profile`, and usually `tool_schemas()`. The string `load` returns is the tool result. Routing prose that names these tools is [`system_02_tools.md`](../../prompt/prompt_card/system/system_02_tools.md).
+Each directory is one family of plugins. Plugins declare static resource requests in the source LP's `resources` array. The TypeScript entry point exposes `load` and usually `tool_schemas()`. Each plugin keeps its usage prompt in a sibling `*.prompt.md` file.
 
 | Directory | Role |
 |---|---|

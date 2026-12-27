@@ -1,0 +1,46 @@
+{
+  "business_status": "unknown",
+  "caller": {
+    "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-1",
+    "pid": 1,
+    "request_id": "req_ffa4bd50ab47e73c",
+    "task_id": "1"
+  },
+  "calls": [],
+  "dispatched_at": "2026-12-23T17:00:42.267569+00:00",
+  "duration_ms": 0,
+  "finished_at": "2026-12-23T17:00:42.268491+00:00",
+  "input": {
+    "method": "tool",
+    "options": {
+      "committed_history": false,
+      "context_limit": 0,
+      "selector": "",
+      "with_model": false
+    },
+    "params": {
+      "command": "echo ok"
+    },
+    "request_id": "req_cf27dd8b3cb6f145467b43eb",
+    "target": "b12d4c6135c6c85e7b30075d03d4804c-3"
+  },
+  "input_record_id": null,
+  "instance_id": "b12d4c6135c6c85e7b30075d03d4804c-3",
+  "kernel_epoch": "b12d4c6135c6c85e7b30075d03d4804c",
+  "output": "keep",
+  "output_record_id": "rec_315cab61a61c45a2",
+  "pid": 3,
+  "reads": [],
+  "reply_status": "received",
+  "request_id": "req_9a615fb0867557e2",
+  "reused": false,
+  "root_request_id": "auto",
+  "rtt_ms": 0,
+  "started_at": "2026-12-23T17:00:42.267566+00:00",
+  "status": "completed",
+  "task_ids": [
+    "3"
+  ],
+  "user_wait_ended": false,
+  "wait_ms": 0
+}

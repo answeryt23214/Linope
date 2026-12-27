@@ -1,0 +1,532 @@
+{
+  "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+  "base_commit": "6ecc791db9bfbb2a22e113e4630071da87ce3c1e",
+  "options": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash"
+  },
+  "prompt_hash": "76e1961a0036ab9ce6e0f6e55475324ee9929f846fe9ded42987e33cffd66ab4",
+  "system_hash": "d4a720790d8628c3822fae662e825a77bb5a7d2d7ba534dc9f70d1a5fe550a5c",
+  "initial_tools_hash": "dd668a245e1df67ad4339ca15669b0f1ea703de94d413e0bb5c3167c6401f8ca",
+  "timing": {
+    "startUtc": "2026-12-22T18:15:29.339Z",
+    "started": "2026-12-22T18:15:35.550Z",
+    "ended": "2026-12-22T18:17:10.446Z",
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com",
+    "rc": 1,
+    "setupMs": 6211,
+    "scriptMs": 94897,
+    "includingSetupMs": 101107,
+    "requestId": "49fad2f6-b192-4d4e-aefa-87c03addec71",
+    "pid": "3",
+    "submitted": "2026-12-22T18:15:36.315Z",
+    "returned": "2026-12-22T18:16:22.755Z",
+    "solveMs": 46437,
+    "answerReceived": true,
+    "afterPredictionMs": 47682,
+    "throughScoringMs": 94323
+  },
+  "measurement": {
+    "kernel_ms": 46435.638,
+    "pre_model_ms": 15.183,
+    "model_ms": 37215.681,
+    "provider_ms": 37135.269,
+    "between_models_ms": 9204.774,
+    "non_model_ms": 9219.957,
+    "plugin_union_ms": 8638.564,
+    "plugin_dispatch_union_ms": 8699.635,
+    "plugin_sum_ms": 11549.813
+  },
+  "counts": {
+    "model_rounds": 14,
+    "tool_rounds": 13,
+    "tool_calls": 33,
+    "plugin_rounds": 8,
+    "plugin_calls": 22,
+    "kernel_calls": 11,
+    "by_tool": {
+      "process_list": 1,
+      "process_start": 4,
+      "bash": 2,
+      "grep": 5,
+      "read": 11,
+      "process_show": 6,
+      "str_replace_editor": 4
+    },
+    "input_tokens": 234076,
+    "output_tokens": 8980
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "started_at": "2026-12-22T18:15:36.335268+00:00",
+      "finished_at": "2026-12-22T18:15:37.533103+00:00",
+      "model_ms": 1197.835,
+      "provider_ms": 1196.814,
+      "gap_after_model_ms": 1.863,
+      "input_tokens": 1961,
+      "output_tokens": 41,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_c67870f7613cfeeb16f0337e",
+      "tools": [
+        {
+          "ordinal": 1,
+          "name": "process_list",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "started_at": "2026-12-22T18:15:37.534966+00:00",
+      "finished_at": "2026-12-22T18:15:38.791456+00:00",
+      "model_ms": 1256.49,
+      "provider_ms": 1249.779,
+      "gap_after_model_ms": 467.083,
+      "input_tokens": 2068,
+      "output_tokens": 222,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_771a3edd5441fde076bd4706",
+      "tools": [
+        {
+          "ordinal": 2,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.bash"
+        },
+        {
+          "ordinal": 3,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.read"
+        },
+        {
+          "ordinal": 4,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.str_replace_editor"
+        },
+        {
+          "ordinal": 5,
+          "name": "process_start",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "tools.grep"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "started_at": "2026-12-22T18:15:39.258539+00:00",
+      "finished_at": "2026-12-22T18:15:40.134307+00:00",
+      "model_ms": 875.768,
+      "provider_ms": 871.004,
+      "gap_after_model_ms": 445.773,
+      "input_tokens": 3856,
+      "output_tokens": 110,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_2ab55bd6e1f0649cfacfcf4e",
+      "tools": [
+        {
+          "ordinal": 6,
+          "name": "bash",
+          "kind": "plugin",
+          "outcome": "exit 1",
+          "plugin_ms": 442.819,
+          "dispatch_ms": 444.946,
+          "detail": "pwd && ls -la && git status --short && git branch --show-current"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "started_at": "2026-12-22T18:15:40.580080+00:00",
+      "finished_at": "2026-12-22T18:15:41.727258+00:00",
+      "model_ms": 1147.178,
+      "provider_ms": 1132.971,
+      "gap_after_model_ms": 6790.528,
+      "input_tokens": 4490,
+      "output_tokens": 219,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_2a5796e99f1bb0ae3336fb70",
+      "tools": [
+        {
+          "ordinal": 7,
+          "name": "bash",
+          "kind": "plugin",
+          "outcome": "exit 1",
+          "plugin_ms": 1209.622,
+          "dispatch_ms": 1241.28,
+          "detail": "echo hello"
+        },
+        {
+          "ordinal": 8,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 6695.013,
+          "dispatch_ms": 6714.14,
+          "detail": "."
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "started_at": "2026-12-22T18:15:48.517786+00:00",
+      "finished_at": "2026-12-22T18:15:51.111949+00:00",
+      "model_ms": 2594.163,
+      "provider_ms": 2589.619,
+      "gap_after_model_ms": 304.28,
+      "input_tokens": 5333,
+      "output_tokens": 542,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_a2a9571866c872be41d563f3",
+      "tools": [
+        {
+          "ordinal": 9,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 287.309,
+          "dispatch_ms": 291.119,
+          "detail": "src/database/mongo/sorted.js"
+        },
+        {
+          "ordinal": 10,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 280.775,
+          "dispatch_ms": 284.731,
+          "detail": "src/database/postgres/sorted.js"
+        },
+        {
+          "ordinal": 11,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 267.203,
+          "dispatch_ms": 271.027,
+          "detail": "src/database/redis/sorted.js"
+        },
+        {
+          "ordinal": 12,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 264.806,
+          "dispatch_ms": 270.285,
+          "detail": "test/database/sorted.js"
+        },
+        {
+          "ordinal": 13,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 256.851,
+          "dispatch_ms": 260.783,
+          "detail": "types/database/zset.d.ts"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "started_at": "2026-12-22T18:15:51.416229+00:00",
+      "finished_at": "2026-12-22T18:15:52.935030+00:00",
+      "model_ms": 1518.801,
+      "provider_ms": 1513.703,
+      "gap_after_model_ms": 0.732,
+      "input_tokens": 6936,
+      "output_tokens": 370,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_330e8d409f19669421d9c9f2",
+      "tools": [
+        {
+          "ordinal": 14,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/4cec5e6c40de1eeae5fd85e5"
+        },
+        {
+          "ordinal": 15,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/ccc6ddd1961d49c1bdf83255"
+        },
+        {
+          "ordinal": 16,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/a0b3f15d0d78948887aa170b"
+        },
+        {
+          "ordinal": 17,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/3656c89ddf227578b6cf410c"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "started_at": "2026-12-22T18:15:52.935762+00:00",
+      "finished_at": "2026-12-22T18:15:57.079912+00:00",
+      "model_ms": 4144.15,
+      "provider_ms": 4138.595,
+      "gap_after_model_ms": 1041.682,
+      "input_tokens": 19590,
+      "output_tokens": 1105,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_c0509c3e69da2145b8bb5462",
+      "tools": [
+        {
+          "ordinal": 18,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ENOENT",
+          "plugin_ms": 25.746,
+          "dispatch_ms": 28.779,
+          "detail": "package.json"
+        },
+        {
+          "ordinal": 19,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 214.938,
+          "dispatch_ms": 218.168,
+          "detail": "test/database/sorted.js"
+        },
+        {
+          "ordinal": 20,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 1020.565,
+          "dispatch_ms": 1024.063,
+          "detail": "src"
+        },
+        {
+          "ordinal": 21,
+          "name": "grep",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 372.52,
+          "dispatch_ms": 375.985,
+          "detail": "src/controllers"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "started_at": "2026-12-22T18:15:58.121594+00:00",
+      "finished_at": "2026-12-22T18:15:59.795951+00:00",
+      "model_ms": 1674.357,
+      "provider_ms": 1669.574,
+      "gap_after_model_ms": 0.769,
+      "input_tokens": 21534,
+      "output_tokens": 163,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_5a3f4981f16fd749208c625f",
+      "tools": [
+        {
+          "ordinal": 22,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/7b6d5528e653d7a53d16ea4c"
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "started_at": "2026-12-22T18:15:59.796720+00:00",
+      "finished_at": "2026-12-22T18:16:04.623211+00:00",
+      "model_ms": 4826.491,
+      "provider_ms": 4821.064,
+      "gap_after_model_ms": 18.264,
+      "input_tokens": 23400,
+      "output_tokens": 1572,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_92389c6367e04a09b8e48e35",
+      "tools": [
+        {
+          "ordinal": 23,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "preview",
+          "plugin_ms": 8.91,
+          "dispatch_ms": 12.573,
+          "detail": "types/database/zset.d.ts"
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "started_at": "2026-12-22T18:16:04.641475+00:00",
+      "finished_at": "2026-12-22T18:16:05.638474+00:00",
+      "model_ms": 996.999,
+      "provider_ms": 991.21,
+      "gap_after_model_ms": 0.847,
+      "input_tokens": 25097,
+      "output_tokens": 85,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_b10760be7add55197e9ed874",
+      "tools": [
+        {
+          "ordinal": 24,
+          "name": "process_show",
+          "kind": "kernel",
+          "outcome": "ok",
+          "detail": "result/54f961234a2e678360458e4b"
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "started_at": "2026-12-22T18:16:05.639321+00:00",
+      "finished_at": "2026-12-22T18:16:07.023557+00:00",
+      "model_ms": 1384.236,
+      "provider_ms": 1378.641,
+      "gap_after_model_ms": 17.126,
+      "input_tokens": 27130,
+      "output_tokens": 230,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_9e76738e469be0566459b26b",
+      "tools": [
+        {
+          "ordinal": 25,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 8.867,
+          "dispatch_ms": 12.578,
+          "detail": "types/database/index.d.ts"
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "started_at": "2026-12-22T18:16:07.040683+00:00",
+      "finished_at": "2026-12-22T18:16:16.094318+00:00",
+      "model_ms": 9053.635,
+      "provider_ms": 9048.479,
+      "gap_after_model_ms": 72.045,
+      "input_tokens": 27948,
+      "output_tokens": 2914,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_365aa0d5fb2b631de232cd22",
+      "tools": [
+        {
+          "ordinal": 26,
+          "name": "str_replace_editor",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 47.585,
+          "dispatch_ms": 57.405,
+          "detail": "str_replace"
+        },
+        {
+          "ordinal": 27,
+          "name": "str_replace_editor",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 35.403,
+          "dispatch_ms": 45.622,
+          "detail": "str_replace"
+        },
+        {
+          "ordinal": 28,
+          "name": "str_replace_editor",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 23.778,
+          "dispatch_ms": 33.52,
+          "detail": "str_replace"
+        },
+        {
+          "ordinal": 29,
+          "name": "str_replace_editor",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 12.046,
+          "dispatch_ms": 22.661,
+          "detail": "str_replace"
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "started_at": "2026-12-22T18:16:16.166363+00:00",
+      "finished_at": "2026-12-22T18:16:19.582198+00:00",
+      "model_ms": 3415.835,
+      "provider_ms": 3410.624,
+      "gap_after_model_ms": 43.315,
+      "input_tokens": 31180,
+      "output_tokens": 834,
+      "finish_reason": "tool_calls",
+      "model_request_id": "req_4c5a959720aac40e70581df1",
+      "tools": [
+        {
+          "ordinal": 30,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 28.044,
+          "dispatch_ms": 31.456,
+          "detail": "src/database/mongo/sorted.js"
+        },
+        {
+          "ordinal": 31,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 21.972,
+          "dispatch_ms": 25.803,
+          "detail": "src/database/postgres/sorted.js"
+        },
+        {
+          "ordinal": 32,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 15.497,
+          "dispatch_ms": 18.84,
+          "detail": "src/database/redis/sorted.js"
+        },
+        {
+          "ordinal": 33,
+          "name": "read",
+          "kind": "plugin",
+          "outcome": "ok",
+          "plugin_ms": 9.544,
+          "dispatch_ms": 13.114,
+          "detail": "types/database/zset.d.ts"
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "started_at": "2026-12-22T18:16:19.625513+00:00",
+      "finished_at": "2026-12-22T18:16:22.755256+00:00",
+      "model_ms": 3129.743,
+      "provider_ms": 3123.192,
+      "gap_after_model_ms": 0.467,
+      "input_tokens": 33553,
+      "output_tokens": 573,
+      "finish_reason": "stop",
+      "model_request_id": "req_981ba0e6f6bd6f8d117021a2",
+      "tools": []
+    }
+  ]
+}

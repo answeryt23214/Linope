@@ -1,0 +1,28 @@
+{
+  "id": 21,
+  "attempt": 1,
+  "start": "2026-12-25T03:07:36.741007+08:00",
+  "program": "pred_deforestation.py",
+  "sha256": "2aacc244c43934c76ac405aa361203df41b9aed647234b2205c4ba40aa874052",
+  "answer_sha256": "66cd2495928ddc6f514365cede8d9b81ac2577e34401099cfda2b36cdca0f29c",
+  "environment": {
+    "python": "3.13.2",
+    "packages": {
+      "duckdb": "2.0.1"
+    }
+  },
+  "interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "score_interpreter": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\.venv\\dsh-python\\Scripts\\python.exe",
+  "settings": {
+    "HOME": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\spatial-home",
+    "USERPROFILE": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\spatial-home",
+    "HOMEDRIVE": "C:",
+    "HOMEPATH": "\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-dsh-retry-02\\spatial-home"
+  },
+  "eval_folder": "eval-retry1",
+  "log": "score-639337360561591936.log",
+  "evaluator": "eval_deforestation.py",
+  "eval_script_sha256": "c1b2ca7c15c1f2b4ba3520e9d89e35a5656a1c98e63cfac58f63221b46f49819",
+  "mode": "Original DSH submission, clean offline replay with dependencies, no model or 900s cutoff",
+  "pid": 17892
+}

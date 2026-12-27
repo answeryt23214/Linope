@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "pid": 1,
+      "instance_id": "413cd4b2013f9018dc8f183cba11cf6e-1",
+      "kernel_epoch": "413cd4b2013f9018dc8f183cba11cf6e",
+      "task_ids": [
+        "1"
+      ],
+      "request_id": "req_3738a990480990fd",
+      "status": "completed",
+      "archive": "ddee005f0ef78013e01ddf82f24ad430f609a6f9",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "8128803a-9639-4d2e-8fb5-e66f90e4e2cd"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 19,
+      "started_at": "2026-12-22T09:34:44.975213+00:00",
+      "dispatched_at": "2026-12-22T09:34:44.975214+00:00",
+      "finished_at": "2026-12-22T09:34:45.036130+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 60,
+      "duration_ms": 60,
+      "output_record_id": "rec_388fa061d54f69f3",
+      "root_request_id": "8128803a-9639-4d2e-8fb5-e66f90e4e2cd",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "413cd4b2013f9018dc8f183cba11cf6e",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "8128803a-9639-4d2e-8fb5-e66f90e4e2cd",
+      "status": "completed",
+      "archive": "a758afecbc0df6906b782093ee8ef372ca16a1df",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 1,
+          "instance_id": "413cd4b2013f9018dc8f183cba11cf6e-1",
+          "task_id": "1",
+          "request_id": "req_3738a990480990fd"
+        }
+      ],
+      "order": 20,
+      "started_at": "2026-12-22T09:34:44.962582+00:00",
+      "dispatched_at": "2026-12-22T09:34:44.975212+00:00",
+      "finished_at": "2026-12-22T09:34:45.036502+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 61,
+      "duration_ms": 73,
+      "input_record_id": "rec_1128b2ab4f1f3594",
+      "root_request_id": "8128803a-9639-4d2e-8fb5-e66f90e4e2cd",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 2,
+      "instance_id": "413cd4b2013f9018dc8f183cba11cf6e-2",
+      "kernel_epoch": "413cd4b2013f9018dc8f183cba11cf6e",
+      "task_ids": [
+        "2"
+      ],
+      "request_id": "req_98427a0e545f2ec5",
+      "status": "completed",
+      "archive": "pending",
+      "caller": {
+        "pid": 0,
+        "instance_id": "kernel",
+        "task_id": "0",
+        "request_id": "df7ff9a4-be25-40b4-a589-534fd8b98fa5"
+      },
+      "reads": [],
+      "calls": [],
+      "order": 24,
+      "started_at": "2026-12-22T09:34:45.111637+00:00",
+      "dispatched_at": "2026-12-22T09:34:45.111638+00:00",
+      "finished_at": "2026-12-22T09:34:46.686672+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 1576,
+      "duration_ms": 1576,
+      "output_record_id": "rec_e9365e2bfcdec076",
+      "root_request_id": "df7ff9a4-be25-40b4-a589-534fd8b98fa5",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    },
+    {
+      "pid": 0,
+      "instance_id": "kernel",
+      "kernel_epoch": "413cd4b2013f9018dc8f183cba11cf6e",
+      "task_ids": [
+        "0"
+      ],
+      "request_id": "df7ff9a4-be25-40b4-a589-534fd8b98fa5",
+      "status": "completed",
+      "archive": "pending",
+      "reads": [],
+      "calls": [
+        {
+          "pid": 2,
+          "instance_id": "413cd4b2013f9018dc8f183cba11cf6e-2",
+          "task_id": "2",
+          "request_id": "req_98427a0e545f2ec5"
+        }
+      ],
+      "order": 25,
+      "started_at": "2026-12-22T09:34:45.097763+00:00",
+      "dispatched_at": "2026-12-22T09:34:45.111636+00:00",
+      "finished_at": "2026-12-22T09:34:46.686810+00:00",
+      "wait_ms": 0,
+      "rtt_ms": 1576,
+      "duration_ms": 1590,
+      "input_record_id": "rec_5152d949f57e84c7",
+      "root_request_id": "df7ff9a4-be25-40b4-a589-534fd8b98fa5",
+      "reply_status": "received",
+      "business_status": "ok",
+      "reused": false,
+      "user_wait_ended": false
+    }
+  ],
+  "tools": [
+    {
+      "id": 15,
+      "record": "rec_1128b2ab4f1f3594",
+      "method": "tool",
+      "params": {
+        "file_path": "lib/ansible/executor/play_iterator.py"
+      },
+      "producer": {
+        "kind": "kernel",
+        "instance_id": "kernel",
+        "request_id": "8128803a-9639-4d2e-8fb5-e66f90e4e2cd",
+        "policy": "allow"
+      }
+    },
+    {
+      "id": 16,
+      "record": "rec_5152d949f57e84c7",
+      "method": "tool",
+      "params": {
+        "include": "*.py",
+        "path": ".",
+        "pattern": "set_(run|fail|state)_?state_for_host|set_state_for_host|set_run_state_for_host|set_fail_state_for_host"
+      },
+      "producer": {
+        "kind": "kernel",
+        "instance_id": "kernel",
+        "request_id": "df7ff9a4-be25-40b4-a589-534fd8b98fa5",
+        "policy": "allow"
+      }
+    }
+  ]
+}

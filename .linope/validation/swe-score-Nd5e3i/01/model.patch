@@ -1,0 +1,171 @@
+diff --git a/src/controllers/accounts/helpers.js b/src/controllers/accounts/helpers.js
+index ef0c9e1..bbd76b5 100644
+--- a/src/controllers/accounts/helpers.js
++++ b/src/controllers/accounts/helpers.js
+@@ -190,8 +190,8 @@ async function getCounts(userData, callerUID) {
+ 	const cids = await categories.getCidsByPrivilege('categories:cid', callerUID, 'topics:read');
+ 	const promises = {
+ 		posts: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:pids`)),
+-		best: Promise.all(cids.map(async c => db.sortedSetCount(`cid:${c}:uid:${uid}:pids:votes`, 1, '+inf'))),
+-		controversial: Promise.all(cids.map(async c => db.sortedSetCount(`cid:${c}:uid:${uid}:pids:votes`, '-inf', -1))),
++		best: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:pids:votes`), 1, '+inf'),
++		controversial: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:pids:votes`), '-inf', -1),
+ 		topics: db.sortedSetsCardSum(cids.map(c => `cid:${c}:uid:${uid}:tids`)),
+ 	};
+ 	if (userData.isAdmin || userData.isSelf) {
+@@ -207,8 +207,6 @@ async function getCounts(userData, callerUID) {
+ 	}
+ 	const counts = await utils.promiseParallel(promises);
+ 	counts.posts = isRemote ? userData.postcount : counts.posts;
+-	counts.best = counts.best.reduce((sum, count) => sum + count, 0);
+-	counts.controversial = counts.controversial.reduce((sum, count) => sum + count, 0);
+ 	counts.categoriesWatched = counts.categoriesWatched && counts.categoriesWatched.length;
+ 	counts.groups = userData.groups.length;
+ 	counts.following = userData.followingCount;
+diff --git a/src/controllers/accounts/posts.js b/src/controllers/accounts/posts.js
+index 46ae337..d7362b4 100644
+--- a/src/controllers/accounts/posts.js
++++ b/src/controllers/accounts/posts.js
+@@ -61,10 +61,7 @@ const templateToData = {
+ 			const postObjs = await posts.getPostSummaryByPids(pids, req.uid, { stripTags: false });
+ 			return { posts: postObjs, nextStart: stop + 1 };
+ 		},
+-		getItemCount: async (sets) => {
+-			const counts = await Promise.all(sets.map(set => db.sortedSetCount(set, 1, '+inf')));
+-			return counts.reduce((acc, val) => acc + val, 0);
+-		},
++		getItemCount: async (sets) => db.sortedSetsCardSum(sets, 1, '+inf'),
+ 	},
+ 	'account/controversial': {
+ 		type: 'posts',
+@@ -80,10 +77,7 @@ const templateToData = {
+ 			const postObjs = await posts.getPostSummaryByPids(pids, req.uid, { stripTags: false });
+ 			return { posts: postObjs, nextStart: stop + 1 };
+ 		},
+-		getItemCount: async (sets) => {
+-			const counts = await Promise.all(sets.map(set => db.sortedSetCount(set, '-inf', -1)));
+-			return counts.reduce((acc, val) => acc + val, 0);
+-		},
++		getItemCount: async (sets) => db.sortedSetsCardSum(sets, '-inf', -1),
+ 	},
+ 	'account/watched': {
+ 		type: 'topics',
+diff --git a/src/database/mongo/sorted.js b/src/database/mongo/sorted.js
+index 0b5036b..b36e435 100644
+--- a/src/database/mongo/sorted.js
++++ b/src/database/mongo/sorted.js
+@@ -177,12 +177,21 @@ module.exports = function (module) {
+ 		return await Promise.all(promises);
+ 	};
+ 
+-	module.sortedSetsCardSum = async function (keys) {
++	module.sortedSetsCardSum = async function (keys, min, max) {
+ 		if (!keys || (Array.isArray(keys) && !keys.length)) {
+ 			return 0;
+ 		}
+ 
+-		const count = await module.client.collection('objects').countDocuments({ _key: Array.isArray(keys) ? { $in: keys } : keys });
++		const query = { _key: Array.isArray(keys) ? { $in: keys } : keys };
++		if (min !== undefined && min !== null && min !== '-inf') {
++			query.score = { $gte: parseFloat(min) };
++		}
++		if (max !== undefined && max !== null && max !== '+inf') {
++			query.score = query.score || {};
++			query.score.$lte = parseFloat(max);
++		}
++
++		const count = await module.client.collection('objects').countDocuments(query);
+ 		return parseInt(count, 10) || 0;
+ 	};
+ 
+diff --git a/src/database/postgres/sorted.js b/src/database/postgres/sorted.js
+index 5e3b6a6..8d9732f 100644
+--- a/src/database/postgres/sorted.js
++++ b/src/database/postgres/sorted.js
+@@ -221,16 +221,35 @@ SELECT o."_key" k,
+ 		return keys.map(k => parseInt((res.rows.find(r => r.k === k) || { c: 0 }).c, 10));
+ 	};
+ 
+-	module.sortedSetsCardSum = async function (keys) {
++	module.sortedSetsCardSum = async function (keys, min, max) {
+ 		if (!keys || (Array.isArray(keys) && !keys.length)) {
+ 			return 0;
+ 		}
+ 		if (!Array.isArray(keys)) {
+ 			keys = [keys];
+ 		}
+-		const counts = await module.sortedSetsCard(keys);
+-		const sum = counts.reduce((acc, val) => acc + val, 0);
+-		return sum;
++		if (min === '-inf' || min === undefined) {
++			min = null;
++		}
++		if (max === '+inf' || max === undefined) {
++			max = null;
++		}
++
++		const res = await module.pool.query({
++			name: 'sortedSetsCardSum',
++			text: `
++SELECT COUNT(*) c
++  FROM "legacy_object_live" o
++ INNER JOIN "legacy_zset" z
++         ON o."_key" = z."_key"
++        AND o."type" = z."type"
++ WHERE o."_key" = ANY($1::TEXT[])
++   AND (z."score" >= $2::NUMERIC OR $2::NUMERIC IS NULL)
++   AND (z."score" <= $3::NUMERIC OR $3::NUMERIC IS NULL)`,
++			values: [keys, min, max],
++		});
++
++		return parseInt(res.rows[0].c, 10) || 0;
+ 	};
+ 
+ 	module.sortedSetRank = async function (key, value) {
+diff --git a/src/database/redis/sorted.js b/src/database/redis/sorted.js
+index 07a30ba..7a99d8d 100644
+--- a/src/database/redis/sorted.js
++++ b/src/database/redis/sorted.js
+@@ -116,13 +116,24 @@ module.exports = function (module) {
+ 		return await helpers.execBatch(batch);
+ 	};
+ 
+-	module.sortedSetsCardSum = async function (keys) {
++	module.sortedSetsCardSum = async function (keys, min, max) {
+ 		if (!keys || (Array.isArray(keys) && !keys.length)) {
+ 			return 0;
+ 		}
+ 		if (!Array.isArray(keys)) {
+ 			keys = [keys];
+ 		}
++
++		const minBound = (min === undefined || min === null) ? '-inf' : min;
++		const maxBound = (max === undefined || max === null) ? '+inf' : max;
++		const hasScoreRange = (minBound !== '-inf') || (maxBound !== '+inf');
++		if (hasScoreRange) {
++			const batch = module.client.batch();
++			keys.forEach(k => batch.zcount(String(k), minBound, maxBound));
++			const counts = await helpers.execBatch(batch);
++			return counts.reduce((acc, val) => acc + val, 0);
++		}
++
+ 		const counts = await module.sortedSetsCard(keys);
+ 		const sum = counts.reduce((acc, val) => acc + val, 0);
+ 		return sum;
+diff --git a/types/database/zset.d.ts b/types/database/zset.d.ts
+index b3b5e71..18f4f2e 100644
+--- a/types/database/zset.d.ts
++++ b/types/database/zset.d.ts
+@@ -224,7 +224,11 @@ export interface SortedSet {
+ 
+   sortedSetsCard(keys: string[]): Promise<number[]>
+ 
+-  sortedSetsCardSum(keys: string[]): Promise<number>
++  sortedSetsCardSum(
++    keys: string[],
++    min?: NumberTowardsMinima,
++    max?: NumberTowardsMaxima,
++  ): Promise<number>
+ 
+   sortedSetsRanks<T extends readonly [] | readonly string[]>(
+     keys: T,

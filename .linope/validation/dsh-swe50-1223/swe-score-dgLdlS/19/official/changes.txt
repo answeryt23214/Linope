@@ -1,0 +1,4 @@
+ internal/cue/fixtures/invalid.yaml |  4 +-
+ internal/cue/validate.go           | 93 ++++++++++++++++++++++++++++++++++++++
+ internal/cue/validate_test.go      |  2 +-
+ 3 files changed, 96 insertions(+), 3 deletions(-)

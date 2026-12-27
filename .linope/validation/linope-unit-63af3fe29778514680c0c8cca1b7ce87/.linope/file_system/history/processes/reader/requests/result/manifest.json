@@ -1,0 +1,28 @@
+{
+  "business_status": "",
+  "caller": null,
+  "calls": [],
+  "dispatched_at": null,
+  "duration_ms": null,
+  "finished_at": null,
+  "input": "query",
+  "input_record_id": null,
+  "instance_id": "reader",
+  "kernel_epoch": "e22f08c11d50e37efd1ccdf0c81266b3",
+  "output": "ok",
+  "output_record_id": null,
+  "pid": 1,
+  "reads": [],
+  "reply_status": "",
+  "request_id": "result",
+  "reused": false,
+  "root_request_id": "",
+  "rtt_ms": null,
+  "started_at": null,
+  "status": "completed",
+  "task_ids": [
+    "task"
+  ],
+  "user_wait_ended": false,
+  "wait_ms": null
+}

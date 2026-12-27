@@ -1,0 +1,43 @@
+import { writable_roots } from "../../sandbox/src/roots_plugin.js";
+export function bwrap_profile_args(policy) {
+    const write = policy.mode === "workspace-write", args = [
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--die-with-parent",
+    ];
+    if (write) {
+        args.push("--tmpfs", "/tmp");
+        const roots = Array.isArray(policy.writable_roots)
+            ? policy.writable_roots.map(String)
+            : [];
+        for (const root of roots)
+            args.push("--bind", String(root), String(root));
+    }
+    return args;
+}
+export function landlock_profile_args(policy) {
+    const roots = ["/dev/null"];
+    if (policy.mode === "workspace-write")
+        roots.push(...(Array.isArray(policy.writable_roots)
+            ? policy.writable_roots.map(String)
+            : []));
+    return ["--ro", "/", ...roots.flatMap((root) => ["--rw", root])];
+}
+export async function seatbelt_profile_args(policy) {
+    const quote = (s) => JSON.stringify(s), forms = [
+        "(version 1)",
+        "(allow default)",
+        "(deny file-write*)",
+        `(allow file-write* (literal ${quote("/dev/null")}))`,
+    ], roots = await writable_roots(policy);
+    if (roots.length)
+        forms.push(`(allow file-write* ${roots.map((root) => `(subpath ${quote(root)})`).join(" ")})`);
+    return ["-p", forms.join(" ")];
+}
+export const PLUGIN_NAME = "sandbox_profiles";
+export const PLUGIN_VERSION = "1.0";

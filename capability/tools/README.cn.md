@@ -4,9 +4,9 @@
 
 [English](README.md) | 中文
 
-工具是能力插件。一个进程加载一个插件。`load` 接受种类 `tool` 和一个映射正文。`capability_profile` 是 [`kernel/process`](../../kernel/process/README.cn.md) 在启动时要的东西。
+工具是能力插件。一个进程加载一个插件。`load` 接受种类 `tool` 和一个映射正文。工具的静态资源申请只维护在源 LP 的 `resources` 中。无需申请资源时使用空数组。
 
-下面的目录把插件分组。模型可以被提供哪些工具，以及每个工具进程拿到的沙箱模式，由 [`kernel/process`](../../kernel/process/README.cn.md) 按 `tools.` 后面的名字决定。`tools.read` 是只读工具，因为它的名字是 `read`。
+内核读取 LP 并按现有策略授予权限。工具使用获批的句柄和操作。例如 `tools.read` 只申请 `workspace` 的 `read` 操作。工具绑定和沙箱限制仍然生效。
 
 | 目录 | 职责 |
 |---|---|

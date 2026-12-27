@@ -49,7 +49,7 @@ electron = spawn("npm", ["exec", "electron", "--", "electron/main.cjs"], {
   cwd: root,
   shell: true,
   stdio: "inherit",
-  env: { ...process.env, VITE_DEV_SERVER_URL: url },
+  env: { ...process.env, ELECTRON_RUN_AS_NODE: "", LINOPE_WORKSPACE:process.env.LINOPE_WORKSPACE||process.env.INIT_CWD||process.cwd(), VITE_DEV_SERVER_URL: url },
 });
 
 electron.on("exit", () => {

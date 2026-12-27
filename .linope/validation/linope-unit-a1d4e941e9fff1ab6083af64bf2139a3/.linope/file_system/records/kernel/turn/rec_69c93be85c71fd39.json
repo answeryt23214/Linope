@@ -1,0 +1,32 @@
+{
+  "id": "rec_69c93be85c71fd39",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": "turn",
+    "method": "model.run",
+    "params": "Q",
+    "kernel_epoch": "bd6c660a6b74d9f73d8aba98850e6a0b",
+    "request_id": "turn",
+    "producer": {
+      "kind": "model",
+      "capability": "bd6c660a6b74d9f73d8aba98850e6a0b-1",
+      "instance_id": "kernel",
+      "request_id": "turn",
+      "revision": "448ccbd9c6c0365e15a43929d306089a9cad414e",
+      "policy": "allow"
+    },
+    "revision": "448ccbd9c6c0365e15a43929d306089a9cad414e"
+  },
+  "producer": {
+    "kind": "model",
+    "capability": "bd6c660a6b74d9f73d8aba98850e6a0b-1",
+    "instance_id": "kernel",
+    "request_id": "turn",
+    "revision": "448ccbd9c6c0365e15a43929d306089a9cad414e",
+    "policy": "allow"
+  },
+  "depends_on": [],
+  "status": "committed",
+  "revision": "448ccbd9c6c0365e15a43929d306089a9cad414e",
+  "relative": "kernel/turn/rec_69c93be85c71fd39.json"
+}

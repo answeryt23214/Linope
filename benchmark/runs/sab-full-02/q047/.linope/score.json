@@ -1,0 +1,35 @@
+{
+  "instance_id": 47,
+  "success": 0,
+  "detail": [
+    "[FINAL SCORE]: 32",
+    "[FINAL SCORE]: 30",
+    "[FINAL SCORE]: 29"
+  ],
+  "judge": "Codex, offline visual review, PROMPT_ORIGIN",
+  "reason": "一张按栅格展示各点距道路的距离，另一张按道路线段展示距栖息地的距离，着色对象和空间分布不同。",
+  "figures": [
+    {
+      "expected": "pred_results/distance_to_habitat.png",
+      "output": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\runs\\sab-full-02\\q047\\pred_results\\distance_to_habitat.png",
+      "reference": "C:\\Users\\86182\\Desktop\\Linope\\benchmark\\ScienceAgentBench\\benchmark\\eval_programs\\gold_results\\distance_to_habitat_gold.png",
+      "samples": [
+        32,
+        30,
+        29
+      ],
+      "score": 30.333333333333332,
+      "pred_sha256": "1a98a44110dc4e9f5ac0c5d275eaeec54c99eeb7c06bf1a26fab2b1d4eec8a4e",
+      "ref_sha256": "de55c824061ef7025bd928d50500ab446380bad0863a79cf992636f66cfd30df"
+    }
+  ],
+  "source": "codex-review/results.json",
+  "judge_sha256": "e9a95f36638485c6e478c7412b14e8d9b94e0f0055a8db57ff71be6092a3d61a",
+  "synced_at": "2026-12-24T22:12:13+08:00",
+  "samples": [
+    32,
+    30,
+    29
+  ],
+  "score": 30.333333333333332
+}

@@ -1,0 +1,48 @@
+{
+  "gamma_re": 0.12038711091920605,
+  "gamma_im": -0.9927270236699144,
+  "start_polynomials": [
+    {
+      "name": "g1",
+      "terms": [
+        {
+          "coeff_re": 1.0,
+          "coeff_im": 0.0,
+          "exponents": [
+            11,
+            0
+          ]
+        },
+        {
+          "coeff_re": -1.5669809990850867,
+          "coeff_im": -0.2778051488272837,
+          "exponents": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g2",
+      "terms": [
+        {
+          "coeff_re": 1.0,
+          "coeff_im": 0.0,
+          "exponents": [
+            0,
+            5
+          ]
+        },
+        {
+          "coeff_re": -1.3950001989597238,
+          "coeff_im": 0.9496196630732386,
+          "exponents": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"url":"http://127.0.0.1:4567","secret":"local-disposable","database":"redis","redis":{"host":"127.0.0.1","port":6379,"database":0},"test_database":{"host":"127.0.0.1","port":6379,"database":1}}

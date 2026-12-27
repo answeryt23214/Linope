@@ -1,0 +1,23 @@
+[1/6] Loading data ...
+    train: (16540, 17, 200), test: (200, 17, 200)
+[2/6] Preprocessing and building Gram matrices ...
+    Gram matrices done in 4.5s
+[3/6] Fitting EEG2EEG ridge model (alpha=0.3) ...
+    test prediction variance (centered): 6.5338e-13
+[4/6] Estimating out-of-fold prediction/target covariance (5 folds) ...
+    fold 1/5 done (7.8s)
+    fold 2/5 done (9.9s)
+    fold 3/5 done (12.1s)
+    fold 4/5 done (14.3s)
+    fold 5/5 done (16.5s)
+    OOF residual MSE=4.2486e-11, corr=0.1492, cov=1.1650e-12
+[5/6] Calibrated residual scale: 1.7830
+[6/6] Saved translated Sub 03 EEG to:
+      C:\Users\86182\Desktop\Linope\benchmark\runs\sab-full-02\q072\.linope\eval-pannanwy\pred_results\eeg2eeg_sub01tosub03_pred.npy
+      shape=(17, 200, 200), dtype=float64, std=3.3917e-06, min=-3.0542e-05, max=7.0304e-06
+Done in 16.5s
+{
+  "instance_id": 72,
+  "success": 0,
+  "detail": "0.6074720683041923"
+}
