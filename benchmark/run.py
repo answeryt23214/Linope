@@ -85,6 +85,10 @@ def score_science(work, row, meta):
 def science(work):
     row = science_task(args.task)
     if not args.score_only:
+        # Match the batch launcher and check any live kernel before copying data.
+        os.environ["LINOPE_ROOT"] = subprocess.check_output(
+            ["node", ROOT / "tool_host.mjs", "--sab-root", work], encoding="utf-8"
+        ).strip()
         submit(work, prepare_science(work, row))
     return score_science(work, row, work / ".linope")
 

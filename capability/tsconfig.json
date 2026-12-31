@@ -6,5 +6,5 @@
     "resolveJsonModule": true, "types": ["node"]
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", "dist", "**/build/**", "**/*.d.ts"]
+  "exclude": ["node_modules", "dist", "pi", "**/build/**", "**/*.d.ts"]
 }

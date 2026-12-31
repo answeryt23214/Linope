@@ -1,0 +1,12 @@
+# AgentScope v2.0.13 built-in tools, Python >= 3.11
+# https://github.com/agentscope-ai/agentscope/tree/2a736ad65c8be91f59717bb6093af0d8f7633a98/src/agentscope/tool/_builtin
+aiofiles
+docstring-parser
+json-repair[schema]>=0.63.4
+jsonschema
+pydantic>=2,<3
+pypdf
+requests
+tree-sitter
+tree-sitter-bash
+typing-extensions
